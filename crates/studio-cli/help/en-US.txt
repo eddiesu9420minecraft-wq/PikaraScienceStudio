@@ -1,0 +1,55 @@
+# Machine-drafted by Claude; needs native-speaker review
+@@ main
+Pikara Science Studio — command line
+
+Usage: PikaraScienceStudio [--data <folder>] [--json] [--quiet] [--lang <language>] <command> [options]
+
+Production
+  create   --project <folder> --topic <topic> [...]   Create a video (create --help for all options)
+  start    <ID>          Start a draft
+  run      [--stay]      Run the queue and auto production in the foreground (for servers / SSH)
+  status   [<ID>] [--follow]   11 steps, progress, current job, errors, output
+  list     [--limit n]   All productions
+  logs     <ID> [--follow] [--tail n]
+  pause | resume | cancel | retry  <ID> [--wait]
+  revoice  <ID> [--lines "L01 L02"]    Re-voice only
+  render   <ID>                       Re-render only
+  agent    task <ID> | done <ID>      External AI agent interface
+
+Environment
+  doctor   [--project <folder>] [--gpu-tests]   Environment check (exit code 4 on errors)
+  hardware               Hardware, GPU backends, device allocation (read-only)
+  config   get|set|path  Settings
+  project  list|add|new  Projects
+  languages              Supported languages and tested status per language
+  version  --version     Version
+
+Exit codes: 0 success · 1 failure · 2 usage error · 3 not found · 4 environment error · 5 queue already run by another Studio · 6 timeout · 7 production failed · 10 database · 130 interrupted
+--json: every command prints one JSON object; status --follow, logs --follow, run, and create --wait print NDJSON (one event per line).
+--lang: interface language of the command line (zh-TW, zh-CN, en-US, ja-JP, ko-KR, de-DE, fr-FR, es-ES); defaults to the Studio setting, then PIKARA_LANG / LANG.
+The old automation commands still work: PikaraScienceStudio --cli <command> (auto-start, auto-run, auto-status, job-log …).
+Windows / macOS: opens the window when no command is given; with nogui or any command, command line only. Linux: command line only.
+@@ create
+create --project <folder> --topic <topic> [options]
+  --minutes <n>          Target length (minutes)
+  --style ai|generic     ai = AI writes the animation code; generic = narration template (no AI-written code needed)
+  --language zh-TW|zh-CN|both|en
+  --agent claude|doubao|external   Who does the AI work; external = an external agent via agent task/done
+  --mode auto|guided|script        --script-file <script.md> (custom script; sets the mode to script automatically)
+  --narrative auto|personified|plain
+  --config <config.json> Full settings, same as the “New video” page (JSON, camelCase)
+  --no-youtube --no-thumbnail --no-publish-info --no-visual-review --sandbox
+  --draft                Create a draft; start it later with start
+  --wait [--timeout <seconds>] Run in this process and show progress until done (exit code 0 = success, 7 = failure)
+@@ run
+run [--timeout <seconds>] [--stay]
+  Runs the queue and auto production in the foreground (the same work the Studio window does in the background) until no jobs remain; --stay keeps waiting for new jobs.
+  Ctrl-C stops the running processes and keeps progress; run again to continue from where it stopped.
+  Only one runner per data folder: while the window is open, run returns 5; use status --follow instead.
+@@ config
+config get [key]   config set <key> <value>   config set --json '<patch>'   config path
+  Keys are dot-separated, e.g. perfMode, hw.uiGpu, uiLang
+@@ render
+render <production ID> [--locale zh-TW|zh-CN] [--params <json>] [--wait]
+revoice <production ID> [--lines "L01 L02"] [--locale …] [--wait]
+  You can also target a finished video with --project <folder> --episode <episode>

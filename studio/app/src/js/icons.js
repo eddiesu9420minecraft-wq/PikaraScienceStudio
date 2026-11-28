@@ -35,6 +35,7 @@ const P = {
   chevron: 'M9 6l6 6-6 6',
   track: 'M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h6',
   moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
+  home: 'M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5',
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   pen: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
   mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',

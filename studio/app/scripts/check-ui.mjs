@@ -7,7 +7,8 @@
 // Why: v0.3.2 was published with a version bump while the new 新影片 / 製作狀態 pages existed only on a development
 // branch; the router still served the v0.2 auto-production page. Exit code 1 on any failure.
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -34,6 +35,16 @@ check(importsAuto.length === 0, `no module imports screens/auto.js${importsAuto.
 const projects = readFileSync(join(SRC, 'js', 'screens', 'projectsx.js'), 'utf8');
 check(!/id:\s*'auto'/.test(projects), "專案 section has no old 'auto' tab");
 
+// ---- 1b. Home (開始介面) is the post-splash default and a real section ----
+check(/import\s+home\s+from\s+'\.\/screens\/home\.js'/.test(main), 'main.js imports screens/home.js (首頁)');
+check(sections[0] === 'home', `Home is the first section (got: ${sections[0]})`);
+check(/SECTIONS\.find\(\(s\) => s\.id === sid\) \|\| home;/.test(main), 'no route / unknown route after the splash → Home (not 新影片 / 總覽)');
+check(!/^\s*showWelcome\(go\);/m.test(main), 'the old first-run guide does not pop over Home at startup');
+const homeJs = readFileSync(join(SRC, 'js', 'screens', 'home.js'), 'utf8');
+check(/call\('home_status'/.test(homeJs), 'Home reads real data (home_status), no placeholder data');
+check(!/three/i.test(homeJs) && !/from\s+['"][^'"]*three/.test(homeJs), 'Home does not use Three.js');
+check(/href="css\/home\.css"/.test(readFileSync(join(SRC, 'index.html'), 'utf8')), 'index.html loads css/home.css');
+
 // ---- 2. frontend fingerprint (same rule as src-tauri/build.rs) ----
 const rels = files.map((f) => relative(SRC, f).split(sep).join('/')).sort();
 const h = createHash('sha256');
@@ -59,6 +70,16 @@ if (ei > 0) {
     const pkg = JSON.parse(readFileSync(join(APP, 'package.json'), 'utf8'));
     check(info.version === pkg.version, `exe version ${info.version} == package.json ${pkg.version}`);
   }
+  // CLI / nogui mode must never start the GUI: with an isolated data dir, the GUI would create its WebView2 profile
+  // (<data>/EBWebView) before showing any window — in nogui mode that folder must never appear.
+  const tmp = mkdtempSync(join(tmpdir(), 'pss-nogui-'));
+  const t0 = Date.now();
+  const n = spawnSync(exe, ['nogui', '--data', tmp, '--json', 'list'], { encoding: 'utf8', timeout: 30000, windowsHide: true, env: { ...process.env, PIKARA_STUDIO_DATA: tmp } });
+  let listed = null;
+  try { listed = JSON.parse((n.stdout || '').trim()); } catch {}
+  check(n.status === 0 && listed && listed.ok === true, `exe nogui --json list answers as CLI (exit ${n.status}, ${Date.now() - t0} ms)`);
+  check(!existsSync(join(tmp, 'EBWebView')) && !existsSync(join(tmp, 'webview2-tour')), 'nogui mode created no WebView profile (no window, no frontend loaded)');
+  try { rmSync(tmp, { recursive: true, force: true }); } catch {}
 }
 
 for (const m of ok) console.log('  ✓ ' + m);

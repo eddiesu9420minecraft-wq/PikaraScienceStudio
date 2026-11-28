@@ -1,0 +1,87 @@
+{
+  "_comment": "Single language registry for Pikara Science Studio (BCP-47). Rust (studio_core::lang, embedded), the CLI, the GUI (studio/app/src/i18n/languages.js is checked against this file), Python pipeline scripts and the Remotion project read it. Status fields are measured facts, never goals: uiStrings = state of the interface translation; video = state of the full production pipeline in this language; rate.target is null until calibrated from real recordings.",
+  "version": 1,
+  "default": "zh-TW",
+  "languages": [
+    {
+      "code": "zh-TW", "english": "Chinese (Traditional, Taiwan)", "native": "繁體中文", "script": "Hant",
+      "aliases": ["zh-Hant", "zh-HK", "zh_TW"],
+      "uiStrings": "source",
+      "video": "tested",
+      "whisper": "zh", "asrFold": "s2twp", "cerMetric": "cer-script-numeral-neutral",
+      "tts": {"engine": "cosyvoice3", "status": "tested"},
+      "rate": {"unit": "chars/s", "target": null, "note": "CosyVoice's natural pace (measured median 3.95 chars/s); not forced"},
+      "font": "Noto Sans TC"
+    },
+    {
+      "code": "zh-CN", "english": "Chinese (Simplified)", "native": "简体中文", "script": "Hans",
+      "aliases": ["zh-Hans", "zh-SG", "zh_CN", "zh"],
+      "uiStrings": "generated",
+      "video": "tested",
+      "whisper": "zh", "asrFold": "t2s", "cerMetric": "cer-script-numeral-neutral",
+      "tts": {"engine": "cosyvoice3", "status": "tested"},
+      "rate": {"unit": "chars/s", "target": 4.4, "note": "existing zh-CN calibration"},
+      "font": "Noto Sans SC"
+    },
+    {
+      "code": "en-US", "english": "English (US)", "native": "English", "script": "Latn",
+      "aliases": ["en", "en-GB", "en_US"],
+      "uiStrings": "draft",
+      "video": "partial",
+      "whisper": "en", "asrFold": null, "cerMetric": "wer-normalized",
+      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
+      "rate": {"unit": "words/min", "target": null, "note": "not calibrated yet"},
+      "font": "Noto Sans"
+    },
+    {
+      "code": "ja-JP", "english": "Japanese", "native": "日本語", "script": "Jpan",
+      "aliases": ["ja", "ja_JP"],
+      "uiStrings": "draft",
+      "video": "untested",
+      "whisper": "ja", "asrFold": null, "cerMetric": "cer-kana-normalized",
+      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
+      "rate": {"unit": "morae/s", "target": null, "note": "not calibrated yet"},
+      "font": "Noto Sans JP"
+    },
+    {
+      "code": "ko-KR", "english": "Korean", "native": "한국어", "script": "Kore",
+      "aliases": ["ko", "ko_KR"],
+      "uiStrings": "draft",
+      "video": "untested",
+      "whisper": "ko", "asrFold": null, "cerMetric": "cer-normalized",
+      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
+      "rate": {"unit": "syllables/s", "target": null, "note": "not calibrated yet"},
+      "font": "Noto Sans KR"
+    },
+    {
+      "code": "de-DE", "english": "German", "native": "Deutsch", "script": "Latn",
+      "aliases": ["de", "de_DE"],
+      "uiStrings": "draft",
+      "video": "untested",
+      "whisper": "de", "asrFold": null, "cerMetric": "wer-normalized",
+      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
+      "rate": {"unit": "words/min", "target": null, "note": "not calibrated yet"},
+      "font": "Noto Sans"
+    },
+    {
+      "code": "fr-FR", "english": "French", "native": "Français", "script": "Latn",
+      "aliases": ["fr", "fr_FR"],
+      "uiStrings": "draft",
+      "video": "untested",
+      "whisper": "fr", "asrFold": null, "cerMetric": "wer-normalized",
+      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
+      "rate": {"unit": "words/min", "target": null, "note": "not calibrated yet"},
+      "font": "Noto Sans"
+    },
+    {
+      "code": "es-ES", "english": "Spanish", "native": "Español", "script": "Latn",
+      "aliases": ["es", "es_ES", "es-MX"],
+      "uiStrings": "draft",
+      "video": "untested",
+      "whisper": "es", "asrFold": null, "cerMetric": "wer-normalized",
+      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
+      "rate": {"unit": "words/min", "target": null, "note": "not calibrated yet"},
+      "font": "Noto Sans"
+    }
+  ]
+}

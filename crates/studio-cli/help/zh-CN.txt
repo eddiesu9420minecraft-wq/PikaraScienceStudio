@@ -1,0 +1,55 @@
+# Generated from zh-TW.txt with OpenCC tw2sp
+@@ main
+Pikara Science Studio — 指令列
+
+用法：PikaraScienceStudio [--data <文件夹>] [--json] [--quiet] [--lang <语言>] <指令> [选项]
+
+制作
+  create   --project <文件夹> --topic <主题> [...]   创建视频（create --help 查看全部选项）
+  start    <ID>          开始草稿
+  run      [--stay]      在前景运行队列与自动制作（服务器／SSH 使用）
+  status   [<ID>] [--follow]   11 个步骤、进度、目前工作、错误、成品
+  list     [--limit n]   全部制作
+  logs     <ID> [--follow] [--tail n]
+  pause | resume | cancel | retry  <ID> [--wait]
+  revoice  <ID> [--lines "L01 L02"]    单独重新配音
+  render   <ID>                       单独重新渲染
+  agent    task <ID> | done <ID>      外部 AI Agent 接口
+
+环境
+  doctor   [--project <文件夹>] [--gpu-tests]   环境检查（有错误时结束码 4）
+  hardware               硬件、GPU 后端、设备分配（唯读）
+  config   get|set|path  设置
+  project  list|add|new  项目
+  languages              支持的语言与各语言实测状态
+  version  --version     版本
+
+结束码：0 成功・1 失败・2 用法错误・3 找不到・4 环境错误・5 队列已由其他 Studio 运行・6 逾时・7 制作失败・10 数据库・130 中断
+--json：每个指令输出一个 JSON 对象；status --follow、logs --follow、run、create --wait 输出 NDJSON（每行一个事件）。
+--lang：指令列的接口语言（zh-TW、zh-CN、en-US、ja-JP、ko-KR、de-DE、fr-FR、es-ES）；缺省跟随 Studio 设置，再来是 PIKARA_LANG／LANG。
+旧的自动化指令仍可用：PikaraScienceStudio --cli <指令>（auto-start、auto-run、auto-status、job-log …）。
+Windows／macOS：不加指令时打开窗口；加 nogui 或任何指令时只用指令列。Linux：只有指令列。
+@@ create
+create --project <文件夹> --topic <主题> [选项]
+  --minutes <n>          目标长度（分钟）
+  --style ai|generic     ai＝AI 撰写动画程序；generic＝旁白范本（不需要 AI 写程序）
+  --language zh-TW|zh-CN|both|en
+  --agent claude|doubao|external   谁做 AI 工作；external＝外部 Agent 通过 agent task/done
+  --mode auto|guided|script        --script-file <剧本.md>（自订脚本，自动设为 script）
+  --narrative auto|personified|plain
+  --config <设置.json>   与「新视频」页相同的完整设置（JSON，camelCase）
+  --no-youtube --no-thumbnail --no-publish-info --no-visual-review --sandbox
+  --draft                创建草稿，稍后用 start 开始
+  --wait [--timeout <秒>] 在这个进程里运行并显示进度，直到完成（结束码 0＝成功、7＝失败）
+@@ run
+run [--timeout <秒>] [--stay]
+  在前景运行队列与自动制作（与 Studio 窗口在背景做的事相同），直到没有工作；--stay 持续等待新工作。
+  Ctrl-C 会停止正在运行的进程并保留进度；再次运行 run 从中断处继续。
+  同一个文件夹只能有一个运行者：窗口开着时 run 会回传 5，请改用 status --follow。
+@@ config
+config get [项目]   config set <项目> <值>   config set --json '<patch>'   config path
+  项目以点分隔，例：perfMode、hw.uiGpu、uiLang
+@@ render
+render <制作ID> [--locale zh-TW|zh-CN] [--params <json>] [--wait]
+revoice <制作ID> [--lines "L01 L02"] [--locale …] [--wait]
+  也可用 --project <文件夹> --episode <集数> 指定已完成的视频

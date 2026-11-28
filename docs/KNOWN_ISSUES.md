@@ -27,3 +27,7 @@
 | 23 | 全部 | ~~gpu-check 讀不到 WebGL renderer 時誤判「GPU 不可用」~~（Remotion still 不轉送 console；手動啟動瀏覽器在 Mac 會當掉） | 已修正 | 探測頁把結果 POST 到 gpu-check 在 127.0.0.1 的一次性接收端；M2 真機讀到「ANGLE Metal Renderer: Apple M2」 |
 | 24 | macOS | CosyVoice 環境：pip 的 scipy 在 macOS 27 無法載入；conda 的 OpenBLAS/OpenMP 與 pip torch 的 libomp 衝突（模型載入 SIGSEGV） | 已修正（install-cosyvoice.sh：macOS 用 conda env + conda-forge scipy + Accelerate BLAS） | Mac 上需要 micromamba；沒有 micromamba 的 Mac 未測試 |
 | 25 | 全部 | CosyVoice 的文字正規化（wetext）從 ModelScope 下載時回 403（需要登入權杖），CosyVoice 改用「無前端」模式 | 數字、單位的念法可能與 Windows（已快取 wetext）不同；Studio 的發音字典與 CER 檢查仍會檢查 | 預先下載 wetext 或改由安裝腳本提供（未做） |
+| 26 | i18n | The UI has no plural rules: in English and other languages, counts read "1 videos" / "1 projects" | Cosmetic | Intl.PluralRules + plural-aware keys |
+| 27 | i18n | Messages produced by the Rust backend at run time (errors, progress, doctor details) and the CLI's runtime output are still zh-TW in every language; only fixed labels (stage titles, statuses) are translated | Mixed-language messages in non-Chinese UIs | Message catalog in Rust (next stage) |
+| 28 | i18n | The ja/ko/de/fr/es/en UI tables and CLI help are machine drafts (marked draft, no reviewer) | Wording may be unnatural or wrong | Native-speaker review |
+| 29 | i18n | Video production (voice, subtitles, animation text, fonts) is only tested for zh-TW / zh-CN | Other languages must not be offered as supported for video | docs/I18N.md "Next stages" |

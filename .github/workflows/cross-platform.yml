@@ -151,6 +151,9 @@ jobs:
       - name: UI routes check
         working-directory: studio/app
         run: node scripts/check-ui.mjs
+      - name: UI translations (8 languages)
+        working-directory: studio/app
+        run: node scripts/check-i18n.mjs --strict
       - name: Build (Windows exe + NSIS / macOS .app + .dmg, unsigned)
         working-directory: studio/app
         shell: bash

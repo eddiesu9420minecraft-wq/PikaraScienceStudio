@@ -656,6 +656,32 @@ async fn auto_preview(st: State<'_, AppState>, id: String) -> R<db::Job> {
     blocking(move || ap.preview(&id)).await
 }
 
+/// Home screen: recent projects, unfinished videos, jobs and the detected environment — read-only, cheap reads only
+/// (studio_core::home never probes, so it cannot disturb a running voice / render job).
+#[tauri::command]
+async fn home_status(app: tauri::AppHandle, st: State<'_, AppState>, project_id: Option<String>) -> R<Value> {
+    let (db, q, ap) = (st.db.clone(), st.queue.clone(), st.autopilot.clone());
+    let v = blocking(move || home::status(&db, &q, &ap, project_id.as_deref())).await?;
+    // cover images live in the projects: let the webview load them (asset protocol), like the 製作狀態 page
+    for p in v["projects"].as_array().into_iter().flatten() {
+        if let Some(r) = p["rootPath"].as_str() {
+            let _ = app.asset_protocol_scope().allow_directory(r, true);
+        }
+    }
+    Ok(v)
+}
+
+/// The language registry (pipeline/scripts/languages.json) with its measured status fields.
+#[tauri::command]
+async fn languages() -> R<Value> {
+    Ok(serde_json::to_value(lang::all()).unwrap_or(Value::Null))
+}
+
+#[tauri::command]
+async fn pick_folder(title: Option<String>) -> R<Option<String>> {
+    blocking(move || picker::pick_folder(title.as_deref().unwrap_or("選擇專案資料夾"))).await
+}
+
 #[tauri::command]
 async fn pick_files(title: Option<String>, multi: Option<bool>) -> R<Vec<String>> {
     blocking(move || picker::pick_files(title.as_deref().unwrap_or("選擇素材"), multi.unwrap_or(true))).await
@@ -984,7 +1010,7 @@ pub fn run() {
             outputs_list, publish_metadata, open_path, open_app_dir, pipeline_status, asset_url_allowed,
             auto_defaults, auto_start, auto_list, auto_get, auto_events, auto_control, auto_board, auto_update_config, agent_check, agent_done,
             workspace_get, line_set, revoice_start, voice_versions, voice_restore, voice_reject, rerender_plan, rerender_start, db_info, db_backup, ui_tour_report, hw_info, hw_usage,
-            auto_monitor, auto_preview, pick_files, asset_probe, layout_migrate, env_venv
+            auto_monitor, auto_preview, pick_files, pick_folder, home_status, languages, asset_probe, layout_migrate, env_venv
         ])
         .run(tauri::generate_context!())
         .expect("error while running Pikara Science Studio");

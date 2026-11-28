@@ -16,6 +16,8 @@ pub mod doctor;
 pub mod episodes;
 pub mod gitops;
 pub mod gpulock;
+pub mod home;
+pub mod lang;
 pub mod i18n;
 pub mod hardware;
 pub mod jobs;

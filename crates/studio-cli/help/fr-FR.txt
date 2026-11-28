@@ -1,0 +1,55 @@
+# Machine-drafted by Claude; needs native-speaker review
+@@ main
+Pikara Science Studio — ligne de commande
+
+Usage : PikaraScienceStudio [--data <dossier>] [--json] [--quiet] [--lang <langue>] <commande> [options]
+
+Production
+  create   --project <dossier> --topic <sujet> [...]   Créer une vidéo (create --help pour toutes les options)
+  start    <ID>          Démarrer un brouillon
+  run      [--stay]      Exécuter la file et la production automatique au premier plan (serveur / SSH)
+  status   [<ID>] [--follow]   11 étapes, progression, tâche en cours, erreurs, rendus finaux
+  list     [--limit n]   Toutes les productions
+  logs     <ID> [--follow] [--tail n]
+  pause | resume | cancel | retry  <ID> [--wait]
+  revoice  <ID> [--lines "L01 L02"]    Réenregistrer uniquement la voix off
+  render   <ID>                       Relancer uniquement le rendu
+  agent    task <ID> | done <ID>      Interface pour agent IA externe
+
+Environnement
+  doctor   [--project <dossier>] [--gpu-tests]   Vérification de l'environnement (code de sortie 4 en cas d'erreur)
+  hardware               Matériel, back-end GPU, attribution des périphériques (lecture seule)
+  config   get|set|path  Paramètres
+  project  list|add|new  Projets
+  languages              Langues prises en charge et état des tests par langue
+  version  --version     Version
+
+Codes de sortie : 0 succès · 1 échec · 2 erreur d'usage · 3 introuvable · 4 erreur d'environnement · 5 file déjà exécutée par un autre Studio · 6 délai dépassé · 7 échec de la production · 10 base de données · 130 interrompu
+--json : chaque commande produit un objet JSON ; status --follow, logs --follow, run et create --wait produisent du NDJSON (un événement par ligne).
+--lang : langue de l'interface en ligne de commande (zh-TW, zh-CN, en-US, ja-JP, ko-KR, de-DE, fr-FR, es-ES) ; par défaut, celle des paramètres de Studio, puis PIKARA_LANG / LANG.
+Les anciennes commandes d'automatisation restent disponibles : PikaraScienceStudio --cli <commande> (auto-start, auto-run, auto-status, job-log …).
+Windows / macOS : sans commande, la fenêtre s'ouvre ; avec nogui ou n'importe quelle commande, seule la ligne de commande est utilisée. Linux : ligne de commande uniquement.
+@@ create
+create --project <dossier> --topic <sujet> [options]
+  --minutes <n>          Durée cible (minutes)
+  --style ai|generic     ai = l'IA écrit le code d'animation ; generic = modèle de narration (aucun code écrit par l'IA)
+  --language zh-TW|zh-CN|both|en
+  --agent claude|doubao|external   Qui réalise les tâches IA ; external = agent externe via agent task/done
+  --mode auto|guided|script        --script-file <script.md> (script personnalisé, passe automatiquement en mode script)
+  --narrative auto|personified|plain
+  --config <config.json> Paramètres complets identiques à ceux de la page « Nouvelle vidéo » (JSON, camelCase)
+  --no-youtube --no-thumbnail --no-publish-info --no-visual-review --sandbox
+  --draft                Créer un brouillon, à démarrer plus tard avec start
+  --wait [--timeout <secondes>] Exécuter dans ce processus en affichant la progression jusqu'à la fin (code de sortie 0 = succès, 7 = échec)
+@@ run
+run [--timeout <secondes>] [--stay]
+  Exécute la file et la production automatique au premier plan (comme la fenêtre Studio en arrière-plan) jusqu'à ce qu'il n'y ait plus de tâche ; --stay continue d'attendre de nouvelles tâches.
+  Ctrl-C arrête le processus en cours et conserve la progression ; relancez run pour reprendre là où il s'est interrompu.
+  Un seul exécutant par dossier : si la fenêtre est ouverte, run renvoie 5 ; utilisez plutôt status --follow.
+@@ config
+config get [clé]   config set <clé> <valeur>   config set --json '<patch>'   config path
+  Clés séparées par des points, par exemple : perfMode, hw.uiGpu, uiLang
+@@ render
+render <ID de production> [--locale zh-TW|zh-CN] [--params <json>] [--wait]
+revoice <ID de production> [--lines "L01 L02"] [--locale …] [--wait]
+  Vous pouvez aussi utiliser --project <dossier> --episode <épisode> pour désigner une vidéo terminée

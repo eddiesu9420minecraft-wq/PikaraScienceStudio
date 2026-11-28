@@ -44,3 +44,49 @@ pub fn pick_files(title: &str, multi: bool) -> Result<Vec<String>, String> {
 pub fn pick_files(_title: &str, _multi: bool) -> Result<Vec<String>, String> {
     Err("檔案選擇視窗只支援 Windows".into())
 }
+
+/// Native folder picker ("開啟既有專案"). Windows: the shell folder dialog; macOS: `choose folder` (AppleScript,
+/// no extra permission); elsewhere an error, and the UI falls back to typing the path. Ok(None) = canceled.
+#[cfg(windows)]
+pub fn pick_folder(title: &str) -> Result<Option<String>, String> {
+    use windows_sys::Win32::System::Com::{CoInitializeEx, CoTaskMemFree, COINIT_APARTMENTTHREADED};
+    use windows_sys::Win32::UI::Shell::{SHBrowseForFolderW, SHGetPathFromIDListW, BIF_NEWDIALOGSTYLE, BIF_RETURNONLYFSDIRS, BROWSEINFOW};
+    let mut title_w: Vec<u16> = title.encode_utf16().collect();
+    title_w.push(0);
+    let mut name = vec![0u16; 260];
+    unsafe {
+        let _ = CoInitializeEx(std::ptr::null(), COINIT_APARTMENTTHREADED as _);
+        let mut bi: BROWSEINFOW = std::mem::zeroed();
+        bi.lpszTitle = title_w.as_ptr();
+        bi.pszDisplayName = name.as_mut_ptr();
+        bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
+        let pidl = SHBrowseForFolderW(&bi);
+        if pidl.is_null() {
+            return Ok(None);
+        }
+        let mut path = vec![0u16; 32768];
+        let ok = SHGetPathFromIDListW(pidl, path.as_mut_ptr());
+        CoTaskMemFree(pidl as _);
+        if ok == 0 {
+            return Err("無法取得資料夾路徑".into());
+        }
+        let n = path.iter().position(|c| *c == 0).unwrap_or(0);
+        Ok(Some(String::from_utf16_lossy(&path[..n])))
+    }
+}
+
+#[cfg(target_os = "macos")]
+pub fn pick_folder(title: &str) -> Result<Option<String>, String> {
+    let script = format!("POSIX path of (choose folder with prompt \"{}\")", title.replace('"', "'"));
+    let o = std::process::Command::new("/usr/bin/osascript").args(["-e", &script]).output().map_err(|e| e.to_string())?;
+    if !o.status.success() {
+        return Ok(None); // canceled (osascript error -128)
+    }
+    let p = String::from_utf8_lossy(&o.stdout).trim().trim_end_matches('/').to_string();
+    Ok((!p.is_empty()).then_some(p))
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
+pub fn pick_folder(_title: &str) -> Result<Option<String>, String> {
+    Err("這個平台沒有資料夾選擇視窗".into())
+}

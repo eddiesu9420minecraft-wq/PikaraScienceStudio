@@ -1,0 +1,143 @@
+/* Home (開始介面) + page transitions. Colors only from tokens.css (black / gold Studio identity).
+   Motion: CSS only (no Three.js, no canvas); transform / opacity, so the GPU stays free for rendering jobs. */
+
+/* page transition: every route change */
+.page-enter { animation: page-in 220ms var(--ease, cubic-bezier(.2,.8,.2,1)) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.home { display: flex; flex-direction: column; gap: 22px; padding: 26px 30px 40px; max-width: 1480px; margin: 0 auto; }
+
+/* staggered entrance */
+.home-enter > * { animation: home-rise 520ms cubic-bezier(.16,1,.3,1) both; }
+.home-enter > *:nth-child(2) { animation-delay: 90ms; }
+.home-enter .home-section, .home-enter .home-card { animation: home-rise 560ms cubic-bezier(.16,1,.3,1) both; }
+.home-enter .home-main > *:nth-child(2) { animation-delay: 120ms; }
+.home-enter .home-rail > *:nth-child(1) { animation-delay: 160ms; }
+.home-enter .home-rail > *:nth-child(2) { animation-delay: 230ms; }
+.home-grid > *, .home-strip > * { animation: home-rise 480ms cubic-bezier(.16,1,.3,1) both; }
+.home-grid > *:nth-child(2), .home-strip > *:nth-child(2) { animation-delay: 50ms; }
+.home-grid > *:nth-child(3), .home-strip > *:nth-child(3) { animation-delay: 100ms; }
+.home-grid > *:nth-child(4), .home-strip > *:nth-child(4) { animation-delay: 150ms; }
+.home-grid > *:nth-child(n+5) { animation-delay: 200ms; }
+@keyframes home-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* hero */
+.home-hero {
+  position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center;
+  padding: 28px 30px; border-radius: 14px; overflow: hidden;
+  background: linear-gradient(120deg, var(--ink) 0%, var(--bg-elevated) 62%, rgba(var(--accent-rgb), 0.10) 100%);
+  border: 1px solid var(--separator);
+}
+.home-hero::after { /* gold rule sweeping in under the hero */
+  content: ""; position: absolute; left: 30px; right: 30px; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), 0)); transform-origin: left;
+  animation: home-sweep 900ms 200ms cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes home-sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.home-mark {
+  width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center;
+  background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 34px; letter-spacing: -0.02em;
+  box-shadow: 0 10px 30px rgba(var(--accent-rgb), 0.28);
+}
+.home-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+.home-titles h1 { margin: 4px 0 6px; font-size: 28px; line-height: 1.2; font-weight: 750; color: var(--text-primary); overflow-wrap: anywhere; }
+.home-titles p { margin: 0; }
+.home-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; min-width: 220px; }
+.home-actions .btn { justify-content: center; height: 40px; font-size: 14px; }
+.home-actions .btn.primary { height: 48px; font-size: 16px; font-weight: 700; }
+.home-links { display: flex; gap: 14px; justify-content: center; }
+.linkish { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: var(--text-secondary); cursor: pointer; font: inherit; font-size: 13px; padding: 2px 0; }
+.linkish:hover, .linkish:focus-visible { color: var(--accent-text); }
+.linkish svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+/* body: main column + status rail */
+.home-body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; align-items: start; }
+.home-main { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.home-section > header, .home-card > header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.home-section h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.home-card h3 { margin: 0; font-size: 14px; font-weight: 700; flex: 1; }
+
+.home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.home-project, .home-resume {
+  display: flex; flex-direction: column; gap: 0; text-align: left; padding: 0; overflow: hidden; cursor: pointer;
+  background: var(--bg-elevated); border: 1px solid var(--separator); border-radius: 12px; color: inherit; font: inherit;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.home-project:hover, .home-project:focus-visible, .home-resume:hover, .home-resume:focus-visible {
+  transform: translateY(-3px); border-color: rgba(var(--accent-rgb), 0.65); box-shadow: 0 12px 28px rgba(var(--shadow-rgb), 0.35); outline: none;
+}
+.home-project[aria-current="true"] { border-color: var(--accent); }
+.home-cover { border: 0; border-radius: 0; width: 100%; }
+.home-cover .ep { font-size: 22px; }
+.home-project-body, .home-resume-body { display: flex; flex-direction: column; gap: 6px; padding: 11px 13px 13px; min-width: 0; }
+.home-project .tt, .home-resume .tt { font-weight: 650; font-size: 14px; }
+.home-resume .tt { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+
+.home-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 16px; overflow-x: auto; padding-bottom: 6px; }
+
+/* rail */
+.home-rail { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 0; }
+.home-card { background: var(--bg-elevated); border: 1px solid var(--separator); border-radius: 12px; padding: 16px; }
+.home-job { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-top: 1px solid var(--separator); }
+.home-job:first-child { border-top: 0; padding-top: 0; }
+.home-quiet { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 13px; }
+.home-quiet svg { width: 16px; height: 16px; stroke: var(--success); fill: none; stroke-width: 2; }
+.home-env .col { gap: 12px; }
+.home-env-row { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.home-env-row .k { font-size: 11px; color: var(--text-secondary); text-transform: none; }
+.home-env-row .v { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.home-led { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex: none; background: var(--text-tertiary); }
+.home-led.ok { background: var(--success); box-shadow: 0 0 0 3px rgba(var(--success-rgb), 0.15); }
+.home-led.warn { background: var(--warning); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15); }
+
+/* narrow windows */
+@media (max-width: 1100px) {
+  .home-body { grid-template-columns: 1fr; }
+  .home-rail { position: static; }
+}
+@media (max-width: 760px) {
+  .home { padding: 16px; }
+  .home-hero { grid-template-columns: 1fr; }
+  .home-mark { display: none; }
+}
+
+/* language select in the sidebar */
+.lang-select { max-width: 132px; height: 26px; padding: 0 6px; border-radius: 6px; background: var(--fill-input); color: var(--text-primary); border: 1px solid var(--separator); font: inherit; font-size: 12px; }
+
+/* per-language UI font stacks (system fonts only; nothing is bundled) */
+:root:lang(zh-CN) { --font-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif; }
+:root:lang(ja-JP) { --font-ui: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Meiryo UI", "Noto Sans JP", system-ui, sans-serif; }
+:root:lang(ko-KR) { --font-ui: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; }
+:root:lang(en-US), :root:lang(de-DE), :root:lang(fr-FR), :root:lang(es-ES) { --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", system-ui, sans-serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .home-enter > *, .home-enter .home-section, .home-enter .home-card, .home-grid > *, .home-strip > *, .home-hero::after { animation: none !important; }
+  .home-project, .home-resume { transition: none; }
+}
+
+/* longer UI languages (de-DE, fr-FR, es-ES …): sidebar labels wrap to two lines instead of being cut off, and the
+   sidebar footer rows (Appearance, Interface language) wrap instead of overflowing; labels never break per character */
+.nav-item { height: auto; min-height: 32px; padding-top: 5px; padding-bottom: 5px; }
+.nav-item .label { white-space: normal; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-overflow: clip; }
+.sidebar-footer > .row { flex-wrap: wrap; row-gap: 6px; column-gap: 8px; }
+.sidebar-footer > .row > .caption { white-space: nowrap; }
+.sidebar-footer .seg { max-width: 100%; }
+
+/* longer languages get a slightly wider sidebar, so long single words (Produktionsstatus) fit without breaking */
+:root:lang(de-DE), :root:lang(fr-FR), :root:lang(es-ES) { --sidebar-w: 256px; }
+.nav-item .label { overflow-wrap: break-word; hyphens: auto; }
+/* brand: the subtitle may take two lines without pushing the name out of the box */
+.brand { height: auto; min-height: var(--toolbar-h); padding-top: 8px; padding-bottom: 8px; }
+.brand .sub { line-height: 1.25; }
+/* appearance switch fills the sidebar width; buttons share it */
+.sidebar-footer .seg { display: flex; width: 100%; }
+.sidebar-footer .seg button { flex: 1 1 auto; min-width: 0; padding: 0 6px; }
+/* rail card headers wrap instead of squeezing the title */
+.home-card > header { flex-wrap: wrap; row-gap: 4px; }
+.home-card > header h3 { flex: 1 1 auto; min-width: 9em; }
+
+/* Korean breaks between syllables by default: keep words whole */
+:root:lang(ko-KR) .nav-item .label, :root:lang(ko-KR) .home h1, :root:lang(ko-KR) .home h2, :root:lang(ko-KR) .home h3 { word-break: keep-all; }
+:root:lang(ko-KR) { --sidebar-w: 248px; }
+/* light theme: the hero uses light surfaces (the dark brand ink is for the dark theme) */
+:root[data-theme="light"] .home-hero { background: linear-gradient(120deg, var(--bg-elevated) 0%, var(--bg-content) 58%, rgba(var(--accent-rgb), 0.16) 100%); }

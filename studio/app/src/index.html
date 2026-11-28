@@ -18,7 +18,8 @@
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="css/v03.css" />
   <link rel="stylesheet" href="vendor/pikara-splash/splash.css" />
-  <link rel="stylesheet" href="css/flow.css" />
+  <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/flow.css" />
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -44,10 +45,7 @@
         </div>
         <div class="row" style="justify-content: space-between">
           <span class="caption muted" data-i18n="介面語言">介面語言</span>
-          <div class="seg" role="group" aria-label="介面語言" data-i18n-aria="介面語言" id="lang-seg">
-            <button type="button" data-lang="zh-TW" aria-pressed="true">繁</button>
-            <button type="button" data-lang="zh-CN" aria-pressed="false">简</button>
-          </div>
+          <select class="lang-select" id="lang-select" aria-label="介面語言" data-i18n-aria="介面語言"></select>
         </div>
       </div>
     </aside>

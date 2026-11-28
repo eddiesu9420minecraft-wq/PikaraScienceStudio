@@ -1,0 +1,54 @@
+@@ main
+Pikara Science Studio — 指令列
+
+用法：PikaraScienceStudio [--data <資料夾>] [--json] [--quiet] [--lang <語言>] <指令> [選項]
+
+製作
+  create   --project <資料夾> --topic <主題> [...]   建立影片（create --help 查看全部選項）
+  start    <ID>          開始草稿
+  run      [--stay]      在前景執行佇列與自動製作（伺服器／SSH 使用）
+  status   [<ID>] [--follow]   11 個步驟、進度、目前工作、錯誤、成品
+  list     [--limit n]   全部製作
+  logs     <ID> [--follow] [--tail n]
+  pause | resume | cancel | retry  <ID> [--wait]
+  revoice  <ID> [--lines "L01 L02"]    單獨重新配音
+  render   <ID>                       單獨重新渲染
+  agent    task <ID> | done <ID>      外部 AI Agent 介面
+
+環境
+  doctor   [--project <資料夾>] [--gpu-tests]   環境檢查（有錯誤時結束碼 4）
+  hardware               硬體、GPU 後端、裝置分配（唯讀）
+  config   get|set|path  設定
+  project  list|add|new  專案
+  languages              支援的語言與各語言實測狀態
+  version  --version     版本
+
+結束碼：0 成功・1 失敗・2 用法錯誤・3 找不到・4 環境錯誤・5 佇列已由其他 Studio 執行・6 逾時・7 製作失敗・10 資料庫・130 中斷
+--json：每個指令輸出一個 JSON 物件；status --follow、logs --follow、run、create --wait 輸出 NDJSON（每行一個事件）。
+--lang：指令列的介面語言（zh-TW、zh-CN、en-US、ja-JP、ko-KR、de-DE、fr-FR、es-ES）；預設跟隨 Studio 設定，再來是 PIKARA_LANG／LANG。
+舊的自動化指令仍可用：PikaraScienceStudio --cli <指令>（auto-start、auto-run、auto-status、job-log …）。
+Windows／macOS：不加指令時開啟視窗；加 nogui 或任何指令時只用指令列。Linux：只有指令列。
+@@ create
+create --project <資料夾> --topic <主題> [選項]
+  --minutes <n>          目標長度（分鐘）
+  --style ai|generic     ai＝AI 撰寫動畫程式；generic＝旁白範本（不需要 AI 寫程式）
+  --language zh-TW|zh-CN|both|en
+  --agent claude|doubao|external   誰做 AI 工作；external＝外部 Agent 透過 agent task/done
+  --mode auto|guided|script        --script-file <劇本.md>（自訂腳本，自動設為 script）
+  --narrative auto|personified|plain
+  --config <設定.json>   與「新影片」頁相同的完整設定（JSON，camelCase）
+  --no-youtube --no-thumbnail --no-publish-info --no-visual-review --sandbox
+  --draft                建立草稿，稍後用 start 開始
+  --wait [--timeout <秒>] 在這個程序裡執行並顯示進度，直到完成（結束碼 0＝成功、7＝失敗）
+@@ run
+run [--timeout <秒>] [--stay]
+  在前景執行佇列與自動製作（與 Studio 視窗在背景做的事相同），直到沒有工作；--stay 持續等待新工作。
+  Ctrl-C 會停止正在執行的程序並保留進度；再次執行 run 從中斷處繼續。
+  同一個資料夾只能有一個執行者：視窗開著時 run 會回傳 5，請改用 status --follow。
+@@ config
+config get [項目]   config set <項目> <值>   config set --json '<patch>'   config path
+  項目以點分隔，例：perfMode、hw.uiGpu、uiLang
+@@ render
+render <製作ID> [--locale zh-TW|zh-CN] [--params <json>] [--wait]
+revoice <製作ID> [--lines "L01 L02"] [--locale …] [--wait]
+  也可用 --project <資料夾> --episode <集數> 指定已完成的影片

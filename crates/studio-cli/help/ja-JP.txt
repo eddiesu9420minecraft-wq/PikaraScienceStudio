@@ -1,0 +1,55 @@
+# Machine-drafted by Claude; needs native-speaker review
+@@ main
+Pikara Science Studio — コマンドライン
+
+使い方：PikaraScienceStudio [--data <フォルダー>] [--json] [--quiet] [--lang <言語>] <コマンド> [オプション]
+
+制作
+  create   --project <フォルダー> --topic <テーマ> [...]   動画を作成（全オプションは create --help）
+  start    <ID>          下書きを開始
+  run      [--stay]      キューと自動制作をフォアグラウンドで実行（サーバー／SSH 用）
+  status   [<ID>] [--follow]   11 ステップ、進行状況、現在のジョブ、エラー、成果物
+  list     [--limit n]   すべての制作
+  logs     <ID> [--follow] [--tail n]
+  pause | resume | cancel | retry  <ID> [--wait]
+  revoice  <ID> [--lines "L01 L02"]    音声のみ再生成
+  render   <ID>                       再レンダリングのみ
+  agent    task <ID> | done <ID>      外部 AI エージェント用インターフェース
+
+環境
+  doctor   [--project <フォルダー>] [--gpu-tests]   環境チェック（エラー時は終了コード 4）
+  hardware               ハードウェア、GPU バックエンド、デバイス割り当て（読み取り専用）
+  config   get|set|path  設定
+  project  list|add|new  プロジェクト
+  languages              対応言語と言語ごとの実測状況
+  version  --version     バージョン
+
+終了コード：0 成功・1 失敗・2 使い方の誤り・3 見つからない・4 環境エラー・5 キューは別の Studio が実行中・6 タイムアウト・7 制作失敗・10 データベース・130 中断
+--json：各コマンドは JSON オブジェクトを1つ出力します。status --follow、logs --follow、run、create --wait は NDJSON（1行に1イベント）を出力します。
+--lang：コマンドラインの表示言語（zh-TW、zh-CN、en-US、ja-JP、ko-KR、de-DE、fr-FR、es-ES）。既定では Studio の設定に従い、次に PIKARA_LANG／LANG を使用します。
+旧来の自動化コマンドも引き続き使えます：PikaraScienceStudio --cli <コマンド>（auto-start、auto-run、auto-status、job-log …）。
+Windows／macOS：コマンドなしではウィンドウを開きます。nogui または任意のコマンドを付けるとコマンドラインのみ。Linux：コマンドラインのみ。
+@@ create
+create --project <フォルダー> --topic <テーマ> [オプション]
+  --minutes <n>          目標の長さ（分）
+  --style ai|generic     ai＝AI がアニメーションのコードを作成、generic＝ナレーション用テンプレート（AI によるコード作成は不要）
+  --language zh-TW|zh-CN|both|en
+  --agent claude|doubao|external   AI の作業を担当するもの。external＝agent task/done 経由の外部エージェント
+  --mode auto|guided|script        --script-file <台本.md>（カスタム台本。モードは自動で script になる）
+  --narrative auto|personified|plain
+  --config <設定.json>   「新規動画」ページと同じ完全な設定（JSON、camelCase）
+  --no-youtube --no-thumbnail --no-publish-info --no-visual-review --sandbox
+  --draft                下書きを作成し、後で start で開始
+  --wait [--timeout <秒>] このプロセス内で実行し、完了まで進行状況を表示（終了コード 0＝成功、7＝失敗）
+@@ run
+run [--timeout <秒>] [--stay]
+  キューと自動制作をフォアグラウンドで実行し（Studio ウィンドウがバックグラウンドで行う処理と同じ）、ジョブがなくなるまで続けます。--stay を付けると新しいジョブを待ち続けます。
+  Ctrl-C で実行中のプロセスを停止し、進行状況は保持されます。もう一度 run を実行すると中断したところから再開します。
+  同じデータフォルダーで実行できるのは1つだけです：ウィンドウが開いている間 run は 5 を返すので、代わりに status --follow を使ってください。
+@@ config
+config get [項目]   config set <項目> <値>   config set --json '<patch>'   config path
+  項目はドット区切り。例：perfMode、hw.uiGpu、uiLang
+@@ render
+render <制作ID> [--locale zh-TW|zh-CN] [--params <json>] [--wait]
+revoice <制作ID> [--lines "L01 L02"] [--locale …] [--wait]
+  --project <フォルダー> --episode <エピソード> で完了済みの動画を指定することもできます

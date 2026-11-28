@@ -59,7 +59,7 @@ pub mod exit {
 /// Commands this front end understands (anything else falls through to the legacy `--cli` dispatcher).
 const VERBS: &[&str] = &[
     "help", "version", "doctor", "hardware", "create", "start", "run", "status", "list", "pause", "resume", "cancel", "retry", "logs",
-    "render", "revoice", "config", "agent", "project", "build-info", "jobs",
+    "render", "revoice", "config", "agent", "project", "build-info", "jobs", "languages",
 ];
 
 /// Should this argument list run the CLI instead of opening a window?
@@ -140,6 +140,11 @@ pub fn run(args: &[String], info: BuildInfo) -> i32 {
             "--json" => json = true,
             "--quiet" | "-q" => quiet = true,
             "nogui" | "--nogui" => {}
+            "--lang" => match it.next() {
+                Some(l) if studio_core::lang::normalize(l).is_some() => std::env::set_var("PIKARA_CLI_LANG", l),
+                Some(l) => return usage_error(json, &format!("--lang {l}: zh-TW, zh-CN, en-US, ja-JP, ko-KR, de-DE, fr-FR, es-ES")),
+                None => return usage_error(json, "--lang <zh-TW|zh-CN|en-US|ja-JP|ko-KR|de-DE|fr-FR|es-ES>"),
+            },
             "--data" => match it.next() {
                 Some(d) => std::env::set_var("PIKARA_STUDIO_DATA", d),
                 None => return usage_error(json, "--data 需要資料夾路徑"),
@@ -176,6 +181,18 @@ pub fn run(args: &[String], info: BuildInfo) -> i32 {
             let mut a = vec![args[0].clone(), "--cli".into(), "build-info".into()];
             a.extend(words);
             return legacy::run(&a, &info);
+        }
+        "languages" => {
+            let ls = studio_core::lang::all();
+            if json {
+                println!("{}", json!({"ok": true, "default": studio_core::lang::default_code(), "cliLang": cli_lang(), "languages": ls}));
+            } else {
+                println!("{:<7} {:<10} {:<10} {:<11} {:<11}", "code", "UI", "video", "voice", "native");
+                for l in ls {
+                    println!("{:<7} {:<10} {:<10} {:<11} {}", l.code, l.ui_strings, l.video, l.tts["status"].as_str().unwrap_or("?"), l.native);
+                }
+            }
+            Ok(exit::OK)
         }
         "hardware" => {
             let a = vec![args[0].clone(), "--cli".into(), "hardware".into()];
@@ -885,62 +902,88 @@ fn read_text(f: &str) -> R<String> {
 
 // ------------------------------------------------------------------ help
 
-fn print_help(topic: Option<&str>) {
-    let detail = match topic {
-        Some("create") => Some(
-            "create --project <資料夾> --topic <主題> [選項]\n\
-             \x20 --minutes <n>          目標長度（分鐘）\n\
-             \x20 --style ai|generic     ai＝AI 撰寫動畫程式；generic＝旁白範本（不需要 AI 寫程式）\n\
-             \x20 --language zh-TW|zh-CN|both|en\n\
-             \x20 --agent claude|doubao|external   誰做 AI 工作；external＝外部 Agent 透過 agent task/done\n\
-             \x20 --mode auto|guided|script        --script-file <劇本.md>（自訂腳本，自動設為 script）\n\
-             \x20 --narrative auto|personified|plain\n\
-             \x20 --config <設定.json>   與「新影片」頁相同的完整設定（JSON，camelCase）\n\
-             \x20 --no-youtube --no-thumbnail --no-publish-info --no-visual-review --sandbox\n\
-             \x20 --draft                建立草稿，稍後用 start 開始\n\
-             \x20 --wait [--timeout <秒>] 在這個程序裡執行並顯示進度，直到完成（結束碼 0＝成功、7＝失敗）",
-        ),
-        Some("run") => Some(
-            "run [--timeout <秒>] [--stay]\n\
-             \x20 在前景執行佇列與自動製作（與 Studio 視窗在背景做的事相同），直到沒有工作；--stay 持續等待新工作。\n\
-             \x20 Ctrl-C 會停止正在執行的程序並保留進度；再次執行 run 從中斷處繼續。\n\
-             \x20 同一個資料夾只能有一個執行者：視窗開著時 run 會回傳 5，請改用 status --follow。",
-        ),
-        Some("config") => Some("config get [項目]   config set <項目> <值>   config set --json '<patch>'   config path\n  項目以點分隔，例：perfMode、hw.uiGpu"),
-        Some("render" | "revoice") => Some(
-            "render <製作ID> [--locale zh-TW|zh-CN] [--params <json>] [--wait]\n\
-             revoice <製作ID> [--lines \"L01 L02\"] [--locale …] [--wait]\n\
-             \x20 也可用 --project <資料夾> --episode <集數> 指定已完成的影片",
-        ),
-        _ => None,
-    };
-    if let Some(d) = detail {
-        println!("{d}");
-        return;
+/// Command-line help per UI language (help/<code>.txt, `@@ <topic>` sections). A missing or empty translation falls
+/// back to en-US, then to the zh-TW source — never to nothing.
+const HELP: [(&str, &str); 8] = [
+    ("zh-TW", include_str!("../help/zh-TW.txt")),
+    ("zh-CN", include_str!("../help/zh-CN.txt")),
+    ("en-US", include_str!("../help/en-US.txt")),
+    ("ja-JP", include_str!("../help/ja-JP.txt")),
+    ("ko-KR", include_str!("../help/ko-KR.txt")),
+    ("de-DE", include_str!("../help/de-DE.txt")),
+    ("fr-FR", include_str!("../help/fr-FR.txt")),
+    ("es-ES", include_str!("../help/es-ES.txt")),
+];
+
+fn help_section(lang: &str, topic: &str) -> Option<String> {
+    let text = HELP.iter().find(|(c, _)| *c == lang)?.1;
+    let mut out = None::<Vec<&str>>;
+    for line in text.lines() {
+        if let Some(t) = line.strip_prefix("@@ ") {
+            if out.is_some() {
+                break;
+            }
+            if t.trim() == topic {
+                out = Some(vec![]);
+            }
+            continue;
+        }
+        if let Some(v) = out.as_mut() {
+            if !line.starts_with('#') {
+                v.push(line);
+            }
+        }
     }
-    println!(
-        "Pikara Science Studio — 指令列\n\n\
-用法：PikaraScienceStudio [--data <資料夾>] [--json] [--quiet] <指令> [選項]\n\n\
-製作\n\
-  create   --project <資料夾> --topic <主題> [...]   建立影片（create --help 查看全部選項）\n\
-  start    <ID>          開始草稿\n\
-  run      [--stay]      在前景執行佇列與自動製作（伺服器／SSH 使用）\n\
-  status   [<ID>] [--follow]   11 個步驟、進度、目前工作、錯誤、成品\n\
-  list     [--limit n]   全部製作\n\
-  logs     <ID> [--follow] [--tail n]\n\
-  pause | resume | cancel | retry  <ID> [--wait]\n\
-  revoice  <ID> [--lines \"L01 L02\"]    單獨重新配音\n\
-  render   <ID>                       單獨重新渲染\n\
-  agent    task <ID> | done <ID>      外部 AI Agent 介面\n\n\
-環境\n\
-  doctor   [--project <資料夾>] [--gpu-tests]   環境檢查（有錯誤時結束碼 4）\n\
-  hardware               硬體、GPU 後端、裝置分配（唯讀）\n\
-  config   get|set|path  設定\n\
-  project  list|add|new  專案\n\
-  version  --version     版本\n\n\
-結束碼：0 成功・1 失敗・2 用法錯誤・3 找不到・4 環境錯誤・5 佇列已由其他 Studio 執行・6 逾時・7 製作失敗・10 資料庫・130 中斷\n\
---json：每個指令輸出一個 JSON 物件；status --follow、logs --follow、run、create --wait 輸出 NDJSON（每行一個事件）。\n\
-舊的自動化指令仍可用：PikaraScienceStudio --cli <指令>（auto-start、auto-run、auto-status、job-log …）。\n\
-Windows／macOS：不加指令時開啟視窗；加 nogui 或任何指令時只用指令列。Linux：只有指令列。"
-    );
+    out.filter(|v| !v.is_empty()).map(|v| v.join("\n").trim_end().to_string())
+}
+
+/// Help text of `topic` in `lang` (fallback en-US → zh-TW).
+pub fn help_text(lang: &str, topic: &str) -> String {
+    help_section(lang, topic).or_else(|| help_section("en-US", topic)).or_else(|| help_section("zh-TW", topic)).unwrap_or_default()
+}
+
+fn print_help(topic: Option<&str>) {
+    let lang = cli_lang();
+    let t = match topic {
+        Some("create") => "create",
+        Some("run") => "run",
+        Some("config") => "config",
+        Some("render" | "revoice") => "render",
+        _ => "main",
+    };
+    println!("{}", help_text(lang, t));
+}
+
+/// Language for command-line text: --lang, PIKARA_LANG, the GUI's saved setting (read-only), LANG / LC_ALL, zh-TW.
+fn cli_lang() -> &'static str {
+    let arg = std::env::var("PIKARA_CLI_LANG").ok();
+    if arg.is_some() || std::env::var("PIKARA_LANG").is_ok() {
+        return studio_core::lang::cli_lang(arg.as_deref());
+    }
+    let db = studio_core::util::data_dir().join("studio.db");
+    let saved = rusqlite::Connection::open_with_flags(&db, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX)
+        .ok()
+        .map(|c| studio_core::db::settings_get(&c).ui_lang)
+        .and_then(|l| studio_core::lang::normalize(&l).map(|l| l.code.as_str()));
+    saved.unwrap_or_else(|| studio_core::lang::cli_lang(None))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::wants_cli;
+    fn a(v: &[&str]) -> Vec<String> {
+        std::iter::once("PikaraScienceStudio").chain(v.iter().copied()).map(String::from).collect()
+    }
+
+    /// Windows / macOS GUI executable: which argument lists must stay in the terminal (no window, no frontend).
+    #[test]
+    fn nogui_and_commands_never_open_the_window() {
+        for cli in [&["nogui"][..], &["--nogui"], &["nogui", "status"], &["--cli", "build-info"], &["--json", "list"], &["--data", "x", "list"],
+                    &["--help"], &["-V"], &["status"], &["run", "--stay"], &["create", "--project", "p"], &["config", "get"]] {
+            assert!(wants_cli(&a(cli)), "{cli:?} must run the CLI");
+        }
+        // no arguments, or only the Finder's process serial number → the window (Home screen)
+        assert!(!wants_cli(&a(&[])));
+        assert!(!wants_cli(&a(&["-psn_0_12345"])));
+    }
 }

@@ -259,6 +259,8 @@ pub struct Settings {
     pub voice_tempo: f64,
     /// Hardware assignment preferences (UI / render GPU, AI device, encoder, VRAM ceiling); see hardware::selector.
     pub hw: crate::hardware::selector::HwPrefs,
+    /// Interface language (BCP-47, see lang.rs); the GUI saves it, the CLI follows it. Independent of a video's language.
+    pub ui_lang: String,
 }
 
 impl Default for Settings {
@@ -279,6 +281,7 @@ impl Default for Settings {
             render_start_concurrency: 2,
             voice_tempo: 1.0,
             hw: Default::default(),
+            ui_lang: "zh-TW".into(),
         }
     }
 }

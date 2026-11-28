@@ -44,6 +44,7 @@ pub const FILES: &[(&str, &[u8])] = embedded![
     "gpu_lock.py",
     "hw_encoders.json",
     "hwenc.mjs",
+    "languages.json",
     "lib.mjs",
     "make_cn.py",
     "mix_audio.py",
