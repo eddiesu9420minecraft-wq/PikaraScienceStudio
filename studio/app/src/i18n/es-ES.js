@@ -1226,6 +1226,20 @@ export default {
   "交付（合併、移出成品）": "Entrega (fusión, mover los resultados)",
   "簡中正式版渲染＋QA（Bilibili，直接使用簡中腳本）": "Render final + QA en chino simplificado (Bilibili, guion simplificado usado directamente)",
   "英文正式版渲染＋QA": "Render final + QA en inglés",
-  "Bilibili 簡中版（由繁中稿轉換）": "Versión Bilibili en chino simplificado (convertida desde el guion tradicional)"
+  "Bilibili 簡中版（由繁中稿轉換）": "Versión Bilibili en chino simplificado (convertida desde el guion tradicional)",
+  "{lang}旁白、字幕與畫面文字。配音使用 CosyVoice 3 跨語言模式（參考聲音是中文旁白），尚未經母語者聽測。": "{lang}: narración, subtítulos y textos en pantalla. La voz usa el modo multilingüe de CosyVoice 3 (la voz de referencia es el narrador chino); aún no revisada por hablantes nativos.",
+  "其他語言（試驗）": "Otros idiomas (prueba)",
+  "其他語言（試驗）…": "Otros idiomas (prueba)…",
+  "日文": "japonés",
+  "韓文": "coreano",
+  "德文": "alemán",
+  "法文": "francés",
+  "西班牙文": "español",
+  "日本語": "日本語",
+  "日文正式版渲染＋QA": "Render final + QA en japonés",
+  "韓文正式版渲染＋QA": "Render final + QA en coreano",
+  "德文正式版渲染＋QA": "Render final + QA en alemán",
+  "法文正式版渲染＋QA": "Render final + QA en francés",
+  "西班牙文正式版渲染＋QA": "Render final + QA en español"
 }
 };

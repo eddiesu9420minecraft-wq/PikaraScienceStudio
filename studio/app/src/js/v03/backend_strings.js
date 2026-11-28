@@ -12,4 +12,6 @@ export const BACKEND_STRINGS = [
   '新場景', '內容或旁白改變', '位移不是整數幀', '未改變',
   // production stage labels (autopilot/config.rs STAGES, stage_label_for)
   '準備（分配集數、建立隔離工作樹）', '資料研究與劇本', '動畫程式（Claude 撰寫）', '配音與發音檢查', '時間軸與字幕', '畫面檢查（關鍵幀＋AI 審查）', '正式版渲染＋QA', 'YouTube 1.5× 版', 'Bilibili 簡中版', '封面', '上架資訊', '交付（合併、移出成品）', '簡中正式版渲染＋QA（Bilibili，直接使用簡中腳本）', '英文正式版渲染＋QA', 'Bilibili 簡中版（由繁中稿轉換）',
+  // final-render stage labels per video language (stage_label_for)
+  '日文正式版渲染＋QA', '韓文正式版渲染＋QA', '德文正式版渲染＋QA', '法文正式版渲染＋QA', '西班牙文正式版渲染＋QA',
 ];
