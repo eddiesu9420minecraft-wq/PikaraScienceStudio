@@ -58,6 +58,28 @@ while :; do
     waiting_agent)
       # the "external agent": the script was imported verbatim, nothing to rewrite → report done
       J agent task "$ID" > "$LOG/agent-task-$stage.json"
+      # languages whose TTS needs a reading (Japanese: spaced katakana, CosyVoice's documented input) get the
+      # `speak` text an agent would add, from scripts/e2e-script.<code>.speak.json (subtitle → reading)
+      SPEAK="$ROOT/scripts/e2e-script.$LANGV.speak.json"
+      if [ "$stage" = script ] && [ -f "$SPEAK" ]; then
+        python3 - "$LOG/agent-task-$stage.json" "$SPEAK" <<'PYEOF'
+import json, sys, pathlib
+task = json.load(open(sys.argv[1], encoding="utf-8"))
+task = task.get("result", task)
+sp = json.load(open(sys.argv[2], encoding="utf-8"))
+p = pathlib.Path(task["workdir"]) / "src" / "data" / "narration.json"
+doc = json.loads(p.read_text(encoding="utf-8-sig"))
+n = 0
+for seq in doc["sequences"].values():
+    for sc in seq.get("scenes", []):
+        for ln in sc.get("lines", []):
+            if ln.get("subtitle") in sp:
+                ln["speak"] = sp[ln["subtitle"]]
+                n += 1
+p.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(f"speak readings added: {n}")
+PYEOF
+      fi
       J agent done "$ID" --note "CI agent: script imported verbatim" > /dev/null ;;
     succeeded) break ;;
     failed|canceled|needs_merge)

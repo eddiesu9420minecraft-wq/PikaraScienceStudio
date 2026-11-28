@@ -544,6 +544,14 @@ def main() -> int:
             print(f"[錯誤] {len(bad_text)} 句的朗讀文字有錯誤寫法（「幺」不是「么」，會被念成 yāo）：{'、'.join(bad_text[:10])}。"
                   "請修正旁白（簡體稿請用 make_cn 重新產生 src_cn），不會用錯誤的文字合成。", flush=True)
             return 1
+        # Japanese: CosyVoice reads kanji as Chinese (measured on the Mac mini, CER 0.52–0.83); its documented input is
+        # spaced katakana (CosyVoice example.py). Lines whose TTS text still has kanji are not voiced.
+        if LANG == "ja":
+            kanji = [ln["id"] for _, ln in lines if re.search(r"[㐀-鿿]", ln["_tts"])]
+            if kanji:
+                print(f"[錯誤] 日文旁白有 {len(kanji)} 句的 speak 含漢字（CosyVoice 會用中文讀音念）：{'、'.join(kanji[:10])}。"
+                      "請把 speak 寫成以空格分詞的片假名（例：ソラ ワ ナゼ アオイ ノ デショウ カ）。", flush=True)
+                return 1
         rc = _run(a, lines, todo, out, key, voice, ref, ref_text)
         if a.align_only or a.retry_bad <= 0:
             return rc
