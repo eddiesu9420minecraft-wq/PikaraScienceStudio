@@ -4,83 +4,226 @@
   "default": "zh-TW",
   "languages": [
     {
-      "code": "zh-TW", "english": "Chinese (Traditional, Taiwan)", "native": "繁體中文", "script": "Hant",
-      "aliases": ["zh-Hant", "zh-HK", "zh_TW"],
+      "code": "zh-TW",
+      "english": "Chinese (Traditional, Taiwan)",
+      "native": "繁體中文",
+      "script": "Hant",
+      "aliases": [
+        "zh-Hant",
+        "zh-HK",
+        "zh_TW"
+      ],
       "uiStrings": "source",
       "video": "tested",
-      "whisper": "zh", "asrFold": "s2twp", "cerMetric": "cer-script-numeral-neutral",
-      "tts": {"engine": "cosyvoice3", "status": "tested"},
-      "rate": {"unit": "chars/s", "target": null, "note": "CosyVoice's natural pace (measured median 3.95 chars/s); not forced"},
+      "whisper": "zh",
+      "asrFold": "s2twp",
+      "cerMetric": "cer-script-numeral-neutral",
+      "tts": {
+        "engine": "cosyvoice3",
+        "status": "tested"
+      },
+      "rate": {
+        "unit": "chars/s",
+        "target": null,
+        "note": "CosyVoice's natural pace (measured median 3.95 chars/s); not forced"
+      },
       "font": "Noto Sans TC"
     },
     {
-      "code": "zh-CN", "english": "Chinese (Simplified)", "native": "简体中文", "script": "Hans",
-      "aliases": ["zh-Hans", "zh-SG", "zh_CN", "zh"],
+      "code": "zh-CN",
+      "english": "Chinese (Simplified)",
+      "native": "简体中文",
+      "script": "Hans",
+      "aliases": [
+        "zh-Hans",
+        "zh-SG",
+        "zh_CN",
+        "zh"
+      ],
       "uiStrings": "generated",
       "video": "tested",
-      "whisper": "zh", "asrFold": "t2s", "cerMetric": "cer-script-numeral-neutral",
-      "tts": {"engine": "cosyvoice3", "status": "tested"},
-      "rate": {"unit": "chars/s", "target": 4.4, "note": "existing zh-CN calibration"},
+      "whisper": "zh",
+      "asrFold": "t2s",
+      "cerMetric": "cer-script-numeral-neutral",
+      "tts": {
+        "engine": "cosyvoice3",
+        "status": "tested"
+      },
+      "rate": {
+        "unit": "chars/s",
+        "target": 4.4,
+        "note": "existing zh-CN calibration"
+      },
       "font": "Noto Sans SC"
     },
     {
-      "code": "en-US", "english": "English (US)", "native": "English", "script": "Latn",
-      "aliases": ["en", "en-GB", "en_US"],
+      "code": "en-US",
+      "english": "English (US)",
+      "native": "English",
+      "script": "Latn",
+      "aliases": [
+        "en",
+        "en-GB",
+        "en_US"
+      ],
       "uiStrings": "draft",
       "video": "partial",
-      "whisper": "en", "asrFold": null, "cerMetric": "wer-normalized",
-      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
-      "rate": {"unit": "words/min", "target": null, "note": "not calibrated yet"},
+      "whisper": "en",
+      "asrFold": null,
+      "cerMetric": "wer-normalized",
+      "tts": {
+        "engine": "cosyvoice3",
+        "mode": "cross_lingual",
+        "status": "partial",
+        "note": "WER 0.20 / 0.00 / 0.06 (\"the\" heard as \"this\" in the short line). Measured 2026-11-29 on a Mac mini M2 (CPU fp32, narrator reference, cross-lingual mode, 3 test lines, faster-whisper large-v3-turbo in this language); not yet heard by native speakers"
+      },
+      "rate": {
+        "unit": "words/s",
+        "perSecond": 3.0,
+        "target": null,
+        "note": "CosyVoice's natural pace, median of 3 measured lines (not forced); used for script length targets"
+      },
       "font": "Noto Sans"
     },
     {
-      "code": "ja-JP", "english": "Japanese", "native": "日本語", "script": "Jpan",
-      "aliases": ["ja", "ja_JP"],
+      "code": "ja-JP",
+      "english": "Japanese",
+      "native": "日本語",
+      "script": "Jpan",
+      "aliases": [
+        "ja",
+        "ja_JP"
+      ],
       "uiStrings": "draft",
       "video": "untested",
-      "whisper": "ja", "asrFold": null, "cerMetric": "cer-kana-normalized",
-      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
-      "rate": {"unit": "morae/s", "target": null, "note": "not calibrated yet"},
+      "whisper": "ja",
+      "asrFold": null,
+      "cerMetric": "cer-kana-normalized",
+      "tts": {
+        "engine": "cosyvoice3",
+        "mode": "cross_lingual",
+        "status": "partial",
+        "note": "Needs speak in spaced katakana (CosyVoice's documented input): written Japanese with kanji is read as Chinese (CER 0.52–0.83, also with kana-only input 0.38–1.0); with spaced katakana CER 0.00 / 0.10 / 0.19 (spelling and 個/子, GHz/W). Measured 2026-11-29 on a Mac mini M2 (CPU fp32, narrator reference, cross-lingual mode, 3 test lines, faster-whisper large-v3-turbo in this language); not yet heard by native speakers"
+      },
+      "rate": {
+        "unit": "characters/s (kanji + kana of the subtitle)",
+        "perSecond": 6.0,
+        "target": null,
+        "note": "CosyVoice's natural pace, median of 3 measured lines (not forced); used for script length targets"
+      },
       "font": "Noto Sans JP"
     },
     {
-      "code": "ko-KR", "english": "Korean", "native": "한국어", "script": "Kore",
-      "aliases": ["ko", "ko_KR"],
+      "code": "ko-KR",
+      "english": "Korean",
+      "native": "한국어",
+      "script": "Kore",
+      "aliases": [
+        "ko",
+        "ko_KR"
+      ],
       "uiStrings": "draft",
       "video": "untested",
-      "whisper": "ko", "asrFold": null, "cerMetric": "cer-normalized",
-      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
-      "rate": {"unit": "syllables/s", "target": null, "note": "not calibrated yet"},
+      "whisper": "ko",
+      "asrFold": null,
+      "cerMetric": "cer-normalized",
+      "tts": {
+        "engine": "cosyvoice3",
+        "mode": "cross_lingual",
+        "status": "partial",
+        "note": "CER 0.00 / 0.00 / 0.20 (the numbers line: \"15와트\" heard as \"3W\" — a real error to check by listening). Measured 2026-11-29 on a Mac mini M2 (CPU fp32, narrator reference, cross-lingual mode, 3 test lines, faster-whisper large-v3-turbo in this language); not yet heard by native speakers"
+      },
+      "rate": {
+        "unit": "syllables/s",
+        "perSecond": 4.7,
+        "target": null,
+        "note": "CosyVoice's natural pace, median of 3 measured lines (not forced); used for script length targets"
+      },
       "font": "Noto Sans KR"
     },
     {
-      "code": "de-DE", "english": "German", "native": "Deutsch", "script": "Latn",
-      "aliases": ["de", "de_DE"],
+      "code": "de-DE",
+      "english": "German",
+      "native": "Deutsch",
+      "script": "Latn",
+      "aliases": [
+        "de",
+        "de_DE"
+      ],
       "uiStrings": "draft",
       "video": "untested",
-      "whisper": "de", "asrFold": null, "cerMetric": "wer-normalized",
-      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
-      "rate": {"unit": "words/min", "target": null, "note": "not calibrated yet"},
+      "whisper": "de",
+      "asrFold": null,
+      "cerMetric": "wer-normalized",
+      "tts": {
+        "engine": "cosyvoice3",
+        "mode": "cross_lingual",
+        "status": "partial",
+        "note": "WER 0.00 on all 3 lines. Measured 2026-11-29 on a Mac mini M2 (CPU fp32, narrator reference, cross-lingual mode, 3 test lines, faster-whisper large-v3-turbo in this language); not yet heard by native speakers"
+      },
+      "rate": {
+        "unit": "words/s",
+        "perSecond": 2.6,
+        "target": null,
+        "note": "CosyVoice's natural pace, median of 3 measured lines (not forced); used for script length targets"
+      },
       "font": "Noto Sans"
     },
     {
-      "code": "fr-FR", "english": "French", "native": "Français", "script": "Latn",
-      "aliases": ["fr", "fr_FR"],
+      "code": "fr-FR",
+      "english": "French",
+      "native": "Français",
+      "script": "Latn",
+      "aliases": [
+        "fr",
+        "fr_FR"
+      ],
       "uiStrings": "draft",
       "video": "untested",
-      "whisper": "fr", "asrFold": null, "cerMetric": "wer-normalized",
-      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
-      "rate": {"unit": "words/min", "target": null, "note": "not calibrated yet"},
+      "whisper": "fr",
+      "asrFold": null,
+      "cerMetric": "wer-normalized",
+      "tts": {
+        "engine": "cosyvoice3",
+        "mode": "cross_lingual",
+        "status": "partial",
+        "note": "WER 0.00 on all 3 lines. Measured 2026-11-29 on a Mac mini M2 (CPU fp32, narrator reference, cross-lingual mode, 3 test lines, faster-whisper large-v3-turbo in this language); not yet heard by native speakers"
+      },
+      "rate": {
+        "unit": "words/s",
+        "perSecond": 2.9,
+        "target": null,
+        "note": "CosyVoice's natural pace, median of 3 measured lines (not forced); used for script length targets"
+      },
       "font": "Noto Sans"
     },
     {
-      "code": "es-ES", "english": "Spanish", "native": "Español", "script": "Latn",
-      "aliases": ["es", "es_ES", "es-MX"],
+      "code": "es-ES",
+      "english": "Spanish",
+      "native": "Español",
+      "script": "Latn",
+      "aliases": [
+        "es",
+        "es_ES",
+        "es-MX"
+      ],
       "uiStrings": "draft",
       "video": "untested",
-      "whisper": "es", "asrFold": null, "cerMetric": "wer-normalized",
-      "tts": {"engine": "cosyvoice3", "status": "untested", "note": "documented by Fun-CosyVoice 3.0 (9 languages); not yet verified in Studio"},
-      "rate": {"unit": "words/min", "target": null, "note": "not calibrated yet"},
+      "whisper": "es",
+      "asrFold": null,
+      "cerMetric": "wer-normalized",
+      "tts": {
+        "engine": "cosyvoice3",
+        "mode": "cross_lingual",
+        "status": "partial",
+        "note": "WER 0.00 / 0.00 / 0.29 (the numbers line: \"16 000\", \"gigahercios\", \"vatios\" written as 16.000, GHz, W — normalization, to be confirmed by listening). Measured 2026-11-29 on a Mac mini M2 (CPU fp32, narrator reference, cross-lingual mode, 3 test lines, faster-whisper large-v3-turbo in this language); not yet heard by native speakers"
+      },
+      "rate": {
+        "unit": "words/s",
+        "perSecond": 3.3,
+        "target": null,
+        "note": "CosyVoice's natural pace, median of 3 measured lines (not forced); used for script length targets"
+      },
       "font": "Noto Sans"
     }
   ]
