@@ -45,7 +45,7 @@ jobs:
       - name: zh-CN table matches the source (OpenCC)
         working-directory: studio/app
         run: |
-          python -m pip install --quiet opencc
+          python -m pip install --quiet opencc==1.4.2
           python src/i18n/gen_cn.py
           git diff --exit-code -- src/i18n/zh-CN.js
 

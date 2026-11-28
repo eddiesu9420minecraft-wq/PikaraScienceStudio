@@ -1,5 +1,5 @@
 # Regenerate i18n/zh-CN.js from every CJK string literal in js/**/*.js and index.html.
-# Usage: python studio/app/src/i18n/gen_cn.py   (needs `pip install opencc`)
+# Usage: python studio/app/src/i18n/gen_cn.py   (needs `pip install opencc==1.4.2`, the version CI uses)
 import json, pathlib, re
 import opencc
 

@@ -1,4 +1,4 @@
-# Generated from zh-TW.txt with OpenCC tw2sp
+# Generated from zh-TW.txt with OpenCC 1.4.2 tw2sp
 @@ main
 Pikara Science Studio — 指令列
 
@@ -14,7 +14,7 @@ Pikara Science Studio — 指令列
   pause | resume | cancel | retry  <ID> [--wait]
   revoice  <ID> [--lines "L01 L02"]    单独重新配音
   render   <ID>                       单独重新渲染
-  agent    task <ID> | done <ID>      外部 AI Agent 接口
+  agent    task <ID> | done <ID>      外部 AI Agent 界面
 
 环境
   doctor   [--project <文件夹>] [--gpu-tests]   环境检查（有错误时结束码 4）
@@ -26,7 +26,7 @@ Pikara Science Studio — 指令列
 
 结束码：0 成功・1 失败・2 用法错误・3 找不到・4 环境错误・5 队列已由其他 Studio 运行・6 逾时・7 制作失败・10 数据库・130 中断
 --json：每个指令输出一个 JSON 对象；status --follow、logs --follow、run、create --wait 输出 NDJSON（每行一个事件）。
---lang：指令列的接口语言（zh-TW、zh-CN、en-US、ja-JP、ko-KR、de-DE、fr-FR、es-ES）；缺省跟随 Studio 设置，再来是 PIKARA_LANG／LANG。
+--lang：指令列的界面语言（zh-TW、zh-CN、en-US、ja-JP、ko-KR、de-DE、fr-FR、es-ES）；默认跟随 Studio 设置，再来是 PIKARA_LANG／LANG。
 旧的自动化指令仍可用：PikaraScienceStudio --cli <指令>（auto-start、auto-run、auto-status、job-log …）。
 Windows／macOS：不加指令时打开窗口；加 nogui 或任何指令时只用指令列。Linux：只有指令列。
 @@ create
@@ -34,7 +34,7 @@ create --project <文件夹> --topic <主题> [选项]
   --minutes <n>          目标长度（分钟）
   --style ai|generic     ai＝AI 撰写动画程序；generic＝旁白范本（不需要 AI 写程序）
   --language zh-TW|zh-CN|both|en
-  --agent claude|doubao|external   谁做 AI 工作；external＝外部 Agent 通过 agent task/done
+  --agent claude|doubao|external   谁做 AI 工作；external＝外部 Agent 透过 agent task/done
   --mode auto|guided|script        --script-file <剧本.md>（自订脚本，自动设为 script）
   --narrative auto|personified|plain
   --config <设置.json>   与「新视频」页相同的完整设置（JSON，camelCase）
