@@ -139,7 +139,9 @@ if intr and before.exists():
 lines = []
 proj, ep = pathlib.Path(sys.argv[6]), sys.argv[7]
 seen = set()
-for j in sorted(list(proj.glob(f"public/assets/audio/voiceover_cosy*/{ep}/*.json")) + list(proj.glob(f".studio/worktrees/*/public/assets/audio/voiceover_cosy*/{ep}/*.json"))):
+# delivered productions keep their voice under projects/<EP>/voice; unfinished ones in the worktree
+for j in sorted(list(proj.glob(f"projects/{ep.upper()}/voice/*.json")) + list(proj.glob(f"public/assets/audio/voiceover_cosy*/{ep}/*.json"))
+                + list(proj.glob(f".studio/worktrees/*/public/assets/audio/voiceover_cosy*/{ep}/*.json"))):
     if not ep or j.stem in seen:
         continue
     seen.add(j.stem)

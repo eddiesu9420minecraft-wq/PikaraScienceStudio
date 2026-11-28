@@ -224,7 +224,14 @@ def build(seq_id: str, seq: dict, data: dict) -> dict:
                 bnd = [{**b, "start": b["start"] / tempo, "end": b["end"] / tempo} for b in bnd]
             if not bnd:
                 warnings.append(f"{line['id']}：沒有時間邊界，字幕與錨點以字數比例估算")
-            ct = char_times(speak, bnd, dur)
+            if meta.get("boundaryText") == "subtitle" and norm(speak) != norm(line["subtitle"]):
+                # word times were aligned to the subtitle (Japanese: katakana speak, kanji subtitle): map them to
+                # speak characters proportionally, so anchors in speak and the subtitle cues both get real times
+                ct_sub = char_times(line["subtitle"], bnd, dur)
+                ns = len(norm(speak))
+                ct = [ct_sub[min(len(ct_sub) - 1, i * len(ct_sub) // max(1, ns))] for i in range(ns)] if ct_sub else char_times(speak, [], dur)
+            else:
+                ct = char_times(speak, bnd, dur)
             n_speak = len(norm(speak))
             same = norm(speak) == norm(line["subtitle"])
 

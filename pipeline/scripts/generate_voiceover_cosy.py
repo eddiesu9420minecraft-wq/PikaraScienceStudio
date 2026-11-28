@@ -804,10 +804,19 @@ def _run(a, lines, todo, out, key, voice, ref, ref_text) -> int:
                 _, st2 = align(ref_text, words)
                 if st2["cer"] < st["cer"]:
                     st = {**st, "cer": st2["cer"], "cerRef": ref_name, "asr": st2["asr"]}
+        # speak in another script than the subtitle (Japanese: katakana speak, Whisper writes kanji — measured 0/39
+        # characters matched): the word times come from the subtitle; build_timeline maps them back to speak.
+        meta.pop("boundaryText", None)
+        sub = meta.get("subtitle")
+        if sub and sub != meta["speak"]:
+            bnd_s, st_s = align(sub, words)
+            if st_s["matched"] > 2 * st["matched"] + 2:
+                bnd, meta["boundaryText"] = bnd_s, "subtitle"
+                st = {**st, "matched": st_s["matched"], "total": st_s["total"]}
         meta["boundaries"] = bnd
         meta["alignment"] = {"engine": f"faster-whisper {ASR_MODEL} + difflib", **st}
         mj.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-        tgt = norm(meta["speak"])
+        tgt = norm(sub if meta.get("boundaryText") == "subtitle" else meta["speak"])
         covered = {b["start"] for b in bnd}
         matched_idx = set()
         pos = 0
