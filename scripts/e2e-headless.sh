@@ -82,6 +82,7 @@ kill -INT "$WPID" 2>/dev/null || true; wait "$WPID" 2>/dev/null || true
 S status "$ID" | tee "$LOG/final-status.txt"
 S logs "$ID" --tail 400 > "$LOG/production-log.txt"
 
+EP=$(J status "$ID" | python3 -c 'import json,sys; print(json.load(sys.stdin)["production"].get("episode") or "")')
 MP4=$(J status "$ID" | python3 -c 'import json,sys,os; p=json.load(sys.stdin)["production"]; print(next((o for o in p["outputs"] if o.endswith(".mp4")), ""))')
 case $MP4 in /*) ;; *) MP4="$PROJ/$MP4" ;; esac
 [ -f "$MP4" ] || { echo "no MP4 in outputs"; exit 1; }
@@ -89,7 +90,7 @@ ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,widt
 mkdir -p "$W/frames"
 for t in 1 5 10 15; do ffmpeg -v error -y -ss $t -i "$MP4" -frames:v 1 "$W/frames/t$t.png" || true; done
 cp "$MP4" "$W/output.mp4"
-python3 - "$W" "$LOG" "$t0" "$interrupted" "$LANGV" "$PROJ" <<'PYEOF'
+python3 - "$W" "$LOG" "$t0" "$interrupted" "$LANGV" "$PROJ" "$EP" <<'PYEOF'
 import json, sys, time, pathlib
 w, log, t0, intr = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), int(sys.argv[3]), sys.argv[4] == "1"
 pr = json.load(open(log / "ffprobe.json"))
@@ -114,7 +115,12 @@ if intr and before.exists():
     assert not redone, f"finished lines were re-voiced after resume: {redone[:3]}"
 # per line: what Whisper heard (in the video language) and the character error rate the voice stage measured
 lines = []
-for j in sorted(pathlib.Path(sys.argv[6]).glob(".studio/worktrees/*/public/assets/audio/voiceover_cosy*/*/*.json")):
+proj, ep = pathlib.Path(sys.argv[6]), sys.argv[7]
+seen = set()
+for j in sorted(list(proj.glob(f"public/assets/audio/voiceover_cosy*/{ep}/*.json")) + list(proj.glob(f".studio/worktrees/*/public/assets/audio/voiceover_cosy*/{ep}/*.json"))):
+    if not ep or j.stem in seen:
+        continue
+    seen.add(j.stem)
     try:
         v = json.load(open(j, encoding="utf-8"))
     except Exception:
