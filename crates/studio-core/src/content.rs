@@ -7,7 +7,9 @@
 //!            the AI may only add anchors, pronunciation (`speak`) and metadata, never change what is said.
 //!
 //! Output language (`AutoConfig.language`): `zh-TW`, `zh-CN` (the master script is written in Simplified Chinese
-//! directly — no Traditional render, no Traditional→Simplified conversion of the script), `both`, `en`.
+//! directly — no Traditional render, no Traditional→Simplified conversion of the script), `both`, and one
+//! single-language production per non-Chinese registry locale (`en-US`, `ja-JP`, `ko-KR`, `de-DE`, `fr-FR`, `es-ES`;
+//! the legacy value `en` means `en-US`). Those share one path: script, voice, subtitles and render in that language.
 //!
 //! Everything is part of `AutoConfig`, which is stored in `productions.state_json`; `brief_block` puts the same
 //! requirements into every AI step (research, script, animation, visual review, fixes, upload text) and the
@@ -21,13 +23,17 @@ pub mod matcher;
 use serde_json::{json, Value};
 
 pub const MODES: [&str; 3] = ["auto", "guided", "script"];
-pub const LANGS: [&str; 4] = ["zh-TW", "zh-CN", "both", "en"];
+/// Non-Chinese video languages (BCP-47, as in pipeline/scripts/languages.json). Each is a single-language production.
+pub const FOREIGN: [&str; 6] = ["en-US", "ja-JP", "ko-KR", "de-DE", "fr-FR", "es-ES"];
+pub const LANGS: [&str; 10] = ["zh-TW", "zh-CN", "both", "en", "en-US", "ja-JP", "ko-KR", "de-DE", "fr-FR", "es-ES"];
 
 /// Effective output language. Productions created before v0.2.1 have no `language`: derive it from the old
 /// Bilibili switch (zh-TW master + optional zh-CN conversion = "both").
 pub fn lang(c: &AutoConfig) -> &str {
     match c.language.as_str() {
-        "zh-TW" | "zh-CN" | "both" | "en" => c.language.as_str(),
+        "en" => "en-US",
+        "zh-TW" | "zh-CN" | "both" => c.language.as_str(),
+        x if FOREIGN.contains(&x) => x,
         _ if c.bilibili => "both",
         _ => "zh-TW",
     }
@@ -47,8 +53,26 @@ pub fn cn_only(c: &AutoConfig) -> bool {
     lang(c) == "zh-CN"
 }
 
-pub fn is_en(c: &AutoConfig) -> bool {
-    lang(c) == "en"
+/// A non-Chinese single-language production (English, Japanese, Korean, German, French, Spanish).
+pub fn is_foreign(c: &AutoConfig) -> bool {
+    FOREIGN.contains(&lang(c))
+}
+
+/// Space-separated script (sentence ends need a following space; long sentences split at commas): every foreign
+/// language except Japanese.
+pub fn spaced(c: &AutoConfig) -> bool {
+    is_foreign(c) && lang(c) != "ja-JP"
+}
+
+/// Length is counted in words (Latin-script languages); Chinese, Japanese and Korean count characters/syllables.
+pub fn counts_words(c: &AutoConfig) -> bool {
+    matches!(lang(c), "en-US" | "de-DE" | "fr-FR" | "es-ES")
+}
+
+/// The registry entry of the video language (zh-TW for "both").
+pub fn video_lang(c: &AutoConfig) -> &'static crate::lang::Lang {
+    let l = if lang(c) == "both" { "zh-TW" } else { lang(c) };
+    crate::lang::normalize(l).unwrap_or_else(|| crate::lang::normalize("zh-TW").expect("zh-TW in the registry"))
 }
 
 pub fn mode(c: &AutoConfig) -> &str {
@@ -67,15 +91,25 @@ pub fn lang_label(l: &str) -> &'static str {
     match l {
         "zh-CN" => "僅簡體中文",
         "both" => "繁體＋簡體中文",
-        "en" => "英文",
+        "en-US" | "en" => "英文",
+        "ja-JP" => "日文",
+        "ko-KR" => "韓文",
+        "de-DE" => "德文",
+        "fr-FR" => "法文",
+        "es-ES" => "西班牙文",
         _ => "僅繁體中文",
     }
 }
 
-/// Characters (zh) or words (en) per second of narration, for length targets.
+/// Characters (zh, ja), syllables (ko) or words (Latin scripts) per second of narration, for length targets.
+/// Foreign languages: the registry's measured `rate.perSecond` (CosyVoice's natural pace), else a conservative default.
 pub fn rate(c: &AutoConfig) -> f64 {
-    if is_en(c) {
-        2.5 // words / s
+    if is_foreign(c) {
+        video_lang(c).rate["perSecond"].as_f64().unwrap_or(match lang(c) {
+            "ja-JP" => 7.0,
+            "ko-KR" => 5.0,
+            _ => 2.5,
+        })
     } else if cn_only(c) {
         3.4 // natural pace of the zh-CN reference voice (speed ≤ 1.15)
     } else {
@@ -506,7 +540,16 @@ mod tests {
         c.language = "zh-CN".into();
         assert!(cn_only(&c) && wants_cn(&c) && !wants_tw(&c));
         c.language = "en".into();
-        assert!(is_en(&c) && !wants_cn(&c) && !wants_tw(&c));
+        assert!(is_foreign(&c) && !wants_cn(&c) && !wants_tw(&c) && lang(&c) == "en-US" && counts_words(&c));
+        for l in FOREIGN {
+            c.language = l.into();
+            assert!(is_foreign(&c) && !wants_cn(&c) && !wants_tw(&c) && lang(&c) == l && video_lang(&c).code == l);
+            assert!(rate(&c) > 1.0);
+        }
+        c.language = "ja-JP".into();
+        assert!(!spaced(&c) && !counts_words(&c));
+        c.language = "ko-KR".into();
+        assert!(spaced(&c) && !counts_words(&c));
     }
 
     #[test]

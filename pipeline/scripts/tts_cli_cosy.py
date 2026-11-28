@@ -33,6 +33,8 @@ def main() -> int:
     ap.add_argument("--cosy", default=str(HERE.parent / "tools" / "CosyVoice"))
     ap.add_argument("--seed", type=int, default=20261122)
     ap.add_argument("--locale", default="zh-TW")
+    ap.add_argument("--mode", choices=["auto", "zero_shot", "cross_lingual"], default="auto",
+                    help="auto: zero-shot for Chinese (same language as the reference), cross-lingual otherwise (CosyVoice 3's documented path)")
     a = ap.parse_args()
 
     cosy_dir = Path(a.cosy)
@@ -43,8 +45,14 @@ def main() -> int:
 
     text = Path(a.text_file).read_text(encoding="utf-8").strip()
     ref_text = Path(a.ref_text_file).read_text(encoding="utf-8").strip()
-    pron = PronunciationEngine(lang_for("zh", "t2s" if a.locale == "zh-CN" else None))
-    tts, _ = pron.apply(text)
+    chinese = a.locale.lower().startswith("zh")
+    # the pronunciation dictionary covers Chinese narration (English terms inside it) and English; other languages: none yet
+    if chinese or a.locale.lower().startswith("en"):
+        pron = PronunciationEngine(lang_for("en" if not chinese else "zh", "t2s" if a.locale == "zh-CN" else None))
+        tts, _ = pron.apply(text)
+    else:
+        tts = text
+    mode = a.mode if a.mode != "auto" else ("zero_shot" if chinese else "cross_lingual")
 
     import torch  # noqa: E402
     import torchaudio  # noqa: E402
@@ -78,12 +86,15 @@ def main() -> int:
     torch.manual_seed(a.seed + zlib.crc32(lid.encode("utf-8")) % 1_000_000)
     t1 = time.time()
     with torch.inference_mode():
-        chunks = [o["tts_speech"] for o in cosy.inference_zero_shot(tts, PROMPT_PREFIX + ref_text, a.ref, stream=False, speed=1.0)]
+        if mode == "zero_shot":
+            chunks = [o["tts_speech"] for o in cosy.inference_zero_shot(tts, PROMPT_PREFIX + ref_text, a.ref, stream=False, speed=1.0)]
+        else:
+            chunks = [o["tts_speech"] for o in cosy.inference_cross_lingual(PROMPT_PREFIX + tts, a.ref, stream=False, speed=1.0)]
     wav = torch.cat(chunks, dim=1).float().cpu()
     synth_s = time.time() - t1
     torchaudio.save(a.out, wav, cosy.sample_rate)
     info = {"device": dev, "loadS": round(load_s, 2), "synthS": round(synth_s, 2), "audioS": round(wav.shape[1] / cosy.sample_rate, 2),
-            "mpsFallback": os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK"), "torch": torch.__version__, "ttsText": tts}
+            "mpsFallback": os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK"), "mode": mode, "locale": a.locale, "torch": torch.__version__, "ttsText": tts}
     Path(a.out + ".json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(info, ensure_ascii=False), flush=True)
     return 0

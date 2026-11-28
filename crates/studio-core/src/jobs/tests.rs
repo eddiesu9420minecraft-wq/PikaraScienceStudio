@@ -91,6 +91,12 @@ fn steps_map_to_real_pipeline_commands() {
     assert!(build_steps("render", &json!({"comp": "--browser-executable=x"}), &ctx).is_err());
     assert!(build_steps("voiceover_tw", &json!({"only": "a1-00 --ref x"}), &ctx).is_err());
     assert!(build_steps("doctor_fix", &json!({"fixId": "pip_install:evil;rm"}), &ctx).is_err());
+    // video language: PIKARA_LANG = BCP-47 code for every step (legacy "en" → en-US); Chinese / unknown codes
+    let ja = build_steps("voiceover_tw", &json!({"lang": "ja-JP"}), &ctx).unwrap();
+    assert!(ja[0].env.iter().any(|(k, v)| k == "PIKARA_LANG" && v == "ja-JP"));
+    let en = build_steps("voiceover_tw", &json!({"lang": "en"}), &ctx).unwrap();
+    assert!(en[0].env.iter().any(|(k, v)| k == "PIKARA_LANG" && v == "en-US"));
+    assert!(build_steps("voiceover_tw", &json!({"lang": "xx-YY"}), &ctx).is_err());
     let v = build_steps("voiceover_tw", &json!({"only": "a1-00 a4-15", "force": true}), &ctx).unwrap();
     assert!(v[0].args.ends_with(&["--only".into(), "a1-00".into(), "a4-15".into(), "--force".into()]));
     assert_eq!(resource_for("render", &json!({})).unwrap(), "gpu");

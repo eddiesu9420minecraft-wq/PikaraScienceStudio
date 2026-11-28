@@ -508,10 +508,15 @@ pub fn worktree_dir(root: &Path, wid: &str) -> PathBuf {
 
 pub fn build_steps(kind: &str, params: &Value, ctx: &Ctx) -> Result<Vec<Step>, String> {
     let mut steps = build_steps_inner(kind, params, ctx)?;
-    // English narration (Studio output language "en"): Whisper / subtitle splitting in English
-    if sp(params, "lang", "") == "en" {
-        for s in &mut steps {
-            s.env.push(("PIKARA_LANG".into(), "en".into()));
+    // non-Chinese narration (en-US, ja-JP, …; legacy "en"): Whisper, voice mode and subtitle splitting in that
+    // language. The scripts read the BCP-47 code from PIKARA_LANG and look it up in languages.json.
+    let l = sp(params, "lang", "");
+    if !l.is_empty() {
+        let code = crate::lang::normalize(&l).map(|x| x.code.clone()).ok_or_else(|| format!("未知的影片語言：{l}"))?;
+        if !code.starts_with("zh") {
+            for s in &mut steps {
+                s.env.push(("PIKARA_LANG".into(), code.clone()));
+            }
         }
     }
     Ok(steps)

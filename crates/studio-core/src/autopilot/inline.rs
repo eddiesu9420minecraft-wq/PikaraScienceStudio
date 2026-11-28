@@ -39,8 +39,7 @@ impl Autopilot {
             }
             "import_script" => {
                 let wt = wt.ok_or(Check::Hard("沒有工作樹".into()))?;
-                let en = content::is_en(&p.config);
-                let (title, scenes) = content::parse_script(&p.config.script_text, en, &p.config.chapters);
+                let (title, scenes) = content::parse_script(&p.config.script_text, content::spaced(&p.config), &p.config.chapters);
                 if scenes.is_empty() {
                     return Err(Check::Hard("自訂腳本沒有任何內容可以匯入".into()));
                 }
@@ -64,11 +63,11 @@ impl Autopilot {
                 let c = &cfg;
                 let script_mode = content::mode(c) == "script";
                 let target = c.minutes * 60.0 * content::rate(c);
-                let r = check_script(&wt, &p.episode, &ScriptRules { target_units: target, words: content::is_en(c), check_length: !script_mode, min_sources: c.min_sources() }).map_err(Check::Fail)?;
+                let r = check_script(&wt, &p.episode, &ScriptRules { target_units: target, words: content::counts_words(c), check_length: !script_mode, min_sources: c.min_sources() }).map_err(Check::Fail)?;
                 let doc = crate::narration::read(&wt, "zh-TW").map_err(Check::Hard)?;
                 let seq = doc["doc"]["sequences"][&p.episode].clone();
                 if script_mode {
-                    content::fidelity(&c.script_text, &seq, content::is_en(c)).map_err(Check::Fail)?;
+                    content::fidelity(&c.script_text, &seq, content::spaced(c)).map_err(Check::Fail)?;
                 }
                 // structured report (pass / warn / fail with expected vs actual) for the UI, the fix prompt and the
                 // no-progress detection; also written into the worktree for the agent and for people
@@ -101,14 +100,14 @@ impl Autopilot {
                 let dir = wt.join(if content::cn_only(&p.config) { "public/assets/audio/voiceover_cosy_cn" } else { "public/assets/audio/voiceover_cosy" }).join(&p.episode);
                 let mut bad = vec![];
                 let mut ok_after = 0;
-                if content::is_en(&p.config) {
-                    // English: no pinyin comparison; the character error rate of the letters is the measure
+                if content::is_foreign(&p.config) {
+                    // non-Chinese: no pinyin comparison; Whisper's character error rate in that language is the measure
                     for (id, cer, _) in &raw {
                         let v: Value = std::fs::read_to_string(dir.join(format!("{id}.json"))).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(Value::Null);
                         bad.push(format!("{id}  CER {cer:.3}\n    應念：{}\n    聽到：{}", v["speak"].as_str().unwrap_or(""), v["alignment"]["asr"].as_str().unwrap_or("")));
                     }
                     if bad.is_empty() {
-                        self.log(p, "info", "發音檢查通過（英文，Whisper 字元錯誤率 ≤ 0.15）");
+                        self.log(p, "info", &format!("發音檢查通過（{}，Whisper 字元錯誤率 ≤ 0.15）", content::lang_label(content::lang(&p.config))));
                         return Ok(());
                     }
                     p.data["badLines"] = json!(raw.iter().map(|r| r.0.clone()).collect::<Vec<_>>());

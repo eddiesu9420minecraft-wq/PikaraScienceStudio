@@ -74,8 +74,10 @@ pub(crate) fn actions(p: &Production) -> Vec<Action> {
     let wid = p.worktree.clone().unwrap_or_default();
     let c = &p.config;
     let cn = content::cn_only(c);
-    let en = content::is_en(c);
-    let lang_v = if en { "en" } else { "" };
+    let en = content::is_foreign(c);
+    let lang_v = if en { content::lang(c) } else { "" };
+    // final file: legacy name for English, the BCP-47 code for the other languages
+    let final_suffix = if content::lang(c) == "en-US" { "en".to_string() } else { content::lang(c).to_string() };
     let base = |mut v: Value| {
         v["workdir"] = json!(wid);
         v["episode"] = json!(ep);
@@ -147,7 +149,7 @@ pub(crate) fn actions(p: &Production) -> Vec<Action> {
         ],
         "final" => vec![
             Action::Job { kind: "typecheck", params: base(json!({})) },
-            Action::Job { kind: "final_tw", params: base(with_bgm(if en { json!({"fresh": refresh, "out": format!("{E}_Final_en.mp4")}) } else { json!({"fresh": refresh}) })) },
+            Action::Job { kind: "final_tw", params: base(with_bgm(if en { json!({"fresh": refresh, "out": format!("{E}_Final_{final_suffix}.mp4")}) } else { json!({"fresh": refresh}) })) },
             Action::Inline("check_qa"),
         ],
         "youtube" => vec![

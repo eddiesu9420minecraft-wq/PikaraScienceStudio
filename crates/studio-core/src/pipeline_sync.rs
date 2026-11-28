@@ -37,6 +37,7 @@ pub const FILES: &[(&str, &[u8])] = embedded![
     "audio_integrity.py",
     "benchmark.mjs",
     "build_timeline.py",
+    "check_glyphs.py",
     "export_voiceover_md.py",
     "generate_voiceover.py",
     "generate_voiceover_cosy.py",

@@ -136,8 +136,10 @@ def char_times(speak: str, boundaries: list[dict], duration: float) -> list[tupl
     return times  # type: ignore[return-value]
 
 
-LANG_EN = os.environ.get("PIKARA_LANG", "zh").lower().startswith("en")
-MAX_CUE_EN = 46  # 英文：不含空白的字母數（約 8–9 個單字、一行）
+# 旁白語言（PIKARA_LANG，BCP-47）：以空白分詞的語言（英、德、法、西、韓）走「單字」斷句；中文、日文走標點斷句
+_VL = os.environ.get("PIKARA_LANG", "zh").lower()
+LANG_EN = bool(_VL) and not _VL.startswith("zh") and not _VL.startswith("ja")
+MAX_CUE_EN = 24 if _VL.startswith("ko") else 46  # 不含空白的字母數：拉丁字母約 8–9 個單字一行；韓文 24 個音節
 
 
 def split_cues(text: str) -> list[str]:

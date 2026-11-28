@@ -79,7 +79,7 @@ pub struct AutoConfig {
     pub pacing: String,
     /// Script mode: the complete script (Markdown; `## ` headings = scenes). Filled from a `script` asset if empty.
     pub script_text: String,
-    /// "zh-TW" | "zh-CN" | "both" | "en" (empty in productions made before v0.2.1 → derived from `bilibili`).
+    /// "zh-TW" | "zh-CN" | "both" | a foreign BCP-47 code (content::FOREIGN; legacy "en" = en-US) (empty in productions made before v0.2.1 → derived from `bilibili`).
     pub language: String,
     /// Minimum number of source URLs in <EP>_SOURCES.md (None = 3, or 0 in script mode).
     pub min_sources: Option<u32>,
@@ -211,11 +211,14 @@ impl AutoConfig {
             self.language = if self.bilibili { "both".into() } else { "zh-TW".into() };
         }
         if !crate::content::LANGS.contains(&self.language.as_str()) {
-            return Err(format!("language 必須是 zh-TW、zh-CN、both 或 en：{}", self.language));
+            return Err(format!("language 必須是 zh-TW、zh-CN、both、{}：{}", crate::content::FOREIGN.join("、"), self.language));
+        }
+        if self.language == "en" {
+            self.language = "en-US".into();
         }
         // platform switches follow the language (no zh-TW render for a Simplified-only video, etc.)
         match self.language.as_str() {
-            "en" => {
+            l if crate::content::FOREIGN.contains(&l) => {
                 self.youtube = false;
                 self.bilibili = false;
             }
@@ -378,7 +381,7 @@ pub(crate) fn stage_enabled(id: &str, c: &AutoConfig) -> bool {
 pub fn stage_label_for(id: &str, c: &AutoConfig) -> String {
     match (id, content::lang(c)) {
         ("final", "zh-CN") => "簡中正式版渲染＋QA（Bilibili，直接使用簡中腳本）".into(),
-        ("final", "en") => "英文正式版渲染＋QA".into(),
+        ("final", l) if content::FOREIGN.contains(&l) => format!("{}正式版渲染＋QA", content::lang_label(l)),
         ("bilibili", _) => "Bilibili 簡中版（由繁中稿轉換）".into(),
         _ => stage_label(id).to_string(),
     }

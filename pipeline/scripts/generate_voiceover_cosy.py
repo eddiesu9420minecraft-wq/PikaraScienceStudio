@@ -100,8 +100,28 @@ SPEED_MIN, SPEED_MAX = 0.85, 1.15
 # TTS 會照字念錯的寫法（例如 tw2sp 把簡體「什么」轉成「什幺」，念成 shén yāo）
 BROKEN_TEXT = re.compile(r"(什|怎|这|那|多|要|為什|为什)幺")
 
-# 旁白語言：PIKARA_LANG=en 時 Whisper 以英文辨識、不做繁簡轉換（Studio「英文」輸出）
-LANG = "en" if os.environ.get("PIKARA_LANG", "zh").lower().startswith("en") else "zh"
+# 旁白語言：PIKARA_LANG＝BCP-47 代碼（en-US、ja-JP、ko-KR、de-DE、fr-FR、es-ES；舊值 en），由 languages.json 查 Whisper
+# 語言；非中文：Whisper 用該語言辨識、不做繁簡轉換，CosyVoice 用跨語言模式（參考音是中文旁白）。沒設定＝中文。
+def _video_lang() -> tuple[str, str]:
+    v = os.environ.get("PIKARA_LANG", "").strip()
+    if not v or v.lower().startswith("zh"):
+        return "zh", v or "zh-TW"
+    try:
+        reg = json.loads((Path(__file__).resolve().parent / "languages.json").read_text(encoding="utf-8"))["languages"]
+    except (OSError, ValueError, KeyError):
+        reg = []
+    low = v.lower().replace("_", "-")
+    for x in reg:
+        if x["code"].lower() == low or low in [a.lower() for a in x.get("aliases", [])]:
+            return x["whisper"], x["code"]
+    if low.startswith("en"):
+        return "en", "en-US"
+    raise SystemExit(f"[錯誤] 不支援的旁白語言 PIKARA_LANG={v}（請見 languages.json）")
+
+
+LANG, LOCALE = _video_lang()
+# zero_shot：參考音與旁白同語言（中文）；cross_lingual：其他語言（CosyVoice 3 的跨語言路徑，參考音的語言提示不送進 LLM）
+TTS_MODE = os.environ.get("PIKARA_TTS_MODE") or ("zero_shot" if LANG == "zh" else "cross_lingual")
 
 
 def norm(s: str) -> str:
@@ -467,7 +487,10 @@ def main() -> int:
     if n_spk:
         print(f"擬人化角色：{n_spk} 句使用角色人聲（{'、'.join(sorted({ln['_spk']['id'] for _, ln in lines if ln.get('_spk')}))}）", flush=True)
     # 發音字典只作用在 TTS 文字：ln["_tts"]；字幕（subtitle）與旁白稿（speak）保持原樣，寫進 json 供追蹤
-    pron = None if a.no_pron else PronunciationEngine(lang_for(LANG, os.environ.get("PIKARA_ASR_CC")), extra_dicts=a.pron_dict)
+    _plang = lang_for(LOCALE if LANG != "zh" else LANG, os.environ.get("PIKARA_ASR_CC"))
+    pron = None if a.no_pron or _plang is None else PronunciationEngine(_plang, extra_dicts=a.pron_dict)
+    if LANG != "zh":
+        print(f"旁白語言 {LOCALE}（Whisper {LANG}，CosyVoice {TTS_MODE}；發音字典：{_plang or '無（此語言尚未建立）'}）", flush=True)
     for _, ln in lines:
         src = ln.get("speak") or ln["subtitle"]
         ln["_tts"], ln["_pron"] = pron.apply(src) if pron else (src, [])
@@ -684,7 +707,10 @@ def _run(a, lines, todo, out, key, voice, ref, ref_text) -> int:
                             inject_fault(lid, attempt, torch)
                             with VramSampler() as vs, torch.inference_mode():
                                 spk_id, p_text, p_wav = spk_ids.get((ln.get("_spk") or {}).get("ref"), ("pikara_ref", prompt_text, str(ref)))
-                                chunks = [o["tts_speech"] for o in cosy.inference_zero_shot(tts, p_text, p_wav, zero_shot_spk_id=spk_id, stream=False, speed=ln.get("cosySpeed", a.speed))]
+                                if TTS_MODE == "cross_lingual":
+                                    chunks = [o["tts_speech"] for o in cosy.inference_cross_lingual(PROMPT_PREFIX + tts, p_wav, zero_shot_spk_id=spk_id, stream=False, speed=ln.get("cosySpeed", a.speed))]
+                                else:
+                                    chunks = [o["tts_speech"] for o in cosy.inference_zero_shot(tts, p_text, p_wav, zero_shot_spk_id=spk_id, stream=False, speed=ln.get("cosySpeed", a.speed))]
                             break
                         except torch.cuda.OutOfMemoryError:
                             _empty_cache()  # 真正的 empty_cache（合成迴圈期間 torch.cuda.empty_cache 被停用）

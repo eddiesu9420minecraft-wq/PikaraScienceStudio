@@ -31,8 +31,16 @@ trap 'kill $SAMPLER 2>/dev/null || true; [ -n "$WPID" ] && { kill -INT "$WPID" 2
 J doctor --project "$PROJ" > "$LOG/doctor.json" || echo "doctor reported problems (see logs/doctor.json)"
 J hardware > "$LOG/hardware.json" 2>/dev/null || S hardware > "$LOG/hardware.json"
 
-ID=$(J create --project "$PROJ" --topic "為什麼天空是藍色的" --script-file "$ROOT/scripts/e2e-script.md" \
-      --style generic --agent external --language zh-TW --minutes 0.5 \
+# video language (BCP-47): E2E_LANG=ja-JP etc. uses scripts/e2e-script.<code>.md (the same short script, translated);
+# E2E_RESUME=0 skips the interrupt / resume test
+LANGV=${E2E_LANG:-zh-TW}
+SCRIPT="$ROOT/scripts/e2e-script.md"
+[ "$LANGV" = zh-TW ] || SCRIPT="$ROOT/scripts/e2e-script.$LANGV.md"
+[ -f "$SCRIPT" ] || { echo "no test script $SCRIPT"; exit 2; }
+TOPIC=$(sed -n 's/^# //p' "$SCRIPT" | head -1)
+python3 "$PROJ/scripts/check_glyphs.py" --text "$(cat "$SCRIPT")" --json > "$LOG/glyphs.json" 2>/dev/null || true
+ID=$(J create --project "$PROJ" --topic "$TOPIC" --script-file "$SCRIPT" \
+      --style generic --agent external --language "$LANGV" --minutes 0.5 \
       --no-youtube --no-thumbnail --no-publish-info --no-visual-review | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
 echo "production $ID"
 
@@ -40,6 +48,7 @@ echo "production $ID"
 start_worker() { "$CLI" --data "$DATA" run --stay --timeout 7200 >> "$LOG/worker.txt" 2>&1 & WPID=$!; }
 start_worker
 interrupted=0
+[ "${E2E_RESUME:-1}" = 0 ] && interrupted=2  # 2 = resume test skipped
 deadline=$(( $(date +%s) + 7200 ))
 while :; do
   st=$(J status "$ID" | python3 -c 'import json,sys; p=json.load(sys.stdin)["production"]; j=p.get("job") or {}; print(p["status"], p["stage"], j.get("kind") or "-", j.get("progress") or 0)')
@@ -80,7 +89,7 @@ ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,widt
 mkdir -p "$W/frames"
 for t in 1 5 10 15; do ffmpeg -v error -y -ss $t -i "$MP4" -frames:v 1 "$W/frames/t$t.png" || true; done
 cp "$MP4" "$W/output.mp4"
-python3 - "$W" "$LOG" "$t0" "$interrupted" <<'PYEOF'
+python3 - "$W" "$LOG" "$t0" "$interrupted" "$LANGV" "$PROJ" <<'PYEOF'
 import json, sys, time, pathlib
 w, log, t0, intr = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), int(sys.argv[3]), sys.argv[4] == "1"
 pr = json.load(open(log / "ffprobe.json"))
@@ -103,7 +112,21 @@ if intr and before.exists():
     redone = [str(f) for f in files if f.exists() and f.stat().st_mtime > ts + 1]
     kept = {"finishedBeforeInterrupt": len(files), "revoicedAfterRestart": len(redone)}
     assert not redone, f"finished lines were re-voiced after resume: {redone[:3]}"
-rep = {"ok": True, "durationSec": dur, "resume": kept, "video": streams["video"], "audio": streams["audio"], "wallSec": int(time.time()) - t0,
+# per line: what Whisper heard (in the video language) and the character error rate the voice stage measured
+lines = []
+for j in sorted(pathlib.Path(sys.argv[6]).glob(".studio/worktrees/*/public/assets/audio/voiceover_cosy*/*/*.json")):
+    try:
+        v = json.load(open(j, encoding="utf-8"))
+    except Exception:
+        continue
+    if "alignment" in v:
+        lines.append({"id": j.stem, "speak": v.get("speak"), "asr": v["alignment"].get("asr"), "cer": v["alignment"].get("cer")})
+glyphs = None
+try:
+    glyphs = json.load(open(log / "glyphs.json", encoding="utf-8"))
+except Exception:
+    pass
+rep = {"ok": True, "language": sys.argv[5], "glyphs": glyphs, "lines": lines, "durationSec": dur, "resume": kept, "video": streams["video"], "audio": streams["audio"], "wallSec": int(time.time()) - t0,
        "peakRssMiB": (max(rss) // 1024) if rss else None, "resumeTested": intr,
        "gpus": [g.get("name") for g in hw.get("snapshot", {}).get("gpus", [])], "assignment": hw.get("assignment")}
 json.dump(rep, open(w / "report.json", "w"), ensure_ascii=False, indent=2)

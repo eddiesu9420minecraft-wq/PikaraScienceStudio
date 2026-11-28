@@ -101,6 +101,61 @@ def cer(ref: str, hyp: str) -> float:
     return d[len(h)] / len(r)
 
 
+# language registry (pipeline/scripts/languages.json): Whisper language and the error metric per locale
+_REG = {l["code"]: l for l in json.loads((HERE / "languages.json").read_text(encoding="utf-8"))["languages"]} if (HERE / "languages.json").exists() else {}
+
+
+def whisper_lang(locale: str) -> str:
+    return (_REG.get(locale) or {}).get("whisper") or locale.split("-")[0]
+
+
+def _latin_tokens(s: str) -> list[str]:
+    """WER normalization (documented): NFKC, lower case, decimal comma → point, digit groups joined (16 000 → 16000),
+    punctuation removed, letters with accents kept."""
+    s = unicodedata.normalize("NFKC", s).lower()
+    s = re.sub(r"(?<=\d)[\s  .](?=\d{3})", "", s)
+    s = re.sub(r"(?<=\d),(?=\d)", ".", s)
+    return re.findall(r"[\w'.]+", s.replace("'", "'"))
+
+
+def wer(ref: str, hyp: str) -> float:
+    r, h = [t.strip(".") for t in _latin_tokens(ref)], [t.strip(".") for t in _latin_tokens(hyp)]
+    r, h = [t for t in r if t], [t for t in h if t]
+    if not r:
+        return 0.0
+    d = list(range(len(h) + 1))
+    for i, rt in enumerate(r, 1):
+        prev, d[0] = d[0], i
+        for j, ht in enumerate(h, 1):
+            cur = min(d[j] + 1, d[j - 1] + 1, prev + (rt != ht))
+            prev, d[j] = d[j], cur
+    return d[len(h)] / len(r)
+
+
+def cer_plain(ref: str, hyp: str) -> float:
+    """Japanese / Korean: character error rate after NFKC, without spaces and punctuation (no OpenCC folding)."""
+    f = lambda s: re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", s).lower())  # noqa: E731
+    r, h = f(ref), f(hyp)
+    if not r:
+        return 0.0
+    d = list(range(len(h) + 1))
+    for i, rc in enumerate(r, 1):
+        prev, d[0] = d[0], i
+        for j, hc in enumerate(h, 1):
+            cur = min(d[j] + 1, d[j - 1] + 1, prev + (rc != hc))
+            prev, d[j] = d[j], cur
+    return d[len(h)] / len(r)
+
+
+def score(locale: str, ref: str, hyp: str) -> tuple[str, float]:
+    w = whisper_lang(locale)
+    if w == "zh":
+        return "cer", cer(ref, hyp)
+    if w in ("ja", "ko"):
+        return "cer", cer_plain(ref, hyp)
+    return "wer", wer(ref, hyp)
+
+
 def make_asr(kind: str):
     if kind == "none":
         return None
@@ -180,8 +235,9 @@ def main() -> int:
             if r["file"]:
                 text = next(t["text"] for t in texts[r["locale"]] if t["id"] == r["id"])
                 try:
-                    hyp = fn(r["file"], "zh")
-                    r.update(asr=name, hyp=hyp, cer=round(cer(text, hyp), 4))
+                    hyp = fn(r["file"], whisper_lang(r["locale"]))
+                    metric, err = score(r["locale"], text, hyp)
+                    r.update(asr=name, asrLanguage=whisper_lang(r["locale"]), hyp=hyp, metric=metric, err=round(err, 4), cer=round(err, 4) if metric == "cer" else None)
                 except Exception as e:  # noqa: BLE001
                     r["asrError"] = str(e)[:200]
     # blind listening sheet

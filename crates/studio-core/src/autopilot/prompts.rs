@@ -19,15 +19,33 @@ pub(crate) fn lang_rules(p: &Production) -> String {
     let ep = &p.episode;
     match content::lang(c) {
         "zh-CN" => format!("旁白语言：简体中文，使用中国大陆用语（显存、内存、英伟达、软件、网络、视频…）。这一集的主稿就是简体：直接写在 src/data/narration.json 的 sequences.{ep}（Studio 会原样同步到 src_cn 制作，不会先做繁体版，也不会做繁简转换）。每句字幕 ≤ 36 字。"),
-        "en" => format!("Narration language: natural spoken English, written in src/data/narration.json sequences.{ep}. Each subtitle ≤ 90 characters, short spoken sentences. Use `speak` only when TTS could misread something (\"4GB\" → \"four gigabytes\"). Anchor words must appear verbatim (case-insensitive) in speak (or subtitle) and be ≤ 3 words."),
+        "en-US" => format!("Narration language: natural spoken English, written in src/data/narration.json sequences.{ep}. Each subtitle ≤ 90 characters, short spoken sentences. Use `speak` only when TTS could misread something (\"4GB\" → \"four gigabytes\"). Anchor words must appear verbatim (case-insensitive) in speak (or subtitle) and be ≤ 3 words."),
+        l if content::FOREIGN.contains(&l) => foreign_rules(l, ep),
         _ => "旁白語言：繁體中文（台灣用語）。每句字幕 ≤ 36 字。".into(),
     }
+}
+
+/// Narration rules for Japanese, Korean, German, French and Spanish (English has its own, older rule above).
+fn foreign_rules(l: &str, ep: &str) -> String {
+    let (name, max, extra) = match l {
+        "ja-JP" => ("Japanese (日本語, standard Tokyo speech)", "≤ 40 characters", "Give `speak` in kana for readings TTS could get wrong (\"160億\" → \"ひゃくろくじゅうおく\", English terms → katakana). Anchor words: ≤ 6 characters, verbatim in speak."),
+        "ko-KR" => ("Korean (한국어, standard Seoul speech)", "≤ 50 characters", "Use `speak` in Hangul for numbers, units and English terms TTS could misread (\"16GB\" → \"십육 기가바이트\"). Anchor words: ≤ 2 words (어절), verbatim in speak."),
+        "de-DE" => ("German (Deutsch, Hochdeutsch)", "≤ 90 characters", "Spell numbers with units out in `speak` when TTS could misread them (\"3,5 GHz\" → \"drei Komma fünf Gigahertz\"). Avoid very long compounds in one subtitle. Anchor words: ≤ 3 words, verbatim (case-insensitive) in speak."),
+        "fr-FR" => ("French (français de France)", "≤ 90 characters", "Spell numbers with units out in `speak` when TTS could misread them (\"3,5 GHz\" → \"trois virgule cinq gigahertz\"). Use French typography (space before ? ! : ;) in subtitles. Anchor words: ≤ 3 words, verbatim (case-insensitive) in speak."),
+        _ => ("Spanish (español de España)", "≤ 90 characters", "Spell numbers with units out in `speak` when TTS could misread them (\"3,5 GHz\" → \"tres coma cinco gigahercios\"). Use ¿ ¡ in subtitles. Anchor words: ≤ 3 words, verbatim (case-insensitive) in speak."),
+    };
+    format!("Narration language: natural spoken {name}, written in src/data/narration.json sequences.{ep}. Every subtitle and speak text is in that language only (no Chinese). Each subtitle {max}, short spoken sentences. {extra}")
 }
 
 pub(crate) fn screen_lang(p: &Production) -> &'static str {
     match content::lang(&p.config) {
         "zh-CN" => "畫面上的所有文字使用简体中文（大陆用语）。",
-        "en" => "All on-screen text in English.",
+        "en-US" => "All on-screen text in English.",
+        "ja-JP" => "All on-screen text in Japanese (日本語). 画面上のテキストはすべて日本語で書く。",
+        "ko-KR" => "All on-screen text in Korean (한국어). 화면의 모든 텍스트는 한국어로 쓴다.",
+        "de-DE" => "All on-screen text in German (Deutsch).",
+        "fr-FR" => "All on-screen text in French (français).",
+        "es-ES" => "All on-screen text in Spanish (español de España).",
         _ => "畫面上的所有文字使用繁體中文。",
     }
 }
@@ -117,9 +135,16 @@ pub(crate) fn prompt_script(p: &Production) -> String {
     let c = &p.config;
     let ep = &p.episode;
     let E = ep_upper(ep);
-    let en = content::is_en(c);
     let target = (c.minutes * 60.0 * content::rate(c)).round() as i64;
-    let unit = if en { "words" } else { "字" };
+    let unit = if content::counts_words(c) {
+        "words"
+    } else if content::lang(c) == "ko-KR" {
+        "syllables (음절)"
+    } else if content::lang(c) == "ja-JP" {
+        "characters (文字)"
+    } else {
+        "字"
+    };
     let req = requirements(p, "script");
     let voices: Vec<String> = p.data["voiceRefs"].as_array().map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect()).unwrap_or_default();
     let nar = narrative_block(p, &voices, "script");
@@ -216,7 +241,10 @@ pub(crate) fn prompt_publish(p: &Production) -> String {
     }
     let yt = match lang {
         "zh-CN" => String::new(),
-        "en" => format!("## YouTube (English): 3 title options (≤ 60 characters), description with chapter timestamps (from {E}.srt), references (from {E}_SOURCES.md if it exists), 10–15 tags.\n"),
+        l if content::FOREIGN.contains(&l) => format!(
+            "## YouTube ({}): all text in that language. 3 title options (≤ 60 characters), description with chapter timestamps (from {E}.srt), references (from {E}_SOURCES.md if it exists), 10–15 tags.\n",
+            content::video_lang(c).english
+        ),
         _ => format!(
             "## YouTube（繁體中文）：3 個標題候選（≤ 60 字）、說明欄（含章節時間軸，時間依 {}）、參考資料連結（取自 {E}_SOURCES.md，沒有則省略）、10–15 個標籤。\n",
             if c.youtube { format!("{E}_YouTube_zh-TW.srt 的 1.5× 版本") } else { format!("{E}.srt") }

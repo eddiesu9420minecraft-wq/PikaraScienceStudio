@@ -130,6 +130,30 @@ fn zh_cn_only_never_renders_traditional() {
 }
 
 #[test]
+fn foreign_language_plans() {
+    for (l, out) in [("ja-JP", "TEST001_Final_ja-JP.mp4"), ("ko-KR", "TEST001_Final_ko-KR.mp4"), ("de-DE", "TEST001_Final_de-DE.mp4")] {
+        let mut c = AutoConfig { topic: "Blue sky".into(), language: l.into(), mode: "script".into(), script_text: "## A\nB.".into(), ..Default::default() };
+        c.validate().unwrap();
+        assert!(!c.youtube && !c.bilibili);
+        let mut p = Production { episode: "test001".into(), worktree: Some("auto-test001-x".into()), attempt: 1, config: c, ..Default::default() };
+        p.stage = "voice".into();
+        match &actions(&p)[0] {
+            Action::Job { kind, params } => assert!(*kind == "voiceover_tw" && params["lang"] == l, "{params}"),
+            _ => panic!(),
+        }
+        p.stage = "final".into();
+        match &actions(&p)[1] {
+            Action::Job { kind, params } => assert!(*kind == "final_tw" && params["out"] == out, "{params}"),
+            _ => panic!(),
+        }
+        assert!(stage_label_for("final", &p.config).contains(content::lang_label(l)));
+        assert!(super::prompts::lang_rules(&p).contains("Narration language"), "{l}");
+    }
+    let mut bad = AutoConfig { topic: "x".into(), language: "it-IT".into(), ..Default::default() };
+    assert!(bad.validate().is_err());
+}
+
+#[test]
 fn english_and_script_mode_plans() {
     let mut c = AutoConfig { topic: "How the internet works".into(), language: "en".into(), mode: "script".into(), script_text: "## Intro\nPackets travel.".into(), ..Default::default() };
     c.validate().unwrap();
@@ -140,7 +164,7 @@ fn english_and_script_mode_plans() {
     assert_eq!(kinds(&actions(&p)), ["inline:import_script", "claude_in", "inline:check_script"]);
     p.stage = "voice".into();
     match &actions(&p)[0] {
-        Action::Job { kind, params } => assert!(*kind == "voiceover_tw" && params["lang"] == "en"),
+        Action::Job { kind, params } => assert!(*kind == "voiceover_tw" && params["lang"] == "en-US"),
         _ => panic!(),
     }
     p.stage = "final".into();

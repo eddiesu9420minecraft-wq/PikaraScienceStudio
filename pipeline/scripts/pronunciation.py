@@ -124,10 +124,12 @@ class PronunciationEngine:
         return "".join(out), changes
 
 
-def lang_for(voice_lang: str | None, cc: str | None = None) -> str:
-    """generate_voiceover_cosy 的語言設定 → 字典語言。"""
+def lang_for(voice_lang: str | None, cc: str | None = None) -> str | None:
+    """generate_voiceover_cosy 的語言設定 → 字典語言。日／韓／德／法／西文還沒有字典：回傳 None（不套用）。"""
     if voice_lang and voice_lang.lower().startswith("en"):
         return "en"
+    if voice_lang and not voice_lang.lower().startswith("zh"):
+        return None
     if cc and cc.lower().startswith("t2s"):
         return "zh-CN"
     return "zh-TW"
