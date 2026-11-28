@@ -35,6 +35,8 @@ def main() -> int:
     ap.add_argument("--locale", default="zh-TW")
     ap.add_argument("--mode", choices=["auto", "zero_shot", "cross_lingual"], default="auto",
                     help="auto: zero-shot for Chinese (same language as the reference), cross-lingual otherwise (CosyVoice 3's documented path)")
+    ap.add_argument("--no-text-frontend", action="store_true",
+                    help="skip CosyVoice's text normalization (it treats any kanji as Chinese, which breaks Japanese)")
     a = ap.parse_args()
 
     cosy_dir = Path(a.cosy)
@@ -87,14 +89,14 @@ def main() -> int:
     t1 = time.time()
     with torch.inference_mode():
         if mode == "zero_shot":
-            chunks = [o["tts_speech"] for o in cosy.inference_zero_shot(tts, PROMPT_PREFIX + ref_text, a.ref, stream=False, speed=1.0)]
+            chunks = [o["tts_speech"] for o in cosy.inference_zero_shot(tts, PROMPT_PREFIX + ref_text, a.ref, stream=False, speed=1.0, text_frontend=not a.no_text_frontend)]
         else:
-            chunks = [o["tts_speech"] for o in cosy.inference_cross_lingual(PROMPT_PREFIX + tts, a.ref, stream=False, speed=1.0)]
+            chunks = [o["tts_speech"] for o in cosy.inference_cross_lingual(PROMPT_PREFIX + tts, a.ref, stream=False, speed=1.0, text_frontend=not a.no_text_frontend)]
     wav = torch.cat(chunks, dim=1).float().cpu()
     synth_s = time.time() - t1
     torchaudio.save(a.out, wav, cosy.sample_rate)
     info = {"device": dev, "loadS": round(load_s, 2), "synthS": round(synth_s, 2), "audioS": round(wav.shape[1] / cosy.sample_rate, 2),
-            "mpsFallback": os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK"), "mode": mode, "locale": a.locale, "torch": torch.__version__, "ttsText": tts}
+            "mpsFallback": os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK"), "mode": mode, "locale": a.locale, "textFrontend": not a.no_text_frontend, "torch": torch.__version__, "ttsText": tts}
     Path(a.out + ".json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(info, ensure_ascii=False), flush=True)
     return 0

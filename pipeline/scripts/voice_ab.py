@@ -202,7 +202,7 @@ def main() -> int:
             for t in texts.get(loc, []):
                 for rep in range(a.repeat):
                     tf = tmp / f"{t['id']}.txt"
-                    tf.write_text(t["text"], encoding="utf-8")
+                    tf.write_text(t.get("speak") or t["text"], encoding="utf-8")  # speak = what TTS reads (e.g. kana); scored against text
                     wav = out / c["name"] / f"{t['id']}{'' if rep == 0 else f'-r{rep}'}.wav"
                     wav.parent.mkdir(parents=True, exist_ok=True)
                     subst = {"text_file": str(tf), "out": str(wav), "ref": a.ref, "ref_text_file": str(ref_text_file), "locale": loc, "venv": c.get("venv", "")}
