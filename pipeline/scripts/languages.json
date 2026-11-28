@@ -1,5 +1,5 @@
 {
-  "_comment": "Single language registry for Pikara Science Studio (BCP-47). Rust (studio_core::lang, embedded), the CLI, the GUI (studio/app/src/i18n/languages.js is checked against this file), Python pipeline scripts and the Remotion project read it. Status fields are measured facts, never goals: uiStrings = state of the interface translation; video = state of the full production pipeline in this language; rate.target is null until calibrated from real recordings.",
+  "_comment": "Single language registry for Pikara Science Studio (BCP-47). Rust (studio_core::lang, embedded), the CLI, the GUI (studio/app/src/i18n/languages.js is checked against this file), Python pipeline scripts and the Remotion project read it. Status fields are measured facts, never goals: uiStrings = state of the interface translation; video = state of the full production pipeline in this language (partial = one CLI test video produced and checked by Whisper on real hardware, not yet heard by native speakers); rate.target is null until calibrated from real recordings.",
   "version": 1,
   "default": "zh-TW",
   "languages": [
@@ -95,7 +95,7 @@
         "ja_JP"
       ],
       "uiStrings": "draft",
-      "video": "untested",
+      "video": "partial",
       "whisper": "ja",
       "asrFold": null,
       "cerMetric": "cer-kana-normalized",
@@ -111,7 +111,7 @@
         "target": null,
         "note": "CosyVoice's natural pace, median of 3 measured lines (not forced); used for script length targets"
       },
-      "font": "Noto Sans JP"
+      "font": "Noto Sans TC (bundled) + system font for kanji TC lacks (Noto Sans JP not bundled yet)"
     },
     {
       "code": "ko-KR",
@@ -123,7 +123,7 @@
         "ko_KR"
       ],
       "uiStrings": "draft",
-      "video": "untested",
+      "video": "partial",
       "whisper": "ko",
       "asrFold": null,
       "cerMetric": "cer-normalized",
@@ -139,7 +139,7 @@
         "target": null,
         "note": "CosyVoice's natural pace, median of 3 measured lines (not forced); used for script length targets"
       },
-      "font": "Noto Sans KR"
+      "font": "system font (Noto Sans KR not bundled yet; bundled fonts have no Hangul)"
     },
     {
       "code": "de-DE",
@@ -151,7 +151,7 @@
         "de_DE"
       ],
       "uiStrings": "draft",
-      "video": "untested",
+      "video": "partial",
       "whisper": "de",
       "asrFold": null,
       "cerMetric": "wer-normalized",
@@ -179,7 +179,7 @@
         "fr_FR"
       ],
       "uiStrings": "draft",
-      "video": "untested",
+      "video": "partial",
       "whisper": "fr",
       "asrFold": null,
       "cerMetric": "wer-normalized",
@@ -208,7 +208,7 @@
         "es-MX"
       ],
       "uiStrings": "draft",
-      "video": "untested",
+      "video": "partial",
       "whisper": "es",
       "asrFold": null,
       "cerMetric": "wer-normalized",

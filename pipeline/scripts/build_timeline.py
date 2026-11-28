@@ -159,6 +159,13 @@ def split_cues(text: str) -> list[str]:
                 cur = ""
         if cur.strip():
             cues_en.append(cur.strip())
+        # no orphan word at the end of a sentence (measured: "différente." alone on screen): a short trailing cue is
+        # rebalanced with the one before it, splitting their words where both halves are closest in length
+        k = len(cues_en) - 1
+        if k >= 1 and len(norm(cues_en[k])) < MAX_CUE_EN // 3 and not re.search(r"[.?!;:]\s*$", cues_en[k - 1]):
+            words = (cues_en[k - 1] + " " + cues_en[k]).split()
+            cut = min(range(1, len(words)), key=lambda i: abs(len(norm(" ".join(words[:i]))) - len(norm(" ".join(words[i:])))))
+            cues_en[k - 1:] = [" ".join(words[:cut]), " ".join(words[cut:])]
         return [re.sub(r"[,;:]$", "", c).strip() for c in cues_en]
     parts = re.findall(r"[^，。？！；：、]+[，。？！；：、]?", text)
     cues: list[str] = []
