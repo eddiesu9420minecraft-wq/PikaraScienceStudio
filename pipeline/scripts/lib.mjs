@@ -5,6 +5,8 @@ import {spawnSync} from 'node:child_process';
 import os from 'node:os';
 
 export const ROOT = resolve(import.meta.dirname, '..');
+// video language for the page (font order): Remotion passes only REMOTION_* variables to the browser
+if (process.env.PIKARA_LANG && !process.env.REMOTION_PIKARA_LANG) process.env.REMOTION_PIKARA_LANG = process.env.PIKARA_LANG;
 const SRC_BROWSER = join(ROOT, 'node_modules', '.remotion', 'chrome-headless-shell', 'win64', 'chrome-headless-shell-win64');
 export const SHORT_BROWSER_DIR = join(process.env.LOCALAPPDATA ?? os.tmpdir(), 'pikara-science', 'chrome-headless-shell');
 

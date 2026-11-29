@@ -111,7 +111,7 @@
         "target": null,
         "note": "CosyVoice's natural pace, median of 3 measured lines (not forced); used for script length targets"
       },
-      "font": "Noto Sans TC (bundled) + system font for kanji TC lacks (Noto Sans JP not bundled yet)"
+      "font": "Noto Sans JP (bundled, SIL OFL 1.1; first in the font order for ja videos, Japanese kanji forms)"
     },
     {
       "code": "ko-KR",
@@ -139,7 +139,7 @@
         "target": null,
         "note": "CosyVoice's natural pace, median of 3 measured lines (not forced); used for script length targets"
       },
-      "font": "system font (Noto Sans KR not bundled yet; bundled fonts have no Hangul)"
+      "font": "Noto Sans KR (bundled, SIL OFL 1.1; first in the font order for ko videos)"
     },
     {
       "code": "de-DE",

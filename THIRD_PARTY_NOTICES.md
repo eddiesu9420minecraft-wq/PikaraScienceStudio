@@ -41,7 +41,9 @@ Studio does **not** link libgit2 (git is invoked through the user's `git` CLI) a
 | PyTorch (cu121 wheels) | BSD-3-Clause (+ NVIDIA CUDA EULA for the CUDA libraries) | pip, in the user's CosyVoice venv. |
 | OpenCC | Apache-2.0 | pip. |
 | edge-tts | LGPL-3.0; talks to an unofficial Microsoft endpoint | Optional, disabled by default in the pipeline. |
-| Noto Sans TC / SC | SIL OFL 1.1 | Provided by the video project, not by Studio. |
+| Noto Sans TC / SC | SIL OFL 1.1 (`pipeline/public/fonts/OFL.txt`) | Bundled in the pipeline template (`pipeline/public/fonts`), copied into new projects. |
+| **Noto Sans JP** (`NotoSansJP-VF.ttf`, variable wght 100–900) | **SIL OFL 1.1**, © 2014-2021 Adobe, Reserved Font Name 'Source'. Full text: `pipeline/public/fonts/OFL-NotoSansJP.txt` | Bundled in the pipeline template for Japanese videos. From google/fonts `ofl/notosansjp/NotoSansJP[wght].ttf` (noto-cjk tag Sans2.004), 9 589 900 bytes, SHA-256 `c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`. Unmodified (renamed only). |
+| **Noto Sans KR** (`NotoSansKR-VF.ttf`, variable wght 100–900) | **SIL OFL 1.1**, © 2014-2021 Adobe, Reserved Font Name 'Source'. Full text: `pipeline/public/fonts/OFL-NotoSansKR.txt` | Bundled in the pipeline template for Korean videos. From google/fonts `ofl/notosanskr/NotoSansKR[wght].ttf` (noto-cjk tag Sans2.004), 10 414 588 bytes, SHA-256 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. Unmodified (renamed only). |
 | Claude Code CLI | Anthropic terms | User installs and logs in; Studio only invokes `claude -p`. AI features are labelled "AI assistant (Powered by Claude)". |
 | Reference voices | Must be the user's own voice or used with written consent | Not provided by Studio. |
 
