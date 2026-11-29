@@ -609,7 +609,7 @@ dependencies = [
 
 [[package]]
 name = "studio-cli"
-version = "0.3.4"
+version = "0.4.0-alpha"
 dependencies = [
  "chrono",
  "ctrlc",
@@ -620,7 +620,7 @@ dependencies = [
 
 [[package]]
 name = "studio-core"
-version = "0.3.4"
+version = "0.4.0-alpha"
 dependencies = [
  "chrono",
  "once_cell",
@@ -638,7 +638,7 @@ dependencies = [
 
 [[package]]
 name = "studio-platform"
-version = "0.3.4"
+version = "0.4.0-alpha"
 dependencies = [
  "sysinfo",
  "windows-sys 0.59.0",

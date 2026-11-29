@@ -1,5 +1,38 @@
 # Changelog
 
+## v0.4.0-alpha — 候選版（尚未發布）
+
+> 跨平台、開始介面、八種語言。**這是 alpha**：新的六種影片語言（英、日、韓、德、法、西）都是「部分測試」——機器量測通過，尚未經母語者聽測；Linux 只有命令列；macOS 未簽章、未公證。完整測試紀錄：docs/COMPATIBILITY.md、docs/I18N_VIDEO_REPORT.md。
+
+### 新增：跨平台（Windows、macOS、Linux）
+- 程式分成共用的 `crates/studio-core`（引擎：資料庫、佇列、自動製作、設定、驗證）、`studio-platform`（各平台差異）與 `studio-cli`；視窗版只剩視窗程式碼。
+- **命令列**：`PikaraScienceStudio <指令>`（`create`、`run`、`status`、`logs`、`pause/resume/cancel/retry`、`render`、`revoice`、`config`、`agent`、`project`、`hardware`、`doctor`…），JSON／NDJSON 輸出與固定結束碼（docs/CLI.md）。Windows／macOS 的視窗版加上任何指令或 `nogui` 就只用命令列，不開視窗。
+- **macOS**（Apple Silicon、Intel）：.app／.dmg；硬體偵測（Metal、統一記憶體）、VideoToolbox 編碼、CPU 配音（MPS 實測較差，見 MACOS.md）。在 Mac mini M2 實機完成命令列整部製作與介面導覽；未簽章、未公證。
+- **Linux**（x86_64、arm64）：只有命令列（.tar.gz），不依賴任何圖形函式庫；GPU 偵測、VA-API、無頭 Chromium 渲染。圖形介面只有計畫（docs/LINUX_GUI_PLAN.md）。
+- 平台感知的環境醫生、GPU 租約（整台電腦共用）、工作暫停／繼續、資料庫遷移保護。
+- 安全：rusqlite 0.43（libsqlite3-sys 0.40，修正 RUSTSEC-2026-0459，Windows 版也受影響）。
+
+### 新增：開始介面（Home）與八種介面語言
+- 啟動後先到「開始介面」：最近的專案與影片、繼續上次的工作、環境狀態。
+- 介面支援 zh-TW、zh-CN、en-US、ja-JP、ko-KR、de-DE、fr-FR、es-ES，切換立即生效；zh-CN 由 OpenCC 產生，其他六種是**機器草稿**，尚未經母語者審閱。
+- 命令列說明與執行時的訊息（錯誤、進度、狀態）也使用介面語言（979 則訊息；`--json` 欄位維持 zh-TW 原文）。
+
+### 新增：六種影片語言（試驗）
+- 「新影片」可選英、日、韓、德、法、西文；每種語言有自己的旁白規則、語速、字幕斷句與 Whisper 語言，CosyVoice 3 使用跨語言模式。
+- 每種語言各自的發音字典（`pronunciation.<代碼>.json`），數字與單位以該語言念出（修正韓文「약 15와트」被念錯）。
+- 日文：CosyVoice 需要片假名；安裝 SudachiPy（選用，Apache-2.0）後自動把漢字轉成片假名，專有名詞可手動指定念法。
+- 隨專案附 Noto Sans JP／KR（SIL OFL 1.1），日文用日本字形、韓文不再依賴系統字型。
+- 字幕不再留下單獨一個字的尾段。
+
+### 改善
+- Studio 圖示改用 Pikara 產品家族的統一標誌（與 Create Your World、啟動畫面相同）。
+- 端對端測試腳本（`scripts/e2e-headless.sh`）支援各語言、Windows Git Bash（停止工作程序、UTF-8 報告）。
+
+### 已知限制
+- 六種新影片語言尚未經母語者聽測，維持「部分測試」。
+- 自動製作（AI 撰寫劇本與動畫）的六種新語言結果見 docs/I18N_VIDEO_REPORT.md；Linux 與 Linux arm64 沒有實機整部製作。
+- docs/KNOWN_ISSUES.md 列出其餘問題。
+
 ## v0.3.4 — 2026-11-28（成品路徑修正、製作腳本自動同步、配音與渲染修正）
 
 ### 修正：成品與發布資訊打不開（EP16）

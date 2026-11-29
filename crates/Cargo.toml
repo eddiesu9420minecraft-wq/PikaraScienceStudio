@@ -12,7 +12,7 @@ members = ["studio-platform", "studio-core", "studio-cli"]
 
 [workspace.package]
 # keep equal to studio/app/package.json and src-tauri/Cargo.toml (checked by studio-core's version test)
-version = "0.3.4"
+version = "0.4.0-alpha"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
