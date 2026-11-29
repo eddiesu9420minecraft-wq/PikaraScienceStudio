@@ -1,0 +1,84 @@
+=== macOS 27.0.1 arm64; cyw cyw 0.2.0-alpha
+$ cyw versions PikaraScienceStudio
+   VERSION              CHANNEL  PUBLISHED        SIZE  STATE      VERIFY         DATA
+   v0.4.1-alpha         alpha    2026-11-29     6.9 MB  available  not-installed  [semver:0.4]
+   v0.4.0-alpha         alpha    2026-11-29     6.9 MB  available  not-installed  [semver:0.4]
+   v0.3.4               stable   2026-11-29          —  no-build   not-installed  [semver:0.3]
+[ 02:02:09Z ] WARN  測試來源（PIKARA_CYW_TEST_FEED）：不是 GitHub 上的正式發布
+[exit 0]
+
+$ cyw --json install PikaraScienceStudio@v0.4.0-alpha --use
+{
+  "asset": "Pikara.Science.Studio_0.4.0-alpha_aarch64.app.tar.gz",
+  "bytes": 7259196,
+  "default": "v0.4.0-alpha",
+  "error": null,
+  "installedVersions": [
+    "v0.4.0-alpha"
+  ],
+  "job": 1,
+  "ok": true,
+  "package": "PikaraScienceStudio",
+  "state": "completed",
+  "verification": {
+    "checksumFile": {
+      "detail": "與 SHA256SUMS 相符",
+      "status": "passed"
+    },
+    "githubDigest": {
+      "detail": "與 GitHub 記錄的 SHA-256 相符",
+      "status": "passed"
+    },
+    "sha256": "7329e051b044e228fc24591ac48a781b0b264b215d1055825d73f749e5435cd3",
+    "signature": {
+      "detail": "minisign 簽章有效",
+      "status": "passed"
+    }
+  },
+  "version": "v0.4.0-alpha"
+}
+[exit 0]
+
+$ cyw run PikaraScienceStudio --wait -- --json version
+{"name":"PikaraScienceStudio","version":"0.4.0-alpha","gitCommit":"5f3239e3762e5c349b0011131019572ee5797e0e","os":"macos","arch":"aarch64","gui":true}
+[exit 0]
+
+$ cyw run PikaraScienceStudio --wait -- --cli build-info
+{
+  "version": "0.4.0-alpha",
+  "gitCommit": "5f3239e3762e5c349b0011131019572ee5797e0e",
+  "frontendSha256": "6a99d27e1834595c8450b648e6b1e13de48765a961178c118ae3bb6544cf6ce3",
+  "frontendFiles": 56,
+  "gui": true,
+  "os": "macos",
+  "arch": "aarch64",
+  "pipelineBundle": "a204920256ccb1da",
+  "pipelineFiles": 39
+}
+[exit 0]
+
+$ cyw run PikaraScienceStudio --wait -- --json config path
+{"ok":true,"dataDir":"/Volumes/agars data/pikara-test/studio-rc/final/cyw-data/profiles/PikaraScienceStudio/alpha","database":"/Volumes/agars data/pikara-test/studio-rc/final/cyw-data/profiles/PikaraScienceStudio/alpha/studio.db"}
+[exit 0]
+
+$ cyw list installed
+PACKAGE                CURRENT          KEPT                     PATH
+PikaraScienceStudio    v0.4.0-alpha     —                        /Volumes/agars data/pikara-test/studio-rc/final/cyw-data/apps/PikaraScienceStudio/v0.4.0-alpha/Pikara Science Studio.app
+[exit 0]
+
+=== tampered RC (v0.4.1-alpha) must be refused with exit 4
+$ cyw --json install PikaraScienceStudio@v0.4.1-alpha
+{
+  "code": 4,
+  "error": "驗證失敗，已刪除下載的檔案：與 SHA256SUMS 不符：預期 7329e051b044e228fc24591ac48a781b0b264b215d1055825d73f749e5435cd3",
+  "ok": false
+}
+[exit 4]
+
+$ cyw list installed
+PACKAGE                CURRENT          KEPT                     PATH
+PikaraScienceStudio    v0.4.0-alpha     —                        /Volumes/agars data/pikara-test/studio-rc/final/cyw-data/apps/PikaraScienceStudio/v0.4.0-alpha/Pikara Science Studio.app
+[exit 0]
+
+=== files written outside the external drive (internal disk check)
+FLOW DONE

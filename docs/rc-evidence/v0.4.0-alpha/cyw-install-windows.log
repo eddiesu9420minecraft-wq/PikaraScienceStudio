@@ -1,0 +1,256 @@
+=== A: install stable, install the RC side by side, run both, rollback, data separation (feed: v0.3.4 + draft v0.4.0-alpha)
+$ cyw versions PikaraScienceStudio
+   VERSION              CHANNEL  PUBLISHED        SIZE  STATE      VERIFY         DATA
+   v0.4.0-alpha         alpha    2026-11-29    24.1 MB  available  not-installed  [semver:0.4]
+   v0.3.4               stable   2026-11-29    21.2 MB  available  not-installed  [semver:0.3]
+[ 02:01:45Z ] WARN  測試來源（PIKARA_CYW_TEST_FEED）：不是 GitHub 上的正式發布
+[exit 0]
+
+$ cyw --json download PikaraScienceStudio
+{
+  "asset": "PikaraScienceStudio.exe",
+  "bytes": 22277632,
+  "error": null,
+  "job": 1,
+  "ok": true,
+  "package": "PikaraScienceStudio",
+  "state": "completed",
+  "verification": {
+    "checksumFile": {
+      "detail": "與 SHA256SUMS 相符",
+      "status": "passed"
+    },
+    "githubDigest": {
+      "detail": "與 GitHub 記錄的 SHA-256 相符",
+      "status": "passed"
+    },
+    "sha256": "9da326aeef9e878dd70c704bc3e19fd853d8f9e799a0bf257937a3fce6f00ad0",
+    "signature": {
+      "detail": "minisign 簽章有效",
+      "status": "passed"
+    }
+  },
+  "version": "v0.3.4"
+}
+[exit 0]
+
+$ cyw run PikaraScienceStudio --wait -- --cli build-info
+{
+  "version": "0.3.4",
+  "gitCommit": "2f71d6ac1eea557f949616b551dfc34b0ea8cfaa",
+  "frontendSha256": "bb55a1646d6c926f237963a5befb7b71e938b3b02db2ad544934752ae3cdc7c8",
+  "frontendFiles": 47,
+  "pipelineBundle": "79a0ec6fbbb95ad6",
+  "pipelineFiles": 26
+}
+[exit 0]
+
+$ cyw --json install PikaraScienceStudio@v0.4.0-alpha --use
+{
+  "asset": "PikaraScienceStudio.exe",
+  "bytes": 25287680,
+  "default": "v0.4.0-alpha",
+  "error": null,
+  "installedVersions": [
+    "v0.3.4",
+    "v0.4.0-alpha"
+  ],
+  "job": 1,
+  "ok": true,
+  "package": "PikaraScienceStudio",
+  "state": "completed",
+  "verification": {
+    "checksumFile": {
+      "detail": "與 SHA256SUMS 相符",
+      "status": "passed"
+    },
+    "githubDigest": {
+      "detail": "與 GitHub 記錄的 SHA-256 相符",
+      "status": "passed"
+    },
+    "sha256": "4bd7e5d6d38e6508f325cceeb13ae6fcd1520a9061e398099d3586e972be8938",
+    "signature": {
+      "detail": "minisign 簽章有效",
+      "status": "passed"
+    }
+  },
+  "version": "v0.4.0-alpha"
+}
+[exit 0]
+
+$ cyw run PikaraScienceStudio --wait -- --cli build-info
+{
+  "version": "0.4.0-alpha",
+  "gitCommit": "5f3239e3762e5c349b0011131019572ee5797e0e",
+  "frontendSha256": "6a99d27e1834595c8450b648e6b1e13de48765a961178c118ae3bb6544cf6ce3",
+  "frontendFiles": 56,
+  "gui": true,
+  "os": "windows",
+  "arch": "x86_64",
+  "pipelineBundle": "a204920256ccb1da",
+  "pipelineFiles": 39
+}
+[exit 0]
+
+$ cyw run PikaraScienceStudio --wait -- --json config path
+{"ok":true,"dataDir":"D:\\t\\studio-rc\\final\\flow\\A\\cyw-data\\profiles\\PikaraScienceStudio\\alpha","database":"D:\\t\\studio-rc\\final\\flow\\A\\cyw-data\\profiles\\PikaraScienceStudio\\alpha\\studio.db"}
+[exit 0]
+
+$ cyw run PikaraScienceStudio@v0.3.4 --wait -- --cli build-info
+{
+  "version": "0.3.4",
+  "gitCommit": "2f71d6ac1eea557f949616b551dfc34b0ea8cfaa",
+  "frontendSha256": "bb55a1646d6c926f237963a5befb7b71e938b3b02db2ad544934752ae3cdc7c8",
+  "frontendFiles": 47,
+  "pipelineBundle": "79a0ec6fbbb95ad6",
+  "pipelineFiles": 26
+}
+[exit 0]
+
+$ cyw list installed
+PACKAGE                CURRENT          KEPT                     PATH
+PikaraScienceStudio    v0.4.0-alpha     v0.3.4                   D:\t\studio-rc\final\flow\A\cyw-data\apps\PikaraScienceStudio\v0.4.0-alpha\PikaraScienceStudio.exe
+[exit 0]
+
+$ cyw versions PikaraScienceStudio
+   VERSION              CHANNEL  PUBLISHED        SIZE  STATE      VERIFY         DATA
+*  v0.4.0-alpha         alpha    2026-11-29    24.1 MB  default    signed         alpha [semver:0.4]
+   v0.3.4               stable   2026-11-29    21.2 MB  installed  signed         stable [semver:0.3]
+[ 02:01:45Z ] WARN  測試來源（PIKARA_CYW_TEST_FEED）：不是 GitHub 上的正式發布
+[ 02:01:45Z ] INFO  PikaraScienceStudio default version: v0.4.0-alpha
+[exit 0]
+
+$ cyw rollback PikaraScienceStudio
+[ 02:01:45Z ] OK    PikaraScienceStudio rolled back to v0.3.4
+[exit 0]
+
+$ cyw run PikaraScienceStudio --wait -- --cli build-info
+{
+  "version": "0.3.4",
+  "gitCommit": "2f71d6ac1eea557f949616b551dfc34b0ea8cfaa",
+  "frontendSha256": "bb55a1646d6c926f237963a5befb7b71e938b3b02db2ad544934752ae3cdc7c8",
+  "frontendFiles": 47,
+  "pipelineBundle": "79a0ec6fbbb95ad6",
+  "pipelineFiles": 26
+}
+[exit 0]
+
+=== B: update through the alpha channel (stable installed first, channel set to alpha in settings.json)
+$ cyw --json download PikaraScienceStudio
+{
+  "asset": "PikaraScienceStudio.exe",
+  "bytes": 22277632,
+  "error": null,
+  "job": 1,
+  "ok": true,
+  "package": "PikaraScienceStudio",
+  "state": "completed",
+  "verification": {
+    "checksumFile": {
+      "detail": "與 SHA256SUMS 相符",
+      "status": "passed"
+    },
+    "githubDigest": {
+      "detail": "與 GitHub 記錄的 SHA-256 相符",
+      "status": "passed"
+    },
+    "sha256": "9da326aeef9e878dd70c704bc3e19fd853d8f9e799a0bf257937a3fce6f00ad0",
+    "signature": {
+      "detail": "minisign 簽章有效",
+      "status": "passed"
+    }
+  },
+  "version": "v0.3.4"
+}
+[exit 0]
+
+settings.json channels: {'PikaraScienceStudio': 'alpha'}
+$ cyw --json update PikaraScienceStudio
+{
+  "asset": "PikaraScienceStudio.exe",
+  "bytes": 25287680,
+  "error": null,
+  "job": 1,
+  "ok": true,
+  "package": "PikaraScienceStudio",
+  "state": "completed",
+  "verification": {
+    "checksumFile": {
+      "detail": "與 SHA256SUMS 相符",
+      "status": "passed"
+    },
+    "githubDigest": {
+      "detail": "與 GitHub 記錄的 SHA-256 相符",
+      "status": "passed"
+    },
+    "sha256": "4bd7e5d6d38e6508f325cceeb13ae6fcd1520a9061e398099d3586e972be8938",
+    "signature": {
+      "detail": "minisign 簽章有效",
+      "status": "passed"
+    }
+  },
+  "version": "v0.4.0-alpha"
+}
+[exit 0]
+
+$ cyw run PikaraScienceStudio --wait -- --cli build-info
+{
+  "version": "0.4.0-alpha",
+  "gitCommit": "5f3239e3762e5c349b0011131019572ee5797e0e",
+  "frontendSha256": "6a99d27e1834595c8450b648e6b1e13de48765a961178c118ae3bb6544cf6ce3",
+  "frontendFiles": 56,
+  "gui": true,
+  "os": "windows",
+  "arch": "x86_64",
+  "pipelineBundle": "a204920256ccb1da",
+  "pipelineFiles": 39
+}
+[exit 0]
+
+$ cyw list installed
+PACKAGE                CURRENT          KEPT                     PATH
+PikaraScienceStudio    v0.4.0-alpha     v0.3.4                   D:\t\studio-rc\final\flow\B\cyw-data\apps\PikaraScienceStudio\v0.4.0-alpha\PikaraScienceStudio.exe
+[exit 0]
+
+=== C: tampered RC (v0.4.1-alpha: one byte changed after signing and SHA256SUMS) must be refused with exit 4
+$ cyw --json download PikaraScienceStudio
+{
+  "asset": "PikaraScienceStudio.exe",
+  "bytes": 22277632,
+  "error": null,
+  "job": 1,
+  "ok": true,
+  "package": "PikaraScienceStudio",
+  "state": "completed",
+  "verification": {
+    "checksumFile": {
+      "detail": "與 SHA256SUMS 相符",
+      "status": "passed"
+    },
+    "githubDigest": {
+      "detail": "與 GitHub 記錄的 SHA-256 相符",
+      "status": "passed"
+    },
+    "sha256": "9da326aeef9e878dd70c704bc3e19fd853d8f9e799a0bf257937a3fce6f00ad0",
+    "signature": {
+      "detail": "minisign 簽章有效",
+      "status": "passed"
+    }
+  },
+  "version": "v0.3.4"
+}
+[exit 0]
+
+$ cyw --json install PikaraScienceStudio@v0.4.1-alpha
+{
+  "code": 4,
+  "error": "驗證失敗，已刪除下載的檔案：與 SHA256SUMS 不符：預期 4bd7e5d6d38e6508f325cceeb13ae6fcd1520a9061e398099d3586e972be8938",
+  "ok": false
+}
+[exit 4]
+
+$ cyw list installed
+PACKAGE                CURRENT          KEPT                     PATH
+PikaraScienceStudio    v0.3.4           —                        D:\t\studio-rc\final\flow\C\cyw-data\apps\PikaraScienceStudio\v0.3.4\PikaraScienceStudio.exe
+[exit 0]
+

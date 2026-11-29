@@ -182,7 +182,7 @@
 測試過程中發現並修正（都是測試腳本，不是 Studio 本身）：
 - Git Bash 無法對 Windows 原生程序送出 Ctrl+C，完成後的工作程序停不下來 → 改用 taskkill。
 - 測試報告用系統預設編碼（cp950）寫入，非 ASCII 文字失敗 → 改成 UTF-8。影片本身都已完成。
-- 這台電腦上 npm 安裝腳本透過 cmd.exe 找不到 `node`（npm 11／Node 26 的環境問題）→ 測試時改用 Git Bash 執行 npm 腳本。**你自己用 Studio 安裝 npm 套件時可能也會遇到。**
+- 這台電腦上 npm 安裝腳本透過 cmd.exe 找不到 `node`。原因：PATH 裡有一筆多了引號的項目（`C:\Program Files\GitHub CLI"`），cmd.exe 從那一筆之後就找不到程式，而 Node 的資料夾排在後面 → 測試時改用 Git Bash 執行 npm 腳本。**你用 Studio 安裝 npm 套件時也會遇到；修正方式是在「系統 → 環境變數」把那一筆的引號拿掉（這是系統設定，我沒有更改）。**
 
 ## 10. 介面（GUI）
 

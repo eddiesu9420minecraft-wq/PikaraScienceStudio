@@ -7,7 +7,7 @@
 ### 新增：跨平台（Windows、macOS、Linux）
 - 程式分成共用的 `crates/studio-core`（引擎：資料庫、佇列、自動製作、設定、驗證）、`studio-platform`（各平台差異）與 `studio-cli`；視窗版只剩視窗程式碼。
 - **命令列**：`PikaraScienceStudio <指令>`（`create`、`run`、`status`、`logs`、`pause/resume/cancel/retry`、`render`、`revoice`、`config`、`agent`、`project`、`hardware`、`doctor`…），JSON／NDJSON 輸出與固定結束碼（docs/CLI.md）。Windows／macOS 的視窗版加上任何指令或 `nogui` 就只用命令列，不開視窗。
-- **macOS**（Apple Silicon、Intel）：.app／.dmg；硬體偵測（Metal、統一記憶體）、VideoToolbox 編碼、CPU 配音（MPS 實測較差，見 MACOS.md）。在 Mac mini M2 實機完成命令列整部製作與介面導覽；未簽章、未公證。
+- **macOS**（Apple Silicon、Intel）：.app／.dmg；硬體偵測（Metal、統一記憶體）、VideoToolbox 編碼、CPU 配音（MPS 實測較差，見 MACOS.md）。在 Mac mini M2 實機完成命令列整部製作，以及 8 種介面語言中 7 種的介面導覽；未簽章、未公證。
 - **Linux**（x86_64、arm64）：只有命令列（.tar.gz），不依賴任何圖形函式庫；GPU 偵測、VA-API、無頭 Chromium 渲染。圖形介面只有計畫（docs/LINUX_GUI_PLAN.md）。
 - 平台感知的環境醫生、GPU 租約（整台電腦共用）、工作暫停／繼續、資料庫遷移保護。
 - 安全：rusqlite 0.43（libsqlite3-sys 0.40，修正 RUSTSEC-2026-0459，Windows 版也受影響）。
@@ -30,7 +30,8 @@
 
 ### 已知限制
 - 六種新影片語言尚未經母語者聽測，維持「部分測試」。
-- 自動製作（AI 撰寫劇本與動畫）的六種新語言結果見 docs/I18N_VIDEO_REPORT.md；Linux 與 Linux arm64 沒有實機整部製作。
+- 自動製作（AI 撰寫劇本與動畫）的六種新語言結果見 docs/I18N_VIDEO_REPORT.md §12；Linux 與 Linux arm64 沒有實機整部製作。
+- 候選版測試紀錄：docs/RC_v0.4.0-alpha.md。
 - docs/KNOWN_ISSUES.md 列出其餘問題。
 
 ## v0.3.4 — 2026-11-28（成品路徑修正、製作腳本自動同步、配音與渲染修正）
