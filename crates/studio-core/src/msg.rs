@@ -112,6 +112,10 @@ fn tr_depth(lang: &str, s: &str, depth: u8) -> String {
     if lang == "zh-TW" || s.is_empty() || cjk_count(s) == 0 {
         return s.to_string();
     }
+    // the message as written first (some keys keep their indentation), then without the printer's padding
+    if let Some(t) = lookup(lang, s, depth) {
+        return t;
+    }
     // padding added by the printer ("  通過 2・警告 0") is not part of the message
     let core = s.trim_matches(|c: char| c == ' ' || c == '\t');
     if core.len() != s.len() {
@@ -176,6 +180,7 @@ mod tests {
         assert_eq!(cn, "创建工作树失败：disk full");
         // an empty value and printer padding still match
         assert_eq!(tr("zh-CN", "  請先停止這次製作"), "  请先停止这次制作");
+        assert!(!tr("en-US", "  成品：projects/EP01/output/a.mp4").contains("成品"));
         // unknown text and non-Chinese text pass through
         assert_eq!(tr("en-US", "plain ascii"), "plain ascii");
         assert_eq!(tr("en-US", "完全沒有這句話的翻譯〇〇"), "完全沒有這句話的翻譯〇〇");
