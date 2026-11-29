@@ -65,7 +65,7 @@ fn parse(src: &str) -> Catalog {
             for c in ph.captures_iter(k) {
                 let m0 = c.get(0).unwrap();
                 pat.push_str(&regex::escape(&k[last..m0.start()]));
-                pat.push_str("(.+?)");
+                pat.push_str("(.*?)");
                 slots.push(c[1].parse::<usize>().unwrap_or(0));
                 last = m0.end();
             }
@@ -111,6 +111,12 @@ fn lookup(lang: &str, s: &str, depth: u8) -> Option<String> {
 fn tr_depth(lang: &str, s: &str, depth: u8) -> String {
     if lang == "zh-TW" || s.is_empty() || cjk_count(s) == 0 {
         return s.to_string();
+    }
+    // padding added by the printer ("  通過 2・警告 0") is not part of the message
+    let core = s.trim_matches(|c: char| c == ' ' || c == '\t');
+    if core.len() != s.len() {
+        let start = s.find(core).unwrap_or(0);
+        return format!("{}{}{}", &s[..start], tr_depth(lang, core, depth), &s[start + core.len()..]);
     }
     if let Some(t) = lookup(lang, s, depth) {
         return t;
@@ -168,6 +174,8 @@ mod tests {
         // template with a value
         let cn = tr("zh-CN", "建立工作樹失敗：disk full");
         assert_eq!(cn, "创建工作树失败：disk full");
+        // an empty value and printer padding still match
+        assert_eq!(tr("zh-CN", "  請先停止這次製作"), "  请先停止这次制作");
         // unknown text and non-Chinese text pass through
         assert_eq!(tr("en-US", "plain ascii"), "plain ascii");
         assert_eq!(tr("en-US", "完全沒有這句話的翻譯〇〇"), "完全沒有這句話的翻譯〇〇");
