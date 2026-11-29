@@ -33,7 +33,7 @@ Windows / macOS: Ohne Befehl öffnet sich das Fenster; mit nogui oder einem beli
 create --project <Ordner> --topic <Thema> [Optionen]
   --minutes <n>          Ziellänge (Minuten)
   --style ai|generic     ai = KI schreibt den Animationscode; generic = Narrationsvorlage (kein KI-Code nötig)
-  --language zh-TW|zh-CN|both|en
+  --language zh-TW|zh-CN|both|en-US|ja-JP|ko-KR|de-DE|fr-FR|es-ES
   --agent claude|doubao|external   Wer die KI-Arbeit erledigt; external = externer Agent über agent task/done
   --mode auto|guided|script        --script-file <skript.md> (eigenes Skript, setzt automatisch script)
   --narrative auto|personified|plain

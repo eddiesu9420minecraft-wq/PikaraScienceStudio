@@ -1,0 +1,5915 @@
+{
+ "\n            錯誤：{0}": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "\n## 使用者腳本（原文）\n\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "\n{0} 項錯誤、{1} 項警告（{2}/{3}）": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "\n【使用者提供的素材】完整清單與使用方式在 out/auto/ASSETS.md（先讀）。\n{0}\n- 文字、PDF、參考文件：用 Read 讀取並依內容撰寫，不要虛構其中沒有的細節。\n{1}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "\n影片內容與製作要求（Markdown，使用者原文）：\n<<<\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "\n必須介紹的內容": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "\n指定章節（依序，每個章節＝一個 scene，scene 的 title 使用這些名稱）：\n{0}\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "  ✓ {0} 已切換為新版本 v{1}（舊版 v{2} 保留）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "  ✗ {0} 未切換：{1}（目前的配音保留不變）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "  成品：{0}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "  目前工作：{0} {1}% {2}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "  錯誤：{0}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ " Sandbox 測試": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "# Pikara Studio v0.2.1：每部影片的素材、配音與成品、Sandbox、快取{0}": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "# {0}\n\n工作目錄（所有檔案操作都在這裡）：{1}\n\n{2}\n\n---\n完成後執行：PikaraScienceStudio.exe --cli agent-done --id {3}\n無法完成時執行：PikaraScienceStudio.exe --cli agent-done --id {4} --failed --note \"原因\"\n": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "# {0}\n\n由 Pikara Science Studio 建立（範本：{1}）。\n\n1. `npm install`（或在 Studio「環境醫生」按修復）\n2. 在 Studio「劇本編輯」撰寫 ep01 的旁白\n3. 「製作」：配音 → 時間軸 → 混音 → 渲染（輸出 `EP01_Final.mp4`）\n": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "# {0} 素材清單\n\n素材資料夾：public/user/{1}/（Studio 匯入的使用者檔案；不要修改或刪除）\n\n| 檔案 | 類型 | 資訊 | 使用者說明 | 使用方式 |\n|---|---|---|---|---|\n{2}\n\n{3}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "# {0} 製作要求\n\n- 主題：{1}\n- 模式：{2}\n- 輸出語言：{3}\n- 目標長度：約 {4} 分鐘\n\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "# 目錄遷移{0}\n\n專案：{1}\n\n原始檔案全部保留在原位（只複製或建立硬連結，不移動、不刪除）。\n\n| 原檔 | 新位置 | 動作 |\n|---|---|---|\n{2}\n\n共 {3} 個檔案，{4} MB{5}\n": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "## 文字素材內容\n\n{0}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "## 開場\n第一句話。第二句話。": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "- 圖片、截圖、影片、操作錄影：畫面必須使用這些真實素材（staticFile 讀取），不得自行畫出虛構的軟體介面或假截圖；可以加框線、放大、標註箭頭與文字說明。影片素材先用 Read 看 out/auto/asset_frames/ 的關鍵幀了解內容。\n": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "- 種類：{0}（{1}）\n- 參數：{2}\n- 狀態：{3}，結束碼 {4}，第 {5}/{6} 步\n- 錯誤：{7}\n- 完整 log：{8}": {
+  "files": [
+   "studio-core/src/lib.rs"
+  ],
+  "scope": "core"
+ },
+ "--config 不是有效 JSON：{0}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "--data 需要資料夾路徑": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "--locale 必須是 zh-TW、zh-CN 或 both（收到 {0}）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "--minutes 必須是數字": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "--params 不是有效 JSON：{0}": {
+  "files": [
+   "studio-cli/src/legacy.rs",
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "--version 必須是數字": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "/sys/class/drm 沒有任何顯示裝置（伺服器／容器）：渲染與編碼使用 CPU": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "1.5 倍速版填 1.5": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "1080p 或 720p": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "30 或 60": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "AI 修正 QA 問題（第 {0} 次）": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "AI 修正中（第 {0} 次）": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "AI 修正未通過的項目（第 {0} 次）": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "AMD APU（保留 VRAM {0} MiB）": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "AMD GPU 有 ROCm 執行環境，但 CosyVoice／Whisper 尚未在 ROCm 驗證：使用 CPU（較慢，音質相同）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "AMD 獨顯（VRAM {0} MiB，mem_info_vram_total）": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "AMD（未回報 VRAM，推測為內顯）": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "API 付費模式必須設定每次 Claude 執行的美元上限（0–500）": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "Agent 回報：{0}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "Agent 無法完成：{0}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "Apple Silicon GPU（Chromium ANGLE → Metal；WebGL 實際後端由 gpu-check 實測）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "Apple Silicon GPU（Metal，統一記憶體；MLX／MPS 由語音後端實測後選用）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "Apple Silicon 統一記憶體（{0} GPU 核心）": {
+  "files": [
+   "studio-core/src/hardware/apple.rs"
+  ],
+  "scope": "core"
+ },
+ "Apple Silicon 統一記憶體：渲染與 AI 共用同一份預算，不另計 VRAM": {
+  "files": [
+   "studio-core/src/hardware/profile.rs"
+  ],
+  "scope": "core"
+ },
+ "Bilibili zh-CN 全流程": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "Bilibili 簡中版": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "Bilibili 簡中版（由繁中稿轉換）": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "CPU 核心數": {
+  "files": [
+   "studio-core/src/hardware/profile.rs"
+  ],
+  "scope": "core"
+ },
+ "CPU 軟體渲染（很慢）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "CPU（較慢）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "CUDA 偵測目前只支援 Windows": {
+  "files": [
+   "studio-core/src/hardware/native.rs"
+  ],
+  "scope": "core"
+ },
+ "CUDA 裝置 {0}（{1} MiB）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "Claude Code CLI（選用）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "Claude Code 尚未登入或登入已過期。請在終端機執行 `claude` 並以你的帳號登入（Studio 不會保存任何帳號資訊），完成後按「繼續」。": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "Claude 啟動": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "Claude 完成": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "Claude 服務暫時忙碌，5 分鐘後重試（不計入嘗試次數）": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "Claude 第 {0} 步": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "CosyVoice venv 或模型缺少大型元件（torch／模型權重數 GB）。請依 ENVIRONMENT_SETUP.md 的 cosy.venv／cosy.model 步驟手動安裝；Studio 只會自動安裝小型 pip 套件。": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "CosyVoice 推論": {
+  "files": [
+   "studio-core/src/hardware/telemetry.rs"
+  ],
+  "scope": "core"
+ },
+ "CosyVoice 的 Python 環境缺少套件「{0}」。Studio 不會自動安裝或更改套件（避免破壞 PyTorch／CUDA 依賴）；請在「環境醫生」查看建議的安裝指令，安裝後按「繼續」從這一步重試。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "CosyVoice 語速（0.85–1.15）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "CosyVoice3 模型": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "D3D12 回報獨立記憶體（非 UMA）": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "D3D12 回報統一記憶體（UMA）": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "DXGI 只在 Windows 上可用": {
+  "files": [
+   "studio-core/src/hardware/native.rs"
+  ],
+  "scope": "core"
+ },
+ "DXGI 軟體旗標": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "EP01 經典黑黃科技風（深色背景、琥珀黃強調色、2D 圖解＋3D 場景；沿用 src/theme/palette.ts）": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "GPU Engine 計數器只在 Windows 上可用": {
+  "files": [
+   "studio-core/src/hardware/usage.rs"
+  ],
+  "scope": "core"
+ },
+ "GPU 使用中，略過實測；": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "GPU 偵測時發生內部錯誤（已攔截）": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "GPU 偵測超過 15 秒沒有回應（驅動可能異常），改用軟體／CPU 模式": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "GPU 與驅動": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "Intel Arc（裝置 ID 推測）": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "Intel 內顯（sysfs）": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "LongPathsEnabled=0（chrome-headless-shell 路徑 {0} 字元，目前不受影響）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "LongPathsEnabled=0，chrome-headless-shell 路徑 {0} 字元 ≥ 240：lib.mjs 會改用短路徑複本": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "LongPathsEnabled=0：Studio 不會修改系統設定。目前專案路徑夠短，不影響使用；若要啟用，請以「系統管理員」開啟 PowerShell 執行：\n  reg add HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem /v LongPathsEnabled /t REG_DWORD /d 1 /f\n然後重新開機。": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "Node 渲染（render.mjs / Remotion）": {
+  "files": [
+   "studio-core/src/hardware/telemetry.rs"
+  ],
+  "scope": "core"
+ },
+ "PATH 上找不到 ffmpeg": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "PIKARA_UI_GPU_SELECT=0：使用 WebView2 預設 GPU": {
+  "files": [
+   "studio-core/src/hardware/launch.rs"
+  ],
+  "scope": "core"
+ },
+ "PdhOpenQuery 失敗": {
+  "files": [
+   "studio-core/src/hardware/usage.rs"
+  ],
+  "scope": "core"
+ },
+ "Pikara Science Studio 仍在使用這個資料庫（佇列執行中）。請先關閉 Studio 再還原；資料庫未變更。": {
+  "files": [
+   "studio-core/src/db.rs"
+  ],
+  "scope": "core"
+ },
+ "Pikara Science Studio：{0} 等待 Agent": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "Pikara Science Studio：{0} 製作失敗": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "Pikara Science Studio：{0} 製作完成": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "Pikara Science Studio：{0} 需要手動合併": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "Pikara Science Studio：已暫停": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "Python {0}（opencc、numpy 可匯入）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "Python {0}，缺少大型套件：{1}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "Python {0}，缺少套件：{1}（make_cn.py 需要 opencc；numpy 為選用）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "Python {0}，缺少：{1}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "Python {0}；torch、torchaudio、faster_whisper、onnxruntime 等套件齊全（未初始化 CUDA）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "Python 環境已自動修復 2 次仍然失敗，請在「環境醫生」檢查 CosyVoice。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "Python 環境錯誤，無法自動修復：{0}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "QA 報告": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "SRT 1.5× 縮放": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "Sandbox 測試完成（不合併到專案、不佔用正式集數）：{0} 個檔案已放到 {1}/；成品：{2}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "Studio v{0}：更新管線腳本（{1} 個檔案）": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "Studio 會接著執行檢查與後續步驟；用 auto-status 追蹤": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "Studio 自動製作 {0}：{1}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "Studio 視窗或 `PikaraScienceStudio run` 會執行它；用 `status {0} --follow` 追蹤": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "Studio 重新啟動：工作被標記為 interrupted（heartbeat 過期）": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "TypeScript 型別檢查": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "UPDATE jobs SET status='interrupted', pid=NULL, error='Studio 結束或電腦睡眠時工作中斷（heartbeat 過期）', finished_at=?1 WHERE id=?2": {
+  "files": [
+   "studio-core/src/db.rs"
+  ],
+  "scope": "core"
+ },
+ "VRAM {0} MiB 低於 6 GB": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "VRAM 已使用 {0} MiB，超過門檻 {1} MiB（可能有其他程式在用 GPU）": {
+  "files": [
+   "studio-core/src/hardware/telemetry.rs"
+  ],
+  "scope": "core"
+ },
+ "WKWebView（macOS 內建）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "Whisper 對齊 {0} 句": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "Windows 10 build {0}：可用，建議 Windows 11": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "Windows 版本": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "YouTube 1.5× 版": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "YouTube 1.5× 版（SRT 縮放＋<EP>-YT15）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "[{0}] {1} {2} 步驟 {3}/{4} {5}%  {6}  {7}{8}": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "[{0}] 復原 {1} 個中斷的工作": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "[{0}] 復原 {1} 個中斷的工作：{2}": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "[{0}] 逾時（{1} 秒）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "[{0}] 逾時（{1} 秒），仍有 {2} 個工作未完成": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "[通知] {0}：{1}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "[錯誤]": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "[錯誤] {0} 句沒有通過驗證，維持舊版配音（已切換 {1} 句）。請到語音工作室試聽候選版本後決定。": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "`py -3.11` 無法執行": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "`{0}` 無法執行（需要 Python 3.11）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "a-b 只渲染部分幀": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "agent {0}：可用 task、done": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "agent 必須是 claude、doubao 或 external：{0}": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "anchors 必須是物件": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "auto({0}): 交付 {1}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "bgm 必須是 public/user/ 底下的素材：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "billing 必須是 subscription 或 api：{0}": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "build {0} 太舊，需要 Windows 10 1803（17134）以上": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "chrome-headless-shell（Remotion 渲染）": {
+  "files": [
+   "studio-core/src/hardware/telemetry.rs"
+  ],
+  "scope": "core"
+ },
+ "config {0}：可用 get、set、path": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "cuInit 失敗（錯誤碼 {0}）": {
+  "files": [
+   "studio-core/src/hardware/native.rs"
+  ],
+  "scope": "core"
+ },
+ "ffmpeg 檢查發生內部錯誤（已略過）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "ffmpeg 硬體編碼": {
+  "files": [
+   "studio-core/src/doctor.rs",
+   "studio-core/src/hardware/telemetry.rs"
+  ],
+  "scope": "core"
+ },
+ "ffmpeg 結束代碼 {0}": {
+  "files": [
+   "studio-core/src/hardware/encoders.rs"
+  ],
+  "scope": "core"
+ },
+ "fps 必須是 30 或 60：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "hw_encoders.json 缺少 encoders": {
+  "files": [
+   "studio-core/src/hardware/encoders.rs"
+  ],
+  "scope": "core"
+ },
+ "hw_encoders.json 缺少 families": {
+  "files": [
+   "studio-core/src/hardware/encoders.rs"
+  ],
+  "scope": "core"
+ },
+ "id 開頭 {0} 對應到不只一個製作，請輸入完整 id": {
+  "files": [
+   "studio-core/src/autopilot/store.rs"
+  ],
+  "scope": "core"
+ },
+ "language 必須是 zh-TW、zh-CN、both、{0}：{1}": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "locale 必須是 zh-TW 或 zh-CN：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "macOS {0}：需要 macOS 12 以上": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "macOS 沒有 CUDA（Apple GPU 使用 Metal／MPS／MLX）": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "macOS（{0}，無法讀取版本）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "mode 必須是 auto、guided 或 script：{0}": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "mode 必須是 remux／affected／full：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "narration.json 裡沒有 sequences.{0}": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "narration.json 驗證失敗：\n{0}": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "narrative 必須是 auto、personified 或 plain：{0}": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "node_modules 缺少 remotion": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "nvcuda.dll 缺少 {0}": {
+  "files": [
+   "studio-core/src/hardware/native.rs"
+  ],
+  "scope": "core"
+ },
+ "nvidia-smi 失敗：{0}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "nvidia-smi 沒有列出 GPU": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "nvidia-smi 輸出無法解析：{0}；顯示卡：{1}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "out/auto/asset_frames/{0}-{1}.jpg（{2} 秒）": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "out/、out/qa、out/reports、out/subtitles、out/frames、mix、.studio 皆存在": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "patch 不是有效 JSON：{0}": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "pauseAfter 必須是 0–10 秒的數字（目前 {0}）": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "project {0}：可用 list、add、new": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "pss 新專案 {0}": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "pss 自我測試 {0}": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "quality 必須是 high／standard／draft：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "remotion {0}（沒有 package-lock）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "remotion {0}（與 package-lock 一致）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "res 必須是 1080p 或 720p：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "sequences.{0}.{1} 是空的": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "speak 必須是字串": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "src 或 src_cn": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "src/data/narration.json 裡沒有 {0} 這一集。請先在「劇本編輯」建立新集數。": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "style 必須是 ai 或 generic：{0}": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "sysctl + system_profiler（Apple Silicon，統一記憶體）": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "system_profiler 失敗：{0}": {
+  "files": [
+   "studio-core/src/hardware/apple.rs"
+  ],
+  "scope": "core"
+ },
+ "system_profiler 輸出無法解析：{0}": {
+  "files": [
+   "studio-core/src/hardware/apple.rs"
+  ],
+  "scope": "core"
+ },
+ "tools 不正確：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "ui-invoke 不支援 {0}（只提供唯讀指令）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "workdir 不正確：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "zh-TW 或 zh-CN": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0}\n--- 日誌最後 {1} 行 ---\n{2}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0}\n專案本身沒有任何改變（所有修改都在隔離工作樹 {1}）。可按「繼續」重試這個階段，或按「捨棄」回復。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0}  CER {1}\n    應念：{2}\n    聽到：{3}": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}  CER {1}（沒有辨識結果可比對）": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}  讀音錯誤率 {1}（CER {2}）\n    應念：{3}\n    聽到：{4}": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} {1} — {2}（{3}）  整體 {4}%{5}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} · YouTube 1.5× 版（SRT 縮放＋{1}-YT15）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} · YouTube 1.5× 版（SRT 缩放＋{1}-YT15）": {
+  "files": [
+   "studio-core/src/db.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} · {1} · {2} fps · 品質 {3}": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} · 重新配音 {1}（{2}）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} 不支援 CUDA，改用自動選擇": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 不是 Pikara 影片專案（找不到 src/data/narration.json）": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 不是可用的專案範本": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} 不是有效 JSON：{1}": {
+  "files": [
+   "studio-cli/src/legacy.rs",
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} 不能從 CLI 排入": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} 不能當作「{1}」使用": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 份報告": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 個場景": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} 個場景元件": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 個場景，依序對應指定章節": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} 個成品": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} 個檔案": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 分鐘沒有任何輸出或檔案變動（監控上限 {1} 分鐘）": {
+  "files": [
+   "studio-core/src/autopilot/watchdog.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 句": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} 句全部沿用（不重新合成）": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 句完成、{1} 句文字已改、{2} 句缺少": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 句讀音可能有誤（字元錯誤率 > 0.15）：\n{1}": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 句讀音可能有誤（拼音比對錯誤率 > {1}）：\n{2}": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 句配音缺少或文字已改（{1}），請先重新配音；否則新影片仍會用舊的聲音": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 只有 {1} 個場景，至少需要 2 個": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 可用 {1} GB／共 {2} GB": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 實測不可用，改用自動選擇": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 已列出、未實測": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 幕、{1} 句": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 張關鍵畫面": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 旁白裡沒有 {1}": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} 未編譯": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 沒有版本 v{1}": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 的旁白已經有 {1}，不會覆寫既有集數。請換一個 id。": {
+  "files": [
+   "studio-core/src/episodes.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 的旁白裡沒有 {1}": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 缺少 sequences 物件": {
+  "files": [
+   "studio-core/src/episodes.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 項較長的必須介紹內容無法自動比對，請人工確認": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0} 項較長的禁止事項無法自動比對，已交給 AI 遵守、請人工確認": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0}/output 沒有影片": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0}/{1} 幀": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}_PUBLISH_METADATA.md 沒有寫出或內容不完整": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}{1}；渲染時會實測並自動選用，失敗自動改用下一個、最後是 libx264": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}。{1}：畫面渲染與影片編碼可用這些顯示卡（實際能力見「ffmpeg 硬體編碼」與 GPU 實測），CosyVoice 配音沒有 CUDA，會用 CPU（較慢）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}正式版渲染＋QA": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0}（ROCm 執行環境存在）": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}（ffprobe 讀不到有效的影像或長度）": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0}（{1} 字元）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}（{1}，驅動 {2}）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}（工作樹與分支已刪除）": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0}（空檔案）": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "{0}，驅動 {1}，VRAM {2} MiB（CUDA 配音可用）{3}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}：需要 Node 20 以上與 npm": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}；也沒有偵測到其他顯示卡。畫面渲染、編碼與配音都會用 CPU（較慢）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}；分支 {1}，未提交變更 {2} 個": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}；專案不是 git repo": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}；這個階段已自動恢復 {1} 次仍未完成": {
+  "files": [
+   "studio-core/src/autopilot/watchdog.rs"
+  ],
+  "scope": "core"
+ },
+ "⏸ 等待外部 Agent：{0}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "▶ 交給 {0} 修正（{1}）": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "▶ 低解析度預覽（{0} 張關鍵幀，640×360）": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "✓ Agent 完成：{0}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "✗ {0}（第 {1}/{2} 次）：{3}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "⟳ 從「{0}」目前的步驟恢復（{1}）：保留工作樹與已完成的成果，不重新研究、不重寫劇本": {
+  "files": [
+   "studio-core/src/autopilot/watchdog.rs"
+  ],
+  "scope": "core"
+ },
+ "。注意：專案有 {0} 個未提交的修改，自動製作使用最後一次提交的版本": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "「{0}」在 {1} 次嘗試後仍未完全通過，繼續製作：{2}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "「{0}」已經執行過，不能再變更這個選項": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "「{0}」符合 {1} 個製作，請多打幾個字元": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "「{0}」重試 {1} 次仍失敗：{2}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "「影片內容與製作要求」最多 20000 字": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "【{0}】{1}：{2}\n    預期：{3}\n    實際：{4}\n    原因：{5}": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "【使用者的製作要求｜{0}｜輸出語言：{1}】\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "一": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "一個70億參數的模型": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "一個七十億參數的模型": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "一十": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "七": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "三": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "上架資訊": {
+  "files": [
+   "studio-core/src/autopilot/config.rs",
+   "studio-core/src/autopilot/plan.rs"
+  ],
+  "scope": "cli"
+ },
+ "上架資訊（*_PUBLISH_METADATA.md）": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "上次渲染報告 out/reports/{0}.json": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "上游「{0}」已變更，需要更新": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "下載模型說明（約 9 GB，Apache-2.0）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "不支援的素材格式：{0}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "不支援的編碼器：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "不沿用（完整重新渲染）": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "不自動切換，留給語音工作室試聽決定": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "不適用（只有 Windows 有 260 字元限制）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "不重新研究、不重寫腳本": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "不需要（Linux 只有指令列，沒有 WebView）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "主題太長（最多 300 字；細節請寫在「補充說明」）": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "主題與研究": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "九": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "二": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "五": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "交付檢查失敗，不會標記為完成：{0}。檔案保留在 {1}/，修正後按「繼續」。": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "交付階段請用「繼續」": {
+  "files": [
+   "studio-core/src/autopilot/watchdog.rs"
+  ],
+  "scope": "core"
+ },
+ "交付（合併、移出成品）": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "介面 GPU 選擇時發生內部錯誤（已攔截），使用 WebView2 預設 GPU": {
+  "files": [
+   "studio-core/src/hardware/launch.rs"
+  ],
+  "scope": "core"
+ },
+ "介面瀏覽器元件": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "佇列：": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "低解析度預覽 {0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "作業系統版本": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "使用 {0}。{1}{2}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "使用者停止": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "使用者取消": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "使用者在取消後繼續製作": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "使用者手動恢復": {
+  "files": [
+   "studio-core/src/autopilot/watchdog.rs"
+  ],
+  "scope": "core"
+ },
+ "使用者暫停": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "使用者的自訂腳本（旁白來源）": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "使用自訂參考音訊時，請填寫參考音訊的逐字稿": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "來源": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "依目前時間軸與配音重新混音": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "保留目前資料庫失敗：{0}": {
+  "files": [
+   "studio-core/src/db.rs"
+  ],
+  "scope": "core"
+ },
+ "保留舊版並切換為新影片": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "保留舊版影片失敗：{0}": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "修復 Python 環境（複製解譯器，不下載、不動套件與模型）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "修復後虛擬環境仍無法執行，已還原 pyvenv.cfg：{0}": {
+  "files": [
+   "studio-core/src/envfix.rs"
+  ],
+  "scope": "core"
+ },
+ "修復：{0}": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "修正": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "修正完成，只重新檢查不合格的項目（不重新研究、不重寫劇本）": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "修正完成，重新執行這個階段": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "修正工作失敗：{0}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "修正：{0}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "停滯：": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "偵測到 NVIDIA 顯示卡但找不到 nvidia-smi（驅動可能未安裝完整）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "偵測到卡住": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "偵測到卡住：工作「{0}」{1}，停止並從目前步驟恢復": {
+  "files": [
+   "studio-core/src/autopilot/watchdog.rs"
+  ],
+  "scope": "core"
+ },
+ "備份檔損壞（{0}），不還原": {
+  "files": [
+   "studio-core/src/db.rs"
+  ],
+  "scope": "core"
+ },
+ "僅供顯示；fps 由 comp 決定": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "僅簡體中文": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "僅繁體中文": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "僅重新混音與封裝": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "億": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "內容驗證": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "內顯": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "內顯負責介面，獨顯留給渲染與 AI": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "全自主模式": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "全部畫面沿用": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "八": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "六": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "共 {0} 句，需產生 {1} 句": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "共用系統記憶體（內顯）": {
+  "files": [
+   "studio-core/src/hardware/apple.rs"
+  ],
+  "scope": "core"
+ },
+ "其他": {
+  "files": [
+   "studio-core/src/assets.rs",
+   "studio-core/src/hardware/adapters.rs",
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "其他（sysfs，推測）": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "分鏡": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "分鏡設計": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "切換前先跑品質檢查": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "切換前檢查新影片": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "初始化說明": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "劇本": {
+  "files": [
+   "studio-core/src/autopilot/board.rs",
+   "studio-core/src/autopilot/plan.rs"
+  ],
+  "scope": "cli"
+ },
+ "劇本整理（自訂腳本）": {
+  "files": [
+   "studio-core/src/autopilot/plan.rs"
+  ],
+  "scope": "cli"
+ },
+ "劇本檢查通過：{0} 個場景、{1} {2}{3}、{4} 個來源網址": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "動畫": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "動畫生成": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "動畫程式": {
+  "files": [
+   "studio-core/src/autopilot/plan.rs"
+  ],
+  "scope": "cli"
+ },
+ "動畫程式（Claude 撰寫）": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "動畫風格：{0}\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "區段": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "區段 {0}–{1}": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "區段 {0}–{1}（{2}/{3} 幀）": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "十": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "千": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "參考文件": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "參考音訊必須在 public/user/ 或 tools/CosyVoice/reference*/ 底下：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "參考音訊逐字稿": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "參考音訊（public/user/ 或 tools/CosyVoice/reference*/）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "取消：taskkill /T /F /PID {0} → {1}": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "句子 ID（空白分隔；空白＝整個語言版本）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "句子 id 重複：{0}（也出現在 {1}）": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "句子缺少 id": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "另一個 Pikara Science Studio（視窗或 --cli run-queue／auto-run）正在使用同一個資料夾執行佇列：{0}。同一時間只能有一個程式執行佇列，請先關閉另一個。": {
+  "files": [
+   "studio-core/src/util.rs"
+  ],
+  "scope": "core"
+ },
+ "另一個 Studio 正在執行佇列：只追蹤進度，不在這裡執行工作": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "另一個 Studio（視窗或 run）正在執行這個資料夾的佇列；用 status --follow 追蹤進度": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "另一個程式正在遷移資料庫超過 60 秒（{0}）：{1}。未進行遷移，資料未變更。": {
+  "files": [
+   "studio-core/src/db.rs"
+  ],
+  "scope": "core"
+ },
+ "另一張獨顯（{0} MiB），與 AI 推理分開，可同時進行": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "只找到部分（{0}%）；請人工確認是否已介紹": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "只有一張 GPU，介面與渲染共用（由排程器限制競爭）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "只有內顯，正式渲染使用內顯（較慢）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "只渲染改變的場景": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "只能暫停執行中的工作（目前狀態：{0}）": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "只轉換這一集的旁白（空白 = 所有尚未有簡體稿的集數）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "只重生這些句子 ID（空白分隔）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "品質檢查": {
+  "files": [
+   "studio-core/src/autopilot/board.rs",
+   "studio-core/src/jobs/steps.rs",
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "cli"
+ },
+ "品質檢查 zh-CN": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "品質檢查 {0}": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs",
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "品質檢查（qa_video.py）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "品質檢查（新影片）": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "四": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "固定並行數": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "固定語速": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "圖片／截圖": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "在 Studio 執行「環境醫生」→ 修復 npm 套件（npm install），再到「劇本編輯」撰寫第一集。": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "在「劇本編輯」選擇這一集，寫好旁白（字幕、朗讀、錨點）後存檔；再到「製作」產生配音、時間軸並渲染。": {
+  "files": [
+   "studio-core/src/episodes.rs"
+  ],
+  "scope": "core"
+ },
+ "在專案執行 npm install": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "在專案執行 npm install（Remotion 授權：remotion.dev/license）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "在專案根目錄以 cmd /c 執行": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "在這裡輸入第一句旁白。": {
+  "files": [
+   "studio-core/src/episodes.rs",
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "執行 agent-task --id {0} 取得任務，完成後 agent-done --id {1}": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "執行 remotion browser ensure（約 100 MB）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "場景 id 重複：{0}": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "場景 {0} 內錨點名稱重複：{1}": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "場景級增量渲染": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "場景缺少 id": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "增加內容": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "外接": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "外部 Agent": {
+  "files": [
+   "studio-core/src/autopilot/plan.rs"
+  ],
+  "scope": "cli"
+ },
+ "外部 Agent 回報無法完成「{0}」：{1}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "外部 Agent 透過 Studio CLI（--cli agent-task / agent-done）操作，不需要連線測試。": {
+  "files": [
+   "studio-core/src/agents.rs"
+  ],
+  "scope": "core"
+ },
+ "外部 GPU 工作：{0}（PID {1}）": {
+  "files": [
+   "studio-core/src/hardware/telemetry.rs"
+  ],
+  "scope": "core"
+ },
+ "失敗": {
+  "files": [
+   "studio-core/src/content.rs",
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "如何啟用（需系統管理員）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "字": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "字幕 {0} 字，偏長（會被切成多段）": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "字幕 {0} 有繁體字：{1}": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "字幕內容與使用者腳本不一致（自訂腳本模式不得改寫內容）。腳本共 {0} 字、字幕 {1} 字；第 {2} 字開始不同：\n  腳本：…{3}…\n  字幕：…{4}…\n請把 subtitle 改回腳本原文（只能用 speak 調整念法）。": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "字幕對齊": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "字幕是空的": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "字幕與時間軸": {
+  "files": [
+   "studio-core/src/pipeline.rs",
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "安裝 Claude Code，並在終端機執行 claude 登入。": {
+  "files": [
+   "studio-core/src/agents.rs"
+  ],
+  "scope": "core"
+ },
+ "安裝 Git 說明": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "安裝 Node.js 說明": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "安裝 Python 3.11 說明": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "安裝 ffmpeg 說明": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "安裝說明": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "安裝豆包 CLI：npm install -g @bytedance/doubao-cli（豆包工作官方文件），再執行 doubao login 掃碼登入。": {
+  "files": [
+   "studio-core/src/agents.rs"
+  ],
+  "scope": "core"
+ },
+ "完成{0}。成品：{1}。發布請自行到各平台手動上傳。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "完成：": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs",
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "完成：成品在 outputs（請人工審閱後手動發布）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "完整重新渲染": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs",
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "完整重新渲染 {0} 幀": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "實測 1 秒 720p60：": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "審查沒有寫出 out/auto/review.json，重新審查": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "封面": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "封面沒有產生（{0}）：{1}": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "封面（*_Thumbnail.png）": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "專案 node_modules（Remotion）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "專案不是 git repo：在專案資料夾執行 `git init` 並做第一次 commit，Studio 的自動 commit 與回滾才能使用。": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "專案已經有 {0}/output/{1}，內容不同，不會覆寫。請改名或移走後按「繼續」。": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "專案已經有 {0}，內容不同，不會覆寫。請改名或移走後按「繼續」。": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "專案資料夾不是 git 倉庫，無法建立隔離工作樹": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "專案輸出資料夾": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "專用記憶體最多的獨顯（{0} MiB）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "對科技有興趣的一般觀眾": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "對齊 {0}/{1}": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "尚未下載 chrome-headless-shell": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "尚未實測編碼器：渲染時會實際試編碼並自動降級": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "尚未建立": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "尚未決定": {
+  "files": [
+   "studio-core/src/hardware/launch.rs"
+  ],
+  "scope": "core"
+ },
+ "尚未產生": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "工作「{0}」中斷後沒有自動重新排入佇列（已達自動重試上限）": {
+  "files": [
+   "studio-core/src/autopilot/watchdog.rs"
+  ],
+  "scope": "core"
+ },
+ "工作中斷（Studio 結束或電腦睡眠）": {
+  "files": [
+   "studio-core/src/autopilot/watchdog.rs"
+  ],
+  "scope": "core"
+ },
+ "工作樹 {0} 已沒有分支 studio/claude/{1}，也不是有效的 git worktree（孤兒）。請按「捨棄」清除。": {
+  "files": [
+   "studio-core/src/claude.rs"
+  ],
+  "scope": "core"
+ },
+ "工作樹 {0}（分支 {1}）；{2}；連結 {3}；複製 {4} 個被忽略的資源檔{5}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "工作樹清除失敗（可稍後按「捨棄」）：{0}": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "工作被取消": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "工作資料夾：": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "已中斷；再次執行 PikaraScienceStudio run 會從中斷處繼續": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "已修復：從「{0}」的私有副本複製 Python {1}（{2} 個檔案）到 {3}，pyvenv.cfg 的 home 已更新（備份 {4}）。驗證：{5}": {
+  "files": [
+   "studio-core/src/envfix.rs"
+  ],
+  "scope": "core"
+ },
+ "已停止。專案本身沒有任何改變；工作樹保留，可檢視或按「捨棄」刪除。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "已停用": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "已刪除影片檔案：{0} 移到 {1}": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "已匯入使用者腳本：{0} 個章節、{1} 句（逐字使用，AI 只補錨點、念法與標題）": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "已合併 {0}，成品在 {1}/：{2}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "已回報：{0}（{1}）": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "已存在": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "已存在（略過）": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "已安裝 remotion {0}，lockfile 為 {1}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "已建立專案 {0}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "已建立製作 {0}（{1}，{2}）": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "已建立：{0}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "已捨棄工作樹與分支": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "已排入{0}工作 {1}（{2} {3}）": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "已暫停（{0} 個程序；模型與已完成的檔案保留在原處，繼續後從暫停處接著做）": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "已暫停：正在執行的工作會做完，之後不會開始新的步驟。按「繼續」恢復。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "已暫停｜": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "已暫停｜{0}": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "已更新 {0} 個管線腳本（v{1}）": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "已更新影片設定": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "已更新設定": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "已渲染畫面": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "已產生 {0} 個候選音檔，等待在語音工作室試聽後決定（目前的配音沒有改變）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "已登記專案 {0}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "已達 Claude 使用額度上限{0}，製作已暫停並保存進度。Studio 不會改用付費 API 或額外付費用量；額度恢復後按「繼續」，會從同一步接著做。": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "已還原到上一個檢查點 {0}{1}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "已關閉畫面 AI 審查": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "建立 git worktree": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "建立{0}：{1}（{2}，約 {3} 分鐘，{4}，{5}{6}）；製作要求與素材在 {7}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "建立工作樹失敗：{0}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "建立缺少的資料夾": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "影片檔名（預設 <EP>_Final.mp4）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "影片渲染": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "影片素材": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "影片編碼": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "影片資料夾不存在：{0}": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "影片長度必須在 0.5–20 分鐘之間": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "德文": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "必須介紹": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "忽略快取重新產生": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "恢復 {0} 個中斷的工作（配音與渲染會跳過已完成的部分）": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "成品已放到 {0}/，但原始碼無法自動合併（專案在製作期間有其他修改）：{1}\n分支 {2} 與工作樹保留；請在「提示詞」頁的工作樹清單檢視差異後手動合併，或解決衝突後按「繼續」。": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "成品已移到專案資料夾；原始碼合併時發生衝突。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "成品輸出": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "所有資料夾都已存在": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到 Claude Code CLI。請先安裝 Claude Code，並在終端機執行 claude 完成登入。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到 CosyVoice 的 Python": {
+  "files": [
+   "studio-core/src/envfix.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到 CosyVoice 的 Python：{0}。請在「環境醫生」查看 CosyVoice 安裝說明，或在設定中指定 cosyPython。": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到 QA 結果（qa_video.py 沒有輸出問題數）": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到 WebView2 Runtime": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到 claude CLI（請先安裝 Claude Code 並登入）": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到 claude CLI（請先安裝 Claude Code）": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到 git": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到 node": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到 nvcuda.dll（沒有 NVIDIA 驅動或不是 NVIDIA GPU）": {
+  "files": [
+   "studio-core/src/hardware/native.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到 {0}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到 {0} CLI。{1}": {
+  "files": [
+   "studio-core/src/agents.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到 {0}（不是 Python 虛擬環境，或尚未安裝 CosyVoice）": {
+  "files": [
+   "studio-core/src/envfix.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到 {0}，工作沒有開始。請安裝 ffmpeg（含 ffprobe）並加入 PATH（例如：winget install Gyan.FFmpeg），安裝後在「環境醫生」重新檢查，再按「重試」。": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到可用的專案範本（需要 scripts/render.mjs、src/Root.tsx、src/data/narration.json 等檔案）。已檢查：{0}": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到專案所在磁碟": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到工作樹 {0}（可能已被捨棄）": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到影片檔：{0}（專案資料夾 {1}）。請先完成渲染，或確認檔名是否正確。": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到新的輸出：{0}": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到檔案：{0}": {
+  "files": [
+   "studio-core/src/project.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到素材檔案：{0}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到製作 {0}": {
+  "files": [
+   "studio-core/src/autopilot/store.rs"
+  ],
+  "scope": "core"
+ },
+ "找不到製作「{0}」（用 list 查看）": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到豆包 CLI（doubao）。安裝：npm install -g @bytedance/doubao-cli，再執行 doubao login": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到豆包 CLI（doubao）。請依豆包工作官方說明安裝：npm install -g @bytedance/doubao-cli，再執行 doubao login 掃碼登入。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "找不到這個製作（用 auto-status 不加 --id 列出全部）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "指定章節數": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "指導模式": {
+  "files": [
+   "studio-core/src/content.rs",
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "cli"
+ },
+ "推測：D3D12 不可用，依專用記憶體判斷": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "推測：D3D12 不可用，專用記憶體 ≤ 512 MiB 且為省電首選": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "提交 worktree 變更（不合併）": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "操作錄影": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "支持": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "支援": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "改用含硬體編碼器的 ffmpeg": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "放上公主": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "放上工作桌": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "敘事方式：一般旁白（不使用擬人化角色）\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "敘事方式：擬人化科普{0}\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "敘事方式：由 AI 依主題判斷是否使用擬人化角色\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "整個語言版本": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "整理 {0} 失敗：{1}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "文字": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "新專案不能建立在範本專案的原始碼資料夾裡（可以放在範本的 out\\ 之下作測試）": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "新專案旁白驗證失敗：{0}": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "新影片（取代目前的成品）": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "新影片：{0}（舊版保留為 v{1}）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "新集數驗證失敗：{0}": {
+  "files": [
+   "studio-core/src/episodes.rs"
+  ],
+  "scope": "core"
+ },
+ "旁白中沒有找到（已比對繁簡、兩岸用語與同義詞）": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "旁白共 {0} {1}，目標約 {2} {3}。請{4}到目標的 ±15% 內。": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "旁白就是使用者的腳本：不得改寫 subtitle 的內容。\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "旁白語速 0.9 / 1.0 / 1.1 / 1.2（空白＝設定值；保留音高，不改原始配音檔）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "旁白／字幕出現了禁止的內容（{0}）；請改寫這些句子": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "日文": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "時間軸": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "時間軸 zh-CN": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "時間軸 {0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "時間軸沒有 {0}": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "時間軸與字幕": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "時間軸與字幕 {0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "時間軸裡還沒有這一集": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "時間軸＋字幕": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "暫停期間完成的工作：{0}（{1}）": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "更新驅動說明": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "替換影片失敗：{0}": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "會用到 GPU（取得 GPU 鎖）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "未實測（勾選「GPU 實測」可測試）；": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "未找到": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "未知的影片語言：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "未知的指令 {0}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "未知的指令「{0}」。執行 PikaraScienceStudio --help 查看可用指令": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "未知的指令：{0}": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "未知的提供者": {
+  "files": [
+   "studio-core/src/agents.rs"
+  ],
+  "scope": "core"
+ },
+ "来源": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "标题": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "標題": {
+  "files": [
+   "studio-cli/src/lib.rs",
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "標題太長（最多 80 字）": {
+  "files": [
+   "studio-core/src/episodes.rs"
+  ],
+  "scope": "core"
+ },
+ "標題與指定章節不同（已比對繁簡與兩岸用語）": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "標題與指定章節相近但用字不同（已比對繁簡與兩岸用語）": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "模型名稱不正確：{0}": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "檔案在外部被修改過（sha256 不同），請重新載入後再儲存": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "檢查發生內部錯誤（已略過）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "檢查驅動": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "正式版渲染＋QA": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "每個指定章節必須是一個 scene，依序排列": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "每段幀數（預設 1800；越小越常存檔，可續傳）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "沒有 NVIDIA 顯示卡": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有 NVIDIA 驅動（找不到 nvidia-smi）": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有 ffmpeg": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有 {0}（資料來源清單）": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有內顯：介面使用渲染沒有用到的 GPU": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有出現": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "沒有分支": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "沒有可用的 CUDA，使用 CPU（較慢）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有可用的 CUDA：{0}；使用 CPU（較慢）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有可用的 GPU，介面使用軟體繪製（WARP）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有可用的 GPU，使用 CPU 軟體渲染（SwiftShader，很慢）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有可用的內顯，改用自動選擇": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有可用的獨顯，改用自動選擇": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有可用的硬體編碼器，會用 libx264（CPU，較慢、畫質相同）。{0}{1}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有安裝；AI 協作功能停用": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有實測可用的硬體編碼器，使用 CPU（libx264）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有工作樹": {
+  "files": [
+   "studio-cli/src/legacy.rs",
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "cli"
+ },
+ "沒有本機 Whisper 模型；第一次對齊時 generate_voiceover_cosy.py 會自動下載（約 1.6 GB）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有渲染報告，使用保守預設值": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有產生音檔": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "沒有符合使用者的製作要求（{0} 項失敗、{1} 項警告）：\n{2}": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "沒有繁體字": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "沒有設定項目 {0}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "沒有設定項目 {0}（config get 列出全部）": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "沒有變更": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "沿用全部畫面": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "沿用工作樹中已完成的研究與劇本，重新檢查製作要求（不重新研究）": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "法文": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "混音": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs",
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "混音 zh-CN": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "混音 {0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "混音名稱（例：ep02_cn）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "混音（覆寫，可重建）": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "清楚、生活化的比喻，像朋友在解釋": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "清理說明": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "測試 專案": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "測試旗標：模擬外部 GPU 佔用": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "渲染": {
+  "files": [
+   "studio-core/src/autopilot/board.rs",
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "渲染 GPU 的硬體編碼器（實測可用）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "渲染 GPU 的編碼器不可用，改用其他實測可用的硬體編碼器": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "渲染 {0} → {1}": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "渲染 {0} 幀（沿用 {1} 幀）": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "渲染 {0}-30fps": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "渲染 {0}-30fps（src_cn）": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "渲染 {0}-YT15": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "渲染 {0}（{1}）": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "渲染 {0}：{1} 幀": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "渲染並行上限 {0}（受{1}限制）": {
+  "files": [
+   "studio-core/src/hardware/profile.rs"
+  ],
+  "scope": "core"
+ },
+ "渲染輸出": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "渲染（render.mjs）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "準備（分配集數、建立隔離工作樹）": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "無": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "無法備份 {0}：{1}": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "無法刪除 {0}：{1}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs",
+   "studio-core/src/claude.rs"
+  ],
+  "scope": "cli"
+ },
+ "無法執行 ffmpeg：{0}": {
+  "files": [
+   "studio-core/src/hardware/encoders.rs"
+  ],
+  "scope": "core"
+ },
+ "無法寫入 {0}：{1}": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "無法寫入暫停標記：{0}": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "無法建立 {0}：{1}": {
+  "files": [
+   "studio-core/src/layout.rs",
+   "studio-core/src/pipeline.rs",
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "無法建立暫存資料夾 {0}": {
+  "files": [
+   "studio-core/src/hardware/encoders.rs"
+  ],
+  "scope": "core"
+ },
+ "無法建立目錄連結 {0}：{1}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "無法建立素材連結 {0}：{1}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "無法建立資料夾 {0}：{1}": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "無法更新 {0}：{1}": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "無法移動影片資料夾（檔案可能正在使用中）：{0}": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "無法移除目錄連結 {0}：{1}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "無法自動修復": {
+  "files": [
+   "studio-core/src/envfix.rs"
+  ],
+  "scope": "core"
+ },
+ "無法解析 ver 輸出": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "無法試算畫面沿用：{0}": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "無法讀取 {0}：{1}": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "無法開啟 Studio 資料庫：{0}": {
+  "files": [
+   "studio-cli/src/legacy.rs",
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "無驅動": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "片尾要求": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "版本檔案不存在：{0}": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "狀態": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "獨立 VRAM（spdisplays_vram）": {
+  "files": [
+   "studio-core/src/hardware/apple.rs"
+  ],
+  "scope": "core"
+ },
+ "獨顯": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "環境診斷：{0}": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "產生 zh-CN 原始碼（make_cn.py；保留簡體既有旁白與時間軸）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "產生 zh-CN 原始碼（{0}{1}）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "用 --project 時也要 --episode <集數>": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "用 Read 讀取：public/user/{0}/{1}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "用 run-queue 或開著的 Studio 執行；完成後 out/preview/ 有 640×360 關鍵幀": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "用法：agent task <製作ID> | agent done <製作ID> [--failed] [--note <文字>]": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "用法：config set <項目> <值>（例：config set perfMode eco）或 config set --json '{0}'": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "用法：project add <資料夾>": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "用法：project new --dest <新資料夾> --title <名稱> [--template <範本>]": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "用繁體稿重新轉換並覆寫這一集的簡體旁白": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "略過": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "畫面中使用：<Img src={staticFile('user/{0}/{1}')} />（import {Img, staticFile} from 'remotion'）": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "畫面中使用：<OffthreadVideo src={staticFile('user/{0}/{1}')} muted />，可用 startFrom／endAt 截取片段": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "畫面審查": {
+  "files": [
+   "studio-core/src/autopilot/plan.rs"
+  ],
+  "scope": "cli"
+ },
+ "畫面審查發現問題{0}：{1}": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "畫面審查通過（{0} 個次要問題）": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "畫面檢查（關鍵幀＋AI 審查）": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "畫面渲染": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "發音檢查通過（{0} 句的字元差異只是數字寫法或同音字，讀音相符）": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "發音檢查通過（{0}，Whisper 字元錯誤率 ≤ 0.15）": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "百": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "目前只支援 CosyVoice（收到 {0}）": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "目前只支援 provider=doubao": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "目前未連接": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "目前沒有給 Agent 的任務": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "目前沒有給 Agent 的任務（狀態：{0}）": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "目前沒有給 Agent 的任務（狀態：{0}）。用 auto-status 查看。": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "目前狀態「{0}」不能停止": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "目前狀態「{0}」不能暫停": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "目前狀態「{0}」不能編輯設定（請先暫停）": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "目前狀態「{0}」不能繼續": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "目前狀態「{0}」不能重試": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "目前狀態「{0}」不能開始（只有尚未開始的影片可以）": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "目前狀態（{0}）不需要恢復": {
+  "files": [
+   "studio-core/src/autopilot/watchdog.rs"
+  ],
+  "scope": "core"
+ },
+ "目標字/秒": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "目標字/秒（空白＝配音員自然語速；倍率限制 0.85–1.15）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "目標字/秒（自動校準 speed）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "目標資料夾已存在而且不是空的：{0}。請選一個新的資料夾名稱。": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "目的地": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "目的地已有不同檔案（略過，不覆寫）": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "看 message；處理後執行 auto-resume --id {0}": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "研究資料與腳本": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "硬連結": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "硬連結（不佔額外空間）": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "磁碟空間": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "磁碟空間不足：可刪除 out/frames/ 下已完成影片的中間幀（Studio 不會自動刪除）。": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "禁止出現": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "禁止出現的內容（旁白、字幕、畫面文字、上架文字都不得出現）": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "禁止詞甲": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "移動 {0} 失敗：{1}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "第 {0} 個場景標題有繁體字：{1}": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "第 {0} 個章節標題": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "第一章": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "等待外部 Agent": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "等待外部 Agent 完成：{0}（任務說明：{1}）": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "等待外部 Agent：{0}": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "管線腳本已是最新": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "管線腳本沒有更新：{0}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "節奏": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "範本的 narration.json 不是有效 JSON：{0}": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "簡中正式版渲染＋QA（Bilibili，直接使用簡中腳本）": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "簡體字": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "簡體字（{0}）": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "簡體版用字": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "精簡": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "素材 {0} 個已連結到 public/user/{1}；清單 out/auto/ASSETS.md{2}": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "素材太大（{0} GB，上限 4 GB）：{1}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "素材必須是檔案：{0}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "素材最多 {0} 個（目前 {1} 個）": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "素材類型不正確：{0}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "結束上次遺留的程序樹 PID {0}：{1}": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "結果": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "編碼中": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs",
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "編碼中（{0}）": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "編碼器檢查發生內部錯誤（已略過）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "繁中正式版（時間軸→字幕→混音→渲染 30fps→QA）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "繁體＋簡體中文": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "繼續執行（{0} 個程序）": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "繼續製作": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --batch": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --cmd": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --config-file <設定.json>（或 --config <json>）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --dest <新專案資料夾>": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --episode": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --file": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --file <這一集的 JSON>": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --from <備份檔>": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --id": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --json": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --kind": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --line": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --patch-file <patch.json>": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --project <專案資料夾>": {
+  "files": [
+   "studio-cli/src/legacy.rs",
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --root <專案資料夾>": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --title": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --topic <主題>（或在 --config 檔案裡設定 topic）": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 --version": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少 lines 陣列": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "缺少 scenes 陣列": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "缺少 sequences 物件": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "缺少值": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少指令。可用：episode-list、episode-new、validate、project-new、doctor、enqueue、run-queue、jobs、job-retry、job-cancel、recover": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少製作 ID（例：status 1a2b3c4d；用 list 查看）": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "缺少音檔資訊（.json）": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "缺少：{0}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "缺音檔時以字數估算": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "网址": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "背景音樂": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "背景音樂：Studio 混音時自動使用（循環／裁切到影片長度），不需要寫程式": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "腳本": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "腳本生成": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "腳本裡已沒有這一句": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "自動 QA 檢出 {0} 項問題。\n{1}": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "自動 QA：0 項問題": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "自動製作": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs",
+   "studio-core/src/jobs/kinds.rs",
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "自動重新排入佇列（render.mjs／TTS 會跳過已完成的部分）": {
+  "files": [
+   "studio-core/src/queue.rs"
+  ],
+  "scope": "cli"
+ },
+ "自動（依渲染 GPU，實測後降級）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "自動（建議）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "自我檢查": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "自我測試 專案": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "自我測試集數": {
+  "files": [
+   "studio-core/src/selftest.rs"
+  ],
+  "scope": "core"
+ },
+ "自訂指令": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "自訂指令（cmd /c）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "自訂模式：已套用使用者設定（仍保留至少 1 個核心與 2 GiB 記憶體給系統）": {
+  "files": [
+   "studio-core/src/hardware/profile.rs"
+  ],
+  "scope": "core"
+ },
+ "自訂腳本": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "自訂腳本最多 60000 字": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "自訂腳本模式": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "自訂腳本模式需要完整腳本：貼上腳本，或匯入一個「自訂腳本」素材（TXT／Markdown）": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "自訂腳本模式：不需要資料來源": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "自訂腳本沒有任何內容可以匯入": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "自訂：{0}": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "與輸入一致": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "與輸入一致（舊專案基準）": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "舊專案：輸入檔比輸出新，可能需要更新": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "舊專案：輸出比輸入新，已建立基準": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "舊影片保留在這裡（硬連結，不佔額外空間）": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "英文": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "草稿：執行 PikaraScienceStudio start {0} 開始製作": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "萬": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "虛擬環境 {0} 看起來正常（{1}）": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "虛擬環境指向的 Python 不存在：{0}。找不到可複製的副本；請用 uv 重新安裝相同版本（uv python install {1}），並在 Studio 執行的同一個環境（一般的 PowerShell，不要在 MSIX 應用程式內的終端機）執行。": {
+  "files": [
+   "studio-core/src/envfix.rs"
+  ],
+  "scope": "core"
+ },
+ "虛擬環境指向的 Python（{0}）只存在於 MSIX 套件「{1}」的私有 AppData 副本中。這通常是在 Claude Desktop 等 MSIX 應用程式內的終端機執行 uv／pip 造成的：Windows 把寫入 %APPDATA% 的檔案重新導向到該套件的 LocalCache，Studio 在套件外執行，看不到這些檔案。可安全修復：把這份 Python 複製到虛擬環境旁（不下載、不動 PyTorch 與模型），並更新 pyvenv.cfg。": {
+  "files": [
+   "studio-core/src/envfix.rs"
+  ],
+  "scope": "core"
+ },
+ "虛擬環境正常：{0}（{1}）": {
+  "files": [
+   "studio-core/src/envfix.rs"
+  ],
+  "scope": "core"
+ },
+ "虛擬環境的 Python 無法執行：{0}": {
+  "files": [
+   "studio-core/src/envfix.rs"
+  ],
+  "scope": "core"
+ },
+ "虛擬顯示卡（{0}）": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "裝置移除原則：可熱插拔（外接）": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "裝置管理員錯誤代碼 {0}": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "製作沒有專案": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "製作要求：{0} 項通過、{1} 項警告、{2} 項失敗": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "製作設定無效：{0}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "製作進行中，請先取消製作再刪除影片檔案": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "製作進行中：Studio 視窗開著時會自動執行；沒有開 Studio 時執行 auto-run": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "複製": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "複製 {0} 失敗：{1}": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs",
+   "studio-core/src/envfix.rs",
+   "studio-core/src/pipeline.rs",
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "複製字幕": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "複製新影片失敗：{0}": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "複製素材 {0} 失敗：{1}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "西班牙文": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "角色「{0}」的參考人聲名稱只能使用英數字、- 與 _：{1}": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "記憶體": {
+  "files": [
+   "studio-core/src/hardware/profile.rs"
+  ],
+  "scope": "core"
+ },
+ "記憶體 {0} MiB：保留 {1} MiB 給系統與介面，{2}% 給製作工作 → {3} MiB": {
+  "files": [
+   "studio-core/src/hardware/profile.rs"
+  ],
+  "scope": "core"
+ },
+ "設定不是有效 JSON：{0}": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "設定指定的 CUDA 裝置": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "設定指定的 GPU": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "設定格式錯誤：{0}": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "設定的 GPU 已不存在（被停用或移除），改用自動選擇": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "設定的裝置已不存在（被停用或移除），改用自動選擇": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "設定（實測可用）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "設定（尚未實測；渲染時失敗會自動降級）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "設定：CPU 編碼": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "設定：CPU 軟體渲染": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "設定：使用 CPU": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "設定：內顯": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "設定：獨顯": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "試算時間軸失敗：{0}": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "語言必須是 zh-TW 或 zh-CN：{0}": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "語速必須在每秒 2.5–7 字之間": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "語音生成": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "語音辨識比對錯誤率 {0} 超過 {1}（可能唸錯或吞字），請試聽後決定": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "請先停止並捨棄工作樹，再從清單移除": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "請先停止這次製作": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "請在目前目錄建立檔案 agent_check.txt，第一行寫入 {0}；然後執行命令 node --version，把輸出的版本號寫在第二行。只做這件事，完成後回覆 DONE。": {
+  "files": [
+   "studio-core/src/agents.rs"
+  ],
+  "scope": "core"
+ },
+ "請安裝 Git for Windows：winget install Git.Git": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "請安裝 Node.js 20 以上（https://nodejs.org，LTS），或在 設定 > nodeDir 指定 node.exe 所在資料夾。": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "請安裝 Python 3.11：winget install Python.Python.3.11（或 uv python install 3.11），安裝後 `py -3.11 --version` 應可執行。": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "請安裝含硬體編碼器（NVENC／AMF／QSV）的 ffmpeg：winget install Gyan.FFmpeg（full build，GPLv3，Studio 不內含），安裝後重新開啟 Studio。沒有硬體編碼器時會用 libx264（CPU）編碼。": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "請完整讀取目前目錄下的 out/auto/AGENT_TASK.md，那是這次的完整任務說明，依照說明直接修改檔案完成任務；完成後用一段繁體中文簡短回報做了什麼。": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "請從顯示卡廠商官網安裝最新驅動（Studio 不會自動安裝或修改驅動）：\n  NVIDIA：https://www.nvidia.com/Download/index.aspx（CosyVoice 的 CUDA 12.1 需要 R530 以上）\n  AMD：https://www.amd.com/support\n  Intel：https://www.intel.com/content/www/us/en/download-center/home.html\n沒有 NVIDIA 顯示卡也能製作：畫面渲染與影片編碼會使用其他品牌 GPU 或 CPU，配音（CosyVoice）改用 CPU，速度較慢。": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "請提供新專案資料夾的完整路徑（例如 D:\\影片\\我的 科普）": {
+  "files": [
+   "studio-core/src/lib.rs"
+  ],
+  "scope": "core"
+ },
+ "請至少選擇一個語系（zh-TW 或 zh-CN）": {
+  "files": [
+   "studio-core/src/episodes.rs"
+  ],
+  "scope": "core"
+ },
+ "請輸入主題（至少 2 個字）": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "請輸入新專案（第一集）的標題": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "請輸入新集數的標題": {
+  "files": [
+   "studio-core/src/episodes.rs"
+  ],
+  "scope": "core"
+ },
+ "警告": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "警告：{0} {1}（{2}）": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "讀不到 {0}": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "讀不到 {0}：{1}": {
+  "files": [
+   "studio-cli/src/legacy.rs",
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "讀不到時間軸：{0}": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "讀取 {0} 失敗：{1}": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "豆包 CLI": {
+  "files": [
+   "studio-core/src/autopilot/plan.rs"
+  ],
+  "scope": "cli"
+ },
+ "豆包 CLI 尚未登入。請在終端機執行 `doubao login`，用豆包或飛書手機版掃碼登入（Studio 不會保存任何帳號資訊），完成後按「繼續」。": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "豆包 CLI 尚未登入：請在終端機執行 doubao login，用豆包或飛書手機版掃碼。": {
+  "files": [
+   "studio-core/src/agents.rs"
+  ],
+  "scope": "core"
+ },
+ "豆包：{0}": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "資料夾不存在：{0}": {
+  "files": [
+   "studio-core/src/lib.rs"
+  ],
+  "scope": "core"
+ },
+ "資料庫備份失敗（未進行遷移）：{0}": {
+  "files": [
+   "studio-core/src/db.rs"
+  ],
+  "scope": "core"
+ },
+ "資料庫備份驗證失敗（integrity={0}, version={1}），未進行遷移": {
+  "files": [
+   "studio-core/src/db.rs"
+  ],
+  "scope": "core"
+ },
+ "資料研究": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "資料研究與劇本": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "超過時間上限 {0} 分鐘，已停止。完成的部分保留在工作樹中，可調整上限後按「繼續」。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "軟體": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "軟體轉接器": {
+  "files": [
+   "studio-core/src/hardware/native.rs"
+  ],
+  "scope": "core"
+ },
+ "輸入已變更，需要更新": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "輸出檔名（專案根目錄，預設 <EP>_Final.mp4）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "輸出檢查失敗：codec={0}，幀數={1}（應為 {2}／60）": {
+  "files": [
+   "studio-core/src/hardware/encoders.rs"
+  ],
+  "scope": "core"
+ },
+ "輸出檢查失敗：ffprobe 無法讀取試編碼檔": {
+  "files": [
+   "studio-core/src/hardware/encoders.rs"
+  ],
+  "scope": "core"
+ },
+ "這個 Studio 是 x86_64 版本，正透過 Rosetta 2 在 Apple Silicon 上執行：請改用 ARM64 版本（MLX／Metal 加速只在原生 ARM64 可用）": {
+  "files": [
+   "studio-core/src/hardware/profile.rs"
+  ],
+  "scope": "core"
+ },
+ "這個 ffmpeg 沒有任何硬體編碼器，會用 libx264（CPU）。{0}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "這個 ffmpeg 沒有編譯此編碼器": {
+  "files": [
+   "studio-core/src/hardware/encoders.rs"
+  ],
+  "scope": "core"
+ },
+ "這個場景沒有任何句子": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "這個製作沒有對應的專案": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "這台電腦沒有 GPU Engine 效能計數器（0x{0}）": {
+  "files": [
+   "studio-core/src/hardware/usage.rs"
+  ],
+  "scope": "core"
+ },
+ "這台電腦沒有支援 {0} 的 GPU，改用自動選擇": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "這是「全自主模式」：由你研究並撰寫；下面若有要求，視為必須尊重的方向。\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "這是「指導模式」：必須遵循下面的內容與製作要求（章節、必須介紹、禁止出現、開場、片尾）。要求與你的判斷衝突時以要求為準；要求本身有事實錯誤時不要照寫，改在完成說明中指出。\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "這是「自訂腳本模式」：旁白必須逐字使用使用者提供的腳本，不得增刪、改寫、重排或「潤飾」任何句子的內容（只可以加錨點、朗讀念法 speak、標題與封面文字）。\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "這次製作沒有工作樹（已完成或已捨棄），無法預覽": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "這次製作的工作樹已被刪除，無法繼續。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "這次製作目前不是在等待 Agent（狀態：{0}）": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "通用樣板": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "通用樣板（不撰寫自訂動畫）": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "通過 {0}・警告 {1}・失敗 {2}": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "連結": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "進度": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "逾時（{0} 秒）": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "選用：安裝 Claude Code CLI（https://docs.claude.com/en/docs/claude-code），並在終端機自行執行 `claude` 登入。Studio 不會代為登入。": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "還原其他版本前的版本": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "還原失敗：{0}": {
+  "files": [
+   "studio-core/src/db.rs"
+  ],
+  "scope": "core"
+ },
+ "還沒有任何製作。用 PikaraScienceStudio create --project <資料夾> --topic <主題> 建立": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "還沒有時間軸（配音與時間軸完成後才能預覽）": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "還沒有簡體版原始碼（src_cn）。請先執行「產生 zh-CN 原始碼」（make_cn），再執行這個工作。": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "配音": {
+  "files": [
+   "studio-core/src/pipeline.rs",
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "配音 zh-CN": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "配音 zh-CN（CosyVoice）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "配音 zh-TW": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "配音 zh-TW（CosyVoice）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "配音 {0}/{1}{2}": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "配音或腳本改變後時間軸會變動：「僅重新混音和封裝」會讓畫面與聲音不同步，請改用「重新渲染受影響片段」": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "配音或腳本改變，時間軸會更新": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "配音批次 {0}（{1}可用 {2} MiB，模型約 {3} MiB，每句約 {4} MiB）": {
+  "files": [
+   "studio-core/src/hardware/profile.rs"
+  ],
+  "scope": "core"
+ },
+ "配音與發音檢查": {
+  "files": [
+   "studio-core/src/autopilot/config.rs"
+  ],
+  "scope": "cli"
+ },
+ "配音語氣": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "重新建立（內容不變）": {
+  "files": [
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "core"
+ },
+ "重新渲染": {
+  "files": [
+   "studio-cli/src/lib.rs",
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "cli"
+ },
+ "重新渲染前的版本": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "重新渲染受影響片段": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "重新渲染（沿用有效的畫面與音訊）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "重新配音": {
+  "files": [
+   "studio-cli/src/lib.rs",
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "cli"
+ },
+ "重新配音 {0}（產生候選，不覆蓋舊音檔）": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "重新配音前的版本": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "重新配音（候選→驗證→切換）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "錨點「{0}」的詞「{1}」不在朗讀文字中{2}": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "錯誤：{0}": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "链接": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs"
+  ],
+  "scope": "cli"
+ },
+ "長路徑支援": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "開場": {
+  "files": [
+   "studio-core/src/episodes.rs",
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "開場要求": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "開始編碼": {
+  "files": [
+   "studio-core/src/autopilot/monitor.rs",
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "開始製作": {
+  "files": [
+   "studio-core/src/autopilot/board.rs"
+  ],
+  "scope": "cli"
+ },
+ "開機畫面緩衝區（{0}），不是 GPU": {
+  "files": [
+   "studio-core/src/hardware/linux.rs"
+  ],
+  "scope": "core"
+ },
+ "關鍵幀 {0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "關鍵幀 {0}（{1}）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "防止睡眠不可用（沒有桌面工作階段或權限不足）；工作照常執行": {
+  "files": [
+   "studio-platform/src/lib.rs"
+  ],
+  "scope": "core"
+ },
+ "集數": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "集數 id 不正確：{0}": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "集數 id 不正確：「{0}」（格式為 ep 加 2–3 位數字，例如 ep02）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "集數 id「{0}」格式不正確：請用 ep 加 2–3 位數字，例如 ep02": {
+  "files": [
+   "studio-core/src/episodes.rs"
+  ],
+  "scope": "core"
+ },
+ "集數 id（narration.json 的 sequences.<id>，例：ep02）": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "集數已達上限 ep999": {
+  "files": [
+   "studio-core/src/autopilot/store.rs"
+  ],
+  "scope": "core"
+ },
+ "零": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "韓文": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "音檔太短（{0} 秒）": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "音檔的文字與目前腳本不一致": {
+  "files": [
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "core"
+ },
+ "音訊混合": {
+  "files": [
+   "studio-core/src/autopilot/board.rs",
+   "studio-core/src/pipeline.rs",
+   "studio-core/src/rerender.rs"
+  ],
+  "scope": "cli"
+ },
+ "預覽（尚未執行）": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "預設 <EP>-30fps；可填 <EP> / <EP>-30fps / <EP>-YT15 / ArtTest": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "預設 <EP>_Bilibili_zh-CN.mp4": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "預設 <EP>_Final.mp4": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "預設 <EP>_YouTube_zh-TW.mp4": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "顯示卡檢查發生內部錯誤（已略過）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "驅動 {0} 低於 R530（CUDA 12.1）": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "驅動回報錯誤（代碼 43）": {
+  "files": [
+   "studio-core/src/hardware/manager.rs"
+  ],
+  "scope": "core"
+ },
+ "驅動說明": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "驗證並切換為目前版本": {
+  "files": [
+   "studio-core/src/jobs/steps.rs"
+  ],
+  "scope": "cli"
+ },
+ "驗證失敗，未儲存：{0}": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "（Claude Code 回報：{0}）": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "（{0} 項警告，請檢視）": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "（{0} 項）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "（上次實測）{0}": {
+  "files": [
+   "studio-core/src/hardware/encoders.rs"
+  ],
+  "scope": "core"
+ },
+ "（只出現在字幕，朗讀文字 speak 裡沒有）": {
+  "files": [
+   "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "（實測可用）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "（尚未實測）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "（已安裝 pikara-video Skill）": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
+ "（有失敗）": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "（沒有找到）": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "（注意": {
+  "files": [
+   "studio-core/src/jobs/progress.rs"
+  ],
+  "scope": "cli"
+ },
+ "（無）": {
+  "files": [
+   "studio-core/src/scaffold.rs"
+  ],
+  "scope": "cli"
+ },
+ "（目標 {0}）": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "（省略）": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "（自訂腳本，不檢查長度）": {
+  "files": [
+   "studio-core/src/autopilot/quality.rs"
+  ],
+  "scope": "core"
+ },
+ "（角色：{0}）": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "（這些要求同樣適用於本步驟：畫面、配音念法、修正與上架文字都不得違反。）\n": {
+  "files": [
+   "studio-core/src/content.rs"
+  ],
+  "scope": "cli"
+ },
+ "，{0} 個素材": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "，{0} 秒": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "，剩餘約 {0} 分": {
+  "files": [
+   "studio-cli/src/lib.rs"
+  ],
+  "scope": "cli"
+ },
+ "，失敗 {0} 個：\n{1}": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "，已修改程式，重新檢查": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "，擷取 {0} 張影片關鍵幀": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "，改用通用旁白樣板": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ },
+ "，重新轉換旁白": {
+  "files": [
+   "studio-core/src/jobs/kinds.rs"
+  ],
+  "scope": "cli"
+ },
+ "；保留你修改過的：{0}": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "；其他顯示卡：{0}": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "；含 --enable-nonfree：不可散布，個人使用可": {
+  "files": [
+   "studio-core/src/doctor.rs"
+  ],
+  "scope": "core"
+ },
+ "；字幕與使用者腳本逐字相符": {
+  "files": [
+   "studio-core/src/autopilot/inline.rs"
+  ],
+  "scope": "core"
+ },
+ "；完成 {0} 個{1}": {
+  "files": [
+   "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "；關鍵幀（用 Read 查看）：{0}": {
+  "files": [
+   "studio-core/src/assets.rs"
+  ],
+  "scope": "core"
+ },
+ "🛠 環境自動修復：{0}。從失敗的步驟重試（不計入嘗試次數）。": {
+  "files": [
+   "studio-core/src/autopilot/mod.rs"
+  ],
+  "scope": "cli"
+ }
+}

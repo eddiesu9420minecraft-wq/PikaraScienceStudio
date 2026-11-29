@@ -33,7 +33,7 @@ Windows / macOS: opens the window when no command is given; with nogui or any co
 create --project <folder> --topic <topic> [options]
   --minutes <n>          Target length (minutes)
   --style ai|generic     ai = AI writes the animation code; generic = narration template (no AI-written code needed)
-  --language zh-TW|zh-CN|both|en
+  --language zh-TW|zh-CN|both|en-US|ja-JP|ko-KR|de-DE|fr-FR|es-ES
   --agent claude|doubao|external   Who does the AI work; external = an external agent via agent task/done
   --mode auto|guided|script        --script-file <script.md> (custom script; sets the mode to script automatically)
   --narrative auto|personified|plain

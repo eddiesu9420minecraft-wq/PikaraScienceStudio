@@ -128,7 +128,7 @@ pub fn run(args: &[String], info: &crate::BuildInfo) -> i32 {
     let db: Db = match studio_core::open_db() {
         Ok(d) => d,
         Err(e) => {
-            eprintln!("無法開啟 Studio 資料庫：{e}");
+            esay!("無法開啟 Studio 資料庫：{e}");
             return 2;
         }
     };
@@ -178,15 +178,15 @@ fn dispatch_v03(cmd: &str, args: &[String], db: &Db) -> Option<Result<i32, Strin
                     studio_core::pipeline::promote_batch(&c, &ep, &batch, Some(&[]), false, job.as_deref()).map(|_| json!({"review": true}))?;
                     let dir = ep.candidate_dir(&batch);
                     let n = std::fs::read_dir(&dir).map(|d| d.flatten().filter(|e| e.path().extension().map(|x| x == "mp3").unwrap_or(false)).count()).unwrap_or(0);
-                    println!("已產生 {n} 個候選音檔，等待在語音工作室試聽後決定（目前的配音沒有改變）");
+                    say!("已產生 {n} 個候選音檔，等待在語音工作室試聽後決定（目前的配音沒有改變）");
                     json!({"review": true, "candidates": n, "dir": studio_core::util::clean_path(&dir)})
                 } else {
                     let r = studio_core::pipeline::promote_batch(&c, &ep, &batch, only.as_deref(), force, job.as_deref())?;
                     for x in r["results"].as_array().cloned().unwrap_or_default() {
                         if x["ok"] == true {
-                            println!("  ✓ {} 已切換為新版本 v{}（舊版 v{} 保留）", x["line"].as_str().unwrap_or(""), x["version"], x["previousVersion"]);
+                            say!("  ✓ {} 已切換為新版本 v{}（舊版 v{} 保留）", x["line"].as_str().unwrap_or(""), x["version"], x["previousVersion"]);
                         } else {
-                            println!("  ✗ {} 未切換：{}（目前的配音保留不變）", x["line"].as_str().unwrap_or(""), x["error"].as_str().unwrap_or(""));
+                            say!("  ✗ {} 未切換：{}（目前的配音保留不變）", x["line"].as_str().unwrap_or(""), x["error"].as_str().unwrap_or(""));
                         }
                     }
                     r
@@ -195,7 +195,7 @@ fn dispatch_v03(cmd: &str, args: &[String], db: &Db) -> Option<Result<i32, Strin
                 let promoted = r["promoted"].as_u64().unwrap_or(0);
                 out(&json!({"ok": failed == 0, "result": r}));
                 if failed > 0 {
-                    eprintln!("[錯誤] {failed} 句沒有通過驗證，維持舊版配音（已切換 {promoted} 句）。請到語音工作室試聽候選版本後決定。");
+                    esay!("[錯誤] {failed} 句沒有通過驗證，維持舊版配音（已切換 {promoted} 句）。請到語音工作室試聽候選版本後決定。");
                     return Ok(3);
                 }
             }
@@ -216,7 +216,7 @@ fn dispatch_v03(cmd: &str, args: &[String], db: &Db) -> Option<Result<i32, Strin
                 let enc: Value = arg(args, "--encode").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(Value::Null);
                 let c = conn();
                 let r = studio_core::pipeline::promote_output(&c, &ep, &p, arg(args, "--job").as_deref(), &json!({"encode": enc}))?;
-                println!("新影片：{}（舊版保留為 v{}）", r["output"].as_str().unwrap_or(""), r["previousVersion"]);
+                say!("新影片：{}（舊版保留為 v{}）", r["output"].as_str().unwrap_or(""), r["previousVersion"]);
                 out(&json!({"ok": true, "result": r}));
             }
             "rerender-plan" => {
@@ -646,7 +646,7 @@ fn read_text_file(f: &str) -> Result<String, String> {
 }
 
 fn autopilot(db: &Db, q: &Arc<Queue>) -> Arc<studio_core::autopilot::Autopilot> {
-    let notify: Arc<dyn Fn(&str, &str) + Send + Sync> = Arc::new(|t: &str, b: &str| println!("[{}] 🔔 {t}：{b}", now()));
+    let notify: Arc<dyn Fn(&str, &str) + Send + Sync> = Arc::new(|t: &str, b: &str| println!("[{}] 🔔 {}：{}", now(), crate::tl(t), crate::tl(b)));
     studio_core::autopilot::Autopilot::new(db.clone(), q.clone(), notify, Arc::new(|_, _| {}))
 }
 
@@ -657,7 +657,7 @@ fn auto_run(args: &[String], db: &Db, q: &Arc<Queue>) -> Result<i32, String> {
     let ap = autopilot(db, q);
     let rec = q.recover();
     if !rec.is_empty() {
-        println!("[{}] 復原 {} 個中斷的工作", now(), rec.len());
+        say!("[{}] 復原 {} 個中斷的工作", now(), rec.len());
     }
     let t0 = Instant::now();
     let mut last_hb = Instant::now();
@@ -686,7 +686,7 @@ fn auto_run(args: &[String], db: &Db, q: &Arc<Queue>) -> Result<i32, String> {
                 if let Ok(j) = j {
                     let key = (j.status.clone(), j.step, j.progress_text.clone());
                     if last_job.get(jid) != Some(&key) {
-                        println!("[{}]     job {} {:<10} {:>5.1}%  {}  {}", now(), &j.id[..8], j.status, j.progress * 100.0, j.label, j.progress_text.clone().unwrap_or_default());
+                        println!("[{}]     job {} {:<10} {:>5.1}%  {}  {}", now(), &j.id[..8], j.status, j.progress * 100.0, crate::tl(&j.label), crate::tl(&j.progress_text.clone().unwrap_or_default()));
                         last_job.insert(jid.clone(), key);
                     }
                     let a = *last_jev.get(jid).unwrap_or(&0);
@@ -712,7 +712,7 @@ fn auto_run(args: &[String], db: &Db, q: &Arc<Queue>) -> Result<i32, String> {
             break;
         }
         if t0.elapsed() > timeout {
-            println!("[{}] 逾時（{} 秒）", now(), timeout.as_secs());
+            say!("[{}] 逾時（{} 秒）", now(), timeout.as_secs());
             return Ok(3);
         }
         std::thread::sleep(Duration::from_millis(1000));
@@ -733,7 +733,7 @@ fn run_queue(args: &[String], db: &Db, q: &Arc<Queue>) -> Result<i32, String> {
     let verbose = flag(args, "--verbose");
     let rec = q.recover();
     if !rec.is_empty() {
-        println!("[{}] 復原 {} 個中斷的工作：{}", now(), rec.len(), rec.iter().map(|i| &i[..8]).collect::<Vec<_>>().join(", "));
+        say!("[{}] 復原 {} 個中斷的工作：{}", now(), rec.len(), rec.iter().map(|i| &i[..8]).collect::<Vec<_>>().join(", "));
     }
     let t0 = Instant::now();
     let mut seen: HashMap<String, (String, i64, Option<String>)> = HashMap::new();
@@ -760,7 +760,7 @@ fn run_queue(args: &[String], db: &Db, q: &Arc<Queue>) -> Result<i32, String> {
             if seen.get(&j.id) != Some(&key) {
                 let _g = shown.lock();
                 let st = if j.status == "waiting_resource" { format!("waiting（{}）", j.wait_reason.clone().unwrap_or_default()) } else { j.status.clone() };
-                println!(
+                say!(
                     "[{}] {} {:<10} 步驟 {}/{} {:>5.1}%  {}  {}{}",
                     now(),
                     &j.id[..8],
@@ -791,7 +791,7 @@ fn run_queue(args: &[String], db: &Db, q: &Arc<Queue>) -> Result<i32, String> {
             break;
         }
         if t0.elapsed() > timeout {
-            println!("[{}] 逾時（{} 秒），仍有 {} 個工作未完成", now(), timeout.as_secs(), active.len());
+            say!("[{}] 逾時（{} 秒），仍有 {} 個工作未完成", now(), timeout.as_secs(), active.len());
             return Ok(3);
         }
         std::thread::sleep(Duration::from_millis(500));

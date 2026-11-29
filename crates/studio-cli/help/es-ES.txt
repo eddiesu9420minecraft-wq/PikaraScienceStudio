@@ -33,7 +33,7 @@ Windows/macOS: sin comando se abre la ventana; con nogui o cualquier comando sol
 create --project <carpeta> --topic <tema> [opciones]
   --minutes <n>          Duración objetivo (minutos)
   --style ai|generic     ai = la IA escribe el código de animación; generic = plantilla de narración (sin código escrito por IA)
-  --language zh-TW|zh-CN|both|en
+  --language zh-TW|zh-CN|both|en-US|ja-JP|ko-KR|de-DE|fr-FR|es-ES
   --agent claude|doubao|external   Quién hace el trabajo de IA; external = un agente externo mediante agent task/done
   --mode auto|guided|script        --script-file <guion.md> (guion propio; fija script automáticamente)
   --narrative auto|personified|plain

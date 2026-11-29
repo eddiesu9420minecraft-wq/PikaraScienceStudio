@@ -20,6 +20,10 @@ PikaraScienceStudio [--data <資料夾>] [--json] [--quiet] <指令> [選項]
 - `--json`：輸出機器可讀的 JSON（一個指令一個物件；`run`、`status --follow`、`logs --follow`、`create --wait` 每行一個事件，NDJSON）。
 - `--quiet`：只輸出結果與錯誤。
 
+## 輸出語言
+
+說明文字（`--help`）與執行時的訊息（錯誤、進度、狀態）都使用介面語言：`PIKARA_CLI_LANG=<代碼>` → 視窗版儲存的介面語言 → `LANG`／`LC_ALL` → zh-TW。訊息在程式裡以 zh-TW 撰寫，由 `studio_core::msg` 依 `crates/studio-core/i18n/<代碼>.json` 翻譯（目前 979 則，七種語言的翻譯都是機器草稿，zh-CN 由 OpenCC 產生）。`--json` 的欄位維持 zh-TW 原文（給程式讀取，穩定不變），錯誤另外附 `errorLocalized`。配音、渲染等 pipeline 腳本（Python）印出的日誌行仍是 zh-TW。
+
 ## 指令
 
 | 指令 | 用途 |

@@ -7,8 +7,28 @@
 //! - `--cli <command>`: the older automation commands (see [`legacy`]), unchanged, for existing scripts and agents.
 //!
 //! Every command works on the same database, queue, scheduler, settings and validation code as the GUI
-//! (`studio_core`). Output is readable zh-TW text, or one JSON object (`--json`; NDJSON for `--follow` and `run`).
+//! (`studio_core`). Output is readable text in the UI language (messages are zh-TW in the code and translated by
+//! `studio_core::msg` at print time: `say!`, `esay!`, `tl`), or one JSON object (`--json`; NDJSON for `--follow` and
+//! `run`) whose fields keep the zh-TW text.
 //! Exit codes are fixed and documented in [`exit`] and `docs/CLI.md`.
+
+/// A finished zh-TW message in the CLI language (see [`studio_core::msg`]).
+pub(crate) fn tl(s: &str) -> String {
+    studio_core::msg::tr(cli_lang_cached(), s)
+}
+
+fn cli_lang_cached() -> &'static str {
+    static L: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
+    L.get_or_init(cli_lang)
+}
+
+/// `println!` / `eprintln!` of a zh-TW message, translated to the CLI language.
+macro_rules! say {
+    ($($t:tt)*) => { println!("{}", $crate::tl(&format!($($t)*))) };
+}
+macro_rules! esay {
+    ($($t:tt)*) => { eprintln!("{}", $crate::tl(&format!($($t)*))) };
+}
 
 pub mod legacy;
 
@@ -95,7 +115,7 @@ impl Ctx {
     }
     fn say(&self, s: impl AsRef<str>) {
         if !self.json && !self.quiet {
-            println!("{}", s.as_ref());
+            println!("{}", tl(s.as_ref()));
         }
     }
     fn emit(&self, v: &Value) {
@@ -213,9 +233,14 @@ pub fn run(args: &[String], info: BuildInfo) -> i32 {
         Ok(c) => c,
         Err(f) => {
             if json {
-                println!("{}", json!({"ok": false, "command": verb, "error": f.msg, "exitCode": f.code}));
+                let loc = tl(&f.msg);
+                let mut v = json!({"ok": false, "command": verb, "error": f.msg, "exitCode": f.code});
+                if loc != f.msg {
+                    v["errorLocalized"] = json!(loc);
+                }
+                println!("{v}");
             } else {
-                eprintln!("錯誤：{}", f.msg);
+                esay!("錯誤：{}", f.msg);
             }
             f.code
         }
@@ -224,9 +249,14 @@ pub fn run(args: &[String], info: BuildInfo) -> i32 {
 
 fn usage_error(json: bool, msg: &str) -> i32 {
     if json {
-        println!("{}", json!({"ok": false, "error": msg, "exitCode": exit::USAGE}));
+        let loc = tl(msg);
+        let mut v = json!({"ok": false, "error": msg, "exitCode": exit::USAGE});
+        if loc != msg {
+            v["errorLocalized"] = json!(loc);
+        }
+        println!("{v}");
     } else {
-        eprintln!("錯誤：{msg}");
+        esay!("錯誤：{msg}");
     }
     exit::USAGE
 }
@@ -259,7 +289,7 @@ impl Env {
     }
     fn ap(&self, verbose: bool) -> Arc<Autopilot> {
         let notify: Arc<dyn Fn(&str, &str) + Send + Sync> =
-            if verbose { Arc::new(|t: &str, b: &str| eprintln!("[通知] {t}：{b}")) } else { Arc::new(|_: &str, _: &str| {}) };
+            if verbose { Arc::new(|t: &str, b: &str| esay!("[通知] {t}：{b}")) } else { Arc::new(|_: &str, _: &str| {}) };
         Autopilot::new(self.db.clone(), self.q.clone(), notify, Arc::new(|_, _| {}))
     }
     /// Production by full id or unique prefix.
@@ -325,9 +355,9 @@ fn cmd_doctor(ctx: &Ctx, env: &Env) -> R<i32> {
                 Some("warn") => "!",
                 _ => "✗",
             };
-            println!("{mark} {:<22} {}", c["label"].as_str().unwrap_or(""), c["detail"].as_str().unwrap_or("").lines().next().unwrap_or(""));
+            println!("{mark} {:<22} {}", tl(c["label"].as_str().unwrap_or("")), tl(c["detail"].as_str().unwrap_or("").lines().next().unwrap_or("")));
         }
-        println!("\n{} 項錯誤、{} 項警告（{}/{}）", errors, warns, studio_core::platform::OS, studio_core::platform::ARCH);
+        say!("\n{} 項錯誤、{} 項警告（{}/{}）", errors, warns, studio_core::platform::OS, studio_core::platform::ARCH);
     }
     Ok(if errors > 0 { exit::ENV } else { exit::OK })
 }
@@ -372,11 +402,11 @@ fn cmd_create(ctx: &Ctx, env: &Env) -> R<i32> {
     if ctx.json {
         ctx.emit(&json!({"ok": true, "id": p.id, "episode": p.episode, "status": p.status, "project": pr.root_path}));
     } else {
-        println!("已建立製作 {}（{}，{}）", short(&p.id), p.episode.to_uppercase(), p.status);
+        say!("已建立製作 {}（{}，{}）", short(&p.id), p.episode.to_uppercase(), p.status);
         if draft {
-            println!("草稿：執行 PikaraScienceStudio start {} 開始製作", short(&p.id));
+            say!("草稿：執行 PikaraScienceStudio start {} 開始製作", short(&p.id));
         } else if !ctx.flag("--wait") {
-            println!("Studio 視窗或 `PikaraScienceStudio run` 會執行它；用 `status {} --follow` 追蹤", short(&p.id));
+            say!("Studio 視窗或 `PikaraScienceStudio run` 會執行它；用 `status {} --follow` 追蹤", short(&p.id));
         }
     }
     if ctx.flag("--wait") && !draft {
@@ -403,7 +433,7 @@ fn control(ctx: &Ctx, env: &Env, action: &str) -> R<i32> {
     if ctx.json {
         ctx.emit(&json!({"ok": true, "id": r.id, "status": r.status, "message": r.message}));
     } else {
-        println!("{} {}：{}{}", short(&r.id), r.episode.to_uppercase(), r.status, r.message.as_deref().map(|m| format!("（{m}）")).unwrap_or_default());
+        println!("{} {}：{}{}", short(&r.id), r.episode.to_uppercase(), r.status, r.message.as_deref().map(|m| tl(&format!("（{m}）"))).unwrap_or_default());
     }
     if ctx.flag("--wait") {
         return cmd_run(ctx, env, Some(Target::Production(r.id)));
@@ -422,9 +452,9 @@ fn cmd_list(ctx: &Ctx, env: &Env) -> R<i32> {
             .collect();
         ctx.emit(&json!({"ok": true, "productions": rows}));
     } else if items.is_empty() {
-        println!("還沒有任何製作。用 PikaraScienceStudio create --project <資料夾> --topic <主題> 建立");
+        say!("還沒有任何製作。用 PikaraScienceStudio create --project <資料夾> --topic <主題> 建立");
     } else {
-        println!("{:<10} {:<6} {:<12} {:>5}  標題", "ID", "集數", "狀態", "進度");
+        println!("{:<10} {:<6} {:<12} {:>5}  {}", "ID", tl("集數"), tl("狀態"), tl("進度"), tl("標題"));
         for x in &items {
             println!(
                 "{:<10} {:<6} {:<12} {:>4.0}%  {}",
@@ -440,7 +470,7 @@ fn cmd_list(ctx: &Ctx, env: &Env) -> R<i32> {
 }
 
 fn print_board(x: &Value) {
-    println!(
+    say!(
         "{} {} — {}（{}）  整體 {:.0}%{}",
         x["id"].as_str().unwrap_or("").get(..8).unwrap_or(""),
         x["episode"].as_str().unwrap_or("").to_uppercase(),
@@ -463,18 +493,18 @@ fn print_board(x: &Value) {
         };
         let prog = s["progress"].as_f64().filter(|_| st == "running").map(|p| format!(" {:.0}%", p * 100.0)).unwrap_or_default();
         let detail = s["detail"].as_str().map(|d| format!("  {d}")).unwrap_or_default();
-        println!("  {mark} {:>2}. {}{prog}{detail}", i + 1, s["label"].as_str().unwrap_or(""));
+        println!("  {mark} {:>2}. {}{prog}{}", i + 1, tl(s["label"].as_str().unwrap_or("")), tl(&detail));
     }
     if let Some(j) = x["job"].as_object() {
         if j.get("status").and_then(|s| s.as_str()) == Some("running") {
-            println!("  目前工作：{} {:.0}% {}", j["label"].as_str().unwrap_or(""), j["progress"].as_f64().unwrap_or(0.0) * 100.0, j["progressText"].as_str().unwrap_or(""));
+            say!("  目前工作：{} {:.0}% {}", j["label"].as_str().unwrap_or(""), j["progress"].as_f64().unwrap_or(0.0) * 100.0, j["progressText"].as_str().unwrap_or(""));
         }
     }
     for e in x["errors"].as_array().cloned().unwrap_or_default() {
-        println!("  錯誤：{}", e.as_str().unwrap_or(""));
+        say!("  錯誤：{}", e.as_str().unwrap_or(""));
     }
     for o in x["outputs"].as_array().cloned().unwrap_or_default() {
-        println!("  成品：{}", o.as_str().unwrap_or(""));
+        say!("  成品：{}", o.as_str().unwrap_or(""));
     }
 }
 
@@ -489,7 +519,7 @@ fn cmd_status(ctx: &Ctx, env: &Env) -> R<i32> {
             ctx.emit(&json!({"ok": true, "queue": qs, "productions": ap.board(None, 10)?}));
             return Ok(exit::OK);
         }
-        println!("佇列：{}", serde_json::to_string(&qs).unwrap_or_default());
+        println!("{}{}", tl("佇列："), serde_json::to_string(&qs).unwrap_or_default());
         return cmd_list(ctx, env);
     };
     let p = env.production(&id)?;
@@ -580,7 +610,7 @@ fn cmd_jobs(ctx: &Ctx, env: &Env) -> R<i32> {
         ctx.emit(&json!({"ok": true, "jobs": l}));
     } else {
         for j in &l {
-            println!("{:<9} {:<10} {:>5.1}%  {}", &j.id[..8.min(j.id.len())], j.status, j.progress * 100.0, j.label);
+            println!("{:<9} {:<10} {:>5.1}%  {}", &j.id[..8.min(j.id.len())], j.status, j.progress * 100.0, tl(&j.label));
         }
     }
     Ok(exit::OK)
@@ -612,7 +642,7 @@ fn cmd_redo(ctx: &Ctx, env: &Env, verb: &str) -> R<i32> {
     if ctx.json {
         ctx.emit(&json!({"ok": true, "job": j.id, "kind": kind, "episode": episode, "locale": locale}));
     } else {
-        println!("已排入{}工作 {}（{} {}）", if kind == "rerender" { "重新渲染" } else { "重新配音" }, &j.id[..8], episode.to_uppercase(), locale);
+        say!("已排入{}工作 {}（{} {}）", if kind == "rerender" { "重新渲染" } else { "重新配音" }, &j.id[..8], episode.to_uppercase(), locale);
     }
     if ctx.flag("--wait") {
         return cmd_run(ctx, env, Some(Target::Job(j.id)));
@@ -664,7 +694,7 @@ fn cmd_config(ctx: &Ctx, env: &Env) -> R<i32> {
             if ctx.json {
                 ctx.emit(&json!({"ok": true, "settings": s}));
             } else {
-                println!("已更新設定");
+                say!("已更新設定");
             }
             Ok(exit::OK)
         }
@@ -698,7 +728,8 @@ fn cmd_agent(ctx: &Ctx, env: &Env) -> R<i32> {
             if ctx.json {
                 ctx.emit(&json!({"ok": true, "id": p.id, "stage": p.stage, "title": t["title"], "taskFile": t["file"], "workdir": wd, "prompt": t["prompt"]}));
             } else {
-                println!("{}\n工作資料夾：{}\n\n{}", t["title"].as_str().unwrap_or(""), wd.unwrap_or_default(), t["prompt"].as_str().unwrap_or(""));
+                // the prompt is for the agent: printed as written (zh-TW), only the label is translated
+                println!("{}\n{}{}\n\n{}", t["title"].as_str().unwrap_or(""), tl("工作資料夾："), wd.unwrap_or_default(), t["prompt"].as_str().unwrap_or(""));
             }
             Ok(exit::OK)
         }
@@ -827,7 +858,7 @@ fn cmd_run(ctx: &Ctx, env: &Env, target: Option<Target>) -> R<i32> {
                 if ctx.json {
                     ctx.emit(&json!({"type": "progress", "job": j.id, "kind": j.kind, "label": j.label, "progress": j.progress, "text": j.progress_text, "step": j.steps.get(j.step.max(0) as usize)}));
                 } else if !ctx.quiet {
-                    println!("         ▶ {} {:>5.1}%  {}", j.label, j.progress * 100.0, j.progress_text.clone().unwrap_or_default());
+                    println!("         ▶ {} {:>5.1}%  {}", tl(&j.label), j.progress * 100.0, tl(&j.progress_text.clone().unwrap_or_default()));
                 }
                 seen_job.insert(j.id.clone(), key);
             }

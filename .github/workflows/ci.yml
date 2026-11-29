@@ -42,6 +42,9 @@ jobs:
         working-directory: studio/app
         run: node scripts/check-i18n.mjs --strict
 
+      - name: Runtime-message catalogs (Rust CLI/core; keys.json fresh, placeholders kept, coverage report)
+        run: python crates/studio-core/i18n/extract.py --check
+
       - name: zh-CN table matches the source (OpenCC)
         working-directory: studio/app
         run: |

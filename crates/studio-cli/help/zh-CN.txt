@@ -33,7 +33,7 @@ Windows／macOS：不加指令时打开窗口；加 nogui 或任何指令时只�
 create --project <文件夹> --topic <主题> [选项]
   --minutes <n>          目标长度（分钟）
   --style ai|generic     ai＝AI 撰写动画程序；generic＝旁白范本（不需要 AI 写程序）
-  --language zh-TW|zh-CN|both|en
+  --language zh-TW|zh-CN|both|en-US|ja-JP|ko-KR|de-DE|fr-FR|es-ES
   --agent claude|doubao|external   谁做 AI 工作；external＝外部 Agent 透过 agent task/done
   --mode auto|guided|script        --script-file <剧本.md>（自订脚本，自动设为 script）
   --narrative auto|personified|plain

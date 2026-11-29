@@ -33,7 +33,7 @@ Windows／macOS：コマンドなしではウィンドウを開きます。nogui
 create --project <フォルダー> --topic <テーマ> [オプション]
   --minutes <n>          目標の長さ（分）
   --style ai|generic     ai＝AI がアニメーションのコードを作成、generic＝ナレーション用テンプレート（AI によるコード作成は不要）
-  --language zh-TW|zh-CN|both|en
+  --language zh-TW|zh-CN|both|en-US|ja-JP|ko-KR|de-DE|fr-FR|es-ES
   --agent claude|doubao|external   AI の作業を担当するもの。external＝agent task/done 経由の外部エージェント
   --mode auto|guided|script        --script-file <台本.md>（カスタム台本。モードは自動で script になる）
   --narrative auto|personified|plain

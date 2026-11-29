@@ -33,7 +33,7 @@ Windows / macOS: 명령 없이 실행하면 창이 열리고, nogui나 명령을
 create --project <폴더> --topic <주제> [옵션]
   --minutes <n>          목표 길이(분)
   --style ai|generic     ai = AI가 애니메이션 코드 작성, generic = 내레이션 템플릿(AI 코드 작성 불필요)
-  --language zh-TW|zh-CN|both|en
+  --language zh-TW|zh-CN|both|en-US|ja-JP|ko-KR|de-DE|fr-FR|es-ES
   --agent claude|doubao|external   AI 작업 수행 주체, external = 외부 에이전트가 agent task/done으로 처리
   --mode auto|guided|script        --script-file <스크립트.md>(사용자 지정 스크립트, 자동으로 script로 설정)
   --narrative auto|personified|plain

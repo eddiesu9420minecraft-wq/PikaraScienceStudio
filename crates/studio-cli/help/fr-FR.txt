@@ -33,7 +33,7 @@ Windows / macOS : sans commande, la fenêtre s'ouvre ; avec nogui ou n'importe q
 create --project <dossier> --topic <sujet> [options]
   --minutes <n>          Durée cible (minutes)
   --style ai|generic     ai = l'IA écrit le code d'animation ; generic = modèle de narration (aucun code écrit par l'IA)
-  --language zh-TW|zh-CN|both|en
+  --language zh-TW|zh-CN|both|en-US|ja-JP|ko-KR|de-DE|fr-FR|es-ES
   --agent claude|doubao|external   Qui réalise les tâches IA ; external = agent externe via agent task/done
   --mode auto|guided|script        --script-file <script.md> (script personnalisé, passe automatiquement en mode script)
   --narrative auto|personified|plain

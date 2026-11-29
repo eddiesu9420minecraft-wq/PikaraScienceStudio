@@ -22,6 +22,7 @@ pub mod i18n;
 pub mod hardware;
 pub mod jobs;
 pub mod monitor;
+pub mod msg;
 pub mod narration;
 pub mod pipeline;
 pub mod pipeline_sync;
