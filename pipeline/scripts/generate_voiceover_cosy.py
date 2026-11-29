@@ -490,13 +490,20 @@ def main() -> int:
     _plang = lang_for(LOCALE if LANG != "zh" else LANG, os.environ.get("PIKARA_ASR_CC"))
     pron = None if a.no_pron or _plang is None else PronunciationEngine(_plang, extra_dicts=a.pron_dict)
     if LANG != "zh":
-        print(f"旁白語言 {LOCALE}（Whisper {LANG}，CosyVoice {TTS_MODE}；發音字典：{_plang or '無（此語言尚未建立）'}）", flush=True)
+        print(f"旁白語言 {LOCALE}（Whisper {LANG}，CosyVoice {TTS_MODE}；發音字典：{_plang and f'pronunciation.{pron.code}.json' if pron else '無'}）", flush=True)
+        if LANG == "ja":
+            import ja_kana
+            print("日文念法：" + ("SudachiPy 自動轉成片假名（含漢字或平假名的句子）" if ja_kana.available()
+                                 else f"SudachiPy 未安裝（{ja_kana.unavailable_reason()[:80]}），speak 必須已經是片假名"), flush=True)
     for _, ln in lines:
         src = ln.get("speak") or ln["subtitle"]
         ln["_tts"], ln["_pron"] = pron.apply(src) if pron else (src, [])
     n_pron = sum(1 for _, ln in lines if ln["_pron"])
     if n_pron:
-        print(f"發音字典：{n_pron} 句的英文術語改寫為 TTS 念法（{pron.lang}；字幕不變）", flush=True)
+        print(f"發音字典：{n_pron} 句的術語／數字／單位改寫為 TTS 念法（{pron.lang}；字幕不變）", flush=True)
+        n_read = sum(1 for _, ln in lines if any(c.get("kind") == "reading" and c.get("source") == "sudachi" for c in ln["_pron"]))
+        if n_read:
+            print(f"日文念法：{n_read} 句由 SudachiPy 自動轉成片假名（寫進配音 json 的 ttsText，請母語者確認）", flush=True)
     if a.test is not None:
         ids = set(a.test)
         lines = [x for x in lines if x[1]["id"] in ids]
@@ -550,7 +557,8 @@ def main() -> int:
             kanji = [ln["id"] for _, ln in lines if re.search(r"[㐀-鿿]", ln["_tts"])]
             if kanji:
                 print(f"[錯誤] 日文旁白有 {len(kanji)} 句的 speak 含漢字（CosyVoice 會用中文讀音念）：{'、'.join(kanji[:10])}。"
-                      "請把 speak 寫成以空格分詞的片假名（例：ソラ ワ ナゼ アオイ ノ デショウ カ）。", flush=True)
+                      "請把 speak 寫成以空格分詞的片假名（例：ソラ ワ ナゼ アオイ ノ デショウ カ），"
+                      "或在語音環境安裝 SudachiPy 自動轉換：pip install \"sudachipy>=0.7,<0.8\" sudachidict_core", flush=True)
                 return 1
         rc = _run(a, lines, todo, out, key, voice, ref, ref_text)
         if a.align_only or a.retry_bad <= 0:

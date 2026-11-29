@@ -1,0 +1,101 @@
+{
+  "_comment": "Per-language pronunciation dictionary for English (US). Changes only the text sent to the voice engine (subtitles, narration.json and speak stay as written). terms: longest match first, letter/digit boundaries; say = how the voice engine should read it. units: read after a number only (scripts/spoken_numbers.py); a [singular, plural] pair picks by the number. verified: false = written from the language's conventions, not yet synthesised and checked; 'whisper' = CosyVoice 3 + Whisper in this language agreed; native listening is still needed for every entry. Project overrides: pronunciation.user.en-US.json in the project root (same format, loaded last). English also loads the shared pronunciation.json (its 'en' readings). Numbers are left to the voice engine (A/B WER 0–0.06); only units after a number are expanded.",
+  "language": "en-US",
+  "inherits": [
+    "pronunciation.json"
+  ],
+  "terms": [
+    {
+      "term": "Wi-Fi",
+      "kind": "tech",
+      "say": "Wi-Fi",
+      "verified": false
+    },
+    {
+      "term": "SoC",
+      "kind": "acronym",
+      "say": "S O C",
+      "verified": false
+    },
+    {
+      "term": "TSMC",
+      "kind": "acronym",
+      "say": "T S M C",
+      "verified": false
+    },
+    {
+      "term": "LLM",
+      "kind": "acronym",
+      "say": "L L M",
+      "verified": false
+    }
+  ],
+  "units": {
+    "GHz": "gigahertz",
+    "MHz": "megahertz",
+    "kHz": "kilohertz",
+    "Hz": "hertz",
+    "W": [
+      "watt",
+      "watts"
+    ],
+    "kW": [
+      "kilowatt",
+      "kilowatts"
+    ],
+    "kWh": [
+      "kilowatt hour",
+      "kilowatt hours"
+    ],
+    "V": [
+      "volt",
+      "volts"
+    ],
+    "mAh": [
+      "milliamp hour",
+      "milliamp hours"
+    ],
+    "nm": [
+      "nanometer",
+      "nanometers"
+    ],
+    "mm": [
+      "millimeter",
+      "millimeters"
+    ],
+    "cm": [
+      "centimeter",
+      "centimeters"
+    ],
+    "km": [
+      "kilometer",
+      "kilometers"
+    ],
+    "kg": [
+      "kilogram",
+      "kilograms"
+    ],
+    "GB": [
+      "gigabyte",
+      "gigabytes"
+    ],
+    "MB": [
+      "megabyte",
+      "megabytes"
+    ],
+    "TB": [
+      "terabyte",
+      "terabytes"
+    ],
+    "°C": [
+      "degree Celsius",
+      "degrees Celsius"
+    ],
+    "%": "percent",
+    "fps": "frames per second",
+    "ms": [
+      "millisecond",
+      "milliseconds"
+    ]
+  }
+}

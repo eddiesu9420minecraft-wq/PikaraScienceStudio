@@ -1,0 +1,86 @@
+{
+  "_comment": "Per-language pronunciation dictionary for Spanish (Spain). Changes only the text sent to the voice engine (subtitles, narration.json and speak stay as written). terms: longest match first, letter/digit boundaries; say = how the voice engine should read it. units: read after a number only (scripts/spoken_numbers.py); a [singular, plural] pair picks by the number. verified: false = written from the language's conventions, not yet synthesised and checked; 'whisper' = CosyVoice 3 + Whisper in this language agreed; native listening is still needed for every entry. Project overrides: pronunciation.user.es-ES.json in the project root (same format, loaded last). Numbers in Spanish convention (16 000 or 16.000 / 3,5); the A/B numbers line (WER 0.29) is the case this addresses.",
+  "language": "es-ES",
+  "terms": [
+    {
+      "term": "NVIDIA",
+      "kind": "brand",
+      "say": "Nvidia",
+      "verified": false
+    },
+    {
+      "term": "Wi-Fi",
+      "kind": "tech",
+      "say": "wifi",
+      "verified": false
+    }
+  ],
+  "units": {
+    "GHz": "gigahercios",
+    "MHz": "megahercios",
+    "kHz": "kilohercios",
+    "Hz": "hercios",
+    "W": [
+      "vatio",
+      "vatios"
+    ],
+    "kW": [
+      "kilovatio",
+      "kilovatios"
+    ],
+    "kWh": [
+      "kilovatio hora",
+      "kilovatios hora"
+    ],
+    "V": [
+      "voltio",
+      "voltios"
+    ],
+    "mAh": [
+      "miliamperio hora",
+      "miliamperios hora"
+    ],
+    "nm": [
+      "nanómetro",
+      "nanómetros"
+    ],
+    "mm": [
+      "milímetro",
+      "milímetros"
+    ],
+    "cm": [
+      "centímetro",
+      "centímetros"
+    ],
+    "km": [
+      "kilómetro",
+      "kilómetros"
+    ],
+    "kg": [
+      "kilogramo",
+      "kilogramos"
+    ],
+    "GB": [
+      "gigabyte",
+      "gigabytes"
+    ],
+    "MB": [
+      "megabyte",
+      "megabytes"
+    ],
+    "TB": [
+      "terabyte",
+      "terabytes"
+    ],
+    "°C": [
+      "grado centígrado",
+      "grados centígrados"
+    ],
+    "%": "por ciento",
+    "fps": "fotogramas por segundo",
+    "ms": [
+      "milisegundo",
+      "milisegundos"
+    ]
+  }
+}

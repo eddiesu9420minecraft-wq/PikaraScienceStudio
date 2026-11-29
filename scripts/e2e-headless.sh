@@ -61,7 +61,8 @@ while :; do
       # languages whose TTS needs a reading (Japanese: spaced katakana, CosyVoice's documented input) get the
       # `speak` text an agent would add, from scripts/e2e-script.<code>.speak.json (subtitle → reading)
       SPEAK="$ROOT/scripts/e2e-script.$LANGV.speak.json"
-      if [ "$stage" = script ] && [ -f "$SPEAK" ]; then
+      # E2E_SPEAK=0: no readings added (Japanese then relies on the automatic SudachiPy reading in the voice stage)
+      if [ "$stage" = script ] && [ -f "$SPEAK" ] && [ "${E2E_SPEAK:-1}" != 0 ]; then
         python3 - "$LOG/agent-task-$stage.json" "$SPEAK" <<'PYEOF'
 import json, sys, pathlib
 task = json.load(open(sys.argv[1], encoding="utf-8"))

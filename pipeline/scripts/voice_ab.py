@@ -187,6 +187,8 @@ def main() -> int:
     ap.add_argument("--asr", default="auto")
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--timeout", type=int, default=900)
+    ap.add_argument("--pron", action="store_true", help="read the text through the production PronunciationEngine of the locale "
+                    "(per-language dictionary, numbers/units, Japanese → katakana when SudachiPy is installed), as the voice stage does")
     a = ap.parse_args()
 
     texts = json.loads((HERE / "voice_ab_texts.json").read_text(encoding="utf-8"))
@@ -202,7 +204,12 @@ def main() -> int:
             for t in texts.get(loc, []):
                 for rep in range(a.repeat):
                     tf = tmp / f"{t['id']}.txt"
-                    tf.write_text(t.get("speak") or t["text"], encoding="utf-8")  # speak = what TTS reads (e.g. kana); scored against text
+                    tts = t.get("speak") or t["text"]  # speak = what TTS reads (e.g. kana); scored against text
+                    if a.pron:
+                        from pronunciation import PronunciationEngine, lang_for
+                        pl = lang_for("-".join(loc.split("-")[:2]))
+                        tts = PronunciationEngine(pl).apply(tts)[0] if pl else tts
+                    tf.write_text(tts, encoding="utf-8")
                     wav = out / c["name"] / f"{t['id']}{'' if rep == 0 else f'-r{rep}'}.wav"
                     wav.parent.mkdir(parents=True, exist_ok=True)
                     subst = {"text_file": str(tf), "out": str(wav), "ref": a.ref, "ref_text_file": str(ref_text_file), "locale": loc, "venv": c.get("venv", "")}
@@ -222,7 +229,7 @@ def main() -> int:
                     th.join()
                     wall = time.perf_counter() - t0
                     secs = wav_seconds(wav) if wav.exists() else None
-                    row = {"candidate": c["name"], "locale": loc, "id": t["id"], "rep": rep, "exit": p.returncode, "wallS": round(wall, 2),
+                    row = {"candidate": c["name"], "locale": loc, "id": t["id"], "rep": rep, "ttsText": tts, "exit": p.returncode, "wallS": round(wall, 2),
                            "audioS": round(secs, 2) if secs else None, "rtf": round(wall / secs, 3) if secs else None,
                            "charsPerS": round(len(t["text"]) / wall, 2), "peakMiB": mem.get("peakMiB"), "file": str(wav) if wav.exists() else None,
                            "logTail": "\n".join(log.splitlines()[-5:]) if p.returncode else None}

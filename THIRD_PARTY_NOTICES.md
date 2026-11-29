@@ -40,6 +40,7 @@ Studio does **not** link libgit2 (git is invoked through the user's `git` CLI) a
 | faster-whisper and **Whisper large-v3-turbo weights** | MIT | **Downloaded by the user** / by the pipeline script on first use (≈ 1.6 GB). |
 | PyTorch (cu121 wheels) | BSD-3-Clause (+ NVIDIA CUDA EULA for the CUDA libraries) | pip, in the user's CosyVoice venv. |
 | OpenCC | Apache-2.0 | pip. |
+| SudachiPy + SudachiDict-core (optional, Japanese readings) | Apache-2.0 (© Works Applications); SudachiDict includes UniDic (BSD-3-Clause, © The UniDic Consortium) and part of mecab-ipadic-NEologd (Apache-2.0) | Optional. The user installs it with pip into the voice environment (`pip install "sudachipy>=0.7,<0.8" sudachidict_core`, ≈ 75 MB dictionary). Not shipped by Studio. Evaluation: docs/JA_KANA_EVALUATION.md. pykakasi (GPL-3.0) was not used. |
 | edge-tts | LGPL-3.0; talks to an unofficial Microsoft endpoint | Optional, disabled by default in the pipeline. |
 | Noto Sans TC / SC | SIL OFL 1.1 (`pipeline/public/fonts/OFL.txt`) | Bundled in the pipeline template (`pipeline/public/fonts`), copied into new projects. |
 | **Noto Sans JP** (`NotoSansJP-VF.ttf`, variable wght 100–900) | **SIL OFL 1.1**, © 2014-2021 Adobe, Reserved Font Name 'Source'. Full text: `pipeline/public/fonts/OFL-NotoSansJP.txt` | Bundled in the pipeline template for Japanese videos. From google/fonts `ofl/notosansjp/NotoSansJP[wght].ttf` (noto-cjk tag Sans2.004), 9 589 900 bytes, SHA-256 `c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f`. Unmodified (renamed only). |
