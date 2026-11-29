@@ -45,7 +45,7 @@ jobs:
         working-directory: crates
         shell: bash
         run: |
-          export RUSTFLAGS="--remap-path-prefix=$HOME=~ --remap-path-prefix=$GITHUB_WORKSPACE=."
+          export RUSTFLAGS="--remap-path-prefix=$HOME=~ --remap-path-prefix=$GITHUB_WORKSPACE=."; [ -n "${USERPROFILE:-}" ] && RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$USERPROFILE=~"  # Windows: cargo registry is under %USERPROFILE%
           cargo build --release -p studio-cli
       - name: CLI smoke test (help, version, JSON, exit codes, hardware, doctor)
         shell: bash
@@ -80,6 +80,8 @@ jobs:
           HOME_ESC=$(printf '%s' "$HOME" | sed 's/[][\.*^$/]/\\&/g')
           if grep -E "$HOME_ESC|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|ghp_[A-Za-z0-9]{20}|untrusted comment: minisign secret" "$RUNNER_TEMP/strings.txt" | head; then
             echo "local path or secret material in the binary"; exit 1; fi
+          if [ -n "${USERPROFILE:-}" ] && grep -F -e "$USERPROFILE" "$RUNNER_TEMP/strings.txt" | head -3 | grep .; then
+            echo "Windows user profile path in the binary"; exit 1; fi
       - name: Package (Linux .tar.gz)
         if: runner.os == 'Linux'
         run: |
@@ -159,7 +161,7 @@ jobs:
         shell: bash
         run: |
           for v in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do unset $v; done
-          export RUSTFLAGS="--remap-path-prefix=$HOME=~ --remap-path-prefix=$GITHUB_WORKSPACE=."
+          export RUSTFLAGS="--remap-path-prefix=$HOME=~ --remap-path-prefix=$GITHUB_WORKSPACE=."; [ -n "${USERPROFILE:-}" ] && RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$USERPROFILE=~"  # Windows: cargo registry is under %USERPROFILE%
           if [ "$RUNNER_OS" = macOS ]; then npx tauri build --bundles app,dmg; else npx tauri build; fi
       - name: GUI executable embeds this frontend and runs the CLI without a window
         shell: bash

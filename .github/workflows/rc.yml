@@ -28,7 +28,7 @@ jobs:
       - name: Build CLI (release, no local paths in the binary)
         working-directory: crates
         run: |
-          export RUSTFLAGS="--remap-path-prefix=$HOME=~ --remap-path-prefix=$GITHUB_WORKSPACE=."
+          export RUSTFLAGS="--remap-path-prefix=$HOME=~ --remap-path-prefix=$GITHUB_WORKSPACE=."; [ -n "${USERPROFILE:-}" ] && RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$USERPROFILE=~"  # Windows: cargo registry is under %USERPROFILE%
           cargo build --release --locked -p studio-cli
       - name: Package (.tar.gz)
         run: |
@@ -69,7 +69,7 @@ jobs:
         shell: bash
         run: |
           for v in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD; do unset $v; done
-          export RUSTFLAGS="--remap-path-prefix=$HOME=~ --remap-path-prefix=$GITHUB_WORKSPACE=."
+          export RUSTFLAGS="--remap-path-prefix=$HOME=~ --remap-path-prefix=$GITHUB_WORKSPACE=."; [ -n "${USERPROFILE:-}" ] && RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$USERPROFILE=~"  # Windows: cargo registry is under %USERPROFILE%
           if [ "$RUNNER_OS" = macOS ]; then npx tauri build --bundles app,dmg; else npx tauri build; fi
       - name: Collect assets (CYW names)
         shell: bash
@@ -130,8 +130,9 @@ jobs:
             esac
           done > "$RUNNER_TEMP/files.txt"
           while IFS= read -r g; do
-            if strings -a "$g" | grep -E '/home/runner|/Users/runner|C:\\Users\\|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|ghp_[A-Za-z0-9]{20}|untrusted comment: (minisign|rsign) (encrypted )?secret' | head -3; then
-              echo "  ^ in $g"; bad=1; fi
+            hits=$(strings -a "$g" | grep -E '/home/runner|/Users/runner|C:\\Users\\|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|ghp_[A-Za-z0-9]{20}|untrusted comment: (minisign|rsign) (encrypted )?secret' | head -3 || true)
+            if [ -n "$hits" ]; then
+              printf '%s\n  ^ in %s\n' "$hits" "$g"; bad=1; fi
           done < "$RUNNER_TEMP/files.txt"
           echo "$(wc -l < "$RUNNER_TEMP/files.txt") files scanned"
           exit $bad
