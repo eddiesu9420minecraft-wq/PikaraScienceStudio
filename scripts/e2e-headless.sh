@@ -126,7 +126,7 @@ cp "$MP4" "$W/output.mp4"
 python3 - "$W" "$LOG" "$t0" "$interrupted" "$LANGV" "$PROJ" "$EP" <<'PYEOF'
 import json, sys, time, pathlib
 w, log, t0, intr = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), int(sys.argv[3]), sys.argv[4] == "1"
-pr = json.load(open(log / "ffprobe.json"))
+pr = json.load(open(log / "ffprobe.json", encoding="utf-8"))
 streams = {s["codec_type"]: s for s in pr["streams"]}
 assert "video" in streams and "audio" in streams, "MP4 needs video and audio"
 dur = float(pr["format"]["duration"])
@@ -134,7 +134,7 @@ assert dur > 5, f"too short: {dur}"
 rss = [int(x) for x in (log / "rss.txt").read_text().split() if x.isdigit()]
 hw = {}
 try:
-    hw = json.load(open(log / "hardware.json"))
+    hw = json.load(open(log / "hardware.json", encoding="utf-8"))
 except Exception:
     pass
 kept = None
@@ -170,6 +170,6 @@ except Exception:
 rep = {"ok": True, "language": sys.argv[5], "glyphs": glyphs, "lines": lines, "durationSec": dur, "resume": kept, "video": streams["video"], "audio": streams["audio"], "wallSec": int(time.time()) - t0,
        "peakRssMiB": (max(rss) // 1024) if rss else None, "resumeTested": intr,
        "gpus": [g.get("name") for g in hw.get("snapshot", {}).get("gpus", [])], "assignment": hw.get("assignment")}
-json.dump(rep, open(w / "report.json", "w"), ensure_ascii=False, indent=2)
+json.dump(rep, open(w / "report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(json.dumps(rep, ensure_ascii=False, indent=2))
 PYEOF
