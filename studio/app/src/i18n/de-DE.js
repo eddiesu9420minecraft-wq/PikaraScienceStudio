@@ -1,6 +1,9 @@
 export default {
   meta: { code: 'de-DE', status: 'draft', source: 'zh-TW', reviewer: null, note: 'Machine-drafted by Claude; needs native-speaker review' },
   strings: {
+  "以 macOS 系統資訊（Metal、system_profiler、sysctl）偵測；不讀取 GPU 名稱猜測類型，也不修改任何系統設定。": "Erkannt über macOS-Systeminformationen (Metal, system_profiler, sysctl); der Typ wird nicht aus GPU-Namen geraten, und es werden keine Systemeinstellungen geändert.",
+  "以 Linux 核心介面（/sys/class/drm、/dev/dri、NVIDIA 驅動）偵測；不讀取 GPU 名稱猜測類型，也不修改任何系統設定。": "Erkannt über Linux-Kernel-Schnittstellen (/sys/class/drm, /dev/dri, NVIDIA-Treiber); der Typ wird nicht aus GPU-Namen geraten, und es werden keine Systemeinstellungen geändert.",
+  "改變後需重新啟動 Studio 才會生效": "Wird nach einem Neustart von Studio wirksam",
   "# 集名\\n\\n## 第一章\\n第一句。第二句。\\n\\n## 第二章\\n…": "# Folgentitel\\n\\n## Kapitel 1\\nErster Satz. Zweiter Satz.\\n\\n## Kapitel 2\\n…",
   "0＝依效能模式": "0 = nach Leistungsmodus",
   "1. 檢查環境": "1. Umgebung prüfen",

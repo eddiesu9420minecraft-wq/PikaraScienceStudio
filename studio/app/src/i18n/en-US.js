@@ -1,6 +1,9 @@
 export default {
   meta: { code: 'en-US', status: 'draft', source: 'zh-TW', reviewer: null, note: 'Machine-drafted by Claude; needs native-speaker review' },
   strings: {
+  "以 macOS 系統資訊（Metal、system_profiler、sysctl）偵測；不讀取 GPU 名稱猜測類型，也不修改任何系統設定。": "Detected via macOS system information (Metal, system_profiler, sysctl); the type is not guessed from GPU names, and no system settings are changed.",
+  "以 Linux 核心介面（/sys/class/drm、/dev/dri、NVIDIA 驅動）偵測；不讀取 GPU 名稱猜測類型，也不修改任何系統設定。": "Detected via Linux kernel interfaces (/sys/class/drm, /dev/dri, NVIDIA driver); the type is not guessed from GPU names, and no system settings are changed.",
+  "改變後需重新啟動 Studio 才會生效": "Takes effect after restarting Studio",
   "# 集名\\n\\n## 第一章\\n第一句。第二句。\\n\\n## 第二章\\n…": "# Episode title\\n\\n## Chapter 1\\nFirst sentence. Second sentence.\\n\\n## Chapter 2\\n…",
   "0＝依效能模式": "0 = follow performance mode",
   "1. 檢查環境": "1. Check the environment",

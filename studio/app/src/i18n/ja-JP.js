@@ -1,6 +1,9 @@
 export default {
   meta: { code: 'ja-JP', status: 'draft', source: 'zh-TW', reviewer: null, note: 'Machine-drafted by Claude; needs native-speaker review' },
   strings: {
+  "以 macOS 系統資訊（Metal、system_profiler、sysctl）偵測；不讀取 GPU 名稱猜測類型，也不修改任何系統設定。": "macOS のシステム情報（Metal、system_profiler、sysctl）で検出します。GPU 名から種類を推測せず、システム設定も変更しません。",
+  "以 Linux 核心介面（/sys/class/drm、/dev/dri、NVIDIA 驅動）偵測；不讀取 GPU 名稱猜測類型，也不修改任何系統設定。": "Linux カーネルのインターフェース（/sys/class/drm、/dev/dri、NVIDIA ドライバー）で検出します。GPU 名から種類を推測せず、システム設定も変更しません。",
+  "改變後需重新啟動 Studio 才會生效": "Studio を再起動すると反映されます",
   "# 集名\\n\\n## 第一章\\n第一句。第二句。\\n\\n## 第二章\\n…": "# エピソード名\\n\\n## 第1章\\n1文目。2文目。\\n\\n## 第2章\\n…",
   "0＝依效能模式": "0＝パフォーマンスモードに従う",
   "1. 檢查環境": "1. 環境をチェック",

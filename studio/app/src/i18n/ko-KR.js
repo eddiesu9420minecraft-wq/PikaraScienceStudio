@@ -1,6 +1,9 @@
 export default {
   meta: { code: 'ko-KR', status: 'draft', source: 'zh-TW', reviewer: null, note: 'Machine-drafted by Claude; needs native-speaker review' },
   strings: {
+  "以 macOS 系統資訊（Metal、system_profiler、sysctl）偵測；不讀取 GPU 名稱猜測類型，也不修改任何系統設定。": "macOS 시스템 정보(Metal, system_profiler, sysctl)로 감지합니다. GPU 이름으로 종류를 추측하지 않으며 시스템 설정을 변경하지 않습니다.",
+  "以 Linux 核心介面（/sys/class/drm、/dev/dri、NVIDIA 驅動）偵測；不讀取 GPU 名稱猜測類型，也不修改任何系統設定。": "Linux 커널 인터페이스(/sys/class/drm, /dev/dri, NVIDIA 드라이버)로 감지합니다. GPU 이름으로 종류를 추측하지 않으며 시스템 설정을 변경하지 않습니다.",
+  "改變後需重新啟動 Studio 才會生效": "Studio를 다시 시작하면 적용됩니다",
   "# 集名\\n\\n## 第一章\\n第一句。第二句。\\n\\n## 第二章\\n…": "# 에피소드 제목\\n\\n## 1장\\n첫 문장. 두 번째 문장.\\n\\n## 2장\\n…",
   "0＝依效能模式": "0 = 성능 모드에 따름",
   "1. 檢查環境": "1. 환경 점검",

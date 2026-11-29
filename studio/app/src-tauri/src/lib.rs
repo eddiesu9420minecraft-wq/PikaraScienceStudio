@@ -28,6 +28,7 @@ async fn blocking<T: Send + 'static>(f: impl FnOnce() -> R<T> + Send + 'static) 
 async fn app_info() -> R<Value> {
     Ok(json!({
         "version": env!("CARGO_PKG_VERSION"),
+        "os": studio_core::platform::OS,
         "gitCommit": env!("PIKARA_GIT_COMMIT"),
         "frontendSha256": env!("PIKARA_FRONTEND_SHA256"),
         "pipelineBundle": pipeline_sync::bundle_sha(),
