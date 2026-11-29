@@ -24,7 +24,7 @@ t0=$(date +%s)
 SAMPLER=$!
 WPID=""
 # on any exit (success, failure, timeout): stop the sampler and the worker (SIGINT = clean, resumable stop)
-trap 'kill $SAMPLER 2>/dev/null || true; [ -n "$WPID" ] && { kill -INT "$WPID" 2>/dev/null; wait "$WPID" 2>/dev/null; } || true' EXIT
+trap 'kill $SAMPLER 2>/dev/null || true; stop_worker' EXIT
 
 [ -d "$PROJ/scripts" ] || J project new --dest "$PROJ" --title "E2E 無頭測試" --template "$ROOT/pipeline" --no-link-tools > "$LOG/project.json"
 (cd "$PROJ" && npm ci --no-audit --no-fund > "$LOG/npm.txt" 2>&1)
@@ -46,6 +46,16 @@ echo "production $ID"
 
 # the CLI itself must be the background job (not a function / subshell), so the signal and `wait` reach it
 start_worker() { "$CLI" --data "$DATA" run --stay --timeout 7200 >> "$LOG/worker.txt" 2>&1 & WPID=$!; }
+# Git Bash on Windows cannot deliver SIGINT to a native process (kill -INT is ignored and `wait` never returns):
+# there the finished worker is stopped with taskkill. Elsewhere SIGINT = clean, resumable stop.
+stop_worker() {
+  [ -n "$WPID" ] || return 0
+  case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*) taskkill //F //PID "$(cat /proc/$WPID/winpid 2>/dev/null)" > /dev/null 2>&1 || true ;;
+    *) kill -INT "$WPID" 2>/dev/null || true ;;
+  esac
+  wait "$WPID" 2>/dev/null || true; WPID=""
+}
 start_worker
 interrupted=0
 [ "${E2E_RESUME:-1}" = 0 ] && interrupted=2  # 2 = resume test skipped
@@ -101,7 +111,7 @@ PYEOF
   [ "$(date +%s)" -lt "$deadline" ] || { echo timeout; exit 6; }
   sleep 15
 done
-kill -INT "$WPID" 2>/dev/null || true; wait "$WPID" 2>/dev/null || true
+stop_worker
 S status "$ID" | tee "$LOG/final-status.txt"
 S logs "$ID" --tail 400 > "$LOG/production-log.txt"
 
