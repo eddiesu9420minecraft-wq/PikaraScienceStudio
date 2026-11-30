@@ -5769,5 +5769,4483 @@
     ],
     "warnings": [],
     "mix": "assets/audio/mix/ep01.wav"
+  },
+  "test040": {
+    "id": "test040",
+    "fps": 60,
+    "voiceEngine": "cosyvoice",
+    "duration": 478.7,
+    "totalFrames": 28722,
+    "voiceTempo": {
+      "tempo": 1.0,
+      "rawCps": 2.77,
+      "targetCps": null,
+      "preset": 1.0,
+      "base": 1.0,
+      "method": "none"
+    },
+    "lines": [
+      {
+        "id": "t40-s01-01",
+        "scene": "s01",
+        "subtitle": "我有上萬個運算核心，你才八個！",
+        "speak": "我有上萬個運算核心，你才八個！",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s01-01.mp3",
+        "start": 0.5,
+        "duration": 4.747,
+        "end": 5.247,
+        "startFrame": 30,
+        "durationFrames": 285,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s01-01.mp3"
+      },
+      {
+        "id": "t40-s01-02",
+        "scene": "s01",
+        "subtitle": "這台電腦，以後歸我管！",
+        "speak": "這台電腦，以後歸我管！",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s01-02.mp3",
+        "start": 5.7,
+        "duration": 3.785,
+        "end": 9.485,
+        "startFrame": 342,
+        "durationFrames": 227,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s01-02.mp3"
+      },
+      {
+        "id": "t40-s01-03",
+        "scene": "s01",
+        "subtitle": "可以啊。那你先自己開機。",
+        "speak": "可以啊。那你先自己開機。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s01-03.mp3",
+        "start": 10.1,
+        "duration": 3.444,
+        "end": 13.544,
+        "startFrame": 606,
+        "durationFrames": 207,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s01-03.mp3"
+      },
+      {
+        "id": "t40-s01-04",
+        "scene": "s01",
+        "subtitle": "顯示卡當場愣住。",
+        "speak": "顯示卡當場愣住。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s01-04.mp3",
+        "start": 14.6,
+        "duration": 3.24,
+        "end": 17.84,
+        "startFrame": 876,
+        "durationFrames": 194,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s01-04.mp3"
+      },
+      {
+        "id": "t40-s01-05",
+        "scene": "s01",
+        "subtitle": "我最喜歡看這種場面了。",
+        "speak": "我最喜歡看這種場面了。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s01-05.mp3",
+        "start": 18.5,
+        "duration": 2.852,
+        "end": 21.352,
+        "startFrame": 1110,
+        "durationFrames": 171,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s01-05.mp3"
+      },
+      {
+        "id": "t40-s01-06",
+        "scene": "s01",
+        "subtitle": "這個問題，其實很多人都想過。",
+        "speak": "這個問題，其實很多人都想過。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s01-06.mp3",
+        "start": 22.2,
+        "duration": 3.08,
+        "end": 25.28,
+        "startFrame": 1332,
+        "durationFrames": 185,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s01-06.mp3"
+      },
+      {
+        "id": "t40-s01-07",
+        "scene": "s01",
+        "subtitle": "一張顯示卡上的 GPU，運算核心動輒上萬個；",
+        "speak": "一張顯示卡上的 G P U，運算核心動輒上萬個；",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s01-07.mp3",
+        "start": 25.7,
+        "duration": 7.92,
+        "end": 33.62,
+        "startFrame": 1542,
+        "durationFrames": 475,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s01-07.mp3"
+      },
+      {
+        "id": "t40-s01-08",
+        "scene": "s01",
+        "subtitle": "桌上型電腦的 CPU，通常只有六到二十幾個核心。",
+        "speak": "桌上型電腦的 C P U，通常只有六到二十幾個核心。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s01-08.mp3",
+        "start": 34.0,
+        "duration": 6.32,
+        "end": 40.32,
+        "startFrame": 2040,
+        "durationFrames": 379,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s01-08.mp3"
+      },
+      {
+        "id": "t40-s01-09",
+        "scene": "s01",
+        "subtitle": "光看數字，GPU 明明強得多。",
+        "speak": "光看數字，G P U 明明強得多。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s01-09.mp3",
+        "start": 40.7,
+        "duration": 4.8,
+        "end": 45.5,
+        "startFrame": 2442,
+        "durationFrames": 288,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s01-09.mp3"
+      },
+      {
+        "id": "t40-s01-10",
+        "scene": "s01",
+        "subtitle": "那為什麼，GPU 沒辦法完全取代 CPU？",
+        "speak": "那為什麼，G P U 沒辦法完全取代 C P U？",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s01-10.mp3",
+        "start": 45.9,
+        "duration": 4.88,
+        "end": 50.78,
+        "startFrame": 2754,
+        "durationFrames": 293,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s01-10.mp3"
+      },
+      {
+        "id": "t40-s01-11",
+        "scene": "s01",
+        "subtitle": "答案，藏在兩顆晶片的內部。",
+        "speak": "答案，藏在兩顆晶片的內部。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s01-11.mp3",
+        "start": 51.7,
+        "duration": 7.72,
+        "end": 59.42,
+        "startFrame": 3102,
+        "durationFrames": 463,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s01-11.mp3"
+      },
+      {
+        "id": "t40-s02-01",
+        "scene": "s02",
+        "subtitle": "先把 CPU 拆開。",
+        "speak": "先把 C P U 拆開。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-01.mp3",
+        "start": 60.3,
+        "duration": 2.2,
+        "end": 62.5,
+        "startFrame": 3618,
+        "durationFrames": 132,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-01.mp3"
+      },
+      {
+        "id": "t40-s02-02",
+        "scene": "s02",
+        "subtitle": "最上面這塊金屬，是幫忙散熱的頂蓋。",
+        "speak": "最上面這塊金屬，是幫忙散熱的頂蓋。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-02.mp3",
+        "start": 62.9,
+        "duration": 4.08,
+        "end": 66.98,
+        "startFrame": 3774,
+        "durationFrames": 245,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-02.mp3"
+      },
+      {
+        "id": "t40-s02-03",
+        "scene": "s02",
+        "subtitle": "底下這一小片矽晶粒，才是真正在運算的地方。",
+        "speak": "底下這一小片矽晶粒，才是真正在運算的地方。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-03.mp3",
+        "start": 67.4,
+        "duration": 5.04,
+        "end": 72.44,
+        "startFrame": 4044,
+        "durationFrames": 302,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-03.mp3"
+      },
+      {
+        "id": "t40-s02-04",
+        "scene": "s02",
+        "subtitle": "晶粒坐在基板上，背面有上千個接點，連到主機板。",
+        "speak": "晶粒坐在基板上，背面有上千個接點，連到主機板。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-04.mp3",
+        "start": 72.9,
+        "duration": 7.76,
+        "end": 80.66,
+        "startFrame": 4374,
+        "durationFrames": 466,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-04.mp3"
+      },
+      {
+        "id": "t40-s02-05",
+        "scene": "s02",
+        "subtitle": "把晶粒放大來看，",
+        "speak": "把晶粒放大來看，",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-05.mp3",
+        "start": 81.1,
+        "duration": 2.16,
+        "end": 83.26,
+        "startFrame": 4866,
+        "durationFrames": 130,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-05.mp3"
+      },
+      {
+        "id": "t40-s02-06",
+        "scene": "s02",
+        "subtitle": "裡面只有少數幾個核心，但每一個都又大又複雜。",
+        "speak": "裡面只有少數幾個核心，但每一個都又大又複雜。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-06.mp3",
+        "start": 83.7,
+        "duration": 7.72,
+        "end": 91.42,
+        "startFrame": 5022,
+        "durationFrames": 463,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-06.mp3"
+      },
+      {
+        "id": "t40-s02-07",
+        "scene": "s02",
+        "subtitle": "旁邊還有一大片面積，留給快取記憶體。",
+        "speak": "旁邊還有一大片面積，留給快取記憶體。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-07.mp3",
+        "start": 91.8,
+        "duration": 5.4,
+        "end": 97.2,
+        "startFrame": 5508,
+        "durationFrames": 324,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-07.mp3"
+      },
+      {
+        "id": "t40-s02-08",
+        "scene": "s02",
+        "subtitle": "再來拆顯示卡。",
+        "speak": "再來拆顯示卡。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-08.mp3",
+        "start": 97.9,
+        "duration": 2.0,
+        "end": 99.9,
+        "startFrame": 5874,
+        "durationFrames": 120,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-08.mp3"
+      },
+      {
+        "id": "t40-s02-09",
+        "scene": "s02",
+        "subtitle": "風扇和散熱器底下，是一片電路板，",
+        "speak": "風扇和散熱器底下，是一片電路板，",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-09.mp3",
+        "start": 100.3,
+        "duration": 6.28,
+        "end": 106.58,
+        "startFrame": 6018,
+        "durationFrames": 377,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-09.mp3"
+      },
+      {
+        "id": "t40-s02-10",
+        "scene": "s02",
+        "subtitle": "中間是 GPU 晶片，周圍圍著一圈顯示記憶體，還有一整排供電元件。",
+        "speak": "中間是 G P U 晶片，周圍圍著一圈顯示記憶體，還有一整排供電元件。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-10.mp3",
+        "start": 107.0,
+        "duration": 9.4,
+        "end": 116.4,
+        "startFrame": 6420,
+        "durationFrames": 564,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-10.mp3"
+      },
+      {
+        "id": "t40-s02-11",
+        "scene": "s02",
+        "subtitle": "GPU 的晶粒，走的是完全不同的路線：",
+        "speak": "G P U 的晶粒，走的是完全不同的路線：",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-11.mp3",
+        "start": 116.8,
+        "duration": 5.12,
+        "end": 121.92,
+        "startFrame": 7008,
+        "durationFrames": 307,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-11.mp3"
+      },
+      {
+        "id": "t40-s02-12",
+        "scene": "s02",
+        "subtitle": "核心非常多，但每一個都很小、很簡單。",
+        "speak": "核心非常多，但每一個都很小、很簡單。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-12.mp3",
+        "start": 122.3,
+        "duration": 6.4,
+        "end": 128.7,
+        "startFrame": 7338,
+        "durationFrames": 384,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-12.mp3"
+      },
+      {
+        "id": "t40-s02-13",
+        "scene": "s02",
+        "subtitle": "一邊是少數的全能高手，一邊是上萬人的大隊。",
+        "speak": "一邊是少數的全能高手，一邊是上萬人的大隊。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s02-13.mp3",
+        "start": 129.1,
+        "duration": 4.32,
+        "end": 133.42,
+        "startFrame": 7746,
+        "durationFrames": 259,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s02-13.mp3"
+      },
+      {
+        "id": "t40-s03-01",
+        "scene": "s03",
+        "subtitle": "CPU 的核心，擅長的是隨機應變。",
+        "speak": "C P U 的核心，擅長的是隨機應變。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s03-01.mp3",
+        "start": 134.3,
+        "duration": 4.4,
+        "end": 138.7,
+        "startFrame": 8058,
+        "durationFrames": 264,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s03-01.mp3"
+      },
+      {
+        "id": "t40-s03-02",
+        "scene": "s03",
+        "subtitle": "一般的程式，充滿了「如果怎樣、就怎樣」的判斷。",
+        "speak": "一般的程式，充滿了如果怎樣、就怎樣的判斷。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s03-02.mp3",
+        "start": 139.1,
+        "duration": 5.52,
+        "end": 144.62,
+        "startFrame": 8346,
+        "durationFrames": 331,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s03-02.mp3"
+      },
+      {
+        "id": "t40-s03-03",
+        "scene": "s03",
+        "subtitle": "下一步要做什麼，常常要看上一步的結果。",
+        "speak": "下一步要做什麼，常常要看上一步的結果。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s03-03.mp3",
+        "start": 145.0,
+        "duration": 6.52,
+        "end": 151.52,
+        "startFrame": 8700,
+        "durationFrames": 391,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s03-03.mp3"
+      },
+      {
+        "id": "t40-s03-04",
+        "scene": "s03",
+        "subtitle": "所以 CPU 會先猜：這次大概會走哪一條路？",
+        "speak": "所以 C P U 會先猜：這次大概會走哪一條路？",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s03-04.mp3",
+        "start": 151.9,
+        "duration": 5.76,
+        "end": 157.66,
+        "startFrame": 9114,
+        "durationFrames": 346,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s03-04.mp3"
+      },
+      {
+        "id": "t40-s03-05",
+        "scene": "s03",
+        "subtitle": "這叫做分支預測。猜對了，就完全不用停下來等。",
+        "speak": "這叫做分支預測。猜對了，就完全不用停下來等。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s03-05.mp3",
+        "start": 158.1,
+        "duration": 5.48,
+        "end": 163.58,
+        "startFrame": 9486,
+        "durationFrames": 329,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s03-05.mp3"
+      },
+      {
+        "id": "t40-s03-06",
+        "scene": "s03",
+        "subtitle": "它還會把後面的指令提前拿來做，只要彼此不影響，順序可以先打亂。",
+        "speak": "它還會把後面的指令提前拿來做，只要彼此不影響，順序可以先打亂。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s03-06.mp3",
+        "start": 164.0,
+        "duration": 6.96,
+        "end": 170.96,
+        "startFrame": 9840,
+        "durationFrames": 418,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s03-06.mp3"
+      },
+      {
+        "id": "t40-s03-07",
+        "scene": "s03",
+        "subtitle": "這叫亂序執行。",
+        "speak": "這叫亂序執行。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s03-07.mp3",
+        "start": 171.4,
+        "duration": 2.48,
+        "end": 173.88,
+        "startFrame": 10284,
+        "durationFrames": 149,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s03-07.mp3"
+      },
+      {
+        "id": "t40-s03-08",
+        "scene": "s03",
+        "subtitle": "再加上緊貼在核心旁邊的快取，常用的資料幾乎隨手就能拿到。",
+        "speak": "再加上緊貼在核心旁邊的快取，常用的資料幾乎隨手就能拿到。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s03-08.mp3",
+        "start": 174.3,
+        "duration": 9.48,
+        "end": 183.78,
+        "startFrame": 10458,
+        "durationFrames": 569,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s03-08.mp3"
+      },
+      {
+        "id": "t40-s03-09",
+        "scene": "s03",
+        "subtitle": "這些設計，全都為了同一個目標：",
+        "speak": "這些設計，全都為了同一個目標：",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s03-09.mp3",
+        "start": 184.2,
+        "duration": 3.52,
+        "end": 187.72,
+        "startFrame": 11052,
+        "durationFrames": 211,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s03-09.mp3"
+      },
+      {
+        "id": "t40-s03-10",
+        "scene": "s03",
+        "subtitle": "讓「一件事」盡快做完。這就是低延遲。",
+        "speak": "讓一件事盡快做完。這就是低延遲。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s03-10.mp3",
+        "start": 188.1,
+        "duration": 4.84,
+        "end": 192.94,
+        "startFrame": 11286,
+        "durationFrames": 290,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s03-10.mp3"
+      },
+      {
+        "id": "t40-s04-01",
+        "scene": "s04",
+        "subtitle": "GPU 的想法剛好相反。",
+        "speak": "G P U 的想法剛好相反。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s04-01.mp3",
+        "start": 193.8,
+        "duration": 3.52,
+        "end": 197.32,
+        "startFrame": 11628,
+        "durationFrames": 211,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s04-01.mp3"
+      },
+      {
+        "id": "t40-s04-02",
+        "scene": "s04",
+        "subtitle": "它不去猜，也不講究順序。",
+        "speak": "它不去猜，也不講究順序。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s04-02.mp3",
+        "start": 197.7,
+        "duration": 2.96,
+        "end": 200.66,
+        "startFrame": 11862,
+        "durationFrames": 178,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s04-02.mp3"
+      },
+      {
+        "id": "t40-s04-03",
+        "scene": "s04",
+        "subtitle": "它把同一道指令，一次發給幾千個核心。",
+        "speak": "它把同一道指令，一次發給幾千個核心。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s04-03.mp3",
+        "start": 201.1,
+        "duration": 5.8,
+        "end": 206.9,
+        "startFrame": 12066,
+        "durationFrames": 348,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s04-03.mp3"
+      },
+      {
+        "id": "t40-s04-04",
+        "scene": "s04",
+        "subtitle": "每個核心拿到的資料不同，做的動作卻一模一樣。",
+        "speak": "每個核心拿到的資料不同，做的動作卻一模一樣。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s04-04.mp3",
+        "start": 207.3,
+        "duration": 4.8,
+        "end": 212.1,
+        "startFrame": 12438,
+        "durationFrames": 288,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s04-04.mp3"
+      },
+      {
+        "id": "t40-s04-05",
+        "scene": "s04",
+        "subtitle": "例如 4K 畫面上有八百多萬個像素，每一個都要算顏色。",
+        "speak": "例如四 K 畫面上有八百多萬個像素，每一個都要算顏色。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s04-05.mp3",
+        "start": 212.5,
+        "duration": 7.56,
+        "end": 220.06,
+        "startFrame": 12750,
+        "durationFrames": 454,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s04-05.mp3"
+      },
+      {
+        "id": "t40-s04-06",
+        "scene": "s04",
+        "subtitle": "算法都相同，只是數字不一樣。",
+        "speak": "算法都相同，只是數字不一樣。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s04-06.mp3",
+        "start": 220.5,
+        "duration": 3.6,
+        "end": 224.1,
+        "startFrame": 13230,
+        "durationFrames": 216,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s04-06.mp3"
+      },
+      {
+        "id": "t40-s04-07",
+        "scene": "s04",
+        "subtitle": "這種工作交給 GPU，幾千個核心同時開工，",
+        "speak": "這種工作交給 G P U，幾千個核心同時開工，",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s04-07.mp3",
+        "start": 224.5,
+        "duration": 6.08,
+        "end": 230.58,
+        "startFrame": 13470,
+        "durationFrames": 365,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s04-07.mp3"
+      },
+      {
+        "id": "t40-s04-08",
+        "scene": "s04",
+        "subtitle": "單一個核心不算快，但總產量非常驚人。",
+        "speak": "單一個核心不算快，但總產量非常驚人。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s04-08.mp3",
+        "start": 231.0,
+        "duration": 5.64,
+        "end": 236.64,
+        "startFrame": 13860,
+        "durationFrames": 338,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s04-08.mp3"
+      },
+      {
+        "id": "t40-s04-09",
+        "scene": "s04",
+        "subtitle": "這叫做高吞吐量。",
+        "speak": "這叫做高吞吐量。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s04-09.mp3",
+        "start": 237.1,
+        "duration": 2.24,
+        "end": 239.34,
+        "startFrame": 14226,
+        "durationFrames": 134,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s04-09.mp3"
+      },
+      {
+        "id": "t40-s04-10",
+        "scene": "s04",
+        "subtitle": "訓練 AI、計算光影、處理影片，都是這一類工作。",
+        "speak": "訓練 A I、計算光影、處理影片，都是這一類工作。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s04-10.mp3",
+        "start": 239.8,
+        "duration": 8.84,
+        "end": 248.64,
+        "startFrame": 14388,
+        "durationFrames": 530,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s04-10.mp3"
+      },
+      {
+        "id": "t40-s05-01",
+        "scene": "s05",
+        "subtitle": "那麼，真的讓 GPU 當家，會發生什麼事？",
+        "speak": "那麼，真的讓 G P U 當家，會發生什麼事？",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-01.mp3",
+        "start": 249.5,
+        "duration": 4.28,
+        "end": 253.78,
+        "startFrame": 14970,
+        "durationFrames": 257,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-01.mp3"
+      },
+      {
+        "id": "t40-s05-02",
+        "scene": "s05",
+        "subtitle": "第一關：開機。",
+        "speak": "第一關：開機。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-02.mp3",
+        "start": 254.5,
+        "duration": 4.04,
+        "end": 258.54,
+        "startFrame": 15270,
+        "durationFrames": 242,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-02.mp3"
+      },
+      {
+        "id": "t40-s05-03",
+        "scene": "s05",
+        "subtitle": "按下電源後，第一段程式是一步接一步的初始化，",
+        "speak": "按下電源後，第一段程式是一步接一步的初始化，",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-03.mp3",
+        "start": 259.0,
+        "duration": 5.2,
+        "end": 264.2,
+        "startFrame": 15540,
+        "durationFrames": 312,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-03.mp3"
+      },
+      {
+        "id": "t40-s05-04",
+        "scene": "s05",
+        "subtitle": "每一步都要看前一步的結果，根本無法平行。",
+        "speak": "每一步都要看前一步的結果，根本無法平行。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-04.mp3",
+        "start": 264.6,
+        "duration": 6.44,
+        "end": 271.04,
+        "startFrame": 15876,
+        "durationFrames": 386,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-04.mp3"
+      },
+      {
+        "id": "t40-s05-05",
+        "scene": "s05",
+        "subtitle": "一次只能做一件事？那我其他的核心要幹嘛？",
+        "speak": "一次只能做一件事？那我其他的核心要幹嘛？",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-05.mp3",
+        "start": 271.5,
+        "duration": 5.583,
+        "end": 277.083,
+        "startFrame": 16290,
+        "durationFrames": 335,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-05.mp3"
+      },
+      {
+        "id": "t40-s05-06",
+        "scene": "s05",
+        "subtitle": "那就乖乖排隊啊。",
+        "speak": "那就乖乖排隊啊。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-06.mp3",
+        "start": 277.5,
+        "duration": 1.522,
+        "end": 279.022,
+        "startFrame": 16650,
+        "durationFrames": 91,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-06.mp3"
+      },
+      {
+        "id": "t40-s05-07",
+        "scene": "s05",
+        "subtitle": "第二關：充滿判斷的程式。",
+        "speak": "第二關：充滿判斷的程式。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-07.mp3",
+        "start": 280.0,
+        "duration": 3.2,
+        "end": 283.2,
+        "startFrame": 16800,
+        "durationFrames": 192,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-07.mp3"
+      },
+      {
+        "id": "t40-s05-08",
+        "scene": "s05",
+        "subtitle": "GPU 的核心，是一整組一起行動的。",
+        "speak": "G P U 的核心，是一整組一起行動的。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-08.mp3",
+        "start": 283.6,
+        "duration": 5.44,
+        "end": 289.04,
+        "startFrame": 17016,
+        "durationFrames": 326,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-08.mp3"
+      },
+      {
+        "id": "t40-s05-09",
+        "scene": "s05",
+        "subtitle": "遇到「如果」，一半要走左邊、一半要走右邊，",
+        "speak": "遇到如果，一半要走左邊、一半要走右邊，",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-09.mp3",
+        "start": 289.5,
+        "duration": 5.88,
+        "end": 295.38,
+        "startFrame": 17370,
+        "durationFrames": 353,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-09.mp3"
+      },
+      {
+        "id": "t40-s05-10",
+        "scene": "s05",
+        "subtitle": "就只能先讓一半的核心做事，另一半原地等待，然後再換過來。",
+        "speak": "就只能先讓一半的核心做事，另一半原地等待，然後再換過來。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-10.mp3",
+        "start": 295.8,
+        "duration": 8.0,
+        "end": 303.8,
+        "startFrame": 17748,
+        "durationFrames": 480,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-10.mp3"
+      },
+      {
+        "id": "t40-s05-11",
+        "scene": "s05",
+        "subtitle": "判斷越多，浪費就越多。",
+        "speak": "判斷越多，浪費就越多。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-11.mp3",
+        "start": 304.2,
+        "duration": 3.92,
+        "end": 308.12,
+        "startFrame": 18252,
+        "durationFrames": 235,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-11.mp3"
+      },
+      {
+        "id": "t40-s05-12",
+        "scene": "s05",
+        "subtitle": "第三關：資料在哪裡？",
+        "speak": "第三關：資料在哪裡？",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-12.mp3",
+        "start": 308.9,
+        "duration": 4.16,
+        "end": 313.06,
+        "startFrame": 18534,
+        "durationFrames": 250,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-12.mp3"
+      },
+      {
+        "id": "t40-s05-13",
+        "scene": "s05",
+        "subtitle": "資料都在我這裡喔。",
+        "speak": "資料都在我這裡喔。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-13.mp3",
+        "start": 313.5,
+        "duration": 2.598,
+        "end": 316.098,
+        "startFrame": 18810,
+        "durationFrames": 156,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-13.mp3"
+      },
+      {
+        "id": "t40-s05-14",
+        "scene": "s05",
+        "subtitle": "要運算之前，得先把資料從記憶體搬進顯示記憶體，",
+        "speak": "要運算之前，得先把資料從記憶體搬進顯示記憶體，",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-14.mp3",
+        "start": 316.5,
+        "duration": 6.56,
+        "end": 323.06,
+        "startFrame": 18990,
+        "durationFrames": 394,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-14.mp3"
+      },
+      {
+        "id": "t40-s05-15",
+        "scene": "s05",
+        "subtitle": "而負責發號施令的驅動程式和作業系統，全都跑在 CPU 上。",
+        "speak": "而負責發號施令的驅動程式和作業系統，全都跑在 C P U 上。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-15.mp3",
+        "start": 323.5,
+        "duration": 11.4,
+        "end": 334.9,
+        "startFrame": 19410,
+        "durationFrames": 684,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-15.mp3"
+      },
+      {
+        "id": "t40-s05-16",
+        "scene": "s05",
+        "subtitle": "還有一條數學上的限制，叫阿姆達爾定律。",
+        "speak": "還有一條數學上的限制，叫阿姆達爾定律。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-16.mp3",
+        "start": 335.6,
+        "duration": 13.96,
+        "end": 349.56,
+        "startFrame": 20136,
+        "durationFrames": 838,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-16.mp3"
+      },
+      {
+        "id": "t40-s05-17",
+        "scene": "s05",
+        "subtitle": "假設一個程式，有百分之十的部分無法平行，",
+        "speak": "假設一個程式，有百分之十的部分無法平行，",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-17.mp3",
+        "start": 350.0,
+        "duration": 6.36,
+        "end": 356.36,
+        "startFrame": 21000,
+        "durationFrames": 382,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-17.mp3"
+      },
+      {
+        "id": "t40-s05-18",
+        "scene": "s05",
+        "subtitle": "那麼就算核心再多，整體最多也只能快十倍。",
+        "speak": "那麼就算核心再多，整體最多也只能快十倍。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-18.mp3",
+        "start": 356.8,
+        "duration": 6.32,
+        "end": 363.12,
+        "startFrame": 21408,
+        "durationFrames": 379,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-18.mp3"
+      },
+      {
+        "id": "t40-s05-19",
+        "scene": "s05",
+        "subtitle": "瓶頸，永遠卡在那段只能一步一步來的工作上。",
+        "speak": "瓶頸，永遠卡在那段只能一步一步來的工作上。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s05-19.mp3",
+        "start": 363.5,
+        "duration": 4.64,
+        "end": 368.14,
+        "startFrame": 21810,
+        "durationFrames": 278,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s05-19.mp3"
+      },
+      {
+        "id": "t40-s06-01",
+        "scene": "s06",
+        "subtitle": "其實 GPU 一開始，根本不是用來做運算的。",
+        "speak": "其實 G P U 一開始，根本不是用來做運算的。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s06-01.mp3",
+        "start": 369.0,
+        "duration": 4.6,
+        "end": 373.6,
+        "startFrame": 22140,
+        "durationFrames": 276,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s06-01.mp3"
+      },
+      {
+        "id": "t40-s06-02",
+        "scene": "s06",
+        "subtitle": "一九八○年代的個人電腦，畫面幾乎全靠 CPU 自己畫。",
+        "speak": "一九八零年代的個人電腦，畫面幾乎全靠 C P U 自己畫。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s06-02.mp3",
+        "start": 374.0,
+        "duration": 7.96,
+        "end": 381.96,
+        "startFrame": 22440,
+        "durationFrames": 478,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s06-02.mp3"
+      },
+      {
+        "id": "t40-s06-03",
+        "scene": "s06",
+        "subtitle": "一九九九年，NVIDIA 推出 GeForce 256，",
+        "speak": "一九九九年，輝達推出 G Force 二五六，",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s06-03.mp3",
+        "start": 382.4,
+        "duration": 7.04,
+        "end": 389.44,
+        "startFrame": 22944,
+        "durationFrames": 422,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s06-03.mp3"
+      },
+      {
+        "id": "t40-s06-04",
+        "scene": "s06",
+        "subtitle": "並且第一次用「GPU」這個名字來稱呼它。",
+        "speak": "並且第一次用 G P U 這個名字來稱呼它。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s06-04.mp3",
+        "start": 389.9,
+        "duration": 5.4,
+        "end": 395.3,
+        "startFrame": 23394,
+        "durationFrames": 324,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s06-04.mp3"
+      },
+      {
+        "id": "t40-s06-05",
+        "scene": "s06",
+        "subtitle": "當時它只有一個任務：幫遊戲畫 3D 畫面。",
+        "speak": "當時它只有一個任務：幫遊戲畫三 D 畫面。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s06-05.mp3",
+        "start": 395.7,
+        "duration": 5.0,
+        "end": 400.7,
+        "startFrame": 23742,
+        "durationFrames": 300,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s06-05.mp3"
+      },
+      {
+        "id": "t40-s06-06",
+        "scene": "s06",
+        "subtitle": "到了二○○六年，CUDA 問世，",
+        "speak": "到了二零零六年，酷達問世，",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s06-06.mp3",
+        "start": 401.1,
+        "duration": 4.04,
+        "end": 405.14,
+        "startFrame": 24066,
+        "durationFrames": 242,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s06-06.mp3"
+      },
+      {
+        "id": "t40-s06-07",
+        "scene": "s06",
+        "subtitle": "工程師開始用顯示卡來做科學運算、訓練 AI。",
+        "speak": "工程師開始用顯示卡來做科學運算、訓練 A I。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s06-07.mp3",
+        "start": 405.6,
+        "duration": 7.2,
+        "end": 412.8,
+        "startFrame": 24336,
+        "durationFrames": 432,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s06-07.mp3"
+      },
+      {
+        "id": "t40-s06-08",
+        "scene": "s06",
+        "subtitle": "但從頭到尾，負責指揮它的，一直都是 CPU。",
+        "speak": "但從頭到尾，負責指揮它的，一直都是 C P U。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s06-08.mp3",
+        "start": 413.2,
+        "duration": 7.68,
+        "end": 420.88,
+        "startFrame": 24792,
+        "durationFrames": 461,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s06-08.mp3"
+      },
+      {
+        "id": "t40-s07-01",
+        "scene": "s07",
+        "subtitle": "所以，GPU 無法完全取代 CPU，",
+        "speak": "所以，G P U 無法完全取代 C P U，",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-01.mp3",
+        "start": 421.7,
+        "duration": 4.08,
+        "end": 425.78,
+        "startFrame": 25302,
+        "durationFrames": 245,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-01.mp3"
+      },
+      {
+        "id": "t40-s07-02",
+        "scene": "s07",
+        "subtitle": "不是因為它不夠強，而是兩者的專長根本不同。",
+        "speak": "不是因為它不夠強，而是兩者的專長根本不同。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-02.mp3",
+        "start": 426.2,
+        "duration": 6.96,
+        "end": 433.16,
+        "startFrame": 25572,
+        "durationFrames": 418,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-02.mp3"
+      },
+      {
+        "id": "t40-s07-03",
+        "scene": "s07",
+        "subtitle": "CPU 負責判斷、調度，處理各式各樣的雜事；",
+        "speak": "C P U 負責判斷、調度，處理各式各樣的雜事；",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-03.mp3",
+        "start": 433.6,
+        "duration": 6.88,
+        "end": 440.48,
+        "startFrame": 26016,
+        "durationFrames": 413,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-03.mp3"
+      },
+      {
+        "id": "t40-s07-04",
+        "scene": "s07",
+        "subtitle": "GPU 負責大量、重複、可以同時進行的運算；",
+        "speak": "G P U 負責大量、重複、可以同時進行的運算；",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-04.mp3",
+        "start": 440.9,
+        "duration": 4.72,
+        "end": 445.62,
+        "startFrame": 26454,
+        "durationFrames": 283,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-04.mp3"
+      },
+      {
+        "id": "t40-s07-05",
+        "scene": "s07",
+        "subtitle": "記憶體，則負責把資料準備好。",
+        "speak": "記憶體，則負責把資料準備好。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-05.mp3",
+        "start": 446.0,
+        "duration": 6.04,
+        "end": 452.04,
+        "startFrame": 26760,
+        "durationFrames": 362,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-05.mp3"
+      },
+      {
+        "id": "t40-s07-06",
+        "scene": "s07",
+        "subtitle": "好啦……開機還是交給你。",
+        "speak": "好啦……開機還是交給你。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-06.mp3",
+        "start": 452.8,
+        "duration": 3.383,
+        "end": 456.183,
+        "startFrame": 27168,
+        "durationFrames": 203,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-06.mp3"
+      },
+      {
+        "id": "t40-s07-07",
+        "scene": "s07",
+        "subtitle": "運算量大的，還是得靠你。",
+        "speak": "運算量大的，還是得靠你。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-07.mp3",
+        "start": 456.6,
+        "duration": 2.643,
+        "end": 459.243,
+        "startFrame": 27396,
+        "durationFrames": 159,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-07.mp3"
+      },
+      {
+        "id": "t40-s07-08",
+        "scene": "s07",
+        "subtitle": "那我呢？",
+        "speak": "那我呢？",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-08.mp3",
+        "start": 459.7,
+        "duration": 1.413,
+        "end": 461.113,
+        "startFrame": 27582,
+        "durationFrames": 85,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-08.mp3"
+      },
+      {
+        "id": "t40-s07-09",
+        "scene": "s07",
+        "subtitle": "你負責記住。",
+        "speak": "你負責記住。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-09.mp3",
+        "start": 461.7,
+        "duration": 2.342,
+        "end": 464.042,
+        "startFrame": 27702,
+        "durationFrames": 141,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-09.mp3"
+      },
+      {
+        "id": "t40-s07-10",
+        "scene": "s07",
+        "subtitle": "……我剛剛說了什麼？",
+        "speak": "我剛剛說了什麼？",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-10.mp3",
+        "start": 464.6,
+        "duration": 2.649,
+        "end": 467.249,
+        "startFrame": 27876,
+        "durationFrames": 159,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-10.mp3"
+      },
+      {
+        "id": "t40-s07-11",
+        "scene": "s07",
+        "subtitle": "一台好用的電腦，靠的從來不是誰取代誰，而是分工。",
+        "speak": "一台好用的電腦，靠的從來不是誰取代誰，而是分工。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-11.mp3",
+        "start": 468.3,
+        "duration": 6.6,
+        "end": 474.9,
+        "startFrame": 28098,
+        "durationFrames": 396,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-11.mp3"
+      },
+      {
+        "id": "t40-s07-12",
+        "scene": "s07",
+        "subtitle": "我們下次見。",
+        "speak": "我們下次見。",
+        "audio": "assets/audio/voiceover_cosy/test040/t40-s07-12.mp3",
+        "start": 475.3,
+        "duration": 1.72,
+        "end": 477.02,
+        "startFrame": 28518,
+        "durationFrames": 103,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp16"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test040/t40-s07-12.mp3"
+      }
+    ],
+    "cues": [
+      {
+        "text": "我有上萬個運算核心，你才八個！",
+        "start": 0.5,
+        "end": 4.74,
+        "from": 30,
+        "to": 284
+      },
+      {
+        "text": "這台電腦，以後歸我管！",
+        "start": 5.7,
+        "end": 9.12,
+        "from": 342,
+        "to": 547
+      },
+      {
+        "text": "可以啊。那你先自己開機。",
+        "start": 10.1,
+        "end": 13.28,
+        "from": 606,
+        "to": 797
+      },
+      {
+        "text": "顯示卡當場愣住。",
+        "start": 14.6,
+        "end": 17.44,
+        "from": 876,
+        "to": 1046
+      },
+      {
+        "text": "我最喜歡看這種場面了。",
+        "start": 18.5,
+        "end": 20.76,
+        "from": 1110,
+        "to": 1246
+      },
+      {
+        "text": "這個問題，其實很多人都想過。",
+        "start": 22.2,
+        "end": 25.02,
+        "from": 1332,
+        "to": 1501
+      },
+      {
+        "text": "一張顯示卡上的 GPU",
+        "start": 25.7,
+        "end": 28.98,
+        "from": 1542,
+        "to": 1739
+      },
+      {
+        "text": "運算核心動輒上萬個",
+        "start": 28.98,
+        "end": 32.92,
+        "from": 1739,
+        "to": 1975
+      },
+      {
+        "text": "桌上型電腦的 CPU",
+        "start": 34.0,
+        "end": 36.32,
+        "from": 2040,
+        "to": 2179
+      },
+      {
+        "text": "通常只有六到二十幾個核心。",
+        "start": 36.32,
+        "end": 39.82,
+        "from": 2179,
+        "to": 2389
+      },
+      {
+        "text": "光看數字，GPU 明明強得多。",
+        "start": 40.7,
+        "end": 44.72,
+        "from": 2442,
+        "to": 2683
+      },
+      {
+        "text": "那為什麼，GPU 沒辦法完全取代 CPU？",
+        "start": 45.9,
+        "end": 49.8,
+        "from": 2754,
+        "to": 2988
+      },
+      {
+        "text": "答案，藏在兩顆晶片的內部。",
+        "start": 51.7,
+        "end": 58.7,
+        "from": 3102,
+        "to": 3522
+      },
+      {
+        "text": "先把 CPU 拆開。",
+        "start": 60.3,
+        "end": 62.1,
+        "from": 3618,
+        "to": 3726
+      },
+      {
+        "text": "最上面這塊金屬，是幫忙散熱的頂蓋。",
+        "start": 62.9,
+        "end": 66.76,
+        "from": 3774,
+        "to": 4006
+      },
+      {
+        "text": "底下這一小片矽晶粒",
+        "start": 67.4,
+        "end": 69.7,
+        "from": 4044,
+        "to": 4182
+      },
+      {
+        "text": "才是真正在運算的地方。",
+        "start": 69.7,
+        "end": 71.76,
+        "from": 4182,
+        "to": 4306
+      },
+      {
+        "text": "晶粒坐在基板上，背面有上千個接點",
+        "start": 72.9,
+        "end": 78.6,
+        "from": 4374,
+        "to": 4716
+      },
+      {
+        "text": "連到主機板。",
+        "start": 78.6,
+        "end": 79.84,
+        "from": 4716,
+        "to": 4790
+      },
+      {
+        "text": "把晶粒放大來看",
+        "start": 81.1,
+        "end": 82.9,
+        "from": 4866,
+        "to": 4974
+      },
+      {
+        "text": "裡面只有少數幾個核心",
+        "start": 83.7,
+        "end": 88.04,
+        "from": 5022,
+        "to": 5282
+      },
+      {
+        "text": "但每一個都又大又複雜。",
+        "start": 88.04,
+        "end": 90.96,
+        "from": 5282,
+        "to": 5458
+      },
+      {
+        "text": "旁邊還有一大片面積，留給快取記憶體。",
+        "start": 91.8,
+        "end": 96.6,
+        "from": 5508,
+        "to": 5796
+      },
+      {
+        "text": "再來拆顯示卡。",
+        "start": 97.9,
+        "end": 99.46,
+        "from": 5874,
+        "to": 5968
+      },
+      {
+        "text": "風扇和散熱器底下，是一片電路板",
+        "start": 100.3,
+        "end": 105.9,
+        "from": 6018,
+        "to": 6354
+      },
+      {
+        "text": "中間是 GPU 晶片",
+        "start": 107.0,
+        "end": 110.42,
+        "from": 6420,
+        "to": 6625
+      },
+      {
+        "text": "周圍圍著一圈顯示記憶體",
+        "start": 110.42,
+        "end": 113.74,
+        "from": 6625,
+        "to": 6824
+      },
+      {
+        "text": "還有一整排供電元件。",
+        "start": 113.74,
+        "end": 115.8,
+        "from": 6824,
+        "to": 6948
+      },
+      {
+        "text": "GPU 的晶粒，走的是完全不同的路線",
+        "start": 116.8,
+        "end": 121.64,
+        "from": 7008,
+        "to": 7298
+      },
+      {
+        "text": "核心非常多，但每一個都很小、很簡單。",
+        "start": 122.3,
+        "end": 128.06,
+        "from": 7338,
+        "to": 7684
+      },
+      {
+        "text": "一邊是少數的全能高手",
+        "start": 129.1,
+        "end": 131.04,
+        "from": 7746,
+        "to": 7862
+      },
+      {
+        "text": "一邊是上萬人的大隊。",
+        "start": 131.04,
+        "end": 133.12,
+        "from": 7862,
+        "to": 7987
+      },
+      {
+        "text": "CPU 的核心，擅長的是隨機應變。",
+        "start": 134.3,
+        "end": 138.44,
+        "from": 8058,
+        "to": 8306
+      },
+      {
+        "text": "一般的程式，充滿了「如果怎樣、就怎樣」的判斷。",
+        "start": 139.1,
+        "end": 144.12,
+        "from": 8346,
+        "to": 8647
+      },
+      {
+        "text": "下一步要做什麼，常常要看上一步的結果。",
+        "start": 145.0,
+        "end": 150.84,
+        "from": 8700,
+        "to": 9050
+      },
+      {
+        "text": "所以 CPU 會先猜：這次大概會走哪一條路？",
+        "start": 151.9,
+        "end": 157.4,
+        "from": 9114,
+        "to": 9444
+      },
+      {
+        "text": "這叫做分支預測。猜對了",
+        "start": 158.1,
+        "end": 161.02,
+        "from": 9486,
+        "to": 9661
+      },
+      {
+        "text": "就完全不用停下來等。",
+        "start": 161.02,
+        "end": 163.325,
+        "from": 9661,
+        "to": 9800
+      },
+      {
+        "text": "它還會把後面的指令提前拿來做",
+        "start": 164.0,
+        "end": 167.22,
+        "from": 9840,
+        "to": 10033
+      },
+      {
+        "text": "只要彼此不影響，順序可以先打亂。",
+        "start": 167.22,
+        "end": 170.76,
+        "from": 10033,
+        "to": 10246
+      },
+      {
+        "text": "這叫亂序執行。",
+        "start": 171.4,
+        "end": 173.16,
+        "from": 10284,
+        "to": 10390
+      },
+      {
+        "text": "再加上緊貼在核心旁邊的快取",
+        "start": 174.3,
+        "end": 178.86,
+        "from": 10458,
+        "to": 10732
+      },
+      {
+        "text": "常用的資料幾乎隨手就能拿到。",
+        "start": 178.86,
+        "end": 182.9,
+        "from": 10732,
+        "to": 10974
+      },
+      {
+        "text": "這些設計，全都為了同一個目標",
+        "start": 184.2,
+        "end": 187.44,
+        "from": 11052,
+        "to": 11246
+      },
+      {
+        "text": "讓「一件事」盡快做完。這就是低延遲。",
+        "start": 188.1,
+        "end": 192.2,
+        "from": 11286,
+        "to": 11532
+      },
+      {
+        "text": "GPU 的想法剛好相反。",
+        "start": 193.8,
+        "end": 196.82,
+        "from": 11628,
+        "to": 11809
+      },
+      {
+        "text": "它不去猜，也不講究順序。",
+        "start": 197.7,
+        "end": 200.44,
+        "from": 11862,
+        "to": 12026
+      },
+      {
+        "text": "它把同一道指令，一次發給幾千個核心。",
+        "start": 201.1,
+        "end": 206.58,
+        "from": 12066,
+        "to": 12395
+      },
+      {
+        "text": "每個核心拿到的資料不同",
+        "start": 207.3,
+        "end": 209.92,
+        "from": 12438,
+        "to": 12595
+      },
+      {
+        "text": "做的動作卻一模一樣。",
+        "start": 209.92,
+        "end": 211.82,
+        "from": 12595,
+        "to": 12709
+      },
+      {
+        "text": "例如 4K 畫面上有八百多萬個像素",
+        "start": 212.5,
+        "end": 217.64,
+        "from": 12750,
+        "to": 13058
+      },
+      {
+        "text": "每一個都要算顏色。",
+        "start": 217.64,
+        "end": 219.44,
+        "from": 13058,
+        "to": 13166
+      },
+      {
+        "text": "算法都相同，只是數字不一樣。",
+        "start": 220.5,
+        "end": 223.54,
+        "from": 13230,
+        "to": 13412
+      },
+      {
+        "text": "這種工作交給 GPU，幾千個核心同時開工",
+        "start": 224.5,
+        "end": 229.92,
+        "from": 13470,
+        "to": 13795
+      },
+      {
+        "text": "單一個核心不算快，但總產量非常驚人。",
+        "start": 231.0,
+        "end": 235.92,
+        "from": 13860,
+        "to": 14155
+      },
+      {
+        "text": "這叫做高吞吐量。",
+        "start": 237.1,
+        "end": 239.215,
+        "from": 14226,
+        "to": 14353
+      },
+      {
+        "text": "訓練 AI、計算光影、處理影片",
+        "start": 239.8,
+        "end": 246.66,
+        "from": 14388,
+        "to": 14800
+      },
+      {
+        "text": "都是這一類工作。",
+        "start": 246.66,
+        "end": 247.88,
+        "from": 14800,
+        "to": 14873
+      },
+      {
+        "text": "那麼，真的讓 GPU 當家，會發生什麼事？",
+        "start": 249.5,
+        "end": 253.52,
+        "from": 14970,
+        "to": 15211
+      },
+      {
+        "text": "第一關：開機。",
+        "start": 254.5,
+        "end": 257.88,
+        "from": 15270,
+        "to": 15473
+      },
+      {
+        "text": "按下電源後",
+        "start": 259.0,
+        "end": 260.58,
+        "from": 15540,
+        "to": 15635
+      },
+      {
+        "text": "第一段程式是一步接一步的初始化",
+        "start": 260.58,
+        "end": 263.72,
+        "from": 15635,
+        "to": 15823
+      },
+      {
+        "text": "每一步都要看前一步的結果，根本無法平行。",
+        "start": 264.6,
+        "end": 270.4,
+        "from": 15876,
+        "to": 16224
+      },
+      {
+        "text": "一次只能做一件事？那我其他的核心要幹嘛？",
+        "start": 271.5,
+        "end": 276.58,
+        "from": 16290,
+        "to": 16595
+      },
+      {
+        "text": "那就乖乖排隊啊。",
+        "start": 277.5,
+        "end": 278.946,
+        "from": 16650,
+        "to": 16737
+      },
+      {
+        "text": "第二關：充滿判斷的程式。",
+        "start": 280.0,
+        "end": 283.067,
+        "from": 16800,
+        "to": 16984
+      },
+      {
+        "text": "GPU 的核心，是一整組一起行動的。",
+        "start": 283.6,
+        "end": 288.48,
+        "from": 17016,
+        "to": 17309
+      },
+      {
+        "text": "遇到「如果」，一半要走左邊、一半要走右邊",
+        "start": 289.5,
+        "end": 294.8,
+        "from": 17370,
+        "to": 17688
+      },
+      {
+        "text": "就只能先讓一半的核心做事",
+        "start": 295.8,
+        "end": 298.7,
+        "from": 17748,
+        "to": 17922
+      },
+      {
+        "text": "另一半原地等待，然後再換過來。",
+        "start": 298.7,
+        "end": 303.1,
+        "from": 17922,
+        "to": 18186
+      },
+      {
+        "text": "判斷越多，浪費就越多。",
+        "start": 304.2,
+        "end": 307.26,
+        "from": 18252,
+        "to": 18436
+      },
+      {
+        "text": "第三關：資料在哪裡？",
+        "start": 308.9,
+        "end": 312.58,
+        "from": 18534,
+        "to": 18755
+      },
+      {
+        "text": "資料都在我這裡喔。",
+        "start": 313.5,
+        "end": 315.959,
+        "from": 18810,
+        "to": 18958
+      },
+      {
+        "text": "要運算之前",
+        "start": 316.5,
+        "end": 318.24,
+        "from": 18990,
+        "to": 19094
+      },
+      {
+        "text": "得先把資料從記憶體搬進顯示記憶體",
+        "start": 318.24,
+        "end": 322.32,
+        "from": 19094,
+        "to": 19339
+      },
+      {
+        "text": "而負責發號施令的驅動程式和作業系統",
+        "start": 323.5,
+        "end": 332.56,
+        "from": 19410,
+        "to": 19954
+      },
+      {
+        "text": "全都跑在 CPU 上。",
+        "start": 332.56,
+        "end": 334.18,
+        "from": 19954,
+        "to": 20051
+      },
+      {
+        "text": "還有一條數學上的限制，叫阿姆達爾定律。",
+        "start": 335.6,
+        "end": 349.08,
+        "from": 20136,
+        "to": 20945
+      },
+      {
+        "text": "假設一個程式，有百分之十的部分無法平行",
+        "start": 350.0,
+        "end": 355.72,
+        "from": 21000,
+        "to": 21343
+      },
+      {
+        "text": "那麼就算核心再多，整體最多也只能快十倍。",
+        "start": 356.8,
+        "end": 362.48,
+        "from": 21408,
+        "to": 21749
+      },
+      {
+        "text": "瓶頸",
+        "start": 363.5,
+        "end": 364.24,
+        "from": 21810,
+        "to": 21854
+      },
+      {
+        "text": "永遠卡在那段只能一步一步來的工作上。",
+        "start": 364.24,
+        "end": 367.8,
+        "from": 21854,
+        "to": 22068
+      },
+      {
+        "text": "其實 GPU 一開始，根本不是用來做運算的。",
+        "start": 369.0,
+        "end": 373.24,
+        "from": 22140,
+        "to": 22394
+      },
+      {
+        "text": "一九八○年代的個人電腦",
+        "start": 374.0,
+        "end": 378.08,
+        "from": 22440,
+        "to": 22685
+      },
+      {
+        "text": "畫面幾乎全靠 CPU 自己畫。",
+        "start": 378.08,
+        "end": 380.82,
+        "from": 22685,
+        "to": 22849
+      },
+      {
+        "text": "一九九九年",
+        "start": 382.4,
+        "end": 383.74,
+        "from": 22944,
+        "to": 23024
+      },
+      {
+        "text": "NVIDIA 推出 GeForce 256",
+        "start": 383.74,
+        "end": 389.27,
+        "from": 23024,
+        "to": 23356
+      },
+      {
+        "text": "並且第一次用「GPU」這個名字來稱呼它。",
+        "start": 389.9,
+        "end": 394.66,
+        "from": 23394,
+        "to": 23680
+      },
+      {
+        "text": "當時它只有一個任務：幫遊戲畫 3D 畫面。",
+        "start": 395.7,
+        "end": 400.32,
+        "from": 23742,
+        "to": 24019
+      },
+      {
+        "text": "到了二○○六年，CUDA 問世",
+        "start": 401.1,
+        "end": 404.56,
+        "from": 24066,
+        "to": 24274
+      },
+      {
+        "text": "工程師開始用顯示卡來做科學運算",
+        "start": 405.6,
+        "end": 410.9,
+        "from": 24336,
+        "to": 24654
+      },
+      {
+        "text": "訓練 AI。",
+        "start": 410.9,
+        "end": 411.98,
+        "from": 24654,
+        "to": 24719
+      },
+      {
+        "text": "但從頭到尾，負責指揮它的，一直都是 CPU。",
+        "start": 413.2,
+        "end": 420.42,
+        "from": 24792,
+        "to": 25225
+      },
+      {
+        "text": "所以，GPU 無法完全取代 CPU",
+        "start": 421.7,
+        "end": 425.28,
+        "from": 25302,
+        "to": 25517
+      },
+      {
+        "text": "不是因為它不夠強",
+        "start": 426.2,
+        "end": 429.7,
+        "from": 25572,
+        "to": 25782
+      },
+      {
+        "text": "而是兩者的專長根本不同。",
+        "start": 429.7,
+        "end": 432.3,
+        "from": 25782,
+        "to": 25938
+      },
+      {
+        "text": "CPU 負責判斷、調度，處理各式各樣的雜事",
+        "start": 433.6,
+        "end": 440.17,
+        "from": 26016,
+        "to": 26410
+      },
+      {
+        "text": "GPU 負責大量、重複、可以同時進行的運算",
+        "start": 440.9,
+        "end": 445.3,
+        "from": 26454,
+        "to": 26718
+      },
+      {
+        "text": "記憶體，則負責把資料準備好。",
+        "start": 446.0,
+        "end": 451.78,
+        "from": 26760,
+        "to": 27107
+      },
+      {
+        "text": "好啦……開機還是交給你。",
+        "start": 452.8,
+        "end": 455.92,
+        "from": 27168,
+        "to": 27355
+      },
+      {
+        "text": "運算量大的，還是得靠你。",
+        "start": 456.6,
+        "end": 459.1,
+        "from": 27396,
+        "to": 27546
+      },
+      {
+        "text": "那我呢？",
+        "start": 459.7,
+        "end": 460.76,
+        "from": 27582,
+        "to": 27646
+      },
+      {
+        "text": "你負責記住。",
+        "start": 461.7,
+        "end": 463.32,
+        "from": 27702,
+        "to": 27799
+      },
+      {
+        "text": "……我剛剛說了什麼？",
+        "start": 464.6,
+        "end": 466.38,
+        "from": 27876,
+        "to": 27983
+      },
+      {
+        "text": "一台好用的電腦，靠的從來不是誰取代誰",
+        "start": 468.3,
+        "end": 473.28,
+        "from": 28098,
+        "to": 28397
+      },
+      {
+        "text": "而是分工。",
+        "start": 473.28,
+        "end": 474.3,
+        "from": 28397,
+        "to": 28458
+      },
+      {
+        "text": "我們下次見。",
+        "start": 475.3,
+        "end": 476.4,
+        "from": 28518,
+        "to": 28584
+      }
+    ],
+    "anchors": {
+      "challenge": {
+        "time": 1.82,
+        "frame": 109,
+        "line": "t40-s01-01",
+        "word": "上萬個",
+        "local": 109
+      },
+      "takeover": {
+        "time": 8.48,
+        "frame": 509,
+        "line": "t40-s01-02",
+        "word": "歸我管",
+        "local": 509
+      },
+      "boot": {
+        "time": 12.26,
+        "frame": 736,
+        "line": "t40-s01-03",
+        "word": "自己開機",
+        "local": 736
+      },
+      "freeze": {
+        "time": 17.015,
+        "frame": 1021,
+        "line": "t40-s01-04",
+        "word": "愣住",
+        "local": 1021
+      },
+      "ram": {
+        "time": 20.14,
+        "frame": 1208,
+        "line": "t40-s01-05",
+        "word": "場面",
+        "local": 1208
+      },
+      "topic": {
+        "time": 23.18,
+        "frame": 1391,
+        "line": "t40-s01-06",
+        "word": "問題",
+        "local": 1391
+      },
+      "many": {
+        "time": 31.96,
+        "frame": 1918,
+        "line": "t40-s01-07",
+        "word": "上萬個",
+        "local": 1918
+      },
+      "few": {
+        "time": 38.34,
+        "frame": 2300,
+        "line": "t40-s01-08",
+        "word": "二十幾個",
+        "local": 2300
+      },
+      "numbers": {
+        "time": 41.38,
+        "frame": 2483,
+        "line": "t40-s01-09",
+        "word": "數字",
+        "local": 2483
+      },
+      "question": {
+        "time": 48.78,
+        "frame": 2927,
+        "line": "t40-s01-10",
+        "word": "取代",
+        "local": 2927
+      },
+      "inside": {
+        "time": 57.5,
+        "frame": 3450,
+        "line": "t40-s01-11",
+        "word": "內部",
+        "local": 3450
+      },
+      "open": {
+        "time": 61.56,
+        "frame": 3694,
+        "line": "t40-s02-01",
+        "word": "拆開",
+        "local": 100
+      },
+      "ihs": {
+        "time": 66.32,
+        "frame": 3979,
+        "line": "t40-s02-02",
+        "word": "頂蓋",
+        "local": 385
+      },
+      "die": {
+        "time": 69.157,
+        "frame": 4149,
+        "line": "t40-s02-03",
+        "word": "矽晶粒",
+        "local": 555
+      },
+      "substrate": {
+        "time": 73.86,
+        "frame": 4432,
+        "line": "t40-s02-04",
+        "word": "基板",
+        "local": 838
+      },
+      "pads": {
+        "time": 77.18,
+        "frame": 4631,
+        "line": "t40-s02-04",
+        "word": "接點",
+        "local": 1037
+      },
+      "zoom": {
+        "time": 82.12,
+        "frame": 4927,
+        "line": "t40-s02-05",
+        "word": "放大",
+        "local": 1333
+      },
+      "bigcore": {
+        "time": 89.66,
+        "frame": 5380,
+        "line": "t40-s02-06",
+        "word": "又大又複雜",
+        "local": 1786
+      },
+      "cache": {
+        "time": 95.4,
+        "frame": 5724,
+        "line": "t40-s02-07",
+        "word": "快取",
+        "local": 2130
+      },
+      "gpuopen": {
+        "time": 98.78,
+        "frame": 5927,
+        "line": "t40-s02-08",
+        "word": "顯示卡",
+        "local": 2333
+      },
+      "fan": {
+        "time": 100.3,
+        "frame": 6018,
+        "line": "t40-s02-09",
+        "word": "風扇",
+        "local": 2424
+      },
+      "pcb": {
+        "time": 105.28,
+        "frame": 6317,
+        "line": "t40-s02-09",
+        "word": "電路板",
+        "local": 2723
+      },
+      "gpudie": {
+        "time": 108.26,
+        "frame": 6496,
+        "line": "t40-s02-10",
+        "word": "晶片",
+        "local": 2902
+      },
+      "vram": {
+        "time": 112.12,
+        "frame": 6727,
+        "line": "t40-s02-10",
+        "word": "顯示記憶體",
+        "local": 3133
+      },
+      "vrm": {
+        "time": 114.9,
+        "frame": 6894,
+        "line": "t40-s02-10",
+        "word": "供電",
+        "local": 3300
+      },
+      "gzoom": {
+        "time": 118.223,
+        "frame": 7093,
+        "line": "t40-s02-11",
+        "word": "晶粒",
+        "local": 3499
+      },
+      "smallcore": {
+        "time": 127.0,
+        "frame": 7620,
+        "line": "t40-s02-12",
+        "word": "很簡單",
+        "local": 4026
+      },
+      "expert": {
+        "time": 130.28,
+        "frame": 7817,
+        "line": "t40-s02-13",
+        "word": "全能高手",
+        "local": 4223
+      },
+      "army": {
+        "time": 132.78,
+        "frame": 7967,
+        "line": "t40-s02-13",
+        "word": "大隊",
+        "local": 4373
+      },
+      "adapt": {
+        "time": 137.58,
+        "frame": 8255,
+        "line": "t40-s03-01",
+        "word": "隨機應變",
+        "local": 221
+      },
+      "branch": {
+        "time": 143.64,
+        "frame": 8618,
+        "line": "t40-s03-02",
+        "word": "判斷",
+        "local": 584
+      },
+      "depend": {
+        "time": 149.18,
+        "frame": 8951,
+        "line": "t40-s03-03",
+        "word": "上一步",
+        "local": 917
+      },
+      "predict": {
+        "time": 153.36,
+        "frame": 9202,
+        "line": "t40-s03-04",
+        "word": "先猜",
+        "local": 1168
+      },
+      "bp": {
+        "time": 159.16,
+        "frame": 9550,
+        "line": "t40-s03-05",
+        "word": "分支預測",
+        "local": 1516
+      },
+      "hit": {
+        "time": 160.28,
+        "frame": 9617,
+        "line": "t40-s03-05",
+        "word": "猜對了",
+        "local": 1583
+      },
+      "ahead": {
+        "time": 165.72,
+        "frame": 9943,
+        "line": "t40-s03-06",
+        "word": "提前",
+        "local": 1909
+      },
+      "shuffle": {
+        "time": 170.34,
+        "frame": 10220,
+        "line": "t40-s03-06",
+        "word": "打亂",
+        "local": 2186
+      },
+      "ooo": {
+        "time": 172.2,
+        "frame": 10332,
+        "line": "t40-s03-07",
+        "word": "亂序執行",
+        "local": 2298
+      },
+      "grab": {
+        "time": 181.24,
+        "frame": 10874,
+        "line": "t40-s03-08",
+        "word": "隨手",
+        "local": 2840
+      },
+      "goal": {
+        "time": 186.98,
+        "frame": 11219,
+        "line": "t40-s03-09",
+        "word": "目標",
+        "local": 3185
+      },
+      "one": {
+        "time": 188.52,
+        "frame": 11311,
+        "line": "t40-s03-10",
+        "word": "一件事",
+        "local": 3277
+      },
+      "latency": {
+        "time": 191.42,
+        "frame": 11485,
+        "line": "t40-s03-10",
+        "word": "低延遲",
+        "local": 3451
+      },
+      "opposite": {
+        "time": 196.4,
+        "frame": 11784,
+        "line": "t40-s04-01",
+        "word": "相反",
+        "local": 180
+      },
+      "noguess": {
+        "time": 198.42,
+        "frame": 11905,
+        "line": "t40-s04-02",
+        "word": "不去猜",
+        "local": 301
+      },
+      "broadcast": {
+        "time": 202.04,
+        "frame": 12122,
+        "line": "t40-s04-03",
+        "word": "同一道指令",
+        "local": 518
+      },
+      "thousands": {
+        "time": 205.54,
+        "frame": 12332,
+        "line": "t40-s04-03",
+        "word": "幾千個",
+        "local": 728
+      },
+      "same": {
+        "time": 211.26,
+        "frame": 12676,
+        "line": "t40-s04-04",
+        "word": "一模一樣",
+        "local": 1072
+      },
+      "pixels": {
+        "time": 215.72,
+        "frame": 12943,
+        "line": "t40-s04-05",
+        "word": "像素",
+        "local": 1339
+      },
+      "color": {
+        "time": 218.92,
+        "frame": 13135,
+        "line": "t40-s04-05",
+        "word": "顏色",
+        "local": 1531
+      },
+      "algo": {
+        "time": 220.5,
+        "frame": 13230,
+        "line": "t40-s04-06",
+        "word": "算法",
+        "local": 1626
+      },
+      "go": {
+        "time": 229.1,
+        "frame": 13746,
+        "line": "t40-s04-07",
+        "word": "同時開工",
+        "local": 2142
+      },
+      "volume": {
+        "time": 234.34,
+        "frame": 14060,
+        "line": "t40-s04-08",
+        "word": "總產量",
+        "local": 2456
+      },
+      "throughput": {
+        "time": 238.16,
+        "frame": 14290,
+        "line": "t40-s04-09",
+        "word": "高吞吐量",
+        "local": 2686
+      },
+      "ai": {
+        "time": 239.8,
+        "frame": 14388,
+        "line": "t40-s04-10",
+        "word": "訓練",
+        "local": 2784
+      },
+      "light": {
+        "time": 242.58,
+        "frame": 14555,
+        "line": "t40-s04-10",
+        "word": "光影",
+        "local": 2951
+      },
+      "video": {
+        "time": 246.06,
+        "frame": 14764,
+        "line": "t40-s04-10",
+        "word": "影片",
+        "local": 3160
+      },
+      "what": {
+        "time": 251.52,
+        "frame": 15091,
+        "line": "t40-s05-01",
+        "word": "當家",
+        "local": 145
+      },
+      "power": {
+        "time": 259.78,
+        "frame": 15587,
+        "line": "t40-s05-03",
+        "word": "電源",
+        "local": 641
+      },
+      "init": {
+        "time": 263.02,
+        "frame": 15781,
+        "line": "t40-s05-03",
+        "word": "初始化",
+        "local": 835
+      },
+      "serial": {
+        "time": 269.54,
+        "frame": 16172,
+        "line": "t40-s05-04",
+        "word": "無法平行",
+        "local": 1226
+      },
+      "idle": {
+        "time": 275.04,
+        "frame": 16502,
+        "line": "t40-s05-05",
+        "word": "其他的核心",
+        "local": 1556
+      },
+      "queue": {
+        "time": 278.24,
+        "frame": 16694,
+        "line": "t40-s05-06",
+        "word": "排隊",
+        "local": 1748
+      },
+      "branchy": {
+        "time": 281.76,
+        "frame": 16906,
+        "line": "t40-s05-07",
+        "word": "判斷",
+        "local": 1960
+      },
+      "group": {
+        "time": 286.78,
+        "frame": 17207,
+        "line": "t40-s05-08",
+        "word": "一整組",
+        "local": 2261
+      },
+      "split": {
+        "time": 291.54,
+        "frame": 17492,
+        "line": "t40-s05-09",
+        "word": "一半",
+        "local": 2546
+      },
+      "left": {
+        "time": 292.78,
+        "frame": 17567,
+        "line": "t40-s05-09",
+        "word": "左邊",
+        "local": 2621
+      },
+      "right": {
+        "time": 294.38,
+        "frame": 17663,
+        "line": "t40-s05-09",
+        "word": "右邊",
+        "local": 2717
+      },
+      "half": {
+        "time": 297.82,
+        "frame": 17869,
+        "line": "t40-s05-10",
+        "word": "做事",
+        "local": 2923
+      },
+      "wait": {
+        "time": 299.42,
+        "frame": 17965,
+        "line": "t40-s05-10",
+        "word": "原地等待",
+        "local": 3019
+      },
+      "swap": {
+        "time": 302.58,
+        "frame": 18155,
+        "line": "t40-s05-10",
+        "word": "換過來",
+        "local": 3209
+      },
+      "waste": {
+        "time": 306.06,
+        "frame": 18364,
+        "line": "t40-s05-11",
+        "word": "浪費",
+        "local": 3418
+      },
+      "data": {
+        "time": 311.26,
+        "frame": 18676,
+        "line": "t40-s05-12",
+        "word": "資料",
+        "local": 3730
+      },
+      "copy": {
+        "time": 320.92,
+        "frame": 19255,
+        "line": "t40-s05-14",
+        "word": "搬進",
+        "local": 4309
+      },
+      "driver": {
+        "time": 329.14,
+        "frame": 19748,
+        "line": "t40-s05-15",
+        "word": "驅動程式",
+        "local": 4802
+      },
+      "os": {
+        "time": 330.86,
+        "frame": 19852,
+        "line": "t40-s05-15",
+        "word": "作業系統",
+        "local": 4906
+      },
+      "amdahl": {
+        "time": 347.76,
+        "frame": 20866,
+        "line": "t40-s05-16",
+        "word": "阿姆達爾定律",
+        "local": 5920
+      },
+      "ten": {
+        "time": 353.588,
+        "frame": 21215,
+        "line": "t40-s05-17",
+        "word": "百分之十",
+        "local": 6269
+      },
+      "more": {
+        "time": 358.18,
+        "frame": 21491,
+        "line": "t40-s05-18",
+        "word": "再多",
+        "local": 6545
+      },
+      "tenx": {
+        "time": 362.0,
+        "frame": 21720,
+        "line": "t40-s05-18",
+        "word": "十倍",
+        "local": 6774
+      },
+      "bottleneck": {
+        "time": 363.623,
+        "frame": 21817,
+        "line": "t40-s05-19",
+        "word": "瓶頸",
+        "local": 6871
+      },
+      "origin": {
+        "time": 370.72,
+        "frame": 22243,
+        "line": "t40-s06-01",
+        "word": "一開始",
+        "local": 127
+      },
+      "eighties": {
+        "time": 375.0,
+        "frame": 22500,
+        "line": "t40-s06-02",
+        "word": "年代",
+        "local": 384
+      },
+      "draw": {
+        "time": 380.16,
+        "frame": 22810,
+        "line": "t40-s06-02",
+        "word": "自己畫",
+        "local": 694
+      },
+      "y1999": {
+        "time": 382.534,
+        "frame": 22952,
+        "line": "t40-s06-03",
+        "word": "一九九九年",
+        "local": 836
+      },
+      "geforce": {
+        "time": 384.76,
+        "frame": 23086,
+        "line": "t40-s06-03",
+        "word": "推出",
+        "local": 970
+      },
+      "name": {
+        "time": 393.38,
+        "frame": 23603,
+        "line": "t40-s06-04",
+        "word": "名字",
+        "local": 1487
+      },
+      "game": {
+        "time": 398.86,
+        "frame": 23932,
+        "line": "t40-s06-05",
+        "word": "遊戲",
+        "local": 1816
+      },
+      "cuda": {
+        "time": 404.1,
+        "frame": 24246,
+        "line": "t40-s06-06",
+        "word": "問世",
+        "local": 2130
+      },
+      "sci": {
+        "time": 408.44,
+        "frame": 24506,
+        "line": "t40-s06-07",
+        "word": "科學運算",
+        "local": 2390
+      },
+      "command": {
+        "time": 416.84,
+        "frame": 25010,
+        "line": "t40-s06-08",
+        "word": "指揮",
+        "local": 2894
+      },
+      "so": {
+        "time": 424.38,
+        "frame": 25463,
+        "line": "t40-s07-01",
+        "word": "取代",
+        "local": 185
+      },
+      "diff": {
+        "time": 430.8,
+        "frame": 25848,
+        "line": "t40-s07-02",
+        "word": "專長",
+        "local": 570
+      },
+      "cpu": {
+        "time": 436.64,
+        "frame": 26198,
+        "line": "t40-s07-03",
+        "word": "調度",
+        "local": 920
+      },
+      "gpu": {
+        "time": 442.54,
+        "frame": 26552,
+        "line": "t40-s07-04",
+        "word": "重複",
+        "local": 1274
+      },
+      "giveup": {
+        "time": 455.28,
+        "frame": 27317,
+        "line": "t40-s07-06",
+        "word": "交給你",
+        "local": 2039
+      },
+      "praise": {
+        "time": 458.6,
+        "frame": 27516,
+        "line": "t40-s07-07",
+        "word": "靠你",
+        "local": 2238
+      },
+      "me": {
+        "time": 460.42,
+        "frame": 27625,
+        "line": "t40-s07-08",
+        "word": "我呢",
+        "local": 2347
+      },
+      "remember": {
+        "time": 462.88,
+        "frame": 27773,
+        "line": "t40-s07-09",
+        "word": "記住",
+        "local": 2495
+      },
+      "forgot": {
+        "time": 465.78,
+        "frame": 27947,
+        "line": "t40-s07-10",
+        "word": "說了什麼",
+        "local": 2669
+      },
+      "teamwork": {
+        "time": 473.88,
+        "frame": 28433,
+        "line": "t40-s07-11",
+        "word": "分工",
+        "local": 3155
+      },
+      "bye": {
+        "time": 475.76,
+        "frame": 28546,
+        "line": "t40-s07-12",
+        "word": "下次見",
+        "local": 3268
+      }
+    },
+    "scenes": [
+      {
+        "id": "s01",
+        "title": "顯示卡造反",
+        "voiceStart": 0.5,
+        "anchors": {
+          "challenge": {
+            "time": 1.82,
+            "frame": 109,
+            "line": "t40-s01-01",
+            "word": "上萬個",
+            "local": 109
+          },
+          "takeover": {
+            "time": 8.48,
+            "frame": 509,
+            "line": "t40-s01-02",
+            "word": "歸我管",
+            "local": 509
+          },
+          "boot": {
+            "time": 12.26,
+            "frame": 736,
+            "line": "t40-s01-03",
+            "word": "自己開機",
+            "local": 736
+          },
+          "freeze": {
+            "time": 17.015,
+            "frame": 1021,
+            "line": "t40-s01-04",
+            "word": "愣住",
+            "local": 1021
+          },
+          "ram": {
+            "time": 20.14,
+            "frame": 1208,
+            "line": "t40-s01-05",
+            "word": "場面",
+            "local": 1208
+          },
+          "topic": {
+            "time": 23.18,
+            "frame": 1391,
+            "line": "t40-s01-06",
+            "word": "問題",
+            "local": 1391
+          },
+          "many": {
+            "time": 31.96,
+            "frame": 1918,
+            "line": "t40-s01-07",
+            "word": "上萬個",
+            "local": 1918
+          },
+          "few": {
+            "time": 38.34,
+            "frame": 2300,
+            "line": "t40-s01-08",
+            "word": "二十幾個",
+            "local": 2300
+          },
+          "numbers": {
+            "time": 41.38,
+            "frame": 2483,
+            "line": "t40-s01-09",
+            "word": "數字",
+            "local": 2483
+          },
+          "question": {
+            "time": 48.78,
+            "frame": 2927,
+            "line": "t40-s01-10",
+            "word": "取代",
+            "local": 2927
+          },
+          "inside": {
+            "time": 57.5,
+            "frame": 3450,
+            "line": "t40-s01-11",
+            "word": "內部",
+            "local": 3450
+          }
+        },
+        "voiceEnd": 59.42,
+        "gapAfter": 0.8,
+        "start": 0.0,
+        "end": 59.9,
+        "startFrame": 0,
+        "endFrame": 3594,
+        "durationFrames": 3594
+      },
+      {
+        "id": "s02",
+        "title": "把兩顆晶片拆開",
+        "voiceStart": 60.3,
+        "anchors": {
+          "open": {
+            "time": 61.56,
+            "frame": 3694,
+            "line": "t40-s02-01",
+            "word": "拆開",
+            "local": 100
+          },
+          "ihs": {
+            "time": 66.32,
+            "frame": 3979,
+            "line": "t40-s02-02",
+            "word": "頂蓋",
+            "local": 385
+          },
+          "die": {
+            "time": 69.157,
+            "frame": 4149,
+            "line": "t40-s02-03",
+            "word": "矽晶粒",
+            "local": 555
+          },
+          "substrate": {
+            "time": 73.86,
+            "frame": 4432,
+            "line": "t40-s02-04",
+            "word": "基板",
+            "local": 838
+          },
+          "pads": {
+            "time": 77.18,
+            "frame": 4631,
+            "line": "t40-s02-04",
+            "word": "接點",
+            "local": 1037
+          },
+          "zoom": {
+            "time": 82.12,
+            "frame": 4927,
+            "line": "t40-s02-05",
+            "word": "放大",
+            "local": 1333
+          },
+          "bigcore": {
+            "time": 89.66,
+            "frame": 5380,
+            "line": "t40-s02-06",
+            "word": "又大又複雜",
+            "local": 1786
+          },
+          "cache": {
+            "time": 95.4,
+            "frame": 5724,
+            "line": "t40-s02-07",
+            "word": "快取",
+            "local": 2130
+          },
+          "gpuopen": {
+            "time": 98.78,
+            "frame": 5927,
+            "line": "t40-s02-08",
+            "word": "顯示卡",
+            "local": 2333
+          },
+          "fan": {
+            "time": 100.3,
+            "frame": 6018,
+            "line": "t40-s02-09",
+            "word": "風扇",
+            "local": 2424
+          },
+          "pcb": {
+            "time": 105.28,
+            "frame": 6317,
+            "line": "t40-s02-09",
+            "word": "電路板",
+            "local": 2723
+          },
+          "gpudie": {
+            "time": 108.26,
+            "frame": 6496,
+            "line": "t40-s02-10",
+            "word": "晶片",
+            "local": 2902
+          },
+          "vram": {
+            "time": 112.12,
+            "frame": 6727,
+            "line": "t40-s02-10",
+            "word": "顯示記憶體",
+            "local": 3133
+          },
+          "vrm": {
+            "time": 114.9,
+            "frame": 6894,
+            "line": "t40-s02-10",
+            "word": "供電",
+            "local": 3300
+          },
+          "gzoom": {
+            "time": 118.223,
+            "frame": 7093,
+            "line": "t40-s02-11",
+            "word": "晶粒",
+            "local": 3499
+          },
+          "smallcore": {
+            "time": 127.0,
+            "frame": 7620,
+            "line": "t40-s02-12",
+            "word": "很簡單",
+            "local": 4026
+          },
+          "expert": {
+            "time": 130.28,
+            "frame": 7817,
+            "line": "t40-s02-13",
+            "word": "全能高手",
+            "local": 4223
+          },
+          "army": {
+            "time": 132.78,
+            "frame": 7967,
+            "line": "t40-s02-13",
+            "word": "大隊",
+            "local": 4373
+          }
+        },
+        "voiceEnd": 133.42,
+        "gapAfter": 0.8,
+        "start": 59.9,
+        "end": 133.9,
+        "startFrame": 3594,
+        "endFrame": 8034,
+        "durationFrames": 4440
+      },
+      {
+        "id": "s03",
+        "title": "CPU 的本事：隨機應變",
+        "voiceStart": 134.3,
+        "anchors": {
+          "adapt": {
+            "time": 137.58,
+            "frame": 8255,
+            "line": "t40-s03-01",
+            "word": "隨機應變",
+            "local": 221
+          },
+          "branch": {
+            "time": 143.64,
+            "frame": 8618,
+            "line": "t40-s03-02",
+            "word": "判斷",
+            "local": 584
+          },
+          "depend": {
+            "time": 149.18,
+            "frame": 8951,
+            "line": "t40-s03-03",
+            "word": "上一步",
+            "local": 917
+          },
+          "predict": {
+            "time": 153.36,
+            "frame": 9202,
+            "line": "t40-s03-04",
+            "word": "先猜",
+            "local": 1168
+          },
+          "bp": {
+            "time": 159.16,
+            "frame": 9550,
+            "line": "t40-s03-05",
+            "word": "分支預測",
+            "local": 1516
+          },
+          "hit": {
+            "time": 160.28,
+            "frame": 9617,
+            "line": "t40-s03-05",
+            "word": "猜對了",
+            "local": 1583
+          },
+          "ahead": {
+            "time": 165.72,
+            "frame": 9943,
+            "line": "t40-s03-06",
+            "word": "提前",
+            "local": 1909
+          },
+          "shuffle": {
+            "time": 170.34,
+            "frame": 10220,
+            "line": "t40-s03-06",
+            "word": "打亂",
+            "local": 2186
+          },
+          "ooo": {
+            "time": 172.2,
+            "frame": 10332,
+            "line": "t40-s03-07",
+            "word": "亂序執行",
+            "local": 2298
+          },
+          "cache": {
+            "time": 178.22,
+            "frame": 10693,
+            "line": "t40-s03-08",
+            "word": "快取",
+            "local": 2659
+          },
+          "grab": {
+            "time": 181.24,
+            "frame": 10874,
+            "line": "t40-s03-08",
+            "word": "隨手",
+            "local": 2840
+          },
+          "goal": {
+            "time": 186.98,
+            "frame": 11219,
+            "line": "t40-s03-09",
+            "word": "目標",
+            "local": 3185
+          },
+          "one": {
+            "time": 188.52,
+            "frame": 11311,
+            "line": "t40-s03-10",
+            "word": "一件事",
+            "local": 3277
+          },
+          "latency": {
+            "time": 191.42,
+            "frame": 11485,
+            "line": "t40-s03-10",
+            "word": "低延遲",
+            "local": 3451
+          }
+        },
+        "voiceEnd": 192.94,
+        "gapAfter": 0.8,
+        "start": 133.9,
+        "end": 193.4,
+        "startFrame": 8034,
+        "endFrame": 11604,
+        "durationFrames": 3570
+      },
+      {
+        "id": "s04",
+        "title": "GPU 的本事：人多好辦事",
+        "voiceStart": 193.8,
+        "anchors": {
+          "opposite": {
+            "time": 196.4,
+            "frame": 11784,
+            "line": "t40-s04-01",
+            "word": "相反",
+            "local": 180
+          },
+          "noguess": {
+            "time": 198.42,
+            "frame": 11905,
+            "line": "t40-s04-02",
+            "word": "不去猜",
+            "local": 301
+          },
+          "broadcast": {
+            "time": 202.04,
+            "frame": 12122,
+            "line": "t40-s04-03",
+            "word": "同一道指令",
+            "local": 518
+          },
+          "thousands": {
+            "time": 205.54,
+            "frame": 12332,
+            "line": "t40-s04-03",
+            "word": "幾千個",
+            "local": 728
+          },
+          "same": {
+            "time": 211.26,
+            "frame": 12676,
+            "line": "t40-s04-04",
+            "word": "一模一樣",
+            "local": 1072
+          },
+          "pixels": {
+            "time": 215.72,
+            "frame": 12943,
+            "line": "t40-s04-05",
+            "word": "像素",
+            "local": 1339
+          },
+          "color": {
+            "time": 218.92,
+            "frame": 13135,
+            "line": "t40-s04-05",
+            "word": "顏色",
+            "local": 1531
+          },
+          "algo": {
+            "time": 220.5,
+            "frame": 13230,
+            "line": "t40-s04-06",
+            "word": "算法",
+            "local": 1626
+          },
+          "go": {
+            "time": 229.1,
+            "frame": 13746,
+            "line": "t40-s04-07",
+            "word": "同時開工",
+            "local": 2142
+          },
+          "volume": {
+            "time": 234.34,
+            "frame": 14060,
+            "line": "t40-s04-08",
+            "word": "總產量",
+            "local": 2456
+          },
+          "throughput": {
+            "time": 238.16,
+            "frame": 14290,
+            "line": "t40-s04-09",
+            "word": "高吞吐量",
+            "local": 2686
+          },
+          "ai": {
+            "time": 239.8,
+            "frame": 14388,
+            "line": "t40-s04-10",
+            "word": "訓練",
+            "local": 2784
+          },
+          "light": {
+            "time": 242.58,
+            "frame": 14555,
+            "line": "t40-s04-10",
+            "word": "光影",
+            "local": 2951
+          },
+          "video": {
+            "time": 246.06,
+            "frame": 14764,
+            "line": "t40-s04-10",
+            "word": "影片",
+            "local": 3160
+          }
+        },
+        "voiceEnd": 248.64,
+        "gapAfter": 0.8,
+        "start": 193.4,
+        "end": 249.1,
+        "startFrame": 11604,
+        "endFrame": 14946,
+        "durationFrames": 3342
+      },
+      {
+        "id": "s05",
+        "title": "如果真的讓 GPU 當家",
+        "voiceStart": 249.5,
+        "anchors": {
+          "what": {
+            "time": 251.52,
+            "frame": 15091,
+            "line": "t40-s05-01",
+            "word": "當家",
+            "local": 145
+          },
+          "boot": {
+            "time": 255.52,
+            "frame": 15331,
+            "line": "t40-s05-02",
+            "word": "開機",
+            "local": 385
+          },
+          "power": {
+            "time": 259.78,
+            "frame": 15587,
+            "line": "t40-s05-03",
+            "word": "電源",
+            "local": 641
+          },
+          "init": {
+            "time": 263.02,
+            "frame": 15781,
+            "line": "t40-s05-03",
+            "word": "初始化",
+            "local": 835
+          },
+          "serial": {
+            "time": 269.54,
+            "frame": 16172,
+            "line": "t40-s05-04",
+            "word": "無法平行",
+            "local": 1226
+          },
+          "idle": {
+            "time": 275.04,
+            "frame": 16502,
+            "line": "t40-s05-05",
+            "word": "其他的核心",
+            "local": 1556
+          },
+          "queue": {
+            "time": 278.24,
+            "frame": 16694,
+            "line": "t40-s05-06",
+            "word": "排隊",
+            "local": 1748
+          },
+          "branchy": {
+            "time": 281.76,
+            "frame": 16906,
+            "line": "t40-s05-07",
+            "word": "判斷",
+            "local": 1960
+          },
+          "group": {
+            "time": 286.78,
+            "frame": 17207,
+            "line": "t40-s05-08",
+            "word": "一整組",
+            "local": 2261
+          },
+          "split": {
+            "time": 291.54,
+            "frame": 17492,
+            "line": "t40-s05-09",
+            "word": "一半",
+            "local": 2546
+          },
+          "left": {
+            "time": 292.78,
+            "frame": 17567,
+            "line": "t40-s05-09",
+            "word": "左邊",
+            "local": 2621
+          },
+          "right": {
+            "time": 294.38,
+            "frame": 17663,
+            "line": "t40-s05-09",
+            "word": "右邊",
+            "local": 2717
+          },
+          "half": {
+            "time": 297.82,
+            "frame": 17869,
+            "line": "t40-s05-10",
+            "word": "做事",
+            "local": 2923
+          },
+          "wait": {
+            "time": 299.42,
+            "frame": 17965,
+            "line": "t40-s05-10",
+            "word": "原地等待",
+            "local": 3019
+          },
+          "swap": {
+            "time": 302.58,
+            "frame": 18155,
+            "line": "t40-s05-10",
+            "word": "換過來",
+            "local": 3209
+          },
+          "waste": {
+            "time": 306.06,
+            "frame": 18364,
+            "line": "t40-s05-11",
+            "word": "浪費",
+            "local": 3418
+          },
+          "data": {
+            "time": 311.26,
+            "frame": 18676,
+            "line": "t40-s05-12",
+            "word": "資料",
+            "local": 3730
+          },
+          "ram": {
+            "time": 314.9,
+            "frame": 18894,
+            "line": "t40-s05-13",
+            "word": "在我這裡",
+            "local": 3948
+          },
+          "copy": {
+            "time": 320.92,
+            "frame": 19255,
+            "line": "t40-s05-14",
+            "word": "搬進",
+            "local": 4309
+          },
+          "driver": {
+            "time": 329.14,
+            "frame": 19748,
+            "line": "t40-s05-15",
+            "word": "驅動程式",
+            "local": 4802
+          },
+          "os": {
+            "time": 330.86,
+            "frame": 19852,
+            "line": "t40-s05-15",
+            "word": "作業系統",
+            "local": 4906
+          },
+          "amdahl": {
+            "time": 347.76,
+            "frame": 20866,
+            "line": "t40-s05-16",
+            "word": "阿姆達爾定律",
+            "local": 5920
+          },
+          "ten": {
+            "time": 353.588,
+            "frame": 21215,
+            "line": "t40-s05-17",
+            "word": "百分之十",
+            "local": 6269
+          },
+          "more": {
+            "time": 358.18,
+            "frame": 21491,
+            "line": "t40-s05-18",
+            "word": "再多",
+            "local": 6545
+          },
+          "tenx": {
+            "time": 362.0,
+            "frame": 21720,
+            "line": "t40-s05-18",
+            "word": "十倍",
+            "local": 6774
+          },
+          "bottleneck": {
+            "time": 363.623,
+            "frame": 21817,
+            "line": "t40-s05-19",
+            "word": "瓶頸",
+            "local": 6871
+          }
+        },
+        "voiceEnd": 368.14,
+        "gapAfter": 0.8,
+        "start": 249.1,
+        "end": 368.6,
+        "startFrame": 14946,
+        "endFrame": 22116,
+        "durationFrames": 7170
+      },
+      {
+        "id": "s06",
+        "title": "GPU 原本不是用來運算的",
+        "voiceStart": 369.0,
+        "anchors": {
+          "origin": {
+            "time": 370.72,
+            "frame": 22243,
+            "line": "t40-s06-01",
+            "word": "一開始",
+            "local": 127
+          },
+          "eighties": {
+            "time": 375.0,
+            "frame": 22500,
+            "line": "t40-s06-02",
+            "word": "年代",
+            "local": 384
+          },
+          "draw": {
+            "time": 380.16,
+            "frame": 22810,
+            "line": "t40-s06-02",
+            "word": "自己畫",
+            "local": 694
+          },
+          "y1999": {
+            "time": 382.534,
+            "frame": 22952,
+            "line": "t40-s06-03",
+            "word": "一九九九年",
+            "local": 836
+          },
+          "geforce": {
+            "time": 384.76,
+            "frame": 23086,
+            "line": "t40-s06-03",
+            "word": "推出",
+            "local": 970
+          },
+          "name": {
+            "time": 393.38,
+            "frame": 23603,
+            "line": "t40-s06-04",
+            "word": "名字",
+            "local": 1487
+          },
+          "game": {
+            "time": 398.86,
+            "frame": 23932,
+            "line": "t40-s06-05",
+            "word": "遊戲",
+            "local": 1816
+          },
+          "cuda": {
+            "time": 404.1,
+            "frame": 24246,
+            "line": "t40-s06-06",
+            "word": "問世",
+            "local": 2130
+          },
+          "sci": {
+            "time": 408.44,
+            "frame": 24506,
+            "line": "t40-s06-07",
+            "word": "科學運算",
+            "local": 2390
+          },
+          "ai": {
+            "time": 410.9,
+            "frame": 24654,
+            "line": "t40-s06-07",
+            "word": "訓練",
+            "local": 2538
+          },
+          "command": {
+            "time": 416.84,
+            "frame": 25010,
+            "line": "t40-s06-08",
+            "word": "指揮",
+            "local": 2894
+          }
+        },
+        "voiceEnd": 420.88,
+        "gapAfter": 0.8,
+        "start": 368.6,
+        "end": 421.3,
+        "startFrame": 22116,
+        "endFrame": 25278,
+        "durationFrames": 3162
+      },
+      {
+        "id": "s07",
+        "title": "不是取代，是分工",
+        "voiceStart": 421.7,
+        "anchors": {
+          "so": {
+            "time": 424.38,
+            "frame": 25463,
+            "line": "t40-s07-01",
+            "word": "取代",
+            "local": 185
+          },
+          "diff": {
+            "time": 430.8,
+            "frame": 25848,
+            "line": "t40-s07-02",
+            "word": "專長",
+            "local": 570
+          },
+          "cpu": {
+            "time": 436.64,
+            "frame": 26198,
+            "line": "t40-s07-03",
+            "word": "調度",
+            "local": 920
+          },
+          "gpu": {
+            "time": 442.54,
+            "frame": 26552,
+            "line": "t40-s07-04",
+            "word": "重複",
+            "local": 1274
+          },
+          "ram": {
+            "time": 446.66,
+            "frame": 26800,
+            "line": "t40-s07-05",
+            "word": "記憶體",
+            "local": 1522
+          },
+          "giveup": {
+            "time": 455.28,
+            "frame": 27317,
+            "line": "t40-s07-06",
+            "word": "交給你",
+            "local": 2039
+          },
+          "praise": {
+            "time": 458.6,
+            "frame": 27516,
+            "line": "t40-s07-07",
+            "word": "靠你",
+            "local": 2238
+          },
+          "me": {
+            "time": 460.42,
+            "frame": 27625,
+            "line": "t40-s07-08",
+            "word": "我呢",
+            "local": 2347
+          },
+          "remember": {
+            "time": 462.88,
+            "frame": 27773,
+            "line": "t40-s07-09",
+            "word": "記住",
+            "local": 2495
+          },
+          "forgot": {
+            "time": 465.78,
+            "frame": 27947,
+            "line": "t40-s07-10",
+            "word": "說了什麼",
+            "local": 2669
+          },
+          "teamwork": {
+            "time": 473.88,
+            "frame": 28433,
+            "line": "t40-s07-11",
+            "word": "分工",
+            "local": 3155
+          },
+          "bye": {
+            "time": 475.76,
+            "frame": 28546,
+            "line": "t40-s07-12",
+            "word": "下次見",
+            "local": 3268
+          }
+        },
+        "voiceEnd": 477.02,
+        "gapAfter": 0.8,
+        "start": 421.3,
+        "end": 478.7,
+        "startFrame": 25278,
+        "endFrame": 28722,
+        "durationFrames": 3444
+      }
+    ],
+    "warnings": []
   }
 }

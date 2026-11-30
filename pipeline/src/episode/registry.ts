@@ -1,5 +1,6 @@
 import type {ActComponent} from '../acts/types';
 import {ACTS as EP01_ACTS} from '../acts/registry';
+import {TEST040_ACTS} from '../acts/test040';
 import {GenericAct} from './GenericAct';
 import {getTimeline, timelineIds} from '../data/timeline';
 import narration from '../data/narration.json';
@@ -15,6 +16,7 @@ export type ActEntry = {id: string; component: ActComponent; transitionIn: 'iris
 export const CUSTOM_ACTS: Record<string, ActEntry[]> = {
   // <studio:custom-acts>（Studio 建立新專案時會清空這個區塊，新專案的集數一律先用通用樣板）
   ep01: EP01_ACTS,
+  test040: TEST040_ACTS, // v0.4.0 示範集（3D 引擎 2.0）
   // </studio:custom-acts>
 };
 

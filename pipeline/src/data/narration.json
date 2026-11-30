@@ -771,6 +771,765 @@
           ]
         }
       ]
+    },
+    "test040": {
+      "voiceEngine": "cosyvoice",
+      "title": "為什麼 GPU 無法完全取代 CPU？",
+      "demo": "v0.4.0 Cinematic Update 示範集（3D 引擎 2.0、導演規劃、智慧配樂與音效）",
+      "characters": [
+        {
+          "id": "cpu",
+          "name": "小C",
+          "concept": "CPU（處理器）：負責判斷、調度與各種雜事",
+          "look": "方形處理器身體，金色接點裙邊，琥珀黃主色",
+          "personality": "冷靜、講道理的班長型",
+          "voice": "ref_S1",
+          "pitch": -2
+        },
+        {
+          "id": "gpu",
+          "name": "小G",
+          "concept": "GPU（顯示卡）：負責大量、重複的平行運算",
+          "look": "顯示卡形身體，肚子上有風扇，青綠色點綴",
+          "personality": "衝動、自信、愛比數字",
+          "voice": "ref_S3",
+          "pitch": 3
+        },
+        {
+          "id": "ram",
+          "name": "小R",
+          "concept": "RAM（記憶體）：暫時存放資料",
+          "look": "長條記憶體模組身體，藍紫色點綴",
+          "personality": "隨和、愛看熱鬧、健忘",
+          "voice": "ref_S4",
+          "pitch": -3
+        }
+      ],
+      "thumbnail": {
+        "lines": [
+          "GPU 那麼強",
+          "為什麼取代不了 CPU？"
+        ],
+        "highlight": "取代不了",
+        "tags": [
+          "CPU",
+          "GPU",
+          "平行運算"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "s01",
+          "title": "顯示卡造反",
+          "mood": "light",
+          "lines": [
+            {
+              "id": "t40-s01-01",
+              "subtitle": "我有上萬個運算核心，你才八個！",
+              "speaker": "gpu",
+              "anchors": {
+                "challenge": "上萬個"
+              }
+            },
+            {
+              "id": "t40-s01-02",
+              "subtitle": "這台電腦，以後歸我管！",
+              "speaker": "gpu",
+              "anchors": {
+                "takeover": "歸我管"
+              },
+              "pauseAfter": 0.6
+            },
+            {
+              "id": "t40-s01-03",
+              "subtitle": "可以啊。那你先自己開機。",
+              "speaker": "cpu",
+              "anchors": {
+                "boot": "自己開機"
+              },
+              "pauseAfter": 1.0
+            },
+            {
+              "id": "t40-s01-04",
+              "subtitle": "顯示卡當場愣住。",
+              "anchors": {
+                "freeze": "愣住"
+              },
+              "pauseAfter": 0.6
+            },
+            {
+              "id": "t40-s01-05",
+              "subtitle": "我最喜歡看這種場面了。",
+              "speaker": "ram",
+              "anchors": {
+                "ram": "場面"
+              },
+              "pauseAfter": 0.8
+            },
+            {
+              "id": "t40-s01-06",
+              "subtitle": "這個問題，其實很多人都想過。",
+              "anchors": {
+                "topic": "問題"
+              }
+            },
+            {
+              "id": "t40-s01-07",
+              "subtitle": "一張顯示卡上的 GPU，運算核心動輒上萬個；",
+              "speak": "一張顯示卡上的 G P U，運算核心動輒上萬個；",
+              "anchors": {
+                "many": "上萬個"
+              }
+            },
+            {
+              "id": "t40-s01-08",
+              "subtitle": "桌上型電腦的 CPU，通常只有六到二十幾個核心。",
+              "speak": "桌上型電腦的 C P U，通常只有六到二十幾個核心。",
+              "anchors": {
+                "few": "二十幾個"
+              }
+            },
+            {
+              "id": "t40-s01-09",
+              "subtitle": "光看數字，GPU 明明強得多。",
+              "speak": "光看數字，G P U 明明強得多。",
+              "anchors": {
+                "numbers": "數字"
+              }
+            },
+            {
+              "id": "t40-s01-10",
+              "subtitle": "那為什麼，GPU 沒辦法完全取代 CPU？",
+              "speak": "那為什麼，G P U 沒辦法完全取代 C P U？",
+              "anchors": {
+                "question": "取代"
+              },
+              "pauseAfter": 0.9
+            },
+            {
+              "id": "t40-s01-11",
+              "subtitle": "答案，藏在兩顆晶片的內部。",
+              "anchors": {
+                "inside": "內部"
+              }
+            }
+          ]
+        },
+        {
+          "id": "s02",
+          "title": "把兩顆晶片拆開",
+          "mood": "pulse",
+          "lines": [
+            {
+              "id": "t40-s02-01",
+              "subtitle": "先把 CPU 拆開。",
+              "speak": "先把 C P U 拆開。",
+              "anchors": {
+                "open": "拆開"
+              }
+            },
+            {
+              "id": "t40-s02-02",
+              "subtitle": "最上面這塊金屬，是幫忙散熱的頂蓋。",
+              "anchors": {
+                "ihs": "頂蓋"
+              }
+            },
+            {
+              "id": "t40-s02-03",
+              "subtitle": "底下這一小片矽晶粒，才是真正在運算的地方。",
+              "anchors": {
+                "die": "矽晶粒"
+              }
+            },
+            {
+              "id": "t40-s02-04",
+              "subtitle": "晶粒坐在基板上，背面有上千個接點，連到主機板。",
+              "anchors": {
+                "substrate": "基板",
+                "pads": "接點"
+              }
+            },
+            {
+              "id": "t40-s02-05",
+              "subtitle": "把晶粒放大來看，",
+              "anchors": {
+                "zoom": "放大"
+              }
+            },
+            {
+              "id": "t40-s02-06",
+              "subtitle": "裡面只有少數幾個核心，但每一個都又大又複雜。",
+              "anchors": {
+                "bigcore": "又大又複雜"
+              }
+            },
+            {
+              "id": "t40-s02-07",
+              "subtitle": "旁邊還有一大片面積，留給快取記憶體。",
+              "anchors": {
+                "cache": "快取"
+              },
+              "pauseAfter": 0.7
+            },
+            {
+              "id": "t40-s02-08",
+              "subtitle": "再來拆顯示卡。",
+              "anchors": {
+                "gpuopen": "顯示卡"
+              }
+            },
+            {
+              "id": "t40-s02-09",
+              "subtitle": "風扇和散熱器底下，是一片電路板，",
+              "anchors": {
+                "fan": "風扇",
+                "pcb": "電路板"
+              }
+            },
+            {
+              "id": "t40-s02-10",
+              "subtitle": "中間是 GPU 晶片，周圍圍著一圈顯示記憶體，還有一整排供電元件。",
+              "speak": "中間是 G P U 晶片，周圍圍著一圈顯示記憶體，還有一整排供電元件。",
+              "anchors": {
+                "gpudie": "晶片",
+                "vram": "顯示記憶體",
+                "vrm": "供電"
+              }
+            },
+            {
+              "id": "t40-s02-11",
+              "subtitle": "GPU 的晶粒，走的是完全不同的路線：",
+              "speak": "G P U 的晶粒，走的是完全不同的路線：",
+              "anchors": {
+                "gzoom": "晶粒"
+              }
+            },
+            {
+              "id": "t40-s02-12",
+              "subtitle": "核心非常多，但每一個都很小、很簡單。",
+              "anchors": {
+                "smallcore": "很簡單"
+              }
+            },
+            {
+              "id": "t40-s02-13",
+              "subtitle": "一邊是少數的全能高手，一邊是上萬人的大隊。",
+              "anchors": {
+                "expert": "全能高手",
+                "army": "大隊"
+              }
+            }
+          ]
+        },
+        {
+          "id": "s03",
+          "title": "CPU 的本事：隨機應變",
+          "mood": "light",
+          "lines": [
+            {
+              "id": "t40-s03-01",
+              "subtitle": "CPU 的核心，擅長的是隨機應變。",
+              "speak": "C P U 的核心，擅長的是隨機應變。",
+              "anchors": {
+                "adapt": "隨機應變"
+              }
+            },
+            {
+              "id": "t40-s03-02",
+              "subtitle": "一般的程式，充滿了「如果怎樣、就怎樣」的判斷。",
+              "speak": "一般的程式，充滿了如果怎樣、就怎樣的判斷。",
+              "anchors": {
+                "branch": "判斷"
+              }
+            },
+            {
+              "id": "t40-s03-03",
+              "subtitle": "下一步要做什麼，常常要看上一步的結果。",
+              "anchors": {
+                "depend": "上一步"
+              }
+            },
+            {
+              "id": "t40-s03-04",
+              "subtitle": "所以 CPU 會先猜：這次大概會走哪一條路？",
+              "speak": "所以 C P U 會先猜：這次大概會走哪一條路？",
+              "anchors": {
+                "predict": "先猜"
+              }
+            },
+            {
+              "id": "t40-s03-05",
+              "subtitle": "這叫做分支預測。猜對了，就完全不用停下來等。",
+              "anchors": {
+                "bp": "分支預測",
+                "hit": "猜對了"
+              }
+            },
+            {
+              "id": "t40-s03-06",
+              "subtitle": "它還會把後面的指令提前拿來做，只要彼此不影響，順序可以先打亂。",
+              "anchors": {
+                "ahead": "提前",
+                "shuffle": "打亂"
+              }
+            },
+            {
+              "id": "t40-s03-07",
+              "subtitle": "這叫亂序執行。",
+              "anchors": {
+                "ooo": "亂序執行"
+              }
+            },
+            {
+              "id": "t40-s03-08",
+              "subtitle": "再加上緊貼在核心旁邊的快取，常用的資料幾乎隨手就能拿到。",
+              "anchors": {
+                "cache": "快取",
+                "grab": "隨手"
+              }
+            },
+            {
+              "id": "t40-s03-09",
+              "subtitle": "這些設計，全都為了同一個目標：",
+              "anchors": {
+                "goal": "目標"
+              }
+            },
+            {
+              "id": "t40-s03-10",
+              "subtitle": "讓「一件事」盡快做完。這就是低延遲。",
+              "speak": "讓一件事盡快做完。這就是低延遲。",
+              "anchors": {
+                "one": "一件事",
+                "latency": "低延遲"
+              }
+            }
+          ]
+        },
+        {
+          "id": "s04",
+          "title": "GPU 的本事：人多好辦事",
+          "mood": "rise",
+          "lines": [
+            {
+              "id": "t40-s04-01",
+              "subtitle": "GPU 的想法剛好相反。",
+              "speak": "G P U 的想法剛好相反。",
+              "anchors": {
+                "opposite": "相反"
+              }
+            },
+            {
+              "id": "t40-s04-02",
+              "subtitle": "它不去猜，也不講究順序。",
+              "anchors": {
+                "noguess": "不去猜"
+              }
+            },
+            {
+              "id": "t40-s04-03",
+              "subtitle": "它把同一道指令，一次發給幾千個核心。",
+              "anchors": {
+                "broadcast": "同一道指令",
+                "thousands": "幾千個"
+              }
+            },
+            {
+              "id": "t40-s04-04",
+              "subtitle": "每個核心拿到的資料不同，做的動作卻一模一樣。",
+              "anchors": {
+                "same": "一模一樣"
+              }
+            },
+            {
+              "id": "t40-s04-05",
+              "subtitle": "例如 4K 畫面上有八百多萬個像素，每一個都要算顏色。",
+              "speak": "例如四 K 畫面上有八百多萬個像素，每一個都要算顏色。",
+              "anchors": {
+                "pixels": "像素",
+                "color": "顏色"
+              }
+            },
+            {
+              "id": "t40-s04-06",
+              "subtitle": "算法都相同，只是數字不一樣。",
+              "anchors": {
+                "algo": "算法"
+              }
+            },
+            {
+              "id": "t40-s04-07",
+              "subtitle": "這種工作交給 GPU，幾千個核心同時開工，",
+              "speak": "這種工作交給 G P U，幾千個核心同時開工，",
+              "anchors": {
+                "go": "同時開工"
+              }
+            },
+            {
+              "id": "t40-s04-08",
+              "subtitle": "單一個核心不算快，但總產量非常驚人。",
+              "anchors": {
+                "volume": "總產量"
+              }
+            },
+            {
+              "id": "t40-s04-09",
+              "subtitle": "這叫做高吞吐量。",
+              "anchors": {
+                "throughput": "高吞吐量"
+              }
+            },
+            {
+              "id": "t40-s04-10",
+              "subtitle": "訓練 AI、計算光影、處理影片，都是這一類工作。",
+              "speak": "訓練 A I、計算光影、處理影片，都是這一類工作。",
+              "anchors": {
+                "ai": "訓練",
+                "light": "光影",
+                "video": "影片"
+              }
+            }
+          ]
+        },
+        {
+          "id": "s05",
+          "title": "如果真的讓 GPU 當家",
+          "mood": "mystery",
+          "lines": [
+            {
+              "id": "t40-s05-01",
+              "subtitle": "那麼，真的讓 GPU 當家，會發生什麼事？",
+              "speak": "那麼，真的讓 G P U 當家，會發生什麼事？",
+              "anchors": {
+                "what": "當家"
+              },
+              "pauseAfter": 0.7
+            },
+            {
+              "id": "t40-s05-02",
+              "subtitle": "第一關：開機。",
+              "anchors": {
+                "boot": "開機"
+              }
+            },
+            {
+              "id": "t40-s05-03",
+              "subtitle": "按下電源後，第一段程式是一步接一步的初始化，",
+              "anchors": {
+                "power": "電源",
+                "init": "初始化"
+              }
+            },
+            {
+              "id": "t40-s05-04",
+              "subtitle": "每一步都要看前一步的結果，根本無法平行。",
+              "anchors": {
+                "serial": "無法平行"
+              }
+            },
+            {
+              "id": "t40-s05-05",
+              "subtitle": "一次只能做一件事？那我其他的核心要幹嘛？",
+              "speaker": "gpu",
+              "anchors": {
+                "idle": "其他的核心"
+              }
+            },
+            {
+              "id": "t40-s05-06",
+              "subtitle": "那就乖乖排隊啊。",
+              "speaker": "cpu",
+              "anchors": {
+                "queue": "排隊"
+              },
+              "pauseAfter": 0.9
+            },
+            {
+              "id": "t40-s05-07",
+              "subtitle": "第二關：充滿判斷的程式。",
+              "anchors": {
+                "branchy": "判斷"
+              }
+            },
+            {
+              "id": "t40-s05-08",
+              "subtitle": "GPU 的核心，是一整組一起行動的。",
+              "speak": "G P U 的核心，是一整組一起行動的。",
+              "anchors": {
+                "group": "一整組"
+              }
+            },
+            {
+              "id": "t40-s05-09",
+              "subtitle": "遇到「如果」，一半要走左邊、一半要走右邊，",
+              "speak": "遇到如果，一半要走左邊、一半要走右邊，",
+              "anchors": {
+                "split": "一半",
+                "left": "左邊",
+                "right": "右邊"
+              }
+            },
+            {
+              "id": "t40-s05-10",
+              "subtitle": "就只能先讓一半的核心做事，另一半原地等待，然後再換過來。",
+              "anchors": {
+                "half": "做事",
+                "wait": "原地等待",
+                "swap": "換過來"
+              }
+            },
+            {
+              "id": "t40-s05-11",
+              "subtitle": "判斷越多，浪費就越多。",
+              "anchors": {
+                "waste": "浪費"
+              },
+              "pauseAfter": 0.7
+            },
+            {
+              "id": "t40-s05-12",
+              "subtitle": "第三關：資料在哪裡？",
+              "anchors": {
+                "data": "資料"
+              }
+            },
+            {
+              "id": "t40-s05-13",
+              "subtitle": "資料都在我這裡喔。",
+              "speaker": "ram",
+              "anchors": {
+                "ram": "在我這裡"
+              }
+            },
+            {
+              "id": "t40-s05-14",
+              "subtitle": "要運算之前，得先把資料從記憶體搬進顯示記憶體，",
+              "anchors": {
+                "copy": "搬進"
+              }
+            },
+            {
+              "id": "t40-s05-15",
+              "subtitle": "而負責發號施令的驅動程式和作業系統，全都跑在 CPU 上。",
+              "speak": "而負責發號施令的驅動程式和作業系統，全都跑在 C P U 上。",
+              "anchors": {
+                "driver": "驅動程式",
+                "os": "作業系統"
+              },
+              "pauseAfter": 0.7
+            },
+            {
+              "id": "t40-s05-16",
+              "subtitle": "還有一條數學上的限制，叫阿姆達爾定律。",
+              "anchors": {
+                "amdahl": "阿姆達爾定律"
+              }
+            },
+            {
+              "id": "t40-s05-17",
+              "subtitle": "假設一個程式，有百分之十的部分無法平行，",
+              "anchors": {
+                "ten": "百分之十"
+              }
+            },
+            {
+              "id": "t40-s05-18",
+              "subtitle": "那麼就算核心再多，整體最多也只能快十倍。",
+              "anchors": {
+                "more": "再多",
+                "tenx": "十倍"
+              }
+            },
+            {
+              "id": "t40-s05-19",
+              "subtitle": "瓶頸，永遠卡在那段只能一步一步來的工作上。",
+              "anchors": {
+                "bottleneck": "瓶頸"
+              }
+            }
+          ]
+        },
+        {
+          "id": "s06",
+          "title": "GPU 原本不是用來運算的",
+          "mood": "light",
+          "lines": [
+            {
+              "id": "t40-s06-01",
+              "subtitle": "其實 GPU 一開始，根本不是用來做運算的。",
+              "speak": "其實 G P U 一開始，根本不是用來做運算的。",
+              "anchors": {
+                "origin": "一開始"
+              }
+            },
+            {
+              "id": "t40-s06-02",
+              "subtitle": "一九八○年代的個人電腦，畫面幾乎全靠 CPU 自己畫。",
+              "speak": "一九八零年代的個人電腦，畫面幾乎全靠 C P U 自己畫。",
+              "anchors": {
+                "eighties": "年代",
+                "draw": "自己畫"
+              }
+            },
+            {
+              "id": "t40-s06-03",
+              "subtitle": "一九九九年，NVIDIA 推出 GeForce 256，",
+              "speak": "一九九九年，輝達推出 G Force 二五六，",
+              "anchors": {
+                "y1999": "一九九九年",
+                "geforce": "推出"
+              }
+            },
+            {
+              "id": "t40-s06-04",
+              "subtitle": "並且第一次用「GPU」這個名字來稱呼它。",
+              "speak": "並且第一次用 G P U 這個名字來稱呼它。",
+              "anchors": {
+                "name": "名字"
+              }
+            },
+            {
+              "id": "t40-s06-05",
+              "subtitle": "當時它只有一個任務：幫遊戲畫 3D 畫面。",
+              "speak": "當時它只有一個任務：幫遊戲畫三 D 畫面。",
+              "anchors": {
+                "game": "遊戲"
+              }
+            },
+            {
+              "id": "t40-s06-06",
+              "subtitle": "到了二○○六年，CUDA 問世，",
+              "speak": "到了二零零六年，酷達問世，",
+              "anchors": {
+                "cuda": "問世"
+              }
+            },
+            {
+              "id": "t40-s06-07",
+              "subtitle": "工程師開始用顯示卡來做科學運算、訓練 AI。",
+              "speak": "工程師開始用顯示卡來做科學運算、訓練 A I。",
+              "anchors": {
+                "sci": "科學運算",
+                "ai": "訓練"
+              }
+            },
+            {
+              "id": "t40-s06-08",
+              "subtitle": "但從頭到尾，負責指揮它的，一直都是 CPU。",
+              "speak": "但從頭到尾，負責指揮它的，一直都是 C P U。",
+              "anchors": {
+                "command": "指揮"
+              }
+            }
+          ]
+        },
+        {
+          "id": "s07",
+          "title": "不是取代，是分工",
+          "mood": "outro",
+          "lines": [
+            {
+              "id": "t40-s07-01",
+              "subtitle": "所以，GPU 無法完全取代 CPU，",
+              "speak": "所以，G P U 無法完全取代 C P U，",
+              "anchors": {
+                "so": "取代"
+              }
+            },
+            {
+              "id": "t40-s07-02",
+              "subtitle": "不是因為它不夠強，而是兩者的專長根本不同。",
+              "anchors": {
+                "diff": "專長"
+              }
+            },
+            {
+              "id": "t40-s07-03",
+              "subtitle": "CPU 負責判斷、調度，處理各式各樣的雜事；",
+              "speak": "C P U 負責判斷、調度，處理各式各樣的雜事；",
+              "anchors": {
+                "cpu": "調度"
+              }
+            },
+            {
+              "id": "t40-s07-04",
+              "subtitle": "GPU 負責大量、重複、可以同時進行的運算；",
+              "speak": "G P U 負責大量、重複、可以同時進行的運算；",
+              "anchors": {
+                "gpu": "重複"
+              }
+            },
+            {
+              "id": "t40-s07-05",
+              "subtitle": "記憶體，則負責把資料準備好。",
+              "anchors": {
+                "ram": "記憶體"
+              },
+              "pauseAfter": 0.7
+            },
+            {
+              "id": "t40-s07-06",
+              "subtitle": "好啦……開機還是交給你。",
+              "speaker": "gpu",
+              "anchors": {
+                "giveup": "交給你"
+              }
+            },
+            {
+              "id": "t40-s07-07",
+              "subtitle": "運算量大的，還是得靠你。",
+              "speaker": "cpu",
+              "anchors": {
+                "praise": "靠你"
+              }
+            },
+            {
+              "id": "t40-s07-08",
+              "subtitle": "那我呢？",
+              "speaker": "ram",
+              "anchors": {
+                "me": "我呢"
+              },
+              "pauseAfter": 0.5
+            },
+            {
+              "id": "t40-s07-09",
+              "subtitle": "你負責記住。",
+              "speaker": "gpu",
+              "anchors": {
+                "remember": "記住"
+              },
+              "pauseAfter": 0.5
+            },
+            {
+              "id": "t40-s07-10",
+              "subtitle": "……我剛剛說了什麼？",
+              "speak": "我剛剛說了什麼？",
+              "speaker": "ram",
+              "anchors": {
+                "forgot": "說了什麼"
+              },
+              "pauseAfter": 1.0
+            },
+            {
+              "id": "t40-s07-11",
+              "subtitle": "一台好用的電腦，靠的從來不是誰取代誰，而是分工。",
+              "anchors": {
+                "teamwork": "分工"
+              }
+            },
+            {
+              "id": "t40-s07-12",
+              "subtitle": "我們下次見。",
+              "anchors": {
+                "bye": "下次見"
+              }
+            }
+          ]
+        }
+      ],
+      "speakNormalize": true
     }
   }
 }

@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "seq": "test040",
+  "style": "ep01-black-gold",
+  "target3d": 0.65,
+  "sources": [
+    "Hennessy & Patterson, Computer Architecture: A Quantitative Approach, 6th ed.（分支預測、亂序執行、快取、Amdahl 定律、SIMD／GPU 章節）",
+    "G. M. Amdahl, Validity of the single processor approach to achieving large scale computing capabilities, AFIPS 1967",
+    "NVIDIA 新聞稿（1999-08-31）：GeForce 256，稱為 the world's first GPU",
+    "NVIDIA CUDA：2006 年 11 月發表、2007 年公開釋出",
+    "NVIDIA CUDA C++ Programming Guide：SIMT、warp 內分歧（branch divergence）時各路徑依序執行",
+    "Intel LGA 1700 插槽規格（1700 個接點）"
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "summary": "冷開場：顯示卡角色向處理器角色嗆聲要接管電腦，被一句「你先自己開機」問倒；帶出本集問題。",
+      "focus": "三個角色的個性與衝突；核心數量的懸殊對比（上萬 vs 個位數到二十幾）。",
+      "pacing": "fast",
+      "transitionIn": "fade",
+      "bgm": {"mood": "light_humor", "intensity": 0.6},
+      "ambience": "amb_server_room",
+      "facts": [
+        {"claim": "高階顯示卡的 GPU 有上萬個運算核心（例：16384 個 CUDA 核心）；桌上型 CPU 常見 6–24 核心", "source": "NVIDIA／Intel／AMD 公開規格"}
+      ],
+      "shots": [
+        {"from": "start", "to": "boot", "mode": "3d", "what": "主機板上：小G 跳進畫面對小C 嗆聲，小C 淡定回話", "models": ["motherboard", "char_cpu", "char_gpu"], "animation": ["clip:cheer", "clip:talk", "clip:idle"], "camera": {"move": "dolly_in", "subject": "char_gpu", "note": "低角度推進，強調氣勢"}, "lighting": "studio_dark_gold；暖主光＋冷輪廓光", "post": {"dof": true, "bloom": 0.35, "ao": true}},
+        {"from": "boot", "to": "topic", "mode": "3d", "what": "小C 特寫回話；小G 愣住；小R 從旁邊探頭吐槽", "models": ["motherboard", "char_cpu", "char_gpu", "char_ram"], "animation": ["clip:think", "clip:wave", "mood:o"], "camera": {"move": "closeup", "subject": "char_cpu → char_gpu → char_ram", "note": "正反打，淺景深"}, "lighting": "同上", "post": {"dof": true, "bloom": 0.35, "ao": true}},
+        {"from": "topic", "to": "question", "mode": "hybrid", "what": "顯示卡與處理器並排，2D 數字跳動比較核心數", "models": ["gpu_card", "cpu"], "animation": ["turntable"], "camera": {"move": "orbit", "subject": "gpu_card｜cpu", "note": "緩慢環繞"}, "lighting": "studio_dark_gold", "post": {"dof": false, "bloom": 0.4, "ao": true}},
+        {"from": "question", "to": "end", "mode": "3d", "what": "鏡頭推向處理器頂蓋，準備進入內部", "models": ["cpu", "gpu_card"], "animation": [], "camera": {"move": "dolly_in", "subject": "cpu.ihs", "note": "推到頂蓋佔滿畫面，銜接下一幕"}, "lighting": "studio_dark_gold", "post": {"dof": true, "bloom": 0.4, "ao": true}}
+      ],
+      "sfx": [
+        {"at": "challenge", "offset": -0.9, "sfx": "char", "gain": -16, "note": "小G 跳進畫面"},
+        {"at": "takeover", "offset": 0.0, "sfx": "hit", "gain": -20, "note": "宣示接管"},
+        {"at": "boot", "offset": 0.1, "sfx": "ui", "gain": -18, "note": "一句話問倒"},
+        {"at": "freeze", "offset": 0.0, "sfx": "char", "gain": -18, "note": "愣住"},
+        {"at": "ram", "offset": -1.2, "sfx": "char", "gain": -18, "note": "小R 探頭"},
+        {"at": "many", "offset": 0.0, "sfx": "signal", "gain": -22, "note": "數字跳動"},
+        {"at": "few", "offset": 0.0, "sfx": "signal", "gain": -22, "note": "數字跳動"},
+        {"at": "inside", "offset": -0.2, "sfx": "move", "gain": -18, "note": "推向頂蓋"}
+      ],
+      "hits": [{"at": "question", "kind": "impact"}]
+    },
+    {
+      "id": "s02",
+      "summary": "把 CPU 與顯示卡拆開：零件逐一分離並標示；再放大兩顆晶粒，比較「少數大核心＋大快取」與「大量小核心」。",
+      "focus": "真實的零件結構；兩種晶粒佈局的對比。",
+      "pacing": "medium",
+      "transitionIn": "match",
+      "bgm": {"mood": "tech_electronic", "intensity": 0.55},
+      "ambience": "amb_lab_hum",
+      "facts": [
+        {"claim": "CPU 由金屬頂蓋（IHS）、矽晶粒、基板與背面接點組成；LGA 1700 有 1700 個接點", "source": "Intel LGA 1700 規格"},
+        {"claim": "CPU 晶粒上快取佔很大的面積；GPU 晶粒由大量較小、較簡單的運算單元組成", "source": "Hennessy & Patterson；各廠晶粒照片（die shot）"},
+        {"claim": "顯示卡的 GPU 晶片周圍是顯示記憶體與供電元件", "source": "顯示卡 PCB 公開設計"}
+      ],
+      "shots": [
+        {"from": "start", "to": "zoom", "mode": "hybrid", "what": "CPU 爆炸拆解：頂蓋 → 晶粒 → 基板 → 接點，逐一標註", "models": ["cpu"], "animation": ["explode", "labels"], "camera": {"move": "orbit", "subject": "cpu", "note": "環繞＋隨拆解上升"}, "lighting": "studio_dark_gold；主光＋冷輪廓光", "post": {"dof": true, "bloom": 0.35, "ao": true}},
+        {"from": "zoom", "to": "gpuopen", "mode": "hybrid", "what": "推進晶粒：俯視晶粒佈局（示意圖），大核心與快取區塊亮起", "models": ["cpu"], "procedural": "晶粒佈局示意：8 個大核心＋快取區", "animation": ["glow:cores", "glow:cache"], "camera": {"move": "dolly_in", "subject": "cpu.die", "note": "由斜上方推到近乎俯視"}, "lighting": "studio_dark_gold", "post": {"dof": true, "bloom": 0.45, "ao": true}},
+        {"from": "gpuopen", "to": "gzoom", "mode": "hybrid", "what": "顯示卡爆炸拆解：風扇／外殼 → 散熱器 → 電路板；標註 GPU 晶片、顯示記憶體、供電", "models": ["gpu_card"], "animation": ["explode", "clip:fan_spin", "labels"], "camera": {"move": "orbit", "subject": "gpu_card", "note": "大幅環繞"}, "lighting": "studio_dark_gold", "post": {"dof": true, "bloom": 0.35, "ao": true}},
+        {"from": "gzoom", "to": "end", "mode": "3d", "what": "GPU 晶粒佈局（示意圖）：上萬個小核心的格點；最後左右對比兩種晶粒", "models": ["gpu_card"], "procedural": "晶粒佈局示意：大量小核心格點", "animation": ["grid:wave"], "camera": {"move": "crane", "subject": "gpu die", "note": "拉高看全貌"}, "lighting": "studio_dark_gold", "post": {"dof": false, "bloom": 0.45, "ao": true}}
+      ],
+      "sfx": [
+        {"at": "open", "offset": -0.1, "sfx": "mech", "gain": -17, "note": "開始拆解"},
+        {"at": "ihs", "offset": -0.3, "sfx": "mech", "gain": -19, "note": "頂蓋升起"},
+        {"at": "die", "offset": 0.0, "sfx": "signal", "gain": -22, "note": "晶粒標註"},
+        {"at": "pads", "offset": 0.0, "sfx": "ui", "gain": -22, "note": "接點標註"},
+        {"at": "zoom", "offset": -0.3, "sfx": "move", "gain": -18, "note": "推進晶粒"},
+        {"at": "bigcore", "offset": 0.0, "sfx": "compute", "gain": -22, "note": "大核心亮起"},
+        {"at": "gpuopen", "offset": -0.2, "sfx": "mech", "gain": -17, "note": "顯示卡拆解"},
+        {"at": "pcb", "offset": 0.0, "sfx": "mech", "gain": -20, "note": "散熱器離開"},
+        {"at": "vram", "offset": 0.0, "sfx": "signal", "gain": -22, "note": "顯示記憶體標註"},
+        {"at": "smallcore", "offset": -0.2, "sfx": "compute", "gain": -21, "note": "小核心格點"},
+        {"at": "army", "offset": 0.0, "sfx": "hit", "gain": -21, "note": "對比定格"}
+      ],
+      "hits": [{"at": "gpuopen", "kind": "impact"}]
+    },
+    {
+      "id": "s03",
+      "summary": "進入 CPU 核心的微觀世界（示意）：分支預測、亂序執行、緊鄰的快取，全都為了讓一件事盡快完成（低延遲）。",
+      "focus": "指令一條接一條、遇到岔路先猜；後面的指令提前做；資料就在手邊。",
+      "pacing": "medium",
+      "transitionIn": "match",
+      "bgm": {"mood": "calm_science", "intensity": 0.45},
+      "ambience": "amb_inside_chip",
+      "facts": [
+        {"claim": "現代 CPU 用分支預測猜測條件分支的走向，猜對就不必停下來等", "source": "Hennessy & Patterson 第 3 章"},
+        {"claim": "亂序執行：不互相依賴的指令可以提前執行，再依原順序提交結果", "source": "Hennessy & Patterson 第 3 章（Tomasulo 演算法）"},
+        {"claim": "快取位於核心附近，存放常用資料以縮短存取時間", "source": "Hennessy & Patterson 第 2 章"}
+      ],
+      "shots": [
+        {"from": "start", "to": "predict", "mode": "3d", "what": "穿過晶粒的金屬層進入核心：指令方塊沿著軌道一條一條前進，遇到岔路", "models": ["cpu"], "procedural": "指令管線示意：軌道、指令方塊、岔路", "animation": ["micro:die_layers", "flow:instructions"], "camera": {"move": "dolly_in", "subject": "cpu.die_layers → 管線", "note": "連續推進，穿層"}, "lighting": "內部微觀：冷色環境＋琥珀自發光", "post": {"dof": true, "bloom": 0.5, "ao": true}},
+        {"from": "predict", "to": "ahead", "mode": "hybrid", "what": "岔路口：預測箭頭先亮起一條路，指令不減速直接通過；標示「分支預測」", "procedural": "岔路與預測指示", "models": [], "animation": ["branch:predict"], "camera": {"move": "follow", "subject": "領頭的指令方塊", "note": "跟隨"}, "lighting": "同上", "post": {"dof": true, "bloom": 0.5, "ao": true}},
+        {"from": "ahead", "to": "cache", "mode": "hybrid", "what": "後面的指令提前跳到空位執行，再回到原順序；標示「亂序執行」", "procedural": "指令重排", "models": [], "animation": ["reorder"], "camera": {"move": "orbit", "subject": "執行區", "note": "半環繞"}, "lighting": "同上", "post": {"dof": true, "bloom": 0.5, "ao": true}},
+        {"from": "cache", "to": "goal", "mode": "3d", "what": "核心旁邊的快取架：資料塊就在手邊，一伸手就取到", "procedural": "快取架與資料塊", "models": [], "animation": ["fetch"], "camera": {"move": "pan", "subject": "核心 → 快取架", "note": "橫移"}, "lighting": "同上", "post": {"dof": true, "bloom": 0.5, "ao": true}},
+        {"from": "goal", "to": "end", "mode": "hybrid", "what": "一個任務從進入到完成的計時條很短；標示「低延遲」", "procedural": "單一任務計時", "models": [], "animation": ["timer"], "camera": {"move": "dolly_out", "subject": "整個核心", "note": "拉遠收尾"}, "lighting": "同上", "post": {"dof": false, "bloom": 0.45, "ao": true}}
+      ],
+      "sfx": [
+        {"at": "adapt", "offset": -0.6, "sfx": "move", "gain": -18, "note": "穿入晶粒"},
+        {"at": "branch", "offset": 0.0, "sfx": "ui", "gain": -22, "note": "岔路出現"},
+        {"at": "predict", "offset": 0.0, "sfx": "signal", "gain": -21, "note": "預測箭頭"},
+        {"at": "hit", "offset": 0.0, "sfx": "ui", "gain": -20, "note": "猜對"},
+        {"at": "ahead", "offset": 0.0, "sfx": "data", "gain": -22, "note": "指令提前"},
+        {"at": "shuffle", "offset": 0.0, "sfx": "move", "gain": -22, "note": "重排"},
+        {"at": "grab", "offset": 0.0, "sfx": "data", "gain": -22, "note": "取資料"},
+        {"at": "latency", "offset": 0.0, "sfx": "hit", "gain": -21, "note": "低延遲定格"}
+      ],
+      "hits": [{"at": "latency", "kind": "impact"}]
+    },
+    {
+      "id": "s04",
+      "summary": "GPU 的做法相反：同一道指令一次發給幾千個核心，各自處理不同資料（例：4K 畫面的八百多萬個像素），追求高吞吐量。",
+      "focus": "「一道指令、幾千份資料」的廣播感與規模感；最後全體同時開工的高潮。",
+      "pacing": "fast",
+      "transitionIn": "whip",
+      "bgm": {"mood": "build_up", "intensity": 0.75},
+      "ambience": "amb_inside_chip",
+      "facts": [
+        {"claim": "GPU 以同一道指令同時處理大量資料（SIMT／資料平行）", "source": "NVIDIA CUDA C++ Programming Guide；Hennessy & Patterson 第 4 章"},
+        {"claim": "4K（3840×2160）畫面有 8,294,400 個像素", "source": "3840 × 2160"},
+        {"claim": "AI 訓練、光線計算、影片處理屬於高度資料平行的工作", "source": "Hennessy & Patterson 第 4、7 章"}
+      ],
+      "shots": [
+        {"from": "start", "to": "broadcast", "mode": "3d", "what": "從單一核心拉遠，露出 GPU 晶粒上一望無際的小核心格點", "models": ["gpu_card"], "procedural": "核心格點", "animation": ["grid:idle"], "camera": {"move": "dolly_out", "subject": "核心格點", "note": "快速拉遠"}, "lighting": "內部微觀：冷色環境＋青綠自發光", "post": {"dof": true, "bloom": 0.5, "ao": true}},
+        {"from": "broadcast", "to": "pixels", "mode": "3d", "what": "一道指令像波浪一樣同時傳到所有核心；每個核心接到不同顏色的資料塊", "procedural": "廣播波＋資料流", "models": [], "animation": ["grid:broadcast", "flow:data"], "camera": {"move": "orbit", "subject": "核心格點", "note": "低角度掠過"}, "lighting": "同上", "post": {"dof": true, "bloom": 0.55, "ao": true}},
+        {"from": "pixels", "to": "go", "mode": "hybrid", "what": "格點對應到一張 4K 畫面：像素一格一格被算出顏色，拼成圖像", "procedural": "像素牆", "models": [], "animation": ["pixels:fill"], "camera": {"move": "crane", "subject": "像素牆", "note": "由格點升起看見畫面"}, "lighting": "同上", "post": {"dof": false, "bloom": 0.5, "ao": true}},
+        {"from": "go", "to": "end", "mode": "hybrid", "what": "全部核心同時亮起開工；吞吐量計數快速累積；列出 AI／光影／影片", "procedural": "全體運算", "models": [], "animation": ["grid:all", "counter"], "camera": {"move": "dolly_out", "subject": "整片晶粒", "note": "大遠景"}, "lighting": "同上", "post": {"dof": false, "bloom": 0.6, "ao": true}}
+      ],
+      "sfx": [
+        {"at": "opposite", "offset": -0.4, "sfx": "move", "gain": -18, "note": "拉遠"},
+        {"at": "broadcast", "offset": 0.0, "sfx": "signal", "gain": -20, "note": "指令廣播"},
+        {"at": "same", "offset": 0.0, "sfx": "data", "gain": -22, "note": "資料分送"},
+        {"at": "pixels", "offset": 0.0, "sfx": "compute", "gain": -21, "note": "像素計算"},
+        {"at": "go", "offset": 0.0, "sfx": "hit", "gain": -19, "note": "同時開工"},
+        {"at": "volume", "offset": 0.0, "sfx": "compute", "gain": -22, "note": "產量累積"},
+        {"at": "throughput", "offset": 0.0, "sfx": "ui", "gain": -21, "note": "標示"}
+      ],
+      "hits": [{"at": "go", "kind": "impact"}]
+    },
+    {
+      "id": "s05",
+      "summary": "如果讓 GPU 當家：開機是無法平行的循序工作；充滿判斷的程式讓一整組核心輪流等待；資料要從記憶體搬過去且由 CPU 指揮；Amdahl 定律決定上限。",
+      "focus": "三道關卡各有一個清楚的畫面；最後用一張圖講清楚「10% 無法平行 → 最多快 10 倍」。",
+      "pacing": "medium",
+      "transitionIn": "cut",
+      "bgm": {"mood": "suspense", "intensity": 0.6},
+      "ambience": "amb_server_room",
+      "facts": [
+        {"claim": "開機初始化是循序工作，每一步依賴前一步的結果", "source": "UEFI Platform Initialization 規格（開機階段依序執行）"},
+        {"claim": "GPU 的執行緒以組（warp）為單位執行同一道指令；遇到分歧時各路徑依序執行，未走該路徑的執行緒等待", "source": "NVIDIA CUDA C++ Programming Guide"},
+        {"claim": "資料需從系統記憶體傳到顯示記憶體；驅動程式與作業系統在 CPU 上執行", "source": "NVIDIA CUDA C++ Programming Guide（host／device 記憶體）"},
+        {"claim": "Amdahl 定律：可平行比例 p，加速上限 1/(1−p)；p = 0.9 時上限 10 倍", "source": "Amdahl 1967"}
+      ],
+      "shots": [
+        {"from": "start", "to": "boot", "mode": "3d", "what": "小G 得意地站上主機板中央，小C 與小R 在旁觀看", "models": ["motherboard", "char_gpu", "char_cpu", "char_ram"], "animation": ["clip:cheer", "clip:idle"], "camera": {"move": "crane", "subject": "char_gpu", "note": "由下往上升"}, "lighting": "studio_dark_gold；略暗，懸疑", "post": {"dof": true, "bloom": 0.35, "ao": true}},
+        {"from": "boot", "to": "idle", "mode": "hybrid", "what": "開機步驟一格一格依序點亮（只能一個接一個），旁邊一大片核心閒著", "models": ["motherboard"], "procedural": "開機步驟鏈＋閒置核心格點", "animation": ["steps:serial", "grid:idle"], "camera": {"move": "pan", "subject": "步驟鏈", "note": "隨進度橫移"}, "lighting": "同上", "post": {"dof": false, "bloom": 0.4, "ao": true}},
+        {"from": "idle", "to": "branchy", "mode": "3d", "what": "小G 困惑發問，小C 一句「排隊啊」", "models": ["motherboard", "char_gpu", "char_cpu"], "animation": ["clip:think", "clip:talk"], "camera": {"move": "closeup", "subject": "char_gpu → char_cpu", "note": "正反打"}, "lighting": "同上", "post": {"dof": true, "bloom": 0.35, "ao": true}},
+        {"from": "branchy", "to": "data", "mode": "hybrid", "what": "一整組核心遇到「如果」：一半先做、另一半變暗等待，再交換", "procedural": "核心組分歧示意", "models": [], "animation": ["grid:split", "grid:swap"], "camera": {"move": "orbit", "subject": "核心組", "note": "緩慢環繞"}, "lighting": "內部微觀", "post": {"dof": true, "bloom": 0.5, "ao": true}},
+        {"from": "data", "to": "amdahl", "mode": "hybrid", "what": "主機板全景：資料從記憶體沿走線流到顯示卡的顯示記憶體；CPU 發出指揮訊號", "models": ["motherboard", "ram_dimm", "gpu_card", "cpu", "char_ram"], "animation": ["flow:ram→gpu", "flow:cpu→gpu"], "camera": {"move": "follow", "subject": "資料流", "note": "跟著資料從記憶體到顯示卡"}, "lighting": "studio_dark_gold", "post": {"dof": true, "bloom": 0.45, "ao": true}},
+        {"from": "amdahl", "to": "end", "mode": "2d", "what": "Amdahl 定律圖表：90% 可平行的部分隨核心數縮短，10% 的循序部分不變；加速曲線趨近 10 倍", "animation": ["chart:amdahl"], "camera": {"move": "static"}}
+      ],
+      "sfx": [
+        {"at": "what", "offset": -0.5, "sfx": "char", "gain": -17, "note": "小G 登場"},
+        {"at": "power", "offset": -0.3, "sfx": "boot", "gain": -18, "note": "按下電源"},
+        {"at": "init", "offset": 0.2, "sfx": "ui", "gain": -22, "note": "步驟點亮"},
+        {"at": "serial", "offset": 0.0, "sfx": "ui", "gain": -21, "note": "無法平行"},
+        {"at": "queue", "offset": 0.5, "sfx": "char", "gain": -19, "note": "吃癟"},
+        {"at": "group", "offset": 0.0, "sfx": "signal", "gain": -22, "note": "核心組"},
+        {"at": "split", "offset": 0.0, "sfx": "ui", "gain": -21, "note": "分歧"},
+        {"at": "wait", "offset": 0.0, "sfx": "ui", "gain": -22, "note": "等待"},
+        {"at": "swap", "offset": 0.0, "sfx": "move", "gain": -22, "note": "交換"},
+        {"at": "ram", "offset": -0.8, "sfx": "char", "gain": -19, "note": "小R 舉手"},
+        {"at": "copy", "offset": -0.2, "sfx": "data", "gain": -20, "note": "資料搬移"},
+        {"at": "driver", "offset": 0.0, "sfx": "signal", "gain": -22, "note": "指揮訊號"},
+        {"at": "amdahl", "offset": -0.3, "sfx": "transition", "gain": -19, "note": "進入圖表"},
+        {"at": "tenx", "offset": 0.0, "sfx": "hit", "gain": -20, "note": "上限 10 倍"}
+      ],
+      "hits": [{"at": "tenx", "kind": "impact"}]
+    },
+    {
+      "id": "s06",
+      "summary": "歷史：1980 年代畫面幾乎由 CPU 繪製；1999 年 GeForce 256 首次以 GPU 為名，專門畫 3D；2006 年 CUDA 讓 GPU 做通用運算；指揮者始終是 CPU。",
+      "focus": "年代感（1980 年代電腦、CRT）；三個年份的時間軸。",
+      "pacing": "medium",
+      "transitionIn": "fade",
+      "bgm": {"mood": "retro_history", "intensity": 0.5},
+      "ambience": "amb_retro_room",
+      "facts": [
+        {"claim": "1980 年代多數個人電腦的顯示卡主要負責輸出畫面，繪圖運算多由 CPU 完成", "source": "IBM PC／CGA／EGA 技術文件"},
+        {"claim": "1999 年 NVIDIA 推出 GeForce 256，並以 GPU 一詞行銷", "source": "NVIDIA 新聞稿 1999-08-31"},
+        {"claim": "CUDA 於 2006 年發表，讓 GPU 可用於通用運算", "source": "NVIDIA CUDA 歷史"}
+      ],
+      "shots": [
+        {"from": "start", "to": "y1999", "mode": "3d", "what": "1980 年代的米色電腦：CRT 上的畫面一行一行慢慢畫出來", "models": ["retro_pc"], "animation": ["screen:scanline"], "camera": {"move": "dolly_in", "subject": "retro_pc.screen", "note": "暖色房間光，緩慢推進"}, "lighting": "暖色檯燈感＋CRT 冷光", "post": {"dof": true, "bloom": 0.5, "ao": true}},
+        {"from": "y1999", "to": "cuda", "mode": "hybrid", "what": "時間軸到 1999：CRT 上出現旋轉的 3D 線框模型；標示「GPU」一詞誕生", "models": ["retro_pc"], "animation": ["screen:wireframe", "timeline"], "camera": {"move": "orbit", "subject": "retro_pc", "note": "小幅環繞"}, "lighting": "同上", "post": {"dof": true, "bloom": 0.5, "ao": true}},
+        {"from": "cuda", "to": "end", "mode": "hybrid", "what": "時間軸到 2006：現代顯示卡登場，資料流湧入；CPU 在旁發出指揮訊號", "models": ["gpu_card", "cpu"], "animation": ["flow:data", "timeline"], "camera": {"move": "orbit", "subject": "gpu_card", "note": "環繞後帶到 cpu"}, "lighting": "studio_dark_gold", "post": {"dof": true, "bloom": 0.45, "ao": true}}
+      ],
+      "sfx": [
+        {"at": "origin", "offset": -0.4, "sfx": "boot", "gain": -19, "note": "老電腦開機"},
+        {"at": "draw", "offset": 0.0, "sfx": "data", "gain": -23, "note": "一行一行畫"},
+        {"at": "y1999", "offset": -0.3, "sfx": "transition", "gain": -20, "note": "時間軸前進"},
+        {"at": "name", "offset": 0.0, "sfx": "ui", "gain": -21, "note": "GPU 一詞"},
+        {"at": "cuda", "offset": -0.3, "sfx": "transition", "gain": -20, "note": "時間軸前進"},
+        {"at": "sci", "offset": 0.0, "sfx": "compute", "gain": -22, "note": "通用運算"},
+        {"at": "command", "offset": 0.0, "sfx": "signal", "gain": -21, "note": "CPU 指揮"}
+      ],
+      "hits": [{"at": "y1999", "kind": "impact"}]
+    },
+    {
+      "id": "s07",
+      "summary": "結論：不是取代而是分工。CPU 判斷與調度、GPU 大量重複運算、記憶體準備資料；三個角色和好收尾。",
+      "focus": "主機板上三個元件各就各位、資料在彼此之間流動的完整畫面；角色的溫暖收尾。",
+      "pacing": "slow",
+      "transitionIn": "iris",
+      "bgm": {"mood": "outro_summary", "intensity": 0.5},
+      "facts": [
+        {"claim": "現代電腦採異質運算：CPU 負責控制與通用工作，GPU 負責資料平行運算", "source": "Hennessy & Patterson 第 4、7 章"}
+      ],
+      "shots": [
+        {"from": "start", "to": "giveup", "mode": "hybrid", "what": "主機板全景：CPU、記憶體、顯示卡就位，資料流在三者之間循環；依序標註各自的分工", "models": ["motherboard", "cpu", "ram_dimm", "gpu_card"], "animation": ["flow:loop", "labels"], "camera": {"move": "orbit", "subject": "motherboard", "note": "緩慢大環繞"}, "lighting": "studio_dark_gold；溫暖", "post": {"dof": true, "bloom": 0.45, "ao": true}},
+        {"from": "giveup", "to": "teamwork", "mode": "3d", "what": "三個角色和好：小G 讓步、小C 稱讚、小R 忘詞", "models": ["motherboard", "char_cpu", "char_gpu", "char_ram"], "animation": ["clip:talk", "clip:wave", "clip:think", "mood:smile"], "camera": {"move": "closeup", "subject": "三個角色", "note": "三人中景，輪流特寫"}, "lighting": "同上", "post": {"dof": true, "bloom": 0.4, "ao": true}},
+        {"from": "teamwork", "to": "end", "mode": "3d", "what": "鏡頭升起拉遠，角色一起揮手，品牌收尾", "models": ["motherboard", "char_cpu", "char_gpu", "char_ram"], "animation": ["clip:cheer", "clip:wave"], "camera": {"move": "crane", "subject": "全景", "note": "升起拉遠"}, "lighting": "同上", "post": {"dof": true, "bloom": 0.45, "ao": true}}
+      ],
+      "sfx": [
+        {"at": "so", "offset": -0.5, "sfx": "move", "gain": -19, "note": "進場"},
+        {"at": "cpu", "offset": 0.0, "sfx": "signal", "gain": -22, "note": "CPU 標註"},
+        {"at": "gpu", "offset": 0.0, "sfx": "compute", "gain": -22, "note": "GPU 標註"},
+        {"at": "ram", "offset": 0.0, "sfx": "data", "gain": -22, "note": "記憶體標註"},
+        {"at": "giveup", "offset": -1.0, "sfx": "char", "gain": -19, "note": "小G"},
+        {"at": "me", "offset": -0.6, "sfx": "char", "gain": -19, "note": "小R"},
+        {"at": "forgot", "offset": 0.6, "sfx": "char", "gain": -19, "note": "忘詞"},
+        {"at": "bye", "offset": -0.2, "sfx": "ui", "gain": -20, "note": "收尾"}
+      ],
+      "hits": [{"at": "teamwork", "kind": "impact"}]
+    }
+  ]
+}

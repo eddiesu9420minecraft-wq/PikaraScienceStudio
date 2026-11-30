@@ -164,7 +164,22 @@ const codeFiles = (() => {
     }
   };
   walk(join(ROOT, SRC));
-  return files;
+  // 導演規劃與音訊規劃（data/director、data/audio）只影響聲音與流程，不影響畫面：改音效時間點不必重新渲染
+  return files.filter((p) => !/[\\/]data[\\/](director|audio)[\\/]/.test(p));
+})();
+// 3D 資產（v0.4）：模型清單、GLB、HDRI 改變時畫面也會改變 → 納入指紋（用大小＋修改時間，不讀整個檔案）
+const assetSig = (() => {
+  const h = createHash('sha256');
+  for (const dir of ['models', 'hdri']) {
+    const d = join(ROOT, 'public', 'assets', dir);
+    if (!existsSync(d)) continue;
+    for (const n of readdirSync(d).sort()) {
+      if (!/\.(glb|gltf|hdr|json|ktx2|png|jpe?g)$/i.test(n)) continue;
+      const st = statSync(join(d, n));
+      if (st.isFile()) h.update(`${dir}/${n}:${st.size}:${n.endsWith('.json') ? createHash('sha256').update(readFileSync(join(d, n))).digest('hex') : Math.round(st.mtimeMs)}`);
+    }
+  }
+  return h.digest('hex').slice(0, 16);
 })();
 const narP = join(ROOT, SRC, 'data', 'narration.json');
 const narTitle = existsSync(narP) ? JSON.parse(readFileSync(narP, 'utf8')).sequences?.[seqId]?.title ?? null : null;
@@ -173,7 +188,7 @@ const fingerprint = (() => {
   const h = createHash('sha256');
   for (const p of codeFiles) h.update(p.slice(ROOT.length)).update(readFileSync(p));
   const seqTl = seqId && tlAll[seqId] ? {...tlAll[seqId], mix: undefined, voiceTempo: undefined, warnings: undefined} : null; // 混音路徑不影響畫面
-  h.update(JSON.stringify(seqTl)).update(JSON.stringify(narTitle)).update(comp).update(isPreview ? 'p' : 'f');
+  h.update(JSON.stringify(seqTl)).update(JSON.stringify(narTitle)).update(comp).update(isPreview ? 'p' : 'f').update(assetSig);
   return h.digest('hex').slice(0, 16);
 })();
 const fpFile = join(frameDir, 'fingerprint.txt');
@@ -200,7 +215,7 @@ const sceneFp = (() => {
     (sid ? per[sid] : common).update(p.slice(ROOT.length)).update(readFileSync(p));
   }
   common.update(JSON.stringify({id: seqTl.id, fps: seqTl.fps, voiceEngine: seqTl.voiceEngine, n: seqTl.scenes.length, ids: seqTl.scenes.map((s) => s.id)}))
-    .update(JSON.stringify(narTitle)).update(comp).update(isPreview ? 'p' : 'f');
+    .update(JSON.stringify(narTitle)).update(comp).update(isPreview ? 'p' : 'f').update(assetSig);
   const out = {v: 3, common: common.digest('hex').slice(0, 16), total: seqTl.totalFrames, ratio: RATIO, scenes: {}};
   seqTl.scenes.forEach((s, i) => {
     const S = s.startFrame;
@@ -324,6 +339,7 @@ let concurrency = fixedConc
   : Math.min(MAX_CONC, Number(opt('start-concurrency', 0)) || envStart || P.start);
 let perTab = 350; // MiB，第一段後以實測更新
 const concLog = [];
+const oomEvents = []; // GPU 記憶體不足／context 遺失後降並行重試的紀錄（QA 會檢查）
 let bestFps = null; // {conc, fps}：升級後若吞吐量沒有變好就退回並鎖定
 let lockedMax = MAX_CONC;
 const noGain = {}; // 並行數 → 沒有變快的次數：段與段的內容不同，單一段的 fps 有 ±5% 的雜訊，兩次都沒變快才鎖定
@@ -349,6 +365,19 @@ for (const [a, z] of chunks) {
   // 只渲染這一段中缺少的範圍（場景級增量渲染只刪除變更場景的幀）
   const need = m2 - m1 + 1;
   if (need < z - a + 1) console.log(`  ↻ ${a}–${z} 這一段沿用 ${have} 幀，只渲染 ${m1}–${m2}`);
+  // 動態 VRAM 管理（v0.4）：開始這一段之前先看「現在」的 VRAM（其他程式可能剛好佔用了更多），預估會超過上限就先降並行
+  if (!fixedConc && base) {
+    const now = smi();
+    if (now) {
+      let fit = concurrency;
+      while (fit > 1 && now.used + perTab * fit > VRAM_CAP) fit--;
+      if (fit < concurrency) {
+        console.log(`  並行 ${concurrency} → ${fit}：目前 VRAM 已用 ${now.used} MiB，預估 ${Math.round(now.used + perTab * concurrency)} > ${VRAM_CAP} MiB`);
+        concLog.push({segment: `${a}-${z}`, conc: concurrency, next: fit, reason: `開始前 VRAM 已用 ${now.used} MiB，預估超過上限`});
+        concurrency = fit;
+      }
+    }
+  }
   const tmp = join(frameDir, `_chunk_${a}`);
   rmSync(tmp, {recursive: true, force: true});
   const cs = Date.now();
@@ -361,22 +390,42 @@ for (const [a, z] of chunks) {
     `--frames=${m1}-${m2}`, '--log=error',
     // per-frame limit: SwiftShader (CPU, no GPU — servers, VMs) can need well over Remotion's default 30 s for the
     // first frame of a heavy Three.js scene (measured on a 3-core Intel Mac VM); the GPU path keeps the default
-    `--timeout=${Number(process.env.PIKARA_RENDER_FRAME_TIMEOUT_MS) || (useGpu ? 30000 : 180000)}`,
+    `--timeout=${Number(process.env.PIKARA_RENDER_FRAME_TIMEOUT_MS) || (useGpu ? 90000 : 240000)}`,
     ...(isPreview ? ['--scale=0.6666667'] : []),
     ...(browser ? [`--browser-executable=${browser}`] : []),
   ];
-  const code = await new Promise((res) => {
-    const p = spawn(process.execPath, args, {cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe']});
-    let tail = '';
-    const onData = (d) => (tail = (tail + d.toString()).slice(-4000));
-    p.stdout.on('data', onData);
-    p.stderr.on('data', onData);
-    p.on('close', (c) => {
-      if (c !== 0) console.error('\n' + tail);
-      res(c);
+  const renderOnce = (conc) =>
+    new Promise((res) => {
+      const argv2 = args.map((x) => (x.startsWith('--concurrency=') ? `--concurrency=${conc}` : x));
+      const p = spawn(process.execPath, argv2, {cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe']});
+      let tail = '';
+      const onData = (d) => (tail = (tail + d.toString()).slice(-6000));
+      p.stdout.on('data', onData);
+      p.stderr.on('data', onData);
+      p.on('close', (c) => res({code: c, tail}));
     });
-  });
+  let attempt = await renderOnce(concurrency);
+  // 失敗時的恢復（v0.4）：VRAM／記憶體不足、WebGL context 遺失或單幀逾時 → 降低並行後重試同一段（已完成的段都保留）
+  for (let retry = 0; attempt.code !== 0 && retry < 3; retry++) {
+    const oom = /out of memory|OUT_OF_MEMORY|context lost|CONTEXT_LOST|Target closed|Page crashed|device removed|DXGI_ERROR/i.test(attempt.tail);
+    const slow = /delayRender|Timed out|timeout/i.test(attempt.tail);
+    if (!(oom || slow) || concurrency <= 1) break;
+    const next = Math.max(1, Math.floor(concurrency / 2));
+    const now = smi();
+    oomEvents.push({
+      segment: `${a}-${z}`, concurrency, next, kind: oom ? 'gpu-memory-or-context-lost' : 'frame-timeout', vramUsedMiB: now?.used ?? null,
+      message: attempt.tail.split(/\r?\n/).filter((l) => l.trim()).slice(-2).join(' | ').slice(0, 400),
+    });
+    console.error(`  ⚠ 區段 ${a}–${z} 失敗（${oom ? 'GPU 記憶體不足或 WebGL context 遺失' : '單幀逾時'}）：並行 ${concurrency} → ${next} 後重試`);
+    concurrency = next;
+    lockedMax = Math.min(lockedMax, next);
+    rmSync(tmp, {recursive: true, force: true});
+    await new Promise((r) => setTimeout(r, 4000)); // 讓驅動程式釋放記憶體
+    attempt = await renderOnce(concurrency);
+  }
+  const code = attempt.code;
   if (code !== 0) {
+    console.error('\n' + attempt.tail);
     clearInterval(sampler);
     console.error(`區段 ${a}–${z} 失敗。已完成的區段都保留；修正後重新執行同一指令即可續傳。`);
     process.exit(1);
@@ -515,6 +564,8 @@ const rs = samples.filter((s) => s.phase === 'render');
 const es = samples.filter((s) => s.phase === 'encode');
 const frames = rangeB - rangeA + 1;
 const report = {
+  vram: {totalMiB: base?.total ?? null, baselineMiB: base ? baselineVram : null, capMiB: base ? VRAM_CAP : null, peakMiB: base ? peakOf(samples.filter((s) => !s.noGpu), 'vramMiB') : null, perTabMiB: Math.round(perTab), oomEvents},
+  assetSig,
   mode, useGpu, comp, codec, perf: PERF, reuse: {...reuse, renderFrames: Math.max(0, rangeB - rangeA + 1 - reuse.reusedFrames)}, concurrencyLog: concLog, encoder: usedEncoder, encoderChain: encChain, encodeAttempts: encAttempts, output: outFile, frames, chunks: chunkLog,
   seconds: {total: (Date.now() - t0) / 1000, render: renderMs / 1000, encode: encodeMs / 1000},
   render: {gpuAvg: avg(rs, 'gpu'), gpuPeak: peakOf(rs, 'gpu'), vramPeakMiB: peakOf(rs, 'vramMiB'), tempMaxC: peakOf(rs, 'tempC'), powerMaxW: peakOf(rs, 'powerW'), throttledSamples: rs.filter((s) => s.throttle).length, cpuAvg: avg(rs, 'cpu')},

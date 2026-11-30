@@ -3,6 +3,8 @@ import {Composition, Folder} from 'remotion';
 import {ArtTest} from './scenes/test/ArtTest';
 import {FPS, SHOT} from './scenes/test/shots';
 import {GpuProbe} from './diagnostics/GpuProbe';
+import {Engine3DProbe} from './diagnostics/Engine3DProbe';
+import {ModelViewer} from './diagnostics/ModelViewer';
 import {getTimeline} from './data/timeline';
 import {ActPreview, Episode} from './episode/Episode';
 import {getAct} from './acts/actData';
@@ -60,6 +62,8 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Diagnostics">
       <Composition id="GpuProbe" component={GpuProbe} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="Engine3DProbe" component={Engine3DProbe} durationInFrames={180} fps={FPS} width={1920} height={1080} defaultProps={{post: true}} />
+      <Composition id="ModelViewer" component={ModelViewer} durationInFrames={240} fps={FPS} width={1920} height={1080} defaultProps={{}} />
     </Folder>
   </>
 );

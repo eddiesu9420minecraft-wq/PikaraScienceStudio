@@ -377,6 +377,29 @@ def load_lines(seq: str) -> list[tuple[str, dict]]:
     return [(sc["id"], ln) for sc in data["sequences"][seq]["scenes"] for ln in sc["lines"]]
 
 
+# ---------------- 語氣（v0.4）----------------
+# narration.json 的句子可以加 "style"：常用語氣寫關鍵字，其他情況寫一句完整的指示（以句號結尾）。
+# 這是 CosyVoice 3 的 instruct 模式：同一個參考人聲，只改變說話的方式；不改語速、不做後製加速。
+STYLES = {
+    "開心": "请用开心的语气说。", "興奮": "请用兴奋的语气说。", "驚訝": "请用惊讶的语气说。", "生氣": "请用生气的语气说。",
+    "無奈": "请用无奈的语气说。", "得意": "请用得意、自信的语气说。", "冷靜": "请用冷静、平稳的语气说。", "疑惑": "请用疑惑的语气说。",
+    "悲傷": "请用悲伤的语气说。", "害怕": "请用害怕的语气说。", "小聲": "请用很小的声音轻轻地说。", "嚴肅": "请用严肃的语气说。",
+    "溫柔": "请用温柔的语气说。", "快": "请用尽可能快的语速说。", "慢": "请用尽可能慢的语速说。",
+}
+_STYLE_ALIAS = {"开心": "開心", "兴奋": "興奮", "惊讶": "驚訝", "生气": "生氣", "无奈": "無奈", "冷静": "冷靜", "悲伤": "悲傷", "小声": "小聲", "严肃": "嚴肅", "温柔": "溫柔"}
+
+
+def style_instruct(style) -> str | None:
+    """style 關鍵字或完整指示 → instruct 文字；空白回傳 None。"""
+    if not style or not str(style).strip():
+        return None
+    s = str(style).strip()
+    s = _STYLE_ALIAS.get(s, s)
+    if s in STYLES:
+        return STYLES[s]
+    return s if s[-1] in "。.！!" else s + "。"
+
+
 # ---------------- 擬人化角色的人聲（v0.3.2）----------------
 # narration.json：sequences.<ep>.characters = [{"id", "name", "voice": "<reference 資料夾中的檔名>", "pitch": 半音}]，
 # 角色說的句子加 "speaker": "<角色 id>"。voice 對應 tools/CosyVoice/reference/<voice>.wav＋.txt（零樣本複製該人聲）；
@@ -495,9 +518,27 @@ def main() -> int:
             import ja_kana
             print("日文念法：" + ("SudachiPy 自動轉成片假名（含漢字或平假名的句子）" if ja_kana.available()
                                  else f"SudachiPy 未安裝（{ja_kana.unavailable_reason()[:80]}），speak 必須已經是片假名"), flush=True)
+    # 中文數字與數學符號（v0.4）：年份、型號、小數、單位、次方、運算符號先寫成固定的中文念法（scripts/speak_zh.py）。
+    # 快取鍵包含 TTS 文字，所以只對「選用」的集數啟用（narration 的 sequences.<集>.speakNormalize = true；v0.4 起新集數預設開啟），
+    # 既有集數的配音不會因為升級而被判定為需要重做。PIKARA_SPEAK_ZH=1／0 可強制開啟／關閉。
+    zh_norm = None
+    _opt = os.environ.get("PIKARA_SPEAK_ZH")
+    _seq_on = bool(json.loads(NARRATION.read_text(encoding="utf-8"))["sequences"].get(a.seq, {}).get("speakNormalize"))
+    if LANG == "zh" and not a.no_pron and (_opt == "1" or (_seq_on and _opt != "0")):
+        from speak_zh import normalize_zh
+        _variant = "zh-CN" if os.environ.get("PIKARA_ASR_CC") == "t2s" or str(LOCALE).lower().endswith("cn") else "zh-TW"
+        zh_norm = lambda t: normalize_zh(t, _variant)  # noqa: E731
     for _, ln in lines:
         src = ln.get("speak") or ln["subtitle"]
+        num_changes = []
+        if zh_norm:
+            src, num_changes = zh_norm(src)
         ln["_tts"], ln["_pron"] = pron.apply(src) if pron else (src, [])
+        ln["_pron"] = num_changes + list(ln["_pron"])
+        # 語氣（v0.4）：narration 的 "style"（例：開心、驚訝、無奈、得意、冷靜、小聲，或一句完整的指示）
+        st = style_instruct(ln.get("style"))
+        if st:
+            ln["_spk"] = {**(ln.get("_spk") or {"id": ln.get("speaker") or "narrator"}), "style": st}
     n_pron = sum(1 for _, ln in lines if ln["_pron"])
     if n_pron:
         print(f"發音字典：{n_pron} 句的術語／數字／單位改寫為 TTS 念法（{pron.lang}；字幕不變）", flush=True)
@@ -517,7 +558,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
 
     def key(speak: str, speed: float | None = None, spk: dict | None = None) -> str:
-        sk = {k: spk[k] for k in ("ref", "reference_sha", "pitch") if k in spk} if spk else None
+        sk = {k: spk[k] for k in ("ref", "reference_sha", "pitch", "style") if k in spk} if spk else None
         return make_key(speak, voice, a.speed if speed is None else speed, sk)
 
     def cached(lid: str, k: str) -> bool:
@@ -725,6 +766,9 @@ def _run(a, lines, todo, out, key, voice, ref, ref_text) -> int:
                                 spk_id, p_text, p_wav = spk_ids.get((ln.get("_spk") or {}).get("ref"), ("pikara_ref", prompt_text, str(ref)))
                                 if TTS_MODE == "cross_lingual":
                                     chunks = [o["tts_speech"] for o in cosy.inference_cross_lingual(PROMPT_PREFIX + tts, p_wav, zero_shot_spk_id=spk_id, stream=False, speed=ln.get("cosySpeed", a.speed))]
+                                elif (ln.get("_spk") or {}).get("style"):
+                                    inst = PROMPT_PREFIX.replace("<|endofprompt|>", " " + ln["_spk"]["style"] + "<|endofprompt|>")
+                                    chunks = [o["tts_speech"] for o in cosy.inference_instruct2(tts, inst, p_wav, stream=False, speed=ln.get("cosySpeed", a.speed))]
                                 else:
                                     chunks = [o["tts_speech"] for o in cosy.inference_zero_shot(tts, p_text, p_wav, zero_shot_spk_id=spk_id, stream=False, speed=ln.get("cosySpeed", a.speed))]
                             break
