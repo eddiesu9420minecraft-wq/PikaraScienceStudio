@@ -32,7 +32,7 @@ function layoutIssues() {
         if (cr.width && cr.right > right + 1) culprit = c;
       }
       issues.push({ kind: 'overflow', sel: describe(el), over: el.scrollWidth - el.clientWidth,
-        ...(culprit ? { culprit: describe(culprit), text: (culprit.textContent || '').trim().slice(0, 60), width: Math.round(culprit.getBoundingClientRect().width) } : {}) });
+        ...(culprit ? { culprit: describe(culprit), text: (culprit.textContent || '').trim().slice(0, 60), width: Math.round(culprit.getBoundingClientRect().width) } : { html: el.outerHTML.replace(/\s+/g, ' ').slice(0, 400), cw: el.clientWidth, sw: el.scrollWidth, kids: [...el.children].map((c) => `${c.tagName.toLowerCase()}.${c.className}:${Math.round(c.getBoundingClientRect().width)}/${c.scrollWidth}`).join(' ') }) });
     }
     if (r.right > vw + 2 && !el.closest('.content, .tabs, .nav')) issues.push({ kind: 'offscreen', sel: describe(el), right: Math.round(r.right), vw });
   }
