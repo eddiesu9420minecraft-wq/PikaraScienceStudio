@@ -470,6 +470,25 @@ def main() -> int:
         # 在計算快取鍵之前決定，同一台電腦每次結果一致，已產生的句子不會被重做。
         print("  ! 沒有可用的 CUDA GPU：CosyVoice 改用 CPU fp32（速度明顯較慢，品質相同）", flush=True)
         a.fp32 = True
+    # Precision on CUDA. fp32 has far fewer mid-phrase stalls than the half-precision weights (A/B on 40 zh-TW lines,
+    # same seeds: 2 vs 7 pauses at points with no punctuation; docs/VOICE_FLOW_REPORT.md §4), costs ~25 % speed and
+    # ~1.8 GB more VRAM (3.6 GB peak). auto = fp32 when the GPU has ≥ 4.5 GB free, else fp16.
+    # PIKARA_TTS_PRECISION=fp16|fp32|auto. Lines voiced earlier stay valid under either precision (see cached()).
+    prec = os.environ.get("PIKARA_TTS_PRECISION", "auto").lower()
+    if not a.fp32 and not a.align_only:
+        if prec == "fp32":
+            a.fp32 = True
+        elif prec == "auto":
+            try:
+                import torch
+                free, _total = torch.cuda.mem_get_info()
+                if free >= 4.5 * 2**30:
+                    a.fp32 = True
+                    print(f"  CosyVoice：fp32（GPU 可用 {free // 2**20} MiB；fp32 的句中卡頓較少）", flush=True)
+                else:
+                    print(f"  CosyVoice：fp16（GPU 可用 {free // 2**20} MiB < 4.5 GB）", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"  CosyVoice：fp16（無法讀取 GPU 記憶體：{e}）", flush=True)
     voice = {"engine": "cosyvoice3", "model": "Fun-CosyVoice3-0.5B-2512", "mode": "zero_shot",
              "reference": ref.relative_to(ROOT).as_posix() if ref.is_relative_to(ROOT) else str(ref),
              "reference_sha": sha_file(ref), "reference_text": ref_text, "speed": a.speed,
@@ -520,6 +539,9 @@ def main() -> int:
         sk = {k: spk[k] for k in ("ref", "reference_sha", "pitch") if k in spk} if spk else None
         return make_key(speak, voice, a.speed if speed is None else speed, sk)
 
+    # a line voiced earlier with the other precision is still the same line (same text, voice, speed): keep it
+    other = {**voice, "precision": "fp16" if voice["precision"] == "fp32" else "fp32"}
+
     def cached(lid: str, k: str) -> bool:
         mp3, mj = out / f"{lid}.mp3", out / f"{lid}.json"
         if a.force or not mp3.exists() or not mj.exists():
@@ -529,7 +551,13 @@ def main() -> int:
         except Exception:
             return False
         pr = ffprobe(mp3)
-        return meta.get("key") == k and pr is not None and abs(pr["duration"] - meta.get("duration", -1)) < 0.05
+        ok_key = meta.get("key") == k
+        if not ok_key and meta.get("key"):
+            ln = next((x for _, x in lines if x["id"] == lid), None)
+            if ln is not None:
+                sk = {kk: ln["_spk"][kk] for kk in ("ref", "reference_sha", "pitch") if kk in ln["_spk"]} if ln.get("_spk") else None
+                ok_key = meta["key"] == make_key(ln["_tts"], other, ln.get("cosySpeed", a.speed), sk)
+        return ok_key and pr is not None and abs(pr["duration"] - meta.get("duration", -1)) < 0.05
 
     todo = [(sc, ln) for sc, ln in lines if not cached(ln["id"], key(ln["_tts"], ln.get("cosySpeed"), ln.get("_spk")))]
     print(f"共 {len(lines)} 句，需要產生 {len(todo)} 句 → {out.relative_to(ROOT)}")
