@@ -76,8 +76,10 @@ impl Ep {
         if !crate::episodes::valid_id(id) {
             return Err(format!("集數 id 不正確：{id}"));
         }
-        if !["zh-TW", "zh-CN"].contains(&locale) {
-            return Err(format!("語言必須是 zh-TW 或 zh-CN：{locale}"));
+        // zh-TW, zh-CN, and the video languages of the registry (en-US, ja-JP, …: same src/ and voice folders, the
+        // language reaches the scripts through PIKARA_LANG)
+        if !["zh-TW", "zh-CN"].contains(&locale) && !crate::content::FOREIGN.contains(&locale) {
+            return Err(format!("不支援的影片語言：{locale}"));
         }
         Ok(Ep { root: root.to_path_buf(), id: id.to_string(), locale: locale.to_string() })
     }
@@ -113,7 +115,13 @@ impl Ep {
     }
     /// Deliverable file name of this language version.
     pub fn output_name(&self) -> String {
-        if self.cn() { format!("{}_Bilibili_zh-CN.mp4", self.upper()) } else { format!("{}_Final.mp4", self.upper()) }
+        match self.locale.as_str() {
+            "zh-CN" => format!("{}_Bilibili_zh-CN.mp4", self.upper()),
+            "zh-TW" => format!("{}_Final.mp4", self.upper()),
+            // same names as the production's final stage (autopilot/plan.rs)
+            "en-US" => format!("{}_Final_en.mp4", self.upper()),
+            l => format!("{}_Final_{l}.mp4", self.upper()),
+        }
     }
     pub fn srt_name(&self) -> String {
         if self.cn() { format!("{}_Bilibili_zh-CN.srt", self.upper()) } else { format!("{}.srt", self.upper()) }

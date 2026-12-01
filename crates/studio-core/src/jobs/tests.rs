@@ -97,6 +97,14 @@ fn steps_map_to_real_pipeline_commands() {
     let en = build_steps("voiceover_tw", &json!({"lang": "en"}), &ctx).unwrap();
     assert!(en[0].env.iter().any(|(k, v)| k == "PIKARA_LANG" && v == "en-US"));
     assert!(build_steps("voiceover_tw", &json!({"lang": "xx-YY"}), &ctx).is_err());
+    // re-render / re-voice of a video in one of the new languages: the locale is the language, and the output keeps
+    // the production's deliverable name
+    let rr = build_steps("rerender", &json!({"episode": "ep02", "locale": "ja-JP", "mode": "affected"}), &ctx).unwrap();
+    assert!(rr.iter().all(|s| s.env.iter().any(|(k, v)| k == "PIKARA_LANG" && v == "ja-JP")));
+    assert!(rr.iter().any(|s| s.args.iter().any(|a| a.ends_with("EP02_Final_ja-JP.mp4"))), "{:?}", rr.iter().map(|s| &s.args).collect::<Vec<_>>());
+    let rv = build_steps("revoice", &json!({"episode": "ep02", "locale": "en-US", "lines": "ep02-s01-01"}), &ctx).unwrap();
+    assert!(rv[0].env.iter().any(|(k, v)| k == "PIKARA_LANG" && v == "en-US"));
+    assert!(build_steps("rerender", &json!({"episode": "ep02", "locale": "it-IT"}), &ctx).is_err());
     let v = build_steps("voiceover_tw", &json!({"only": "a1-00 a4-15", "force": true}), &ctx).unwrap();
     assert!(v[0].args.ends_with(&["--only".into(), "a1-00".into(), "a4-15".into(), "--force".into()]));
     assert_eq!(resource_for("render", &json!({})).unwrap(), "gpu");

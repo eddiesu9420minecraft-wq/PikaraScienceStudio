@@ -133,7 +133,8 @@ fn locale_of(p: &Value) -> Result<(&'static str, bool), String> {
     match sp(p, "locale", "zh-TW") {
         "zh-TW" => Ok(("zh-TW", false)),
         "zh-CN" => Ok(("zh-CN", true)),
-        l => Err(format!("locale 必須是 zh-TW 或 zh-CN：{l}")),
+        // video languages (en-US, ja-JP, …): same folders as zh-TW, PIKARA_LANG set by build_steps
+        l => crate::content::FOREIGN.iter().find(|c| **c == l).map(|c| (*c, false)).ok_or_else(|| format!("不支援的影片語言：{l}")),
     }
 }
 
@@ -230,7 +231,8 @@ pub(crate) fn rerender_steps(p: &Value, ctx: &Ctx) -> Result<Vec<Step>, String> 
     let upper = ep_upper(&ep);
     let comp = if fps == 60 { upper.clone() } else { format!("{upper}-30fps") };
     let batch = batch_of(ctx);
-    let out_rel = format!(".studio/rerender/{batch}/{}", if cn { format!("{upper}_Bilibili_zh-CN.mp4") } else { format!("{upper}_Final.mp4") });
+    let out_name = crate::pipeline::Ep::new(ctx.root, &ep, locale).map(|e| e.output_name()).unwrap_or_else(|_| format!("{upper}_Final.mp4"));
+    let out_rel = format!(".studio/rerender/{batch}/{out_name}");
     let mut steps = vec![];
     if mode != "remux" {
         let tl = timeline_args(&ep, src, false);
@@ -517,7 +519,11 @@ pub fn build_steps(kind: &str, params: &Value, ctx: &Ctx) -> Result<Vec<Step>, S
     let mut steps = build_steps_inner(kind, params, ctx)?;
     // non-Chinese narration (en-US, ja-JP, …; legacy "en"): Whisper, voice mode and subtitle splitting in that
     // language. The scripts read the BCP-47 code from PIKARA_LANG and look it up in languages.json.
-    let l = sp(params, "lang", "");
+    // re-voice / re-render name the language as "locale"
+    let l = match sp(params, "lang", "") {
+        "" if matches!(kind, "revoice" | "rerender") => sp(params, "locale", ""),
+        x => x,
+    };
     if !l.is_empty() {
         let code = crate::lang::normalize(&l).map(|x| x.code.clone()).ok_or_else(|| format!("未知的影片語言：{l}"))?;
         if !code.starts_with("zh") {
