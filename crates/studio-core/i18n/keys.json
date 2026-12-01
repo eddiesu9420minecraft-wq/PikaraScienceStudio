@@ -871,12 +871,6 @@
   ],
   "scope": "cli"
  },
- "locale 必須是 zh-TW 或 zh-CN：{0}": {
-  "files": [
-   "studio-core/src/jobs/steps.rs"
-  ],
-  "scope": "cli"
- },
  "macOS {0}：需要 macOS 12 以上": {
   "files": [
    "studio-core/src/doctor.rs"
@@ -1646,6 +1640,13 @@
    "studio-core/src/doctor.rs"
   ],
   "scope": "core"
+ },
+ "不支援的影片語言：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs",
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "cli"
  },
  "不支援的素材格式：{0}": {
   "files": [
@@ -5031,12 +5032,6 @@
  "試算時間軸失敗：{0}": {
   "files": [
    "studio-core/src/rerender.rs"
-  ],
-  "scope": "core"
- },
- "語言必須是 zh-TW 或 zh-CN：{0}": {
-  "files": [
-   "studio-core/src/pipeline.rs"
   ],
   "scope": "core"
  },
