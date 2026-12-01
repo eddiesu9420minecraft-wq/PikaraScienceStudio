@@ -24,7 +24,15 @@ function layoutIssues() {
     const s = getComputedStyle(el);
     if (s.visibility === 'hidden' || s.display === 'none') continue;
     if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && !scrollish(el) && s.overflowX !== 'hidden' && el.children.length) {
-      issues.push({ kind: 'overflow', sel: describe(el), over: el.scrollWidth - el.clientWidth });
+      // the deepest descendant that sticks out past this box (what actually needs to wrap or shrink)
+      const right = el.getBoundingClientRect().right;
+      let culprit = null;
+      for (const c of el.querySelectorAll('*')) {
+        const cr = c.getBoundingClientRect();
+        if (cr.width && cr.right > right + 1) culprit = c;
+      }
+      issues.push({ kind: 'overflow', sel: describe(el), over: el.scrollWidth - el.clientWidth,
+        ...(culprit ? { culprit: describe(culprit), text: (culprit.textContent || '').trim().slice(0, 60), width: Math.round(culprit.getBoundingClientRect().width) } : {}) });
     }
     if (r.right > vw + 2 && !el.closest('.content, .tabs, .nav')) issues.push({ kind: 'offscreen', sel: describe(el), right: Math.round(r.right), vw });
   }
