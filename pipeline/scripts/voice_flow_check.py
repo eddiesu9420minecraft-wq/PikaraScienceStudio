@@ -257,6 +257,7 @@ def main() -> int:
         r = {"id": ln["id"], "start": ln["start"], "text": text, "played": analyze_line(played, meta, text)}
         if cer is not None:
             r["played"]["cer"], r["played"]["asr"] = cer, hyp
+            r["played"]["bounds"] = [{k: (round(v, 3) if isinstance(v, float) else v) for k, v in x.items()} for x in b]
         if src != played and src.exists():
             r["raw"] = analyze_line(src, meta, text)
         out["lines"].append(r)
