@@ -100,8 +100,28 @@ SPEED_MIN, SPEED_MAX = 0.85, 1.15
 # TTS 會照字念錯的寫法（例如 tw2sp 把簡體「什么」轉成「什幺」，念成 shén yāo）
 BROKEN_TEXT = re.compile(r"(什|怎|这|那|多|要|為什|为什)幺")
 
-# 旁白語言：PIKARA_LANG=en 時 Whisper 以英文辨識、不做繁簡轉換（Studio「英文」輸出）
-LANG = "en" if os.environ.get("PIKARA_LANG", "zh").lower().startswith("en") else "zh"
+# 旁白語言：PIKARA_LANG＝BCP-47 代碼（en-US、ja-JP、ko-KR、de-DE、fr-FR、es-ES；舊值 en），由 languages.json 查 Whisper
+# 語言；非中文：Whisper 用該語言辨識、不做繁簡轉換，CosyVoice 用跨語言模式（參考音是中文旁白）。沒設定＝中文。
+def _video_lang() -> tuple[str, str]:
+    v = os.environ.get("PIKARA_LANG", "").strip()
+    if not v or v.lower().startswith("zh"):
+        return "zh", v or "zh-TW"
+    try:
+        reg = json.loads((Path(__file__).resolve().parent / "languages.json").read_text(encoding="utf-8"))["languages"]
+    except (OSError, ValueError, KeyError):
+        reg = []
+    low = v.lower().replace("_", "-")
+    for x in reg:
+        if x["code"].lower() == low or low in [a.lower() for a in x.get("aliases", [])]:
+            return x["whisper"], x["code"]
+    if low.startswith("en"):
+        return "en", "en-US"
+    raise SystemExit(f"[錯誤] 不支援的旁白語言 PIKARA_LANG={v}（請見 languages.json）")
+
+
+LANG, LOCALE = _video_lang()
+# zero_shot：參考音與旁白同語言（中文）；cross_lingual：其他語言（CosyVoice 3 的跨語言路徑，參考音的語言提示不送進 LLM）
+TTS_MODE = os.environ.get("PIKARA_TTS_MODE") or ("zero_shot" if LANG == "zh" else "cross_lingual")
 
 
 def norm(s: str) -> str:
@@ -450,6 +470,25 @@ def main() -> int:
         # 在計算快取鍵之前決定，同一台電腦每次結果一致，已產生的句子不會被重做。
         print("  ! 沒有可用的 CUDA GPU：CosyVoice 改用 CPU fp32（速度明顯較慢，品質相同）", flush=True)
         a.fp32 = True
+    # Precision on CUDA. fp32 has far fewer mid-phrase stalls than the half-precision weights (A/B on 40 zh-TW lines,
+    # same seeds: 2 vs 7 pauses at points with no punctuation; docs/VOICE_FLOW_REPORT.md §4), costs ~25 % speed and
+    # ~1.8 GB more VRAM (3.6 GB peak). auto = fp32 when the GPU has ≥ 4.5 GB free, else fp16.
+    # PIKARA_TTS_PRECISION=fp16|fp32|auto. Lines voiced earlier stay valid under either precision (see cached()).
+    prec = os.environ.get("PIKARA_TTS_PRECISION", "auto").lower()
+    if not a.fp32 and not a.align_only:
+        if prec == "fp32":
+            a.fp32 = True
+        elif prec == "auto":
+            try:
+                import torch
+                free, _total = torch.cuda.mem_get_info()
+                if free >= 4.5 * 2**30:
+                    a.fp32 = True
+                    print(f"  CosyVoice：fp32（GPU 可用 {free // 2**20} MiB；fp32 的句中卡頓較少）", flush=True)
+                else:
+                    print(f"  CosyVoice：fp16（GPU 可用 {free // 2**20} MiB < 4.5 GB）", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"  CosyVoice：fp16（無法讀取 GPU 記憶體：{e}）", flush=True)
     voice = {"engine": "cosyvoice3", "model": "Fun-CosyVoice3-0.5B-2512", "mode": "zero_shot",
              "reference": ref.relative_to(ROOT).as_posix() if ref.is_relative_to(ROOT) else str(ref),
              "reference_sha": sha_file(ref), "reference_text": ref_text, "speed": a.speed,
@@ -467,13 +506,23 @@ def main() -> int:
     if n_spk:
         print(f"擬人化角色：{n_spk} 句使用角色人聲（{'、'.join(sorted({ln['_spk']['id'] for _, ln in lines if ln.get('_spk')}))}）", flush=True)
     # 發音字典只作用在 TTS 文字：ln["_tts"]；字幕（subtitle）與旁白稿（speak）保持原樣，寫進 json 供追蹤
-    pron = None if a.no_pron else PronunciationEngine(lang_for(LANG, os.environ.get("PIKARA_ASR_CC")), extra_dicts=a.pron_dict)
+    _plang = lang_for(LOCALE if LANG != "zh" else LANG, os.environ.get("PIKARA_ASR_CC"))
+    pron = None if a.no_pron or _plang is None else PronunciationEngine(_plang, extra_dicts=a.pron_dict)
+    if LANG != "zh":
+        print(f"旁白語言 {LOCALE}（Whisper {LANG}，CosyVoice {TTS_MODE}；發音字典：{_plang and f'pronunciation.{pron.code}.json' if pron else '無'}）", flush=True)
+        if LANG == "ja":
+            import ja_kana
+            print("日文念法：" + ("SudachiPy 自動轉成片假名（含漢字或平假名的句子）" if ja_kana.available()
+                                 else f"SudachiPy 未安裝（{ja_kana.unavailable_reason()[:80]}），speak 必須已經是片假名"), flush=True)
     for _, ln in lines:
         src = ln.get("speak") or ln["subtitle"]
         ln["_tts"], ln["_pron"] = pron.apply(src) if pron else (src, [])
     n_pron = sum(1 for _, ln in lines if ln["_pron"])
     if n_pron:
-        print(f"發音字典：{n_pron} 句的英文術語改寫為 TTS 念法（{pron.lang}；字幕不變）", flush=True)
+        print(f"發音字典：{n_pron} 句的術語／數字／單位改寫為 TTS 念法（{pron.lang}；字幕不變）", flush=True)
+        n_read = sum(1 for _, ln in lines if any(c.get("kind") == "reading" and c.get("source") == "sudachi" for c in ln["_pron"]))
+        if n_read:
+            print(f"日文念法：{n_read} 句由 SudachiPy 自動轉成片假名（寫進配音 json 的 ttsText，請母語者確認）", flush=True)
     if a.test is not None:
         ids = set(a.test)
         lines = [x for x in lines if x[1]["id"] in ids]
@@ -490,6 +539,9 @@ def main() -> int:
         sk = {k: spk[k] for k in ("ref", "reference_sha", "pitch") if k in spk} if spk else None
         return make_key(speak, voice, a.speed if speed is None else speed, sk)
 
+    # a line voiced earlier with the other precision is still the same line (same text, voice, speed): keep it
+    other = {**voice, "precision": "fp16" if voice["precision"] == "fp32" else "fp32"}
+
     def cached(lid: str, k: str) -> bool:
         mp3, mj = out / f"{lid}.mp3", out / f"{lid}.json"
         if a.force or not mp3.exists() or not mj.exists():
@@ -499,7 +551,13 @@ def main() -> int:
         except Exception:
             return False
         pr = ffprobe(mp3)
-        return meta.get("key") == k and pr is not None and abs(pr["duration"] - meta.get("duration", -1)) < 0.05
+        ok_key = meta.get("key") == k
+        if not ok_key and meta.get("key"):
+            ln = next((x for _, x in lines if x["id"] == lid), None)
+            if ln is not None:
+                sk = {kk: ln["_spk"][kk] for kk in ("ref", "reference_sha", "pitch") if kk in ln["_spk"]} if ln.get("_spk") else None
+                ok_key = meta["key"] == make_key(ln["_tts"], other, ln.get("cosySpeed", a.speed), sk)
+        return ok_key and pr is not None and abs(pr["duration"] - meta.get("duration", -1)) < 0.05
 
     todo = [(sc, ln) for sc, ln in lines if not cached(ln["id"], key(ln["_tts"], ln.get("cosySpeed"), ln.get("_spk")))]
     print(f"共 {len(lines)} 句，需要產生 {len(todo)} 句 → {out.relative_to(ROOT)}")
@@ -521,6 +579,15 @@ def main() -> int:
             print(f"[錯誤] {len(bad_text)} 句的朗讀文字有錯誤寫法（「幺」不是「么」，會被念成 yāo）：{'、'.join(bad_text[:10])}。"
                   "請修正旁白（簡體稿請用 make_cn 重新產生 src_cn），不會用錯誤的文字合成。", flush=True)
             return 1
+        # Japanese: CosyVoice reads kanji as Chinese (measured on the Mac mini, CER 0.52–0.83); its documented input is
+        # spaced katakana (CosyVoice example.py). Lines whose TTS text still has kanji are not voiced.
+        if LANG == "ja":
+            kanji = [ln["id"] for _, ln in lines if re.search(r"[㐀-鿿]", ln["_tts"])]
+            if kanji:
+                print(f"[錯誤] 日文旁白有 {len(kanji)} 句的 speak 含漢字（CosyVoice 會用中文讀音念）：{'、'.join(kanji[:10])}。"
+                      "請把 speak 寫成以空格分詞的片假名（例：ソラ ワ ナゼ アオイ ノ デショウ カ），"
+                      "或在語音環境安裝 SudachiPy 自動轉換：pip install \"sudachipy>=0.7,<0.8\" sudachidict_core", flush=True)
+                return 1
         rc = _run(a, lines, todo, out, key, voice, ref, ref_text)
         if a.align_only or a.retry_bad <= 0:
             return rc
@@ -590,6 +657,16 @@ def _run(a, lines, todo, out, key, voice, ref, ref_text) -> int:
         import torch
         import torchaudio
         from cosyvoice.cli.cosyvoice import AutoModel
+        # Studio 的功率模式預算（hardware::profile）：CPU 執行緒上限只會「降低」，不會比 PyTorch 預設多開
+        _thr = int(os.environ.get("PIKARA_CPU_THREADS", "0") or 0)
+        if _thr > 0 and _thr < torch.get_num_threads():
+            torch.set_num_threads(_thr)
+            print(f"  CPU 執行緒上限 {_thr}（功率模式 {os.environ.get('PIKARA_PERF', 'balanced')}）", flush=True)
+        if os.environ.get("PIKARA_AI_DEVICE") == "apple" and not torch.cuda.is_available():
+            # 官方 CosyVoice 程式只選 CUDA 或 CPU。MPS／MLX 路徑要先在真機 A/B（docs/MACOS.md §3）才會啟用，
+            # 這裡不假裝使用 Apple GPU：明確記錄目前是 CPU fp32。
+            mps = bool(getattr(torch.backends, "mps", None) and torch.backends.mps.is_available())
+            print(f"  Apple Silicon：MPS {'可用' if mps else '不可用'}；CosyVoice 3 目前以 CPU fp32 執行（MPS／MLX 待 A/B 驗證）", flush=True)
         t0 = time.time()
         vram_before = gpu_used_mb()
         WD.set("載入 CosyVoice", "", LOAD_LIMIT)
@@ -674,7 +751,10 @@ def _run(a, lines, todo, out, key, voice, ref, ref_text) -> int:
                             inject_fault(lid, attempt, torch)
                             with VramSampler() as vs, torch.inference_mode():
                                 spk_id, p_text, p_wav = spk_ids.get((ln.get("_spk") or {}).get("ref"), ("pikara_ref", prompt_text, str(ref)))
-                                chunks = [o["tts_speech"] for o in cosy.inference_zero_shot(tts, p_text, p_wav, zero_shot_spk_id=spk_id, stream=False, speed=ln.get("cosySpeed", a.speed))]
+                                if TTS_MODE == "cross_lingual":
+                                    chunks = [o["tts_speech"] for o in cosy.inference_cross_lingual(PROMPT_PREFIX + tts, p_wav, zero_shot_spk_id=spk_id, stream=False, speed=ln.get("cosySpeed", a.speed))]
+                                else:
+                                    chunks = [o["tts_speech"] for o in cosy.inference_zero_shot(tts, p_text, p_wav, zero_shot_spk_id=spk_id, stream=False, speed=ln.get("cosySpeed", a.speed))]
                             break
                         except torch.cuda.OutOfMemoryError:
                             _empty_cache()  # 真正的 empty_cache（合成迴圈期間 torch.cuda.empty_cache 被停用）
@@ -760,10 +840,19 @@ def _run(a, lines, todo, out, key, voice, ref, ref_text) -> int:
                 _, st2 = align(ref_text, words)
                 if st2["cer"] < st["cer"]:
                     st = {**st, "cer": st2["cer"], "cerRef": ref_name, "asr": st2["asr"]}
+        # speak in another script than the subtitle (Japanese: katakana speak, Whisper writes kanji — measured 0/39
+        # characters matched): the word times come from the subtitle; build_timeline maps them back to speak.
+        meta.pop("boundaryText", None)
+        sub = meta.get("subtitle")
+        if sub and sub != meta["speak"]:
+            bnd_s, st_s = align(sub, words)
+            if st_s["matched"] > 2 * st["matched"] + 2:
+                bnd, meta["boundaryText"] = bnd_s, "subtitle"
+                st = {**st, "matched": st_s["matched"], "total": st_s["total"]}
         meta["boundaries"] = bnd
         meta["alignment"] = {"engine": f"faster-whisper {ASR_MODEL} + difflib", **st}
         mj.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-        tgt = norm(meta["speak"])
+        tgt = norm(sub if meta.get("boundaryText") == "subtitle" else meta["speak"])
         covered = {b["start"] for b in bnd}
         matched_idx = set()
         pos = 0
@@ -780,6 +869,32 @@ def _run(a, lines, todo, out, key, voice, ref, ref_text) -> int:
         print(f"  ≡ {ln['id']} 對上 {st['matched']}/{st['total']} 字  CER {st['cer']:.3f}", flush=True)
     if bad_anchor:
         print("  ! 錨點詞沒有對上任何 ASR 字（會用內插時間）：" + "、".join(bad_anchor))
+    # narration flow: a cleaned copy per line (_flow/<id>.wav: clip padding trimmed, mid-phrase stalls shortened,
+    # loudness matched; voice_flow.py). Originals untouched; cached by source SHA, so existing lines get it once.
+    if os.environ.get("PIKARA_VOICE_FLOW", "1") != "0":
+        from voice_flow import ensure_flow, VERSION as FLOW_VERSION
+        n_flow, n_edit, removed = 0, 0, 0.0
+        for _, ln in lines:
+            mj = out / f"{ln['id']}.json"
+            mp3 = mj.with_suffix(".mp3")
+            if not (mj.exists() and mp3.exists()):
+                continue
+            meta = json.loads(mj.read_text(encoding="utf-8"))
+            if not meta.get("boundaries"):
+                continue
+            try:
+                rec = ensure_flow(mp3, meta)
+            except Exception as e:  # noqa: BLE001  the original stays usable; the timeline falls back to it
+                print(f"  ! {ln['id']} 旁白順暢化失敗（使用原始音檔）：{type(e).__name__}: {e}", flush=True)
+                continue
+            if rec is not meta.get("flow"):
+                meta["flow"] = rec
+                mj.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+                n_flow += 1
+                n_edit += len(rec.get("edits", []))
+                removed += rec.get("removedSec", 0.0)
+        if n_flow:
+            print(f"旁白順暢化 v{FLOW_VERSION}：{n_flow} 句（句首尾空白固定、{n_edit} 處停頓縮短、音量一致；共縮短 {removed:.1f} 秒）", flush=True)
     missing = [ln["id"] for _, ln in lines if not (out / f"{ln['id']}.mp3").exists()]
     noalign = [ln["id"] for _, ln in lines if (out / f"{ln['id']}.json").exists()
                and not json.loads((out / f"{ln['id']}.json").read_text(encoding="utf-8")).get("boundaries")]

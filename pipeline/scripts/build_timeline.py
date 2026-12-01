@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -49,6 +50,8 @@ ESTIMATE = "--estimate" in sys.argv
 # 使用者的語速設定（0.9／1.0／1.1／1.2）乘在正常語速上：PIKARA_VOICE_TEMPO 或 --voice-tempo。
 NORMAL_CPS = {"src_cn": 4.4}
 VOICE_TEMPO = float(_arg("--voice-tempo", os.environ.get("PIKARA_VOICE_TEMPO", "1.0")) or 1.0)
+# narration flow copies (_flow/<line>.wav from the voice stage); PIKARA_VOICE_FLOW=0 plays the original files
+FLOW = os.environ.get("PIKARA_VOICE_FLOW", "1") != "0"
 _ncps = _arg("--normal-cps")
 NORMAL = float(_ncps) if _ncps else NORMAL_CPS.get(_arg("--src", "src"))
 
@@ -136,8 +139,10 @@ def char_times(speak: str, boundaries: list[dict], duration: float) -> list[tupl
     return times  # type: ignore[return-value]
 
 
-LANG_EN = os.environ.get("PIKARA_LANG", "zh").lower().startswith("en")
-MAX_CUE_EN = 46  # 英文：不含空白的字母數（約 8–9 個單字、一行）
+# 旁白語言（PIKARA_LANG，BCP-47）：以空白分詞的語言（英、德、法、西、韓）走「單字」斷句；中文、日文走標點斷句
+_VL = os.environ.get("PIKARA_LANG", "zh").lower()
+LANG_EN = bool(_VL) and not _VL.startswith("zh") and not _VL.startswith("ja")
+MAX_CUE_EN = 24 if _VL.startswith("ko") else 46  # 不含空白的字母數：拉丁字母約 8–9 個單字一行；韓文 24 個音節
 
 
 def split_cues(text: str) -> list[str]:
@@ -157,6 +162,13 @@ def split_cues(text: str) -> list[str]:
                 cur = ""
         if cur.strip():
             cues_en.append(cur.strip())
+        # no orphan word at the end of a sentence (measured: "différente." alone on screen): a short trailing cue is
+        # rebalanced with the one before it, splitting their words where both halves are closest in length
+        k = len(cues_en) - 1
+        if k >= 1 and len(norm(cues_en[k])) < MAX_CUE_EN // 3 and not re.search(r"[.?!;:]\s*$", cues_en[k - 1]):
+            words = (cues_en[k - 1] + " " + cues_en[k]).split()
+            cut = min(range(1, len(words)), key=lambda i: abs(len(norm(" ".join(words[:i]))) - len(norm(" ".join(words[i:])))))
+            cues_en[k - 1:] = [" ".join(words[:cut]), " ".join(words[cut:])]
         return [re.sub(r"[,;:]$", "", c).strip() for c in cues_en]
     parts = re.findall(r"[^，。？！；：、]+[，。？！；：、]?", text)
     cues: list[str] = []
@@ -211,6 +223,15 @@ def build(seq_id: str, seq: dict, data: dict) -> dict:
             else:
                 meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else {}
             src_mp3 = mp3
+            # narration flow copy (voice stage, voice_flow.py): play it while it still belongs to this .mp3
+            fl = meta.get("flow") or {}
+            fpath = mp3.parent / "_flow" / f"{mp3.stem}.wav"
+            if FLOW and mp3.exists() and fl.get("sourceSha") and fpath.exists():
+                if hashlib.sha256(mp3.read_bytes()).hexdigest()[:16] == fl["sourceSha"]:
+                    mp3 = fpath
+                    meta = {**meta, "boundaries": fl.get("boundaries") or []}
+                else:
+                    warnings.append(f"{line['id']}：旁白順暢化的複本是舊音檔的，這次使用原始音檔（重新執行配音步驟會更新）")
             if mp3.exists() and abs(tempo - 1) >= 1e-3:
                 mp3 = ensure_tempo(mp3, tempo)  # 從原始檔產生（或取快取），不會對已調速的檔案再套一次
             if mp3.exists():
@@ -222,7 +243,14 @@ def build(seq_id: str, seq: dict, data: dict) -> dict:
                 bnd = [{**b, "start": b["start"] / tempo, "end": b["end"] / tempo} for b in bnd]
             if not bnd:
                 warnings.append(f"{line['id']}：沒有時間邊界，字幕與錨點以字數比例估算")
-            ct = char_times(speak, bnd, dur)
+            if meta.get("boundaryText") == "subtitle" and norm(speak) != norm(line["subtitle"]):
+                # word times were aligned to the subtitle (Japanese: katakana speak, kanji subtitle): map them to
+                # speak characters proportionally, so anchors in speak and the subtitle cues both get real times
+                ct_sub = char_times(line["subtitle"], bnd, dur)
+                ns = len(norm(speak))
+                ct = [ct_sub[min(len(ct_sub) - 1, i * len(ct_sub) // max(1, ns))] for i in range(ns)] if ct_sub else char_times(speak, [], dur)
+            else:
+                ct = char_times(speak, bnd, dur)
             n_speak = len(norm(speak))
             same = norm(speak) == norm(line["subtitle"])
 

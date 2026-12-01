@@ -9,7 +9,9 @@
 // WebGL 結果快取在 out/gpu-check.json（同一個瀏覽器、同一組顯示卡 24 小時內有效），避免每次渲染都多開兩次 Chromium。
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {chromiumFlagsArg, ensureBrowser, remotion, ROOT, run} from './lib.mjs';
+import {createServer} from 'node:http';
+import {spawn} from 'node:child_process';
+import {chromiumFlagsArg, ensureBrowser, remotionBin, ROOT, run} from './lib.mjs';
 import {detectAdapters, probe} from './hwenc.mjs';
 
 const argv = process.argv.slice(2);
@@ -18,6 +20,65 @@ const codec = argv.includes('--codec') ? argv[argv.indexOf('--codec') + 1] : 'h2
 const OUT = join(ROOT, 'out', 'gpu-check.json');
 const SOFTWARE = /SwiftShader|Basic Render|WARP|llvmpipe|softpipe|Software Rasterizer/i;
 const GL = process.platform === 'linux' ? 'angle-egl' : 'angle';
+
+/** chrome-headless-shell Remotion downloaded for this OS / CPU (same rule as Studio's platform::remotion_chs). */
+const chsPath = () => {
+  const plat = process.platform === 'win32' ? 'win64' : process.platform === 'darwin' ? (process.arch === 'arm64' ? 'mac-arm64' : 'mac-x64') : 'linux64';
+  return join(ROOT, 'node_modules', '.remotion', 'chrome-headless-shell', plat, `chrome-headless-shell-${plat}`, `chrome-headless-shell${process.platform === 'win32' ? '.exe' : ''}`);
+};
+
+/** Independent WebGL probe: the same browser binary, ANGLE (platform default backend) or SwiftShader. */
+const domProbe = (gl) => {
+  const exe = ensureBrowser() ?? chsPath();
+  if (!existsSync(exe)) return {renderer: null, log: `browser not found: ${exe}`};
+  const page = 'data:text/html,<body></body><script>var c=document.createElement("canvas").getContext("webgl");var e=c&&c.getExtension("WEBGL_debug_renderer_info");'
+    + 'document.body.setAttribute("data-renderer",c?(e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):c.getParameter(c.RENDERER)):"NO_WEBGL")</script>';
+  const flags = ['--headless', '--no-sandbox', '--disable-extensions', '--ignore-gpu-blocklist', '--use-gl=angle', `--use-angle=${gl === 'swangle' ? 'swiftshader' : 'default'}`,
+    ...(gl === 'swangle' ? ['--enable-unsafe-swiftshader'] : []), '--virtual-time-budget=3000', '--dump-dom', page];
+  const r = run(exe, flags, {timeout: 60000});
+  const m = /data-renderer="([^"]*)"/.exec(r.out);
+  return {renderer: m && m[1] !== 'NO_WEBGL' ? m[1].replace(/&amp;/g, '&') : null, log: r.out.slice(-4000)};
+};
+
+/**
+ * The probe page reports its WebGL info by POSTing it to a one-shot listener on 127.0.0.1 (input prop `probeUrl`;
+ * see src/diagnostics/GpuProbe.tsx). This needs neither console forwarding (absent for `still` in some Remotion
+ * versions) nor a second, hand-launched browser (`--dump-dom`, which crashed at start on the real Mac mini M2 with
+ * "icudtl.dat not found" while Remotion's own launch of the same binary rendered "ANGLE Metal Renderer: Apple M2").
+ * The still runs asynchronously so this process can answer the POST while Remotion renders.
+ */
+const reportServer = () => new Promise((resolve) => {
+  let got = null;
+  const srv = createServer((req, res) => {
+    let body = '';
+    req.on('data', (c) => (body += c));
+    req.on('end', () => {
+      try {
+        got = JSON.parse(body);
+      } catch {}
+      res.writeHead(204, {'Access-Control-Allow-Origin': '*'});
+      res.end();
+    });
+  });
+  srv.listen(0, '127.0.0.1', () => resolve({url: `http://127.0.0.1:${srv.address().port}/`, info: () => got, close: () => srv.close()}));
+});
+
+const remotionAsync = (args) => new Promise((resolve) => {
+  const browser = ensureBrowser();
+  const p = spawn(process.execPath, [remotionBin, ...args, ...(browser ? [`--browser-executable=${browser}`] : [])], {cwd: ROOT});
+  let o = '';
+  p.stdout.on('data', (d) => (o += d));
+  p.stderr.on('data', (d) => (o += d));
+  const t = setTimeout(() => p.kill(), 180000);
+  p.on('close', (code) => {
+    clearTimeout(t);
+    resolve({code: code ?? -1, out: o});
+  });
+  p.on('error', (e) => {
+    clearTimeout(t);
+    resolve({code: -1, out: o + String(e)});
+  });
+});
 
 const out = {time: new Date().toISOString(), ok: true, problems: [], warnings: []};
 const fail = (msg) => {
@@ -51,10 +112,34 @@ if (!force && prev?.webglSig === sig && prev.webgl_angle?.renderer && Date.now()
   out.webglCached = true;
 } else {
   for (const gl of [GL, 'swangle']) {
-    const r = remotion(['still', 'src/index.ts', 'GpuProbe', `out/probe-${gl}.png`, `--gl=${gl}`, '--log=verbose', ...(gl === 'swangle' ? [] : chromiumFlagsArg())]);
-    const line = r.out.split(/\r?\n/).find((l) => l.includes('[gpu-probe]'));
-    const m = line?.match(/"renderer":"([^"]+)"/);
-    out[gl === 'swangle' ? 'webgl_swangle' : 'webgl_angle'] = {renderer: m ? m[1] : null, gl, raw: m ? undefined : r.out.slice(-400)};
+    const rep = await reportServer();
+    const props = JSON.stringify({probeUrl: rep.url});
+    const r = await remotionAsync(['still', 'src/index.ts', 'GpuProbe', `out/probe-${gl}.png`, `--gl=${gl}`, '--log=verbose', `--props=${props}`, ...(gl === 'swangle' ? [] : chromiumFlagsArg())]);
+    const reported = rep.info();
+    rep.close();
+    // strip ANSI colours (CI terminals) and keep the whole log for diagnosis
+    const plain = r.out.replace(/\u001b\[[0-9;]*m/g, '');
+    try {
+      mkdirSync(join(ROOT, 'out'), {recursive: true});
+      writeFileSync(join(ROOT, 'out', `probe-${gl}.log`), plain);
+    } catch {}
+    const line = plain.split(/\r?\n/).find((l) => l.includes('[gpu-probe]') && l.includes('renderer'));
+    const m = line?.match(/\\?"renderer\\?"\s*:\s*\\?"((?:[^"\\]|\\.)+?)\\?"/);
+    let renderer = reported?.ok ? reported.renderer : m ? m[1] : null;
+    let via = reported?.ok ? 'remotion-still-report' : 'remotion-still';
+    if (!renderer) {
+      // Remotion versions that do not forward browser console.log for `still`: ask the same chrome-headless-shell
+      // binary directly (--dump-dom prints the page after its script wrote the WebGL renderer into the DOM)
+      const d = domProbe(gl);
+      if (d.renderer) {
+        renderer = d.renderer;
+        via = 'chrome-dump-dom';
+      }
+      try {
+        writeFileSync(join(ROOT, 'out', `probe-${gl}-dom.log`), d.log ?? '');
+      } catch {}
+    }
+    out[gl === 'swangle' ? 'webgl_swangle' : 'webgl_angle'] = {renderer, gl, via, raw: renderer ? undefined : r.out.slice(-400)};
   }
   out.webglTime = out.time;
 }

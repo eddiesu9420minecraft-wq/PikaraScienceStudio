@@ -1,0 +1,219 @@
+{
+  "_comment": "Per-language pronunciation dictionary for Japanese. Changes only the text sent to the voice engine (subtitles, narration.json and speak stay as written). terms: longest match first, letter/digit boundaries; say = how the voice engine should read it. units: read after a number only (scripts/spoken_numbers.py); a [singular, plural] pair picks by the number. verified: false = written from the language's conventions, not yet synthesised and checked; 'whisper' = CosyVoice 3 + Whisper in this language agreed; native listening is still needed for every entry. Project overrides: pronunciation.user.ja-JP.json in the project root (same format, loaded last). Japanese text for CosyVoice must be spaced katakana: these readings are used by scripts/ja_kana.py (before the dictionary-based reading) and on speak text. 'reading' entries are the manual overrides for words with several readings and for proper nouns.",
+  "language": "ja-JP",
+  "terms": [
+    {
+      "term": "GPU",
+      "kind": "acronym",
+      "say": "ジーピーユー",
+      "verified": false
+    },
+    {
+      "term": "CPU",
+      "kind": "acronym",
+      "say": "シーピーユー",
+      "verified": false
+    },
+    {
+      "term": "AI",
+      "kind": "acronym",
+      "say": "エーアイ",
+      "verified": false
+    },
+    {
+      "term": "NVIDIA",
+      "kind": "brand",
+      "say": "エヌビディア",
+      "verified": false
+    },
+    {
+      "term": "CUDA",
+      "kind": "product",
+      "say": "クーダ",
+      "verified": false
+    },
+    {
+      "term": "Python",
+      "kind": "word",
+      "say": "パイソン",
+      "verified": false
+    },
+    {
+      "term": "Linux",
+      "kind": "word",
+      "say": "リナックス",
+      "verified": false
+    },
+    {
+      "term": "Windows",
+      "kind": "word",
+      "say": "ウィンドウズ",
+      "verified": false
+    },
+    {
+      "term": "macOS",
+      "kind": "product",
+      "say": "マック オーエス",
+      "verified": false
+    },
+    {
+      "term": "iPhone",
+      "kind": "product",
+      "say": "アイフォーン",
+      "verified": false
+    },
+    {
+      "term": "YouTube",
+      "kind": "product",
+      "say": "ユーチューブ",
+      "verified": false
+    },
+    {
+      "term": "ChatGPT",
+      "kind": "product",
+      "say": "チャット ジーピーティー",
+      "verified": false
+    },
+    {
+      "term": "GitHub",
+      "kind": "product",
+      "say": "ギットハブ",
+      "verified": false
+    },
+    {
+      "term": "USB",
+      "kind": "acronym",
+      "say": "ユーエスビー",
+      "verified": false
+    },
+    {
+      "term": "VRAM",
+      "kind": "tech",
+      "say": "ブイラム",
+      "verified": false
+    },
+    {
+      "term": "RAM",
+      "kind": "tech",
+      "say": "ラム",
+      "verified": false
+    },
+    {
+      "term": "Wi-Fi",
+      "kind": "tech",
+      "say": "ワイファイ",
+      "verified": false
+    },
+    {
+      "term": "LED",
+      "kind": "acronym",
+      "say": "エルイーディー",
+      "verified": false
+    },
+    {
+      "term": "DNA",
+      "kind": "acronym",
+      "say": "ディーエヌエー",
+      "verified": false
+    },
+    {
+      "term": "Intel",
+      "kind": "brand",
+      "say": "インテル",
+      "verified": false
+    },
+    {
+      "term": "AMD",
+      "kind": "acronym",
+      "say": "エーエムディー",
+      "verified": false
+    },
+    {
+      "term": "日本",
+      "kind": "reading",
+      "say": "ニホン",
+      "verified": false,
+      "note": "日本 has two readings (ニホン / ニッポン); ニホン is the everyday one"
+    },
+    {
+      "term": "今日",
+      "kind": "reading",
+      "say": "キョウ",
+      "verified": false,
+      "note": "multiple readings (キョウ / コンニチ)"
+    },
+    {
+      "term": "明日",
+      "kind": "reading",
+      "say": "アシタ",
+      "verified": false,
+      "note": "multiple readings (アシタ / アス / ミョウニチ)"
+    },
+    {
+      "term": "一人",
+      "kind": "reading",
+      "say": "ヒトリ",
+      "verified": false
+    },
+    {
+      "term": "二人",
+      "kind": "reading",
+      "say": "フタリ",
+      "verified": false
+    },
+    {
+      "term": "大人",
+      "kind": "reading",
+      "say": "オトナ",
+      "verified": false
+    },
+    {
+      "term": "一日",
+      "kind": "reading",
+      "say": "イチニチ",
+      "verified": false,
+      "note": "ツイタチ when it means the 1st of the month: override per project"
+    },
+    {
+      "term": "何人",
+      "kind": "reading",
+      "say": "ナンニン",
+      "verified": false
+    },
+    {
+      "term": "上手",
+      "kind": "reading",
+      "say": "ジョウズ",
+      "verified": false
+    },
+    {
+      "term": "下手",
+      "kind": "reading",
+      "say": "ヘタ",
+      "verified": false
+    }
+  ],
+  "units": {
+    "GHz": "ギガヘルツ",
+    "MHz": "メガヘルツ",
+    "kHz": "キロヘルツ",
+    "Hz": "ヘルツ",
+    "W": "ワット",
+    "kW": "キロワット",
+    "kWh": "キロワット アワー",
+    "V": "ボルト",
+    "mAh": "ミリアンペア アワー",
+    "nm": "ナノメートル",
+    "mm": "ミリメートル",
+    "cm": "センチメートル",
+    "km": "キロメートル",
+    "kg": "キログラム",
+    "GB": "ギガバイト",
+    "MB": "メガバイト",
+    "TB": "テラバイト",
+    "°C": "ド",
+    "%": "パーセント",
+    "fps": "エフピーエス",
+    "ms": "ミリビョウ"
+  }
+}

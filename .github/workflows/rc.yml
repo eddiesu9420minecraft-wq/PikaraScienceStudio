@@ -1,0 +1,155 @@
+name: Release candidate (build only)
+
+# Builds every release asset under the names Create Your World (CYW) selects, plus one SHA256SUMS.txt, and uploads
+# them as ONE workflow artifact. It never creates a tag or a release and never signs anything: signing with the
+# owner's key and publishing are manual steps (studio/docs/RELEASING.md). Runs only when started by hand or when an
+# `rc/*` branch is pushed (manual dispatch needs the workflow on the default branch, which an unmerged RC lacks).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['rc/**']
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    name: CLI package (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { name: linux-x64, os: ubuntu-24.04 }
+          - { name: linux-arm64, os: ubuntu-24.04-arm }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build CLI (release, no local paths in the binary)
+        working-directory: crates
+        run: |
+          export RUSTFLAGS="--remap-path-prefix=$HOME=~ --remap-path-prefix=$GITHUB_WORKSPACE=."; [ -n "${USERPROFILE:-}" ] && RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$USERPROFILE=~"  # Windows: cargo registry is under %USERPROFILE%
+          cargo build --release --locked -p studio-cli
+      - name: Package (.tar.gz)
+        run: |
+          mkdir -p dist
+          bash scripts/package-linux.sh crates/target/release/pikara-studio dist
+          rm -f dist/SHA256SUMS-*.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.name }}
+          path: dist/*
+
+  gui:
+    name: GUI package (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { name: windows-x64, os: windows-latest }
+          - { name: macos-arm64, os: macos-15 }
+          - { name: macos-x64, os: macos-15-intel }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Tauri CLI
+        working-directory: studio/app
+        run: npm ci
+      - name: UI checks
+        working-directory: studio/app
+        run: |
+          node scripts/check-ui.mjs
+          node scripts/check-i18n.mjs --strict
+      - name: Build (unsigned; no Apple / Windows signing secrets are used)
+        working-directory: studio/app
+        shell: bash
+        run: |
+          for v in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD; do unset $v; done
+          export RUSTFLAGS="--remap-path-prefix=$HOME=~ --remap-path-prefix=$GITHUB_WORKSPACE=."; [ -n "${USERPROFILE:-}" ] && RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$USERPROFILE=~"  # Windows: cargo registry is under %USERPROFILE%
+          if [ "$RUNNER_OS" = macOS ]; then npx tauri build --bundles app,dmg; else npx tauri build; fi
+      - name: Collect assets (CYW names)
+        shell: bash
+        run: |
+          T=studio/app/src-tauri/target/release
+          mkdir -p dist
+          if [ "$RUNNER_OS" = macOS ]; then
+            bash scripts/package-macos.sh $T/bundle dist
+            rm -f dist/SHA256SUMS-*.txt
+            EXE="$(ls -d $T/bundle/macos/*.app | head -1)/Contents/MacOS/PikaraScienceStudio"
+          else
+            EXE=$T/PikaraScienceStudio.exe
+            V=$("$EXE" --json version | python -c "import json,sys; print(json.load(sys.stdin)['version'])")
+            cp "$EXE" dist/PikaraScienceStudio.exe
+            cp "$(ls $T/bundle/nsis/*-setup.exe | head -1)" "dist/Pikara.Science.Studio_${V}_x64-setup.exe"
+          fi
+          node studio/app/scripts/check-ui.mjs --exe "$EXE"
+          ls -la dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.name }}
+          path: dist/*
+
+  assemble:
+    name: Assemble RC (SHA256SUMS, path / secret scan)
+    needs: [cli, gui]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - name: Doubao Work skill zip
+        run: |
+          (cd studio/integrations/doubao-work && zip -qr "$GITHUB_WORKSPACE/parts/pikara-studio-skill.zip" pikara-studio)
+      - name: Expected assets present (CYW asset rules)
+        run: |
+          V=$(python3 -c "import json; print(json.load(open('studio/app/package.json'))['version'])")
+          cd parts
+          for f in PikaraScienceStudio.exe "Pikara.Science.Studio_${V}_x64-setup.exe" \
+                   "Pikara.Science.Studio_${V}_aarch64.dmg" "Pikara.Science.Studio_${V}_aarch64.app.tar.gz" \
+                   "Pikara.Science.Studio_${V}_x64.dmg" "Pikara.Science.Studio_${V}_x64.app.tar.gz" \
+                   "PikaraScienceStudio_${V}_linux-x86_64.tar.gz" "PikaraScienceStudio_${V}_linux-aarch64.tar.gz" \
+                   pikara-studio-skill.zip; do
+            test -s "$f" || { echo "missing: $f"; exit 1; }
+          done
+          ls -la
+      - name: No local paths or secret material in any asset
+        run: |
+          cd parts
+          bad=0
+          for f in *; do
+            case "$f" in
+              *.tar.gz) mkdir -p "$RUNNER_TEMP/x/$f" && tar -xzf "$f" -C "$RUNNER_TEMP/x/$f"; find "$RUNNER_TEMP/x/$f" -type f ;;
+              *) echo "$PWD/$f" ;;
+            esac
+          done > "$RUNNER_TEMP/files.txt"
+          while IFS= read -r g; do
+            hits=$(strings -a "$g" | grep -E '/home/runner|/Users/runner|C:\\Users\\|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|ghp_[A-Za-z0-9]{20}|untrusted comment: (minisign|rsign) (encrypted )?secret' | head -3 || true)
+            if [ -n "$hits" ]; then
+              printf '%s\n  ^ in %s\n' "$hits" "$g"; bad=1; fi
+          done < "$RUNNER_TEMP/files.txt"
+          echo "$(wc -l < "$RUNNER_TEMP/files.txt") files scanned"
+          exit $bad
+      - name: SHA256SUMS.txt and build info
+        run: |
+          cd parts
+          sha256sum -- * | sed 's/ \*/  /' > ../SHA256SUMS.txt
+          mv ../SHA256SUMS.txt .
+          cat SHA256SUMS.txt
+          python3 - <<'EOF' > BUILD-INFO.json
+          import json, os
+          print(json.dumps({"version": json.load(open(os.path.join(os.environ["GITHUB_WORKSPACE"], "studio/app/package.json")))["version"],
+                            "commit": os.environ["GITHUB_SHA"], "run": os.environ["GITHUB_RUN_ID"],
+                            "signed": False, "notarized": False,
+                            "note": "Release candidate built by rc.yml. Unsigned: CYW verifies SHA256SUMS.txt and the GitHub asset digest."}, indent=2))
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PikaraScienceStudio-RC-UNSIGNED
+          path: parts/*

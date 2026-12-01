@@ -9,7 +9,10 @@ import { currentProject } from '../store.js';
 import { pageHead } from '../v03/common.js';
 
 const DRAFT_KEY = 'auto.draft';
-const LANG = { 'zh-TW': '僅繁體中文', 'zh-CN': '僅簡體中文', both: '繁體＋簡體中文', en: '英文' };
+const LANG = { 'zh-TW': '僅繁體中文', 'zh-CN': '僅簡體中文', both: '繁體＋簡體中文' };
+// non-Chinese video languages (pipeline/scripts/languages.json); each is a single-language video. Not yet verified
+// end to end by native speakers → labelled as a trial.
+const FOREIGN = [['en-US', '英文', 'English'], ['ja-JP', '日文', '日本語'], ['ko-KR', '韓文', '한국어'], ['de-DE', '德文', 'Deutsch'], ['fr-FR', '法文', 'Français'], ['es-ES', '西班牙文', 'Español']];
 const MODES = [
   { value: 'auto', title: '全自主', desc: 'AI 研究主題並撰寫腳本；下方的內容與要求是方向。', rec: true },
   { value: 'guided', title: '指導', desc: 'AI 必須遵循你的內容、章節與限制，Studio 會自動檢查。' },
@@ -56,6 +59,7 @@ class CreateForm {
     const c = this.c;
     c.mode = c.mode || 'auto';
     c.language = c.language || (c.bilibili ? 'both' : 'zh-TW');
+    if (c.language === 'en') c.language = 'en-US';
     c.assets = Array.isArray(c.assets) ? c.assets : [];
     c.chapters = Array.isArray(c.chapters) ? c.chapters : [];
     c.characters = Array.isArray(c.characters) ? c.characters : [];
@@ -145,12 +149,16 @@ class CreateForm {
         'zh-TW': '繁體中文正式版（台灣配音）。',
         'zh-CN': '直接以簡體中文腳本、大陸用語與大陸配音製作 Bilibili 版，不會先做繁體版。',
         both: '先做繁體中文正式版，再轉成簡體中文（大陸用語、大陸配音）另外渲染 Bilibili 版。',
-        en: '英文旁白、字幕與畫面文字。',
-      }[c.language]));
+      }[c.language] || t('{lang}旁白、字幕與畫面文字。配音使用 CosyVoice 3 跨語言模式（參考聲音是中文旁白），尚未經母語者聽測。', { lang: t((FOREIGN.find((f) => f[0] === c.language) || [])[1] || '') })));
       mount(ytBox, ['zh-TW', 'both'].includes(c.language) ? h('div.row-setting', h('div.grow', h('div.k', t('另做 YouTube 1.5× 版')), h('div.d', t('繁中版加速 1.5 倍，另外輸出影片與字幕。'))), toggle('', !!c.youtube, (v) => { c.youtube = v; this.save(); })) : null);
     };
-    const lang = seg(Object.entries(LANG).map(([value, label]) => ({ value, label: t(label) })), c.language,
-      (v) => { c.language = v; c.bilibili = v === 'zh-CN' || v === 'both'; this.save(); paintLang(); }, { aria: t('輸出語言') });
+    const pick = (v) => { c.language = v; c.bilibili = v === 'zh-CN' || v === 'both'; this.save(); paintLang(); chinese.querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', String(Object.keys(LANG)[i] === v))); };
+    const other = h('select.select', { 'aria-label': t('其他語言（試驗）'), onchange: (e) => { if (e.target.value) pick(e.target.value); } },
+      h('option', { value: '' }, t('其他語言（試驗）…')),
+      FOREIGN.map(([v, zh, native]) => h('option', { value: v, selected: c.language === v || null }, `${t(zh)}（${native}）`)));
+    const chinese = seg(Object.entries(LANG).map(([value, label]) => ({ value, label: t(label) })), c.language,
+      (v) => { other.value = ''; pick(v); }, { aria: t('輸出語言') });
+    const lang = h('div.row', { style: { gap: '10px', flexWrap: 'wrap', alignItems: 'center' } }, chinese, other);
     paintLang();
     const minVal = h('span.val', `${c.minutes} ${t('分鐘')}`);
     const range = h('input', { type: 'range', min: '0.5', max: '20', step: '0.5', value: c.minutes, 'aria-label': t('影片長度（分鐘）') });

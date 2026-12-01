@@ -1,7 +1,7 @@
 // App shell: 10 sections (總覽、新影片、製作狀態、專案、單集編輯、任務佇列、語音工作室、素材庫｜設定、診斷),
 // hash router #/<section>/<tab>?query, theme (light / dark / system), UI language, backend health watch, UI tour harness.
 // 舊路由（#/auto、#/queue、#/doctor …）仍可使用，會轉到新的位置。
-import { t, setLang, getLang, onLang, applyStatic } from './i18n.js';
+import { t, setLang, getLang, onLang, applyStatic, LANGS } from './i18n.js';
 import { h, mount, toast } from './ui.js';
 import { icon } from './icons.js';
 import { hasTauri, call } from './api.js';
@@ -11,6 +11,7 @@ import { setTheme, getThemePref, onThemeChange } from './v03/theme.js';
 import { runTour, runActionTour } from './v03/tour.js';
 import { createBridge, mountReveal } from '../vendor/pikara-splash/pikara-splash.js';
 
+import home from './screens/home.js';
 import dashboard from './screens/dashboard.js';
 import create from './screens/create.js';
 import status from './screens/status.js';
@@ -22,7 +23,7 @@ import assetsx from './screens/assetsx.js';
 import settings from './screens/settingsx.js';
 import diagnostics from './screens/diagnostics.js';
 
-export const SECTIONS = [dashboard, create, status, projectsx, editor, queuex, voice, assetsx, settings, diagnostics];
+export const SECTIONS = [home, dashboard, create, status, projectsx, editor, queuex, voice, assetsx, settings, diagnostics];
 const SEP_BEFORE = SECTIONS.indexOf(settings);
 // v0.2 route ids → section/tab
 const ALIASES = {
@@ -73,7 +74,8 @@ function parseRoute() {
   const first = path.split('/')[0];
   if (ALIASES[first] && !SECTIONS.find((s) => s.id === first)) path = ALIASES[first] + path.slice(first.length);
   const [sid, tab] = path.split('/');
-  const section = SECTIONS.find((s) => s.id === sid) || (store.projects && store.projects.length ? dashboard : projectsx);
+  // no route (app start, after the splash) or an unknown one → the Home screen
+  const section = SECTIONS.find((s) => s.id === sid) || home;
   return { section, tab: tab || null, query: new URLSearchParams(query || '') };
 }
 
@@ -87,6 +89,8 @@ async function route() {
   const content = $('content');
   mount(content);
   content.scrollTop = 0;
+  // page transition (CSS only; see css/home.css)
+  content.classList.remove('page-enter'); void content.offsetWidth; content.classList.add('page-enter');
   const ctx = {
     content, tab, query,
     project: currentProject(),
@@ -110,9 +114,14 @@ async function route() {
 }
 
 function wireLang() {
-  const segEl = $('lang-seg');
-  const sync = () => segEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
-  segEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setLang(b.dataset.lang); });
+  const sel = $('lang-select');
+  mount(sel, LANGS.map((l) => h('option', { value: l.code }, l.native)));
+  const sync = () => { sel.value = getLang(); };
+  sel.addEventListener('change', () => {
+    setLang(sel.value);
+    // the CLI follows the GUI's choice (settings.uiLang); the UI already switched, so a failure here is harmless
+    if (hasTauri) call('settings_set', { settings: { uiLang: getLang() } }).catch(() => {});
+  });
   onLang(() => { sync(); buildNav(); updateProjectChip(); route(); });
   sync();
 }
@@ -186,7 +195,8 @@ async function boot() {
   await Promise.race([route(), new Promise((r) => setTimeout(r, 2500))]);
   if (splash) splash.mainReady().catch(() => {});
   if (info && info.uiTour) { if (info.uiTourActions) runActionTour({ go, info }); else runTour({ go, info, sections: SECTIONS }); return; }
-  showWelcome(go);
+  // the old first-run guide no longer pops over the Home screen; it stays under 專案 → 入門指南
+  void showWelcome;
   if (hasTauri) watchBackend();
 }
 const seenFinal = new Set();

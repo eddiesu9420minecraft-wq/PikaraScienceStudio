@@ -27,7 +27,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DICT = ROOT / "scripts" / "pronunciation.json"
 USER_DICT = ROOT / "pronunciation.user.json"
-LANGS = ("zh-TW", "zh-CN", "en")
+LANGS = ("zh-TW", "zh-CN", "en", "en-US", "ja-JP", "ko-KR", "de-DE", "fr-FR", "es-ES")
+# zh and English also read the shared pronunciation.json (its say{"zh-TW","zh-CN","en"}); every language has its own
+# scripts/pronunciation.<code>.json and an optional project override pronunciation.user.<code>.json
+_SHARED = ("zh-TW", "zh-CN", "en")
+_FILE_CODE = {"en": "en-US"}
 # 不是英數字、也不是底線的邊界（中文字、空白、標點都算邊界）
 _B0, _B1 = r"(?<![A-Za-z0-9_])", r"(?![A-Za-z0-9_])"
 _AUTO_ACRONYM = re.compile(_B0 + r"([A-Z]{2,4})" + _B1)
@@ -72,7 +76,10 @@ class PronunciationEngine:
         if self.lang not in LANGS:
             raise ValueError(f"lang 必須是 {LANGS} 之一，收到 {self.lang!r}")
         self.terms: dict[str, Term] = {}
-        for p in [DEFAULT_DICT, USER_DICT, *map(Path, self.extra_dicts)]:
+        self.code = _FILE_CODE.get(self.lang, self.lang)
+        shared = self.lang in _SHARED
+        own = [ROOT / "scripts" / f"pronunciation.{self.code}.json", ROOT / f"pronunciation.user.{self.code}.json"]
+        for p in [*([DEFAULT_DICT, USER_DICT] if shared else []), *own, *map(Path, self.extra_dicts)]:
             if p.exists():
                 self.load(p)
         # 最長的術語先比對（"Visual Studio Code" 先於 "Code"）
@@ -98,11 +105,12 @@ class PronunciationEngine:
             for m in pat.finditer(text):
                 if free(m.start(), m.end()):
                     taken.append((m.start(), m.end(), t.spoken(self.lang), t.kind, t.source))
-        if self.auto_acronyms and self.lang != "en":
+        zh = self.lang.startswith("zh")
+        if self.auto_acronyms and zh:
             for m in _AUTO_ACRONYM.finditer(text):
                 if free(m.start(), m.end()):
                     taken.append((m.start(), m.end(), spell(m.group(1)), "acronym(auto)", "rule"))
-        if self.lang != "en":
+        if zh:
             dot = "點" if self.lang == "zh-TW" else "点"
             for m in _DOT.finditer(text):
                 if free(m.start(), m.end()):
@@ -121,13 +129,35 @@ class PronunciationEngine:
                 out.append(orig)
             pos = b
         out.append(text[pos:])
-        return "".join(out), changes
+        res = "".join(out)
+        if not zh:
+            res, changes = self._foreign(res, changes)
+        return res, changes
+
+    def _foreign(self, text: str, changes: list[dict]) -> tuple[str, list[dict]]:
+        """Non-Chinese: numbers and units in the video language; Japanese with kanji/hiragana → spaced katakana."""
+        if self.code == "ja-JP":
+            import ja_kana
+            if ja_kana.needs_reading(text) and ja_kana.available():
+                kata, info = ja_kana.to_katakana(text, [Path(p) for p in self.extra_dicts])
+                changes.append({"from": text, "to": kata, "kind": "reading", "source": "sudachi",
+                                **({"unresolved": info["unresolved"]} if info["unresolved"] else {})})
+                return kata, changes
+        from spoken_numbers import speak_numbers
+        res, ch = speak_numbers(self.code, text)
+        return res, changes + ch
 
 
-def lang_for(voice_lang: str | None, cc: str | None = None) -> str:
-    """generate_voiceover_cosy 的語言設定 → 字典語言。"""
+def lang_for(voice_lang: str | None, cc: str | None = None) -> str | None:
+    """generate_voiceover_cosy 的語言設定 → 字典語言（en → "en"；ja-JP／ko-KR／de-DE／fr-FR／es-ES → 自己的字典；
+    沒有字典的語言 → None，不套用，也不改用其他語言的字典）。"""
     if voice_lang and voice_lang.lower().startswith("en"):
         return "en"
+    if voice_lang and not voice_lang.lower().startswith("zh"):
+        for code in LANGS:
+            if code.lower() == voice_lang.lower() or code.split("-")[0] == voice_lang.lower():
+                return code if code not in _SHARED else None
+        return None
     if cc and cc.lower().startswith("t2s"):
         return "zh-CN"
     return "zh-TW"
@@ -135,7 +165,8 @@ def lang_for(voice_lang: str | None, cc: str | None = None) -> str:
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:
-        sys.exit("用法：python scripts/pronunciation.py zh-TW|zh-CN|en \"文字\"")
+        sys.exit("用法：python scripts/pronunciation.py zh-TW|zh-CN|en|ja-JP|ko-KR|de-DE|fr-FR|es-ES \"文字\"")
+    sys.stdout.reconfigure(encoding="utf-8")
     t, ch = PronunciationEngine(sys.argv[1]).apply(" ".join(sys.argv[2:]))
     print(t)
     for c in ch:

@@ -1,0 +1,90 @@
+{
+  "_comment": "Per-language pronunciation dictionary for French. Changes only the text sent to the voice engine (subtitles, narration.json and speak stay as written). terms: longest match first, letter/digit boundaries; say = how the voice engine should read it. units: read after a number only (scripts/spoken_numbers.py); a [singular, plural] pair picks by the number. verified: false = written from the language's conventions, not yet synthesised and checked; 'whisper' = CosyVoice 3 + Whisper in this language agreed; native listening is still needed for every entry. Project overrides: pronunciation.user.fr-FR.json in the project root (same format, loaded last). Numbers in French convention (16 000 / 3,5).",
+  "language": "fr-FR",
+  "terms": [
+    {
+      "term": "NVIDIA",
+      "kind": "brand",
+      "say": "Nvidia",
+      "verified": false
+    },
+    {
+      "term": "Wi-Fi",
+      "kind": "tech",
+      "say": "wifi",
+      "verified": false
+    }
+  ],
+  "units": {
+    "GHz": "gigahertz",
+    "MHz": "mégahertz",
+    "kHz": "kilohertz",
+    "Hz": "hertz",
+    "W": [
+      "watt",
+      "watts"
+    ],
+    "kW": [
+      "kilowatt",
+      "kilowatts"
+    ],
+    "kWh": [
+      "kilowattheure",
+      "kilowattheures"
+    ],
+    "V": [
+      "volt",
+      "volts"
+    ],
+    "mAh": [
+      "milliampère-heure",
+      "milliampères-heures"
+    ],
+    "nm": [
+      "nanomètre",
+      "nanomètres"
+    ],
+    "mm": [
+      "millimètre",
+      "millimètres"
+    ],
+    "cm": [
+      "centimètre",
+      "centimètres"
+    ],
+    "km": [
+      "kilomètre",
+      "kilomètres"
+    ],
+    "kg": [
+      "kilogramme",
+      "kilogrammes"
+    ],
+    "GB": [
+      "gigaoctet",
+      "gigaoctets"
+    ],
+    "Go": [
+      "gigaoctet",
+      "gigaoctets"
+    ],
+    "MB": [
+      "mégaoctet",
+      "mégaoctets"
+    ],
+    "TB": [
+      "téraoctet",
+      "téraoctets"
+    ],
+    "°C": [
+      "degré Celsius",
+      "degrés Celsius"
+    ],
+    "%": "pour cent",
+    "fps": "images par seconde",
+    "ms": [
+      "milliseconde",
+      "millisecondes"
+    ]
+  }
+}

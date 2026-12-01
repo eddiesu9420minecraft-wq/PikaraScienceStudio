@@ -1,0 +1,8 @@
+{
+  "version": "0.4.0-alpha",
+  "commit": "1183e32529e69203385a535829289824be2eec2d",
+  "run": "46553856781",
+  "signed": false,
+  "notarized": false,
+  "note": "Release candidate built by rc.yml. Unsigned: CYW verifies SHA256SUMS.txt and the GitHub asset digest."
+}
