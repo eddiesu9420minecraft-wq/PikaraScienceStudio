@@ -1,6 +1,6 @@
 // 設定 › 硬體與效能 — GPUs detected with native APIs (DXGI / D3D12 / CUDA), the current device assignment per role
 // with reasons, and manual overrides. Every option is generated from the detected hardware (no non-existent devices).
-import { t } from '../i18n.js';
+import { t, getLang } from '../i18n.js';
 import { h, mount, btn, toast, toastError, loading, errorBox, notReady, tag, busy } from '../ui.js';
 import { icon } from '../icons.js';
 import { call, hasTauri } from '../api.js';
@@ -24,7 +24,7 @@ export default {
     const load = async (redetect = false) => {
       let info, s;
       try {
-        [info, s] = await Promise.all([call('hw_info', { projectId: store.projectId, redetect }), call('settings_get')]);
+        [info, s] = await Promise.all([call('hw_info', { projectId: store.projectId, redetect, lang: getLang() }), call('settings_get')]);
       } catch (e) { return mount(ctx.content, h('div.page', errorBox(e, () => load()))); }
       if (ctx.alive()) paint(info, s);
     };

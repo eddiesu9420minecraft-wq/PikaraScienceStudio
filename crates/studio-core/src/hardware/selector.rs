@@ -232,7 +232,17 @@ pub fn select(s: &Snapshot, p: &HwPrefs) -> Assignment {
 pub fn options(s: &Snapshot) -> Value {
     let gs = usable(s);
     let gpu_opts = |filter: &dyn Fn(&Gpu) -> bool| -> Vec<Value> {
-        gs.iter().filter(|g| filter(g)).map(|g| json!({"value": format!("gpu:{}", g.key), "label": format!("{}（{}，{} MiB）", g.name, kind_label(g.kind), g.dedicated_vram_mib)})).collect()
+        // one format string per kind, so the runtime-message catalog can translate the label (msg::tr)
+        gs.iter().filter(|g| filter(g)).map(|g| {
+            let (n, m) = (&g.name, g.dedicated_vram_mib);
+            let label = match g.kind {
+                Kind::Integrated => format!("{n}（內顯，{m} MiB）"),
+                Kind::Discrete => format!("{n}（獨顯，{m} MiB）"),
+                Kind::External => format!("{n}（外接，{m} MiB）"),
+                Kind::Software => format!("{n}（軟體，{m} MiB）"),
+            };
+            json!({"value": format!("gpu:{}", g.key), "label": label})
+        }).collect()
     };
     let has_i = gs.iter().any(|g| g.kind == Kind::Integrated);
     let has_d = gs.iter().any(|g| matches!(g.kind, Kind::Discrete | Kind::External));
@@ -256,7 +266,8 @@ pub fn options(s: &Snapshot) -> Value {
         if state == Some(false) {
             continue; // measured and not working: do not offer it
         }
-        enc.push(json!({"value": id, "label": format!("{}{}", id, if state == Some(true) { "（實測可用）" } else { "（尚未實測）" })}));
+        let label = if state == Some(true) { format!("{id}（實測可用）") } else { format!("{id}（尚未實測）") };
+        enc.push(json!({"value": id, "label": label}));
     }
     enc.push(json!({"value": "libx264", "label": "CPU（libx264）"}));
     json!({"ui": ui, "render": render, "ai": ai, "encoder": enc})

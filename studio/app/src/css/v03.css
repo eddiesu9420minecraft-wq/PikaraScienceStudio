@@ -109,6 +109,8 @@ audio { width: 100%; height: 32px; }
 .setting .control { display: flex; align-items: center; gap: var(--s2); justify-content: flex-end; min-width: 0; }
 .setting .control > div { min-width: 0; overflow-wrap: anywhere; }
 .setting .control .input, .setting .control .select { width: 220px; max-width: 100%; }
+/* WebKit (macOS) paints a select's long label a few px past its box: clip inside the control, keep room for the focus ring */
+.setting .control { overflow: hidden; padding: 3px; margin: -3px; }
 .setting .control .slider { min-width: 0; max-width: 100%; }
 .adv-banner { display: flex; gap: var(--s3); align-items: center; padding: var(--s3) var(--s4); border-radius: var(--r-control); background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.3); font-size: var(--fs-callout); }
 
