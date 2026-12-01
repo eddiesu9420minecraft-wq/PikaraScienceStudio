@@ -143,6 +143,10 @@ fn locale_of(p: &Value) -> Result<(&'static str, bool), String> {
 pub(crate) fn revoice_steps(p: &Value, ctx: &Ctx) -> Result<Vec<Step>, String> {
     let ep = episode_of(p)?;
     let (locale, cn) = locale_of(p)?;
+    // a production delivered from a worktree: its voice lives in projects/<EP>/voice — link the lines back first
+    if let Ok(e) = crate::pipeline::Ep::new(&ctx.root, &ep, locale) {
+        crate::pipeline::restore_delivered_voice(&e);
+    }
     let provider = sp(p, "provider", "cosyvoice");
     if provider != "cosyvoice" {
         return Err(format!("目前只支援 CosyVoice（收到 {provider}）"));
@@ -198,6 +202,9 @@ pub(crate) const RERENDER_MODES: [&str; 3] = ["remux", "affected", "full"];
 pub(crate) fn rerender_steps(p: &Value, ctx: &Ctx) -> Result<Vec<Step>, String> {
     let ep = episode_of(p)?;
     let (locale, cn) = locale_of(p)?;
+    if let Ok(e) = crate::pipeline::Ep::new(&ctx.root, &ep, locale) {
+        crate::pipeline::restore_delivered_voice(&e);
+    }
     let mode = sp(p, "mode", "affected");
     if !RERENDER_MODES.contains(&mode) {
         return Err(format!("mode 必須是 remux／affected／full：{mode}"));

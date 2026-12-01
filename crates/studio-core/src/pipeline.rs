@@ -610,6 +610,22 @@ fn version_insert(c: &Connection, ep: &Ep, kind: &str, item: &str, version: i64,
     Ok(c.last_insert_rowid())
 }
 
+/// Productions delivered from a worktree keep their voice only in `projects/<EP>/voice` (zh-CN: `…/voice/zh-CN`);
+/// the project's `public/` has just the lines voiced in the main checkout. Re-voice and re-render read `public/`,
+/// so missing lines (and their narration-flow copies) are linked back first — existing files are never replaced.
+pub fn restore_delivered_voice(ep: &Ep) -> usize {
+    let mut from = ep.root.join("projects").join(ep.upper()).join("voice");
+    if ep.cn() {
+        from = from.join("zh-CN");
+    }
+    if !from.is_dir() {
+        return 0;
+    }
+    let to = ep.voice_dir();
+    crate::autopilot::worktree::link_files(&from, &to, &|n| n.ends_with(".mp3") || n.ends_with(".json"))
+        + crate::autopilot::worktree::link_files(&from.join("_flow"), &to.join("_flow"), &|n| n.ends_with(".wav"))
+}
+
 fn copy_pair(src_mp3: &Path, dst_mp3: &Path) -> Result<(), String> {
     if let Some(d) = dst_mp3.parent() {
         std::fs::create_dir_all(d).map_err(|e| format!("無法建立 {}：{e}", clean_path(d)))?;
@@ -926,6 +942,26 @@ mod tests {
         assert!(voice_versions(&c, &ep, Some("ep09-02")).iter().any(|v| std::fs::read_to_string(v["path"].as_str().unwrap()).ok().as_deref() == Some("NEW-2")));
         // line 3 candidate kept for review
         assert!(voice_versions(&c, &ep, Some("ep09-03")).iter().any(|v| v["status"] == "candidate"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn delivered_voice_is_linked_back_for_revoice_and_rerender() {
+        let d = proj();
+        let ep = Ep::new(&d, "ep09", "zh-TW").unwrap();
+        // a worktree production: voice only in projects/EP09/voice; public/ has one line voiced in the main checkout
+        let pv = d.join("projects").join("EP09").join("voice");
+        std::fs::create_dir_all(pv.join("_flow")).unwrap();
+        std::fs::write(pv.join("ep09-07.mp3"), "DELIVERED-7").unwrap();
+        std::fs::write(pv.join("ep09-07.json"), "{}").unwrap();
+        std::fs::write(pv.join("_flow").join("ep09-07.wav"), "FLOW-7").unwrap();
+        std::fs::write(pv.join("ep09-01.mp3"), "OLD-DELIVERED-1").unwrap();
+        let n = restore_delivered_voice(&ep);
+        assert_eq!(n, 3, "mp3 + json + flow copy of line 7");
+        assert_eq!(std::fs::read_to_string(ep.voice_dir().join("ep09-07.mp3")).unwrap(), "DELIVERED-7");
+        assert_eq!(std::fs::read_to_string(ep.voice_dir().join("_flow").join("ep09-07.wav")).unwrap(), "FLOW-7");
+        // an existing line in public/ is never replaced
+        assert_ne!(std::fs::read_to_string(ep.voice_dir().join("ep09-01.mp3")).unwrap(), "OLD-DELIVERED-1");
         let _ = std::fs::remove_dir_all(&d);
     }
 
