@@ -1,0 +1,185 @@
+"""Narration flow: a cleaned copy of each voiced line, so lines join into one continuous explanation.
+
+The original CosyVoice file (<line>.mp3) is never modified. The voice stage writes `_flow/<line>.wav` next to it and
+records in <line>.json under "flow": the source SHA, the edits and the word boundaries mapped to the new times.
+build_timeline.py plays the copy only while its source SHA still matches the .mp3 (a re-voiced line falls back to the
+original until the voice stage runs again); copy_pair (re-voice promote / restore / archive) carries the copy along.
+
+What it fixes (measured with voice_flow_check.py on real productions, docs/VOICE_FLOW_REPORT.md):
+1. Silence at the start / end of a clip (0.01–0.6 s, random) is trimmed to a fixed 0.05 s / 0.12 s, so the gap between
+   two sentences is the script's `pauseAfter` and not pauseAfter + random clip padding.
+2. Pauses INSIDE a line: a silence ≥ 0.22 s at a point with no punctuation (the model's mid-phrase hiccup) is shortened
+   to 0.10 s; pauses after punctuation are kept, only capped (comma 0.32 s, sentence end 0.50 s). Only frames below
+   the speech floor are ever removed — never a syllable. Cuts are at zero crossings with 8 ms crossfades.
+3. Loudness: each line's speech level is brought to the same target (± 8 dB at most, peak ≤ −1 dBFS), so a quiet
+   sentence no longer drops out between louder ones (measured spread on EP16: −32 … −16 dB).
+Without word boundaries (alignment failed) only 1 and 3 and the 0.50 s cap apply.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+
+from voice_flow_check import HOP, PUNCT, frames_db, runs, speech_mask
+
+VERSION = 1
+DIR = "_flow"
+LEAD, TRAIL = 0.05, 0.12
+PLAIN_MIN, PLAIN_TO = 0.22, 0.10
+COMMA_CAP, STOP_CAP, UNKNOWN_CAP = 0.32, 0.50, 0.50
+TARGET_DB, MAX_GAIN, PEAK = -20.0, 8.0, 0.89
+FADE = 0.008
+STOP = re.compile(r"[。！？!?；;…]|\.(?!\d)")
+
+
+def flow_path(mp3: Path) -> Path:
+    mp3 = Path(mp3)
+    return mp3.parent / DIR / f"{mp3.stem}.wav"
+
+
+def sha16(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()[:16]
+
+
+def pause_kind(t0: float, bounds: list[dict], text: str) -> str:
+    """'stop' / 'comma' after punctuation, 'plain' in the middle of a phrase, 'unknown' without boundaries."""
+    if not bounds:
+        return "unknown"
+    k = sum(1 for b in bounds if b["end"] <= t0 + 0.05)
+    if k == 0:
+        return "comma"
+    seen = 0
+    for i, ch in enumerate(text):
+        if ch.strip() and not PUNCT.match(ch):
+            seen += 1
+            if seen == k:
+                nxt = text[i + 1:i + 3]
+                if STOP.search(nxt):
+                    return "stop"
+                return "comma" if PUNCT.search(nxt) else "plain"
+    return "comma"
+
+
+def _zc(x: np.ndarray, i: int, win: int) -> int:
+    """nearest zero crossing to sample i within ±win."""
+    a, b = max(1, i - win), min(len(x) - 1, i + win)
+    if b <= a:
+        return i
+    seg = x[a - 1:b]
+    z = np.where(np.signbit(seg[:-1]) != np.signbit(seg[1:]))[0]
+    if len(z) == 0:
+        return i
+    return int(a + z[np.argmin(np.abs(a + z - i))])
+
+
+def process(x: np.ndarray, sr: int, bounds: list[dict], text: str) -> tuple[np.ndarray, list[dict], dict]:
+    db = frames_db(x, sr)
+    mask, floor = speech_mask(db)
+    sp = runs(mask, True)
+    if not sp:
+        return x, bounds, {"skipped": "no speech"}
+    first, last = sp[0][0], sp[-1][1]
+    keep: list[tuple[int, int]] = []  # sample ranges kept, in order
+    edits = []
+    s_lead = _zc(x, max(0, int((first * HOP - LEAD) * sr)), int(0.004 * sr))
+    pos = s_lead
+    for a, b in runs(mask[first:last], False):
+        a, b = first + a, first + b
+        dur = (b - a) * HOP
+        kind = pause_kind(a * HOP, bounds, text)
+        target = {"plain": PLAIN_TO if dur >= PLAIN_MIN else dur, "comma": min(dur, COMMA_CAP), "stop": min(dur, STOP_CAP),
+                  "unknown": min(dur, UNKNOWN_CAP)}[kind]
+        if dur - target < 0.03:
+            continue
+        c0 = _zc(x, int((a * HOP + target / 2) * sr), int(0.004 * sr))
+        c1 = _zc(x, int((b * HOP - target / 2) * sr), int(0.004 * sr))
+        if c1 <= c0:
+            continue
+        keep.append((pos, c0))
+        pos = c1
+        edits.append({"at": round(a * HOP, 3), "was": round(dur, 3), "now": round(target, 3), "kind": kind})
+    s_end = _zc(x, min(len(x), int((last * HOP + TRAIL) * sr)), int(0.004 * sr))
+    keep.append((pos, max(pos, s_end)))
+    # join with short crossfades (the removed parts are silence, so the crossfade only smooths the floor noise)
+    f = int(FADE * sr)
+    y = x[keep[0][0]:keep[0][1]].copy()
+    for s0, s1 in keep[1:]:
+        seg = x[s0:s1]
+        if len(y) > f and len(seg) > f:
+            r = np.linspace(0, 1, f, dtype=np.float32)
+            y = np.concatenate([y[:-f], y[-f:] * (1 - r) + seg[:f] * r, seg[f:]])
+        else:
+            y = np.concatenate([y, seg])
+    # fade the outer edges so the clip never starts or ends on a non-zero sample
+    e = min(f, len(y) // 4)
+    if e > 0:
+        y[:e] *= np.linspace(0, 1, e, dtype=np.float32)
+        y[-e:] *= np.linspace(1, 0, e, dtype=np.float32)
+    # loudness: speech frames' median level → target
+    ydb = frames_db(y, sr)
+    ym, _ = speech_mask(ydb)
+    level = float(np.median(ydb[ym])) if ym.any() else TARGET_DB
+    gain = float(np.clip(TARGET_DB - level, -MAX_GAIN, MAX_GAIN))
+    peak = float(np.abs(y).max()) or 1.0
+    gain = min(gain, 20 * np.log10(PEAK / peak))
+    y = (y * (10 ** (gain / 20))).astype(np.float32)
+
+    # map original times → new times (boundaries, edits)
+    def tmap(t: float) -> float:
+        """original time → time in the copy (a time inside a removed silence maps to the join)."""
+        s_ = t * sr
+        out = 0.0
+        for i, (k0, k1) in enumerate(keep):
+            ov = f if i > 0 else 0
+            if s_ < k0:
+                return max(0.0, out) / sr
+            if s_ <= k1:
+                return max(0.0, out - ov + (s_ - k0)) / sr
+            out += (k1 - k0) - ov
+        return out / sr
+
+    nb = [{**b, "start": round(max(0.0, tmap(b["start"])), 3), "end": round(max(0.0, tmap(b["end"])), 3)} for b in bounds]
+    info = {"lead": round(first * HOP, 3), "trail": round((len(db) - last) * HOP, 3), "edits": edits,
+            "removedSec": round((len(x) - len(y)) / sr, 3), "gainDb": round(gain, 1), "speechDb": round(level, 1)}
+    return y, nb, info
+
+
+def ensure_flow(mp3: Path, meta: dict, sr_out: int = 24000) -> dict | None:
+    """Write _flow/<line>.wav for mp3 (cached by source SHA + VERSION); returns the meta["flow"] record."""
+    import subprocess
+    mp3 = Path(mp3)
+    src = sha16(mp3)
+    old = meta.get("flow") or {}
+    dst = flow_path(mp3)
+    if old.get("sourceSha") == src and old.get("version") == VERSION and dst.exists():
+        return old
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(mp3), "-ac", "1", "-ar", str(sr_out), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.float32).copy()
+    text = meta.get("ttsText") or meta.get("speak") or ""
+    bounds = meta.get("boundaries") or []
+    if meta.get("boundaryText") == "subtitle":  # boundaries follow the subtitle text (Japanese)
+        text = meta.get("subtitle") or text
+    y, nb, info = process(x, sr_out, bounds, text)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(dst.stem + ".part.wav")
+    pcm = (np.clip(y, -1, 1) * 32767).astype("<i2").tobytes()
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "s16le", "-ar", str(sr_out), "-ac", "1", "-i", "pipe:0", "-c:a", "pcm_s16le", str(tmp)],
+                   input=pcm, check=True, capture_output=True)
+    tmp.replace(dst)
+    return {"version": VERSION, "sourceSha": src, "duration": round(len(y) / sr_out, 4), "boundaries": nb, **info}
+
+
+if __name__ == "__main__":
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8")
+    for p in sys.argv[1:]:
+        mp3 = Path(p)
+        mj = mp3.with_suffix(".json")
+        meta = json.loads(mj.read_text(encoding="utf-8")) if mj.exists() else {}
+        rec = ensure_flow(mp3, meta)
+        print(mp3.name, json.dumps({k: v for k, v in rec.items() if k != "boundaries"}, ensure_ascii=False))

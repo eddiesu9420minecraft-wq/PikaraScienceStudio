@@ -841,6 +841,32 @@ def _run(a, lines, todo, out, key, voice, ref, ref_text) -> int:
         print(f"  ≡ {ln['id']} 對上 {st['matched']}/{st['total']} 字  CER {st['cer']:.3f}", flush=True)
     if bad_anchor:
         print("  ! 錨點詞沒有對上任何 ASR 字（會用內插時間）：" + "、".join(bad_anchor))
+    # narration flow: a cleaned copy per line (_flow/<id>.wav: clip padding trimmed, mid-phrase stalls shortened,
+    # loudness matched; voice_flow.py). Originals untouched; cached by source SHA, so existing lines get it once.
+    if os.environ.get("PIKARA_VOICE_FLOW", "1") != "0":
+        from voice_flow import ensure_flow, VERSION as FLOW_VERSION
+        n_flow, n_edit, removed = 0, 0, 0.0
+        for _, ln in lines:
+            mj = out / f"{ln['id']}.json"
+            mp3 = mj.with_suffix(".mp3")
+            if not (mj.exists() and mp3.exists()):
+                continue
+            meta = json.loads(mj.read_text(encoding="utf-8"))
+            if not meta.get("boundaries"):
+                continue
+            try:
+                rec = ensure_flow(mp3, meta)
+            except Exception as e:  # noqa: BLE001  the original stays usable; the timeline falls back to it
+                print(f"  ! {ln['id']} 旁白順暢化失敗（使用原始音檔）：{type(e).__name__}: {e}", flush=True)
+                continue
+            if rec is not meta.get("flow"):
+                meta["flow"] = rec
+                mj.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+                n_flow += 1
+                n_edit += len(rec.get("edits", []))
+                removed += rec.get("removedSec", 0.0)
+        if n_flow:
+            print(f"旁白順暢化 v{FLOW_VERSION}：{n_flow} 句（句首尾空白固定、{n_edit} 處停頓縮短、音量一致；共縮短 {removed:.1f} 秒）", flush=True)
     missing = [ln["id"] for _, ln in lines if not (out / f"{ln['id']}.mp3").exists()]
     noalign = [ln["id"] for _, ln in lines if (out / f"{ln['id']}.json").exists()
                and not json.loads((out / f"{ln['id']}.json").read_text(encoding="utf-8")).get("boundaries")]

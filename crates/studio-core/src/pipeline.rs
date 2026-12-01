@@ -619,6 +619,18 @@ fn copy_pair(src_mp3: &Path, dst_mp3: &Path) -> Result<(), String> {
     if sj.is_file() {
         std::fs::copy(&sj, dst_mp3.with_extension("json")).map_err(|e| format!("複製 {} 失敗：{e}", clean_path(&sj)))?;
     }
+    // the narration flow copy travels with its audio (voice_flow.py: <dir>/_flow/<stem>.wav); a stale copy of the
+    // replaced audio is removed (the timeline would ignore it anyway: its source SHA no longer matches)
+    let flow = |p: &Path| p.parent().map(|d| d.join("_flow").join(format!("{}.wav", p.file_stem().unwrap_or_default().to_string_lossy()))).unwrap_or_default();
+    let (sf, df) = (flow(src_mp3), flow(dst_mp3));
+    if sf.is_file() {
+        if let Some(d) = df.parent() {
+            std::fs::create_dir_all(d).map_err(|e| format!("無法建立 {}：{e}", clean_path(d)))?;
+        }
+        std::fs::copy(&sf, &df).map_err(|e| format!("複製 {} 失敗：{e}", clean_path(&sf)))?;
+    } else if df.is_file() {
+        let _ = std::fs::remove_file(&df);
+    }
     Ok(())
 }
 
@@ -889,6 +901,9 @@ mod tests {
         // good candidate for line 2, bad candidate (wrong text) for line 3
         std::fs::write(cand.join("ep09-02.mp3"), "NEW-2").unwrap();
         std::fs::write(cand.join("ep09-02.json"), json!({"speak": "新的第二句", "duration": 1.8, "alignment": {"cer": 0.05}}).to_string()).unwrap();
+        // its narration flow copy (voice_flow.py) must travel with it
+        std::fs::create_dir_all(cand.join("_flow")).unwrap();
+        std::fs::write(cand.join("_flow").join("ep09-02.wav"), "FLOW-2").unwrap();
         std::fs::write(cand.join("ep09-03.mp3"), "BAD-3").unwrap();
         std::fs::write(cand.join("ep09-03.json"), json!({"speak": "別的句子", "duration": 1.8, "alignment": {"cer": 0.05}}).to_string()).unwrap();
         let r = promote_batch(&c, &ep, "job1", None, false, Some("job1")).unwrap();
@@ -897,6 +912,8 @@ mod tests {
         let live2 = ep.voice_dir().join("ep09-02.mp3");
         let live3 = ep.voice_dir().join("ep09-03.mp3");
         assert_eq!(std::fs::read_to_string(&live2).unwrap(), "NEW-2");
+        let flow2 = ep.voice_dir().join("_flow").join("ep09-02.wav");
+        assert_eq!(std::fs::read_to_string(&flow2).unwrap(), "FLOW-2", "flow copy promoted with its audio");
         assert_eq!(std::fs::read_to_string(&live3).unwrap(), "audio-2", "failed candidate never replaces the current audio");
         // old audio of line 2 kept as v001 and restorable
         let vs = voice_versions(&c, &ep, Some("ep09-02"));
@@ -904,6 +921,7 @@ mod tests {
         assert_eq!(std::fs::read_to_string(old["path"].as_str().unwrap()).unwrap(), "audio-1");
         restore_voice(&c, &ep, "ep09-02", 1, None).unwrap();
         assert_eq!(std::fs::read_to_string(&live2).unwrap(), "audio-1");
+        assert!(!flow2.exists(), "the restored audio had no flow copy: the newer one is removed, not paired with old audio");
         // and the re-voiced audio is still there as a version
         assert!(voice_versions(&c, &ep, Some("ep09-02")).iter().any(|v| std::fs::read_to_string(v["path"].as_str().unwrap()).ok().as_deref() == Some("NEW-2")));
         // line 3 candidate kept for review

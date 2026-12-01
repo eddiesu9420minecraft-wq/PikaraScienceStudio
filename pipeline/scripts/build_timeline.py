@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -49,6 +50,8 @@ ESTIMATE = "--estimate" in sys.argv
 # 使用者的語速設定（0.9／1.0／1.1／1.2）乘在正常語速上：PIKARA_VOICE_TEMPO 或 --voice-tempo。
 NORMAL_CPS = {"src_cn": 4.4}
 VOICE_TEMPO = float(_arg("--voice-tempo", os.environ.get("PIKARA_VOICE_TEMPO", "1.0")) or 1.0)
+# narration flow copies (_flow/<line>.wav from the voice stage); PIKARA_VOICE_FLOW=0 plays the original files
+FLOW = os.environ.get("PIKARA_VOICE_FLOW", "1") != "0"
 _ncps = _arg("--normal-cps")
 NORMAL = float(_ncps) if _ncps else NORMAL_CPS.get(_arg("--src", "src"))
 
@@ -220,6 +223,15 @@ def build(seq_id: str, seq: dict, data: dict) -> dict:
             else:
                 meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else {}
             src_mp3 = mp3
+            # narration flow copy (voice stage, voice_flow.py): play it while it still belongs to this .mp3
+            fl = meta.get("flow") or {}
+            fpath = mp3.parent / "_flow" / f"{mp3.stem}.wav"
+            if FLOW and mp3.exists() and fl.get("sourceSha") and fpath.exists():
+                if hashlib.sha256(mp3.read_bytes()).hexdigest()[:16] == fl["sourceSha"]:
+                    mp3 = fpath
+                    meta = {**meta, "boundaries": fl.get("boundaries") or []}
+                else:
+                    warnings.append(f"{line['id']}：旁白順暢化的複本是舊音檔的，這次使用原始音檔（重新執行配音步驟會更新）")
             if mp3.exists() and abs(tempo - 1) >= 1e-3:
                 mp3 = ensure_tempo(mp3, tempo)  # 從原始檔產生（或取快取），不會對已調速的檔案再套一次
             if mp3.exists():
