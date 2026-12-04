@@ -138,7 +138,13 @@ export type LoadedModel = {
 export const useModel = (id: string, opts: {lod?: number; cloneMaterials?: boolean} = {}): LoadedModel | null => {
   const {lod = 0, cloneMaterials = false} = opts;
   const url = modelUrl(id, lod);
-  const [gltf, setGltf] = useState<GLTF | null>(() => cache.get(url)?.gltf ?? null);
+  // 記住「這份資料屬於哪個檔案」：同一個元件實例可能被 React 沿用去顯示另一個模型（id 或 lod 改變），
+  // 在新模型載入完成之前不能把上一個模型的資料當成新的來用。
+  const [loaded, setLoaded] = useState<{url: string; gltf: GLTF} | null>(() => {
+    const g = cache.get(url)?.gltf;
+    return g ? {url, gltf: g} : null;
+  });
+  const gltf = loaded && loaded.url === url ? loaded.gltf : null;
   const advance = useThree((s) => s.advance);
   // 這一幀要等到「模型已經掛進場景、而且畫布重新畫過」才放行：
   // 只在載入完成時 continueRender 不夠——React 還沒把模型掛上去，而且 ThreeCanvas 只在換幀時重畫。
@@ -154,12 +160,16 @@ export const useModel = (id: string, opts: {lod?: number; cloneMaterials?: boole
     e.refs++;
     e.lastUsed = ++tick;
     let alive = true;
-    if (e.gltf) setGltf(e.gltf);
+    if (e.gltf) {
+      // 已在快取裡，但這個元件上一幀顯示的是別的模型：這一幀同樣要等「新模型掛上去並重畫」才放行
+      if (!loaded || loaded.url !== url) pending.current = delayRender(`engine3d: 切換模型 ${id}`, {timeoutInMilliseconds: 120000});
+      setLoaded({url, gltf: e.gltf});
+    }
     else {
       pending.current = delayRender(`engine3d: 載入模型 ${id}`, {timeoutInMilliseconds: 120000});
       e.promise.then(
         (g) => {
-          if (alive) setGltf(g);
+          if (alive) setLoaded({url, gltf: g});
           else release();
         },
         (err) => {
