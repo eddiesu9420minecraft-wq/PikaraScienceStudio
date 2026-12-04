@@ -71,7 +71,7 @@ const Ctx = createContext<StageCtx>({frame: 0, width: 1920, height: 1080});
 export const useStage = () => useContext(Ctx);
 
 const DEFAULT_POST: Required<{[K in keyof PostOptions]: Exclude<PostOptions[K], false | undefined>}> = {
-  bloom: {strength: 0.42, radius: 0.55, threshold: 1.0},
+  bloom: {strength: 0.3, radius: 0.55, threshold: 1.2},
   ao: {radius: 0.12, intensity: 1.0, thickness: 1.0},
   dof: {aperture: 0.0, maxBlur: 0.008},
 };
@@ -359,7 +359,7 @@ export const StudioLights: React.FC<{
   keyColor?: string;
   rimColor?: string;
   shadowSize?: number;
-}> = ({target = [0, 0, 0], radius = 3, keyIntensity: keyI = 2.6, rim = 3.2, fill = 0.5, keyColor = '#FFE9C8', rimColor = '#7FC8FF', shadowSize = 2048}) => {
+}> = ({target = [0, 0, 0], radius = 3, keyIntensity: keyI = 1.5, rim = 1.7, fill = 0.4, keyColor = '#FFE9C8', rimColor = '#7FC8FF', shadowSize = 2048}) => {
   const ref = useRef<THREE.DirectionalLight>(null);
   const [tx, ty, tz] = target;
   useLayoutEffect(() => {
@@ -388,7 +388,7 @@ export const StudioLights: React.FC<{
 };
 
 /** 接陰影的地面（只顯示陰影與微弱反射，不搶主體）。 */
-export const ShadowFloor: React.FC<{y?: number; size?: number; color?: string; opacity?: number; reflect?: boolean}> = ({y = 0, size = 40, color = '#0B101C', opacity = 1, reflect = false}) => (
+export const ShadowFloor: React.FC<{y?: number; size?: number; color?: string; opacity?: number; reflect?: boolean}> = ({y = 0, size = 40, color = '#05070D', opacity = 1, reflect = false}) => (
   <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, 0]} receiveShadow>
     <planeGeometry args={[size, size]} />
     <meshStandardMaterial color={color} roughness={reflect ? 0.42 : 0.95} metalness={reflect ? 0.35 : 0} transparent={opacity < 1} opacity={opacity} envMapIntensity={0.6} />

@@ -128,13 +128,19 @@ export const BoardWall: React.FC<{
     <group position={position}>
       <group rotation={[Math.PI / 2 - tilt, 0, 0]} scale={scale} position={[0, (d * scale) / 2, 0]}>
         <Model id="motherboard" lod={lod}>
-          {seat.cpu && mounts.cpu ? <Model id="cpu" position={mounts.cpu as [number, number, number]} scale={realScale('cpu', 'motherboard', 1)} parts={cpuParts} lod={1} /> : null}
+          {seat.cpu && mounts.cpu ? <Model id="cpu" position={mounts.cpu as [number, number, number]} scale={realScale('cpu', 'motherboard', 1)} parts={cpuParts} /> : null}
           {seat.ram && mounts.dimm
-            ? mounts.dimm.slice(0, 2).map((p, i) => <Model key={i} id="ram_dimm" position={p as [number, number, number]} rotation={[0, Math.PI / 2, 0]} scale={realScale('ram_dimm', 'motherboard', 1)} lod={1} />)
+            ? mounts.dimm.slice(0, 2).map((p, i) => <Model key={i} id="ram_dimm" position={p as [number, number, number]} rotation={[0, Math.PI / 2, 0]} scale={realScale('ram_dimm', 'motherboard', 1)} />)
             : null}
-          {seat.gpu && mounts.pcie ? (
-            <Model id="gpu_card" position={mounts.pcie as [number, number, number]} scale={realScale('gpu_card', 'motherboard', 1)} lod={1} clips={gpuClipTime !== undefined ? [{name: 'fan_spin', time: gpuClipTime}] : undefined} />
-          ) : null}
+          {seat.gpu && mounts.pcie
+            ? (() => {
+                // 顯示卡插在 PCIe 插槽上：繞 X 轉 90°（卡面垂直於主機板、風扇朝機殼下方），金手指對準插槽
+                const gs = realScale('gpu_card', 'motherboard', 1);
+                const e = ((manifest.models.gpu_card?.mounts ?? {}) as {pcie_edge?: number[]}).pcie_edge ?? [0, 0, 0];
+                const pos: [number, number, number] = [mounts.pcie[0] - gs * e[0], mounts.pcie[1] + gs * e[2], mounts.pcie[2] - gs * e[1]];
+                return <Model id="gpu_card" position={pos} rotation={[Math.PI / 2, 0, 0]} scale={gs} clips={gpuClipTime !== undefined ? [{name: 'fan_spin', time: gpuClipTime}] : undefined} />;
+              })()
+            : null}
           {children}
         </Model>
       </group>
@@ -193,4 +199,10 @@ export const usePartBox = () => {
     return o ? new THREE.Box3().setFromObject(o) : null;
   };
   return {onReady, boxOf, model};
+};
+
+/** 硬切前後的短暫壓黑（換場景時讓切換不刺眼）。 */
+export const Dip: React.FC<{frame: number; at: number; half?: number}> = ({frame, at, half = 9}) => {
+  const o = clamp(1 - Math.abs(frame - at) / half);
+  return o > 0.001 ? <AbsoluteFill style={{background: P.ink, opacity: o, pointerEvents: 'none'}} /> : null;
 };

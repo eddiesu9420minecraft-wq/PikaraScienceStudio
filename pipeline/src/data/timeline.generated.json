@@ -10246,6 +10246,7 @@
         "durationFrames": 3444
       }
     ],
-    "warnings": []
+    "warnings": [],
+    "mix": "assets/audio/mix/test040.wav"
   }
 }
