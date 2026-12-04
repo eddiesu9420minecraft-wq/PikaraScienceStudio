@@ -1,4 +1,5 @@
-import {useLayoutEffect, useMemo, useState} from 'react';
+import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {continueRender, delayRender, staticFile} from 'remotion';
 import {GLTFLoader, type GLTF} from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -138,36 +139,48 @@ export const useModel = (id: string, opts: {lod?: number; cloneMaterials?: boole
   const {lod = 0, cloneMaterials = false} = opts;
   const url = modelUrl(id, lod);
   const [gltf, setGltf] = useState<GLTF | null>(() => cache.get(url)?.gltf ?? null);
+  const advance = useThree((s) => s.advance);
+  // 這一幀要等到「模型已經掛進場景、而且畫布重新畫過」才放行：
+  // 只在載入完成時 continueRender 不夠——React 還沒把模型掛上去，而且 ThreeCanvas 只在換幀時重畫。
+  const pending = useRef<number | null>(null);
+  const release = () => {
+    if (pending.current !== null) {
+      continueRender(pending.current);
+      pending.current = null;
+    }
+  };
   useLayoutEffect(() => {
     const e = load(url);
     e.refs++;
     e.lastUsed = ++tick;
-    let handle: number | null = null;
     let alive = true;
     if (e.gltf) setGltf(e.gltf);
     else {
-      handle = delayRender(`engine3d: 載入模型 ${id}`, {timeoutInMilliseconds: 120000});
+      pending.current = delayRender(`engine3d: 載入模型 ${id}`, {timeoutInMilliseconds: 120000});
       e.promise.then(
         (g) => {
           if (alive) setGltf(g);
-          if (handle !== null) continueRender(handle);
-          handle = null;
+          else release();
         },
         (err) => {
-          if (handle !== null) continueRender(handle);
-          handle = null;
+          release();
           throw err;
         },
       );
     }
     return () => {
       alive = false;
-      if (handle !== null) continueRender(handle);
+      release();
       e.refs--;
       e.lastUsed = ++tick;
       evict();
     };
   }, [url, id]);
+  useEffect(() => {
+    if (!gltf || pending.current === null) return;
+    advance(performance.now()); // 模型的 layout effect（零件狀態）已套用，重畫這一幀
+    release();
+  }, [gltf, advance]);
 
   return useMemo(() => {
     if (!gltf) return null;

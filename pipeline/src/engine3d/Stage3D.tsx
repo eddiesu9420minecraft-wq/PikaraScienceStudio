@@ -186,7 +186,7 @@ const loadHdr = (name: string) => {
 };
 
 const Environment: React.FC<{name: string; intensity: number; asBackground: boolean}> = ({name, intensity, asBackground}) => {
-  const {gl, scene, invalidate} = useThree();
+  const {gl, scene, advance} = useThree();
   const [handle] = useState(() => delayRender(`engine3d: 環境光 ${name}`));
   useLayoutEffect(() => {
     let alive = true;
@@ -203,7 +203,7 @@ const Environment: React.FC<{name: string; intensity: number; asBackground: bool
         scene.backgroundIntensity = 0.5;
         scene.userData.envAsBackground = true;
       }
-      invalidate();
+      advance(performance.now()); // frameloop 是 never：環境光就緒後要自己重畫這一幀
       continueRender(handle);
     };
     if (name === 'room') finish(null);
@@ -215,7 +215,7 @@ const Environment: React.FC<{name: string; intensity: number; asBackground: bool
       pmrem.dispose();
       continueRender(handle);
     };
-  }, [gl, scene, name, asBackground, handle, invalidate]);
+  }, [gl, scene, name, asBackground, handle, advance]);
   useLayoutEffect(() => {
     scene.environmentIntensity = intensity;
   }, [scene, intensity]);
@@ -388,7 +388,7 @@ export const StudioLights: React.FC<{
 };
 
 /** 接陰影的地面（只顯示陰影與微弱反射，不搶主體）。 */
-export const ShadowFloor: React.FC<{y?: number; size?: number; color?: string; opacity?: number; reflect?: boolean}> = ({y = 0, size = 40, color = '#0B101C', opacity = 1, reflect = true}) => (
+export const ShadowFloor: React.FC<{y?: number; size?: number; color?: string; opacity?: number; reflect?: boolean}> = ({y = 0, size = 40, color = '#0B101C', opacity = 1, reflect = false}) => (
   <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, 0]} receiveShadow>
     <planeGeometry args={[size, size]} />
     <meshStandardMaterial color={color} roughness={reflect ? 0.42 : 0.95} metalness={reflect ? 0.35 : 0} transparent={opacity < 1} opacity={opacity} envMapIntensity={0.6} />
