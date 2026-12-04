@@ -234,10 +234,10 @@ def check_models(seq: str, src: str) -> tuple[dict, set[str]]:
     title = "3D 模型（穿模、材質遺失、比例、結構）"
     plan = load(ROOT / src / "data" / "director" / f"{seq}.json") or {}
     used = {m for s in plan.get("scenes", []) for sh_ in s.get("shots") or [] for m in sh_.get("models") or []}
+    # always check all models again: a stale or partial report (one model only) must not decide the result
+    r = sh([PY, str(ROOT / "scripts" / "model_qa.py")]) if (ROOT / "scripts" / "model_qa.py").exists() else None
     q = load(ROOT / "out" / "qa" / "models.json")
     if q is None:
-        r = sh([PY, str(ROOT / "scripts" / "model_qa.py")]) if (ROOT / "scripts" / "model_qa.py").exists() else None
-        q = load(ROOT / "out" / "qa" / "models.json")
         if q is None:
             return chk("models", title, "warn" if not used else "fail", "沒有模型檢查結果（執行 py -3.11 scripts/model_qa.py）" + (f"：{(r.stdout or '')[-200:]}" if r else "")), used
     models = q.get("models") or {}
@@ -251,7 +251,7 @@ def check_models(seq: str, src: str) -> tuple[dict, set[str]]:
             worst = "fail"
             continue
         st = str(m.get("status") or ("pass" if m.get("ok", True) else "fail")).lower()
-        probs = [f"{c.get('id') or c.get('check')}：{c.get('detail') or c.get('message') or ''}" for c in (m.get("checks") or []) if str(c.get("status")).lower() in ("fail", "warn")]
+        probs = [f"{c.get('id') or c.get('check')}：{c.get('detail') or c.get('message') or ''}" for c in (m.get("checks") or []) if str(c.get("status") or c.get("level")).lower() in ("fail", "warn")]
         if st == "fail":
             worst = "fail"
             items.append(f"✗ {mid}：" + "；".join(probs)[:300])
@@ -402,7 +402,7 @@ def main() -> int:
     if det is not None:
         bad = [f for f in det.get("frames", []) if not f.get("ok")]
         checks.append(chk("determinism", "3D 逐幀確定性", "pass" if det.get("ok") else "fail",
-                          f"{det.get('comp')}：{len(det.get('frames', []))} 幀，獨立渲染與依序渲染{'逐位元相同' if det.get('ok') else f'有 {len(bad)} 幀不同'}", [f"幀 {f['frame']}" for f in bad]))
+                          f"{det.get('comp')}：{len(det.get('frames', []))} 幀，獨立渲染與依序渲染{'一致（' + str(sum(1 for f in det.get('frames', []) if f.get('identical', True))) + ' 幀逐位元相同，其餘在 1 個色階以內）' if det.get('ok') else f'有 {len(bad)} 幀不同'}", [f"幀 {f['frame']}" for f in bad]))
     fails = [c for c in checks if c["status"] == "fail"]
     warns = [c for c in checks if c["status"] == "warn"]
     result = {"video": video.name, "seq": a.seq, "fps": fps, "duration": dur, "ok": not fails, "fail": len(fails), "warn": len(warns), "checks": checks}
