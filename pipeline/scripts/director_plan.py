@@ -295,6 +295,14 @@ def validate(c: Ctx, check_acts: bool = False) -> tuple[list[str], list[str], di
             for extra in list(sub.rglob("*.ts*")) if sub.exists() else []:
                 code += extra.read_text(encoding="utf-8")
             code += "".join(x.read_text(encoding="utf-8") for x in act_dir.glob("shared*.ts*"))
+            # components imported from another act folder (test041 reuses ../test040/shared's BoardWall, which loads
+            # motherboard / cpu / ram_dimm / gpu_card itself): one level of relative imports counts as the act's code
+            for rel in sorted(set(re.findall(r"from\s+['\"](\.\.?/[^'\"]+)['\"]", code))):
+                base = (f.parent / rel).resolve()
+                for cand in (base.with_suffix(".tsx"), base.with_suffix(".ts"), base / "index.ts"):
+                    if cand.is_file() and cand.is_relative_to(ROOT / c.src):
+                        code += cand.read_text(encoding="utf-8")
+                        break
             uses3d = "engine3d" in code or "ThreeCanvas" in code
             wants3d = any(sh.get("mode") in ("3d", "hybrid") for sh in s.get("shots") or [])
             if wants3d and not uses3d:

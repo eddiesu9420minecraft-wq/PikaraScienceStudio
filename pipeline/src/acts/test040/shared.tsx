@@ -27,10 +27,10 @@ export const on = (frame: number, at: number, dur = 30, lead = 8) => ease.out(pr
 export const between = (frame: number, a: number, b: number, fade = 14) => clamp((frame - a) / fade) * (1 - clamp((frame - b) / fade));
 
 /** 某幾句台詞的說話區間（角色嘴型用）。n 是這一幕的第幾句（1 起算）。 */
-export const spans = (lines: ActLine[], sid: string, ns: number[]): [number, number][] =>
+export const spans = (lines: ActLine[], sid: string, ns: number[], prefix = 't40'): [number, number][] =>
   ns.map((n) => {
-    const l = lines.find((x) => x.id === `t40-${sid}-${String(n).padStart(2, '0')}`);
-    if (!l) throw new Error(`test040：找不到台詞 t40-${sid}-${n}`);
+    const l = lines.find((x) => x.id === `${prefix}-${sid}-${String(n).padStart(2, '0')}`);
+    if (!l) throw new Error(`找不到台詞 ${prefix}-${sid}-${n}`);
     return [l.from, l.to] as [number, number];
   });
 

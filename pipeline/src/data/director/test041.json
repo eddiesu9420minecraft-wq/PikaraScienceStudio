@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "seq": "test041",
+  "style": "documentary",
+  "target3d": 0.65,
+  "sources": [
+    "NVIDIA GeForce RTX 4090 規格：16,384 個 CUDA 核心",
+    "Hennessy & Patterson, Computer Architecture: A Quantitative Approach（分支預測、快取、SIMD／GPU）",
+    "NVIDIA CUDA C++ Programming Guide：SIMT 執行模型"
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "summary": "以數字反差開場：GPU 一萬六千多個核心 vs CPU 八個，差兩千倍；但指揮的始終是 CPU。為什麼？",
+      "focus": "GPU 晶粒微距 → 整張卡 → CPU；兩者並列，CPU 發出指揮訊號。",
+      "pacing": "medium",
+      "transitionIn": "fade",
+      "bgm": {"mood": "suspense", "intensity": 0.5},
+      "facts": [{"claim": "RTX 4090 有 16,384 個 CUDA 核心；常見桌上型 CPU 約 6–24 核", "source": "NVIDIA、Intel、AMD 公開規格"}],
+      "shots": [
+        {"from": "start", "to": "cpu", "mode": "hybrid", "what": "GPU 晶粒佈局（示意）微距，拉出到整張卡；核心數計數", "models": ["gpu_card"], "camera": {"move": "dolly_out", "subject": "gpu die"}, "lighting": "studio_dark_gold"},
+        {"from": "cpu", "to": "gap", "mode": "hybrid", "what": "橫移到 CPU；核心數 8", "models": ["cpu"], "camera": {"move": "pan", "subject": "cpu"}, "lighting": "studio_dark_gold"},
+        {"from": "gap", "to": "end", "mode": "hybrid", "what": "兩者並列；CPU → GPU 的指揮訊號", "models": ["gpu_card", "cpu"], "camera": {"move": "orbit", "subject": "兩者"}, "lighting": "studio_dark_gold"}
+      ],
+      "sfx": [
+        {"at": "many", "offset": 0.0, "sfx": "signal", "gain": -22, "note": "計數"},
+        {"at": "eight", "offset": 0.0, "sfx": "signal", "gain": -22, "note": "計數"},
+        {"at": "gap", "offset": -0.1, "sfx": "hit", "gain": -21, "note": "反差"},
+        {"at": "decide", "offset": 0.0, "sfx": "data", "gain": -23, "note": "指揮訊號"}
+      ],
+      "hits": [{"at": "gap", "kind": "impact"}]
+    },
+    {
+      "id": "s02",
+      "summary": "CPU 晶粒不是在堆核心：很大面積給快取與分支預測，因為一般程式充滿條件分支。GPU 以硬體角色吐槽一句。",
+      "focus": "頂蓋升起 → 晶粒佈局（示意）標註核心、快取、分支預測；條件分支的程式片段。",
+      "pacing": "medium",
+      "transitionIn": "cut",
+      "bgm": {"mood": "tech_electronic", "intensity": 0.5},
+      "facts": [{"claim": "CPU 晶粒上快取佔很大的面積；分支預測讓 CPU 在條件分支時不必停下來等", "source": "Hennessy & Patterson 第 2、3 章"}],
+      "shots": [
+        {"from": "start", "to": "die", "mode": "3d", "what": "CPU 頂蓋與導熱材料升起", "models": ["cpu"], "camera": {"move": "orbit", "subject": "cpu"}, "lighting": "studio_dark_gold"},
+        {"from": "die", "to": "cache", "mode": "hybrid", "what": "推進晶粒佈局，標註核心", "models": ["cpu"], "camera": {"move": "dolly_in", "subject": "cpu.die 核心"}, "lighting": "studio_dark_gold"},
+        {"from": "cache", "to": "branch", "mode": "hybrid", "what": "沿著晶粒橫移：快取、分支預測", "models": ["cpu"], "camera": {"move": "pan", "subject": "cpu.die 快取／分支預測"}, "lighting": "studio_dark_gold"},
+        {"from": "branch", "to": "quip", "mode": "hybrid", "what": "稍微拉開，條件分支程式片段", "models": ["cpu"], "camera": {"move": "dolly_out", "subject": "cpu.die＋程式片段"}, "lighting": "studio_dark_gold"},
+        {"from": "quip", "to": "end", "mode": "3d", "what": "GPU 以硬體角色吐槽", "models": ["cpu", "char_gpu"], "camera": {"move": "closeup", "subject": "char_gpu"}, "lighting": "studio_dark_gold"}
+      ],
+      "sfx": [
+        {"at": "die", "offset": -0.4, "sfx": "mech", "gain": -19, "note": "頂蓋升起"},
+        {"at": "cache", "offset": 0.0, "sfx": "ui", "gain": -23, "note": "標註"},
+        {"at": "branch", "offset": 0.0, "sfx": "data", "gain": -23, "note": "程式片段"}
+      ],
+      "hits": []
+    },
+    {
+      "id": "s03",
+      "summary": "GPU 的強項是同一道指令同時處理上萬份資料（像素、矩陣、AI）；結論：一個負責想，一個負責算。",
+      "focus": "指令廣播到核心格點的波；拉遠到主機板，CPU 與 GPU 各就各位並標註分工。",
+      "pacing": "medium",
+      "transitionIn": "cut",
+      "bgm": {"mood": "build_up", "intensity": 0.6},
+      "facts": [{"claim": "GPU 以 SIMT 方式讓大量執行緒執行同一道指令", "source": "NVIDIA CUDA C++ Programming Guide"}],
+      "shots": [
+        {"from": "start", "to": {"anchor": "not", "offset": -0.67}, "mode": "3d", "what": "一道指令從上方廣播到核心格點（示意）", "models": ["gpu_card"], "procedural": "核心格點", "camera": {"move": "dolly_out", "subject": "核心格點"}, "lighting": "冷色微觀"},
+        {"from": {"anchor": "not", "offset": -0.67}, "to": "end", "cut": true, "mode": "hybrid", "what": "硬切到主機板全景：CPU 負責想、GPU 負責算", "models": ["motherboard", "cpu", "ram_dimm", "gpu_card"], "camera": {"move": "dolly_out", "subject": "motherboard"}, "lighting": "studio_dark_gold"}
+      ],
+      "sfx": [
+        {"at": "same", "offset": 0.0, "sfx": "signal", "gain": -21, "note": "指令廣播"},
+        {"at": "pixels", "offset": 0.0, "sfx": "compute", "gain": -23, "note": "像素"},
+        {"at": "not", "offset": -0.3, "sfx": "transition", "gain": -20, "note": "切到主機板"},
+        {"at": "compute", "offset": 0.0, "sfx": "hit", "gain": -21, "note": "收尾"}
+      ],
+      "hits": [{"at": "think", "kind": "impact"}]
+    }
+  ]
+}

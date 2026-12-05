@@ -1530,6 +1530,155 @@
         }
       ],
       "speakNormalize": true
+    },
+    "test041": {
+      "voiceEngine": "cosyvoice",
+      "title": "GPU 有兩千倍的核心，為什麼還是 CPU 在指揮？（風格測試）",
+      "style": "documentary",
+      "speakNormalize": true,
+      "demo": "v0.4.0 美術方向測試：紀錄片風格的 60 秒開場",
+      "characters": [
+        {
+          "id": "gpu",
+          "name": "GPU",
+          "concept": "顯示卡（以真實硬體呈現）",
+          "voice": "ref_S3",
+          "pitch": 2
+        }
+      ],
+      "scenes": [
+        {
+          "id": "s01",
+          "title": "兩千倍的差距",
+          "mood": "suspense",
+          "lines": [
+            {
+              "id": "t41-s01-01",
+              "subtitle": "一張高階顯示卡，塞了一萬六千多個運算核心。",
+              "anchors": {
+                "gpu": "顯示卡",
+                "many": "一萬六千"
+              }
+            },
+            {
+              "id": "t41-s01-02",
+              "subtitle": "你電腦裡的 CPU，通常只有八個。",
+              "speak": "你電腦裡的 C P U，通常只有八個。",
+              "anchors": {
+                "cpu": "通常",
+                "eight": "八個"
+              }
+            },
+            {
+              "id": "t41-s01-03",
+              "subtitle": "差了兩千倍。",
+              "anchors": {
+                "gap": "兩千倍"
+              },
+              "pauseAfter": 0.5
+            },
+            {
+              "id": "t41-s01-04",
+              "subtitle": "可是開機、跑系統、決定下一步做什麼的，從來不是顯示卡。",
+              "anchors": {
+                "boot": "開機",
+                "decide": "決定下一步"
+              }
+            },
+            {
+              "id": "t41-s01-05",
+              "subtitle": "為什麼？",
+              "anchors": {
+                "why": "為什麼"
+              },
+              "pauseAfter": 0.6
+            }
+          ]
+        },
+        {
+          "id": "s02",
+          "title": "CPU 不是在堆核心",
+          "mood": "tech_electronic",
+          "lines": [
+            {
+              "id": "t41-s02-01",
+              "subtitle": "把 CPU 的晶粒放大，你會發現它根本不是在堆核心。",
+              "speak": "把 C P U 的晶粒放大，你會發現它根本不是在堆核心。",
+              "anchors": {
+                "die": "晶粒",
+                "notcores": "堆核心"
+              }
+            },
+            {
+              "id": "t41-s02-02",
+              "subtitle": "很大一部分的面積，留給了快取，和預測下一步的電路。",
+              "anchors": {
+                "cache": "快取",
+                "predict": "預測"
+              }
+            },
+            {
+              "id": "t41-s02-03",
+              "subtitle": "因為一般程式充滿了「如果……就……」，下一步要看上一步。",
+              "speak": "因為一般程式充滿了如果怎樣、就怎樣，下一步要看上一步。",
+              "anchors": {
+                "branch": "如果",
+                "depend": "上一步"
+              }
+            },
+            {
+              "id": "t41-s02-04",
+              "subtitle": "這種一直在問「如果」的工作，交給我會排隊排到天亮。",
+              "speak": "這種一直在問如果的工作，交給我會排隊排到天亮。",
+              "speaker": "gpu",
+              "anchors": {
+                "quip": "排隊"
+              },
+              "pauseAfter": 0.6
+            }
+          ]
+        },
+        {
+          "id": "s03",
+          "title": "一個想，一個算",
+          "mood": "build_up",
+          "lines": [
+            {
+              "id": "t41-s03-01",
+              "subtitle": "GPU 的強項，是把同一道指令，同時丟給上萬份資料。",
+              "speak": "G P U 的強項，是把同一道指令，同時丟給上萬份資料。",
+              "anchors": {
+                "same": "同一道指令",
+                "data": "上萬份"
+              }
+            },
+            {
+              "id": "t41-s03-02",
+              "subtitle": "像素、矩陣、AI，全都是這種活。",
+              "speak": "像素、矩陣、A I，全都是這種活。",
+              "anchors": {
+                "pixels": "像素",
+                "matrix": "矩陣"
+              }
+            },
+            {
+              "id": "t41-s03-03",
+              "subtitle": "所以這從來不是誰取代誰。",
+              "anchors": {
+                "not": "取代"
+              }
+            },
+            {
+              "id": "t41-s03-04",
+              "subtitle": "一個負責想，一個負責算。",
+              "anchors": {
+                "think": "負責想",
+                "compute": "負責算"
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }

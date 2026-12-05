@@ -75,6 +75,20 @@ b = [{"text": "一", "start": 0.55, "end": 0.9}, {"text": "二", "start": 0.9, "
 _, nb, info = process(x, SR, b, "一二。")
 check("逐字時間減去切掉的開頭", abs(nb[0]["start"] - (0.55 - info["headCutSec"])) <= 0.005 and abs(nb[1]["end"] - (1.45 - info["headCutSec"])) <= 0.005, str(nb))
 
+# 6b) 最後一個字之後還有 1.5 秒的氣音／含糊聲（比語音小約 22 dB，強到會被當成語音）：對齊到最後一個字時裁掉
+x = np.concatenate([sil(0.3), tone(1.0, 0.3), tone(1.5, 0.3 * 10 ** (-22 / 20), 90.0), sil(0.1)])
+b = [{"text": "一", "start": 0.3, "end": 0.8}, {"text": "二", "start": 0.8, "end": 1.3}]
+y, _, info = process(x, SR, b, "一二。")
+check("最後一個字後的長氣音被裁掉", info.get("tailJunkSec", 0) >= 1.2 and abs(len(y) / SR - (1.0 + LEAD + TRAIL)) <= 0.12, f"{len(y) / SR:.2f}s {info.get('tailJunkSec')}")
+_, _, info = process(x, SR, [{"text": "一", "start": 0.3, "end": 1.3}], "一二。")
+check("最後一個字沒對上時不裁（不會切到字）", "tailJunkSec" not in info, str(info.get("tailJunkSec")))
+x = np.concatenate([sil(0.3), tone(1.0, 0.3), tone(1.5, 0.3 * 10 ** (-8 / 20), 90.0), sil(0.1)])
+_, _, info = process(x, SR, b, "一二。")
+check("字後的聲音只比語音小 8 dB（可能是真的字）時不裁", "tailJunkSec" not in info, str(info.get("tailJunkSec")))
+x = np.concatenate([sil(0.1), tone(0.8, 0.3 * 10 ** (-20 / 20), 90.0), tone(1.0, 0.3), sil(0.2)])
+y, _, info = process(x, SR, [{"text": "一", "start": 0.9, "end": 1.4}, {"text": "二", "start": 1.4, "end": 1.9}], "一二。")
+check("第一個字之前的長氣音被裁掉", info.get("leadJunkSec", 0) >= 0.5, str(info.get("leadJunkSec")))
+
 # 7) 句間間隔依標點
 src = (Path(__file__).parent / "build_timeline.py").read_text(encoding="utf-8")
 ns: dict = {"re": re}

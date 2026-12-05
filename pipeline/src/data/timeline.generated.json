@@ -10248,5 +10248,858 @@
     ],
     "warnings": [],
     "mix": "assets/audio/mix/test040.wav"
+  },
+  "test041": {
+    "id": "test041",
+    "fps": 60,
+    "voiceEngine": "cosyvoice",
+    "duration": 72.4,
+    "totalFrames": 4344,
+    "voiceTempo": {
+      "tempo": 1.0,
+      "rawCps": 3.16,
+      "targetCps": null,
+      "preset": 1.0,
+      "base": 1.0,
+      "method": "none"
+    },
+    "lines": [
+      {
+        "id": "t41-s01-01",
+        "scene": "s01",
+        "subtitle": "一張高階顯示卡，塞了一萬六千多個運算核心。",
+        "speak": "一張高階顯示卡，塞了一萬六千多個運算核心。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s01-01.wav",
+        "start": 0.5,
+        "duration": 5.956,
+        "end": 6.456,
+        "startFrame": 30,
+        "durationFrames": 357,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s01-01.mp3"
+      },
+      {
+        "id": "t41-s01-02",
+        "scene": "s01",
+        "subtitle": "你電腦裡的 CPU，通常只有八個。",
+        "speak": "你電腦裡的 C P U，通常只有八個。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s01-02.wav",
+        "start": 6.85,
+        "duration": 4.998,
+        "end": 11.848,
+        "startFrame": 411,
+        "durationFrames": 300,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s01-02.mp3"
+      },
+      {
+        "id": "t41-s01-03",
+        "scene": "s01",
+        "subtitle": "差了兩千倍。",
+        "speak": "差了兩千倍。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s01-03.wav",
+        "start": 12.233,
+        "duration": 1.93,
+        "end": 14.163,
+        "startFrame": 734,
+        "durationFrames": 116,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s01-03.mp3"
+      },
+      {
+        "id": "t41-s01-04",
+        "scene": "s01",
+        "subtitle": "可是開機、跑系統、決定下一步做什麼的，從來不是顯示卡。",
+        "speak": "可是開機、跑系統、決定下一步做什麼的，從來不是顯示卡。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s01-04.wav",
+        "start": 14.667,
+        "duration": 7.45,
+        "end": 22.117,
+        "startFrame": 880,
+        "durationFrames": 447,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s01-04.mp3"
+      },
+      {
+        "id": "t41-s01-05",
+        "scene": "s01",
+        "subtitle": "為什麼？",
+        "speak": "為什麼？",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s01-05.wav",
+        "start": 22.5,
+        "duration": 1.61,
+        "end": 24.11,
+        "startFrame": 1350,
+        "durationFrames": 97,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s01-05.mp3"
+      },
+      {
+        "id": "t41-s02-01",
+        "scene": "s02",
+        "subtitle": "把 CPU 的晶粒放大，你會發現它根本不是在堆核心。",
+        "speak": "把 C P U 的晶粒放大，你會發現它根本不是在堆核心。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s02-01.wav",
+        "start": 24.8,
+        "duration": 7.487,
+        "end": 32.287,
+        "startFrame": 1488,
+        "durationFrames": 449,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s02-01.mp3"
+      },
+      {
+        "id": "t41-s02-02",
+        "scene": "s02",
+        "subtitle": "很大一部分的面積，留給了快取，和預測下一步的電路。",
+        "speak": "很大一部分的面積，留給了快取，和預測下一步的電路。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s02-02.wav",
+        "start": 32.683,
+        "duration": 5.53,
+        "end": 38.213,
+        "startFrame": 1961,
+        "durationFrames": 332,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s02-02.mp3"
+      },
+      {
+        "id": "t41-s02-03",
+        "scene": "s02",
+        "subtitle": "因為一般程式充滿了「如果……就……」，下一步要看上一步。",
+        "speak": "因為一般程式充滿了如果怎樣、就怎樣，下一步要看上一步。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s02-03.wav",
+        "start": 38.6,
+        "duration": 6.21,
+        "end": 44.81,
+        "startFrame": 2316,
+        "durationFrames": 373,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s02-03.mp3"
+      },
+      {
+        "id": "t41-s02-04",
+        "scene": "s02",
+        "subtitle": "這種一直在問「如果」的工作，交給我會排隊排到天亮。",
+        "speak": "這種一直在問如果的工作，交給我會排隊排到天亮。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s02-04.wav",
+        "start": 45.317,
+        "duration": 6.578,
+        "end": 51.895,
+        "startFrame": 2719,
+        "durationFrames": 395,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s02-04.mp3"
+      },
+      {
+        "id": "t41-s03-01",
+        "scene": "s03",
+        "subtitle": "GPU 的強項，是把同一道指令，同時丟給上萬份資料。",
+        "speak": "G P U 的強項，是把同一道指令，同時丟給上萬份資料。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s03-01.wav",
+        "start": 52.5,
+        "duration": 6.182,
+        "end": 58.682,
+        "startFrame": 3150,
+        "durationFrames": 371,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s03-01.mp3"
+      },
+      {
+        "id": "t41-s03-02",
+        "scene": "s03",
+        "subtitle": "像素、矩陣、AI，全都是這種活。",
+        "speak": "像素、矩陣、A I，全都是這種活。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s03-02.wav",
+        "start": 59.067,
+        "duration": 4.691,
+        "end": 63.758,
+        "startFrame": 3544,
+        "durationFrames": 281,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s03-02.mp3"
+      },
+      {
+        "id": "t41-s03-03",
+        "scene": "s03",
+        "subtitle": "所以這從來不是誰取代誰。",
+        "speak": "所以這從來不是誰取代誰。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s03-03.wav",
+        "start": 64.15,
+        "duration": 2.971,
+        "end": 67.121,
+        "startFrame": 3849,
+        "durationFrames": 178,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s03-03.mp3"
+      },
+      {
+        "id": "t41-s03-04",
+        "scene": "s03",
+        "subtitle": "一個負責想，一個負責算。",
+        "speak": "一個負責想，一個負責算。",
+        "audio": "assets/audio/voiceover_cosy/test041/_flow/t41-s03-04.wav",
+        "start": 67.517,
+        "duration": 3.224,
+        "end": 70.741,
+        "startFrame": 4051,
+        "durationFrames": 193,
+        "voice": {
+          "engine": "cosyvoice3",
+          "model": "Fun-CosyVoice3-0.5B-2512",
+          "mode": "zero_shot",
+          "reference": "D:\\PikaraScience\\tools\\CosyVoice\\reference\\reference.wav",
+          "reference_sha": "5283ade606ac1fe5",
+          "reference_text": "他們將其改造為香草實驗室，報告書依規定是不會做修改，計程車在路上。",
+          "speed": 1.0,
+          "precision": "fp32"
+        },
+        "timingSource": "cosyvoice3 + whisper alignment",
+        "estimated": false,
+        "tempo": 1.0,
+        "sourceAudio": "assets/audio/voiceover_cosy/test041/t41-s03-04.mp3"
+      }
+    ],
+    "cues": [
+      {
+        "text": "一張高階顯示卡",
+        "start": 0.5,
+        "end": 2.503,
+        "from": 30,
+        "to": 150
+      },
+      {
+        "text": "塞了一萬六千多個運算核心。",
+        "start": 2.503,
+        "end": 6.223,
+        "from": 150,
+        "to": 373
+      },
+      {
+        "text": "你電腦裡的 CPU，通常只有八個。",
+        "start": 6.85,
+        "end": 11.724,
+        "from": 411,
+        "to": 703
+      },
+      {
+        "text": "差了兩千倍。",
+        "start": 12.233,
+        "end": 13.403,
+        "from": 734,
+        "to": 804
+      },
+      {
+        "text": "可是開機、跑系統、決定下一步做什麼的",
+        "start": 14.667,
+        "end": 20.567,
+        "from": 880,
+        "to": 1234
+      },
+      {
+        "text": "從來不是顯示卡。",
+        "start": 20.567,
+        "end": 21.907,
+        "from": 1234,
+        "to": 1314
+      },
+      {
+        "text": "為什麼？",
+        "start": 22.5,
+        "end": 23.63,
+        "from": 1350,
+        "to": 1418
+      },
+      {
+        "text": "把 CPU 的晶粒放大",
+        "start": 24.8,
+        "end": 28.797,
+        "from": 1488,
+        "to": 1728
+      },
+      {
+        "text": "你會發現它根本不是在堆核心。",
+        "start": 28.797,
+        "end": 31.817,
+        "from": 1728,
+        "to": 1909
+      },
+      {
+        "text": "很大一部分的面積，留給了快取",
+        "start": 32.683,
+        "end": 35.053,
+        "from": 1961,
+        "to": 2103
+      },
+      {
+        "text": "和預測下一步的電路。",
+        "start": 35.053,
+        "end": 37.933,
+        "from": 2103,
+        "to": 2276
+      },
+      {
+        "text": "因為一般程式充滿了「如果……就……」",
+        "start": 38.6,
+        "end": 42.55,
+        "from": 2316,
+        "to": 2553
+      },
+      {
+        "text": "下一步要看上一步。",
+        "start": 42.55,
+        "end": 44.27,
+        "from": 2553,
+        "to": 2656
+      },
+      {
+        "text": "這種一直在問「如果」的工作",
+        "start": 45.317,
+        "end": 47.807,
+        "from": 2719,
+        "to": 2868
+      },
+      {
+        "text": "交給我會排隊排到天亮。",
+        "start": 47.807,
+        "end": 51.605,
+        "from": 2868,
+        "to": 3096
+      },
+      {
+        "text": "GPU 的強項，是把同一道指令",
+        "start": 52.5,
+        "end": 56.25,
+        "from": 3150,
+        "to": 3375
+      },
+      {
+        "text": "同時丟給上萬份資料。",
+        "start": 56.25,
+        "end": 58.57,
+        "from": 3375,
+        "to": 3514
+      },
+      {
+        "text": "像素、矩陣、AI，全都是這種活。",
+        "start": 59.067,
+        "end": 63.577,
+        "from": 3544,
+        "to": 3815
+      },
+      {
+        "text": "所以這從來不是誰取代誰。",
+        "start": 64.15,
+        "end": 66.93,
+        "from": 3849,
+        "to": 4016
+      },
+      {
+        "text": "一個負責想，一個負責算。",
+        "start": 67.517,
+        "end": 70.331,
+        "from": 4051,
+        "to": 4220
+      }
+    ],
+    "anchors": {
+      "gpu": {
+        "time": 1.43,
+        "frame": 86,
+        "line": "t41-s01-01",
+        "word": "顯示卡",
+        "local": 86
+      },
+      "many": {
+        "time": 4.023,
+        "frame": 241,
+        "line": "t41-s01-01",
+        "word": "一萬六千",
+        "local": 241
+      },
+      "cpu": {
+        "time": 10.344,
+        "frame": 621,
+        "line": "t41-s01-02",
+        "word": "通常",
+        "local": 621
+      },
+      "eight": {
+        "time": 11.284,
+        "frame": 677,
+        "line": "t41-s01-02",
+        "word": "八個",
+        "local": 677
+      },
+      "gap": {
+        "time": 12.763,
+        "frame": 766,
+        "line": "t41-s01-03",
+        "word": "兩千倍",
+        "local": 766
+      },
+      "boot": {
+        "time": 15.487,
+        "frame": 929,
+        "line": "t41-s01-04",
+        "word": "開機",
+        "local": 929
+      },
+      "decide": {
+        "time": 18.707,
+        "frame": 1122,
+        "line": "t41-s01-04",
+        "word": "決定下一步",
+        "local": 1122
+      },
+      "why": {
+        "time": 22.5,
+        "frame": 1350,
+        "line": "t41-s01-05",
+        "word": "為什麼",
+        "local": 1350
+      },
+      "die": {
+        "time": 25.854,
+        "frame": 1551,
+        "line": "t41-s02-01",
+        "word": "晶粒",
+        "local": 81
+      },
+      "notcores": {
+        "time": 31.117,
+        "frame": 1867,
+        "line": "t41-s02-01",
+        "word": "堆核心",
+        "local": 397
+      },
+      "cache": {
+        "time": 34.573,
+        "frame": 2074,
+        "line": "t41-s02-02",
+        "word": "快取",
+        "local": 604
+      },
+      "predict": {
+        "time": 36.153,
+        "frame": 2169,
+        "line": "t41-s02-02",
+        "word": "預測",
+        "local": 699
+      },
+      "branch": {
+        "time": 40.81,
+        "frame": 2449,
+        "line": "t41-s02-03",
+        "word": "如果",
+        "local": 979
+      },
+      "depend": {
+        "time": 43.71,
+        "frame": 2623,
+        "line": "t41-s02-03",
+        "word": "上一步",
+        "local": 1153
+      },
+      "quip": {
+        "time": 49.425,
+        "frame": 2965,
+        "line": "t41-s02-04",
+        "word": "排隊",
+        "local": 1495
+      },
+      "same": {
+        "time": 55.11,
+        "frame": 3307,
+        "line": "t41-s03-01",
+        "word": "同一道指令",
+        "local": 175
+      },
+      "data": {
+        "time": 57.41,
+        "frame": 3445,
+        "line": "t41-s03-01",
+        "word": "上萬份",
+        "local": 313
+      },
+      "pixels": {
+        "time": 59.067,
+        "frame": 3544,
+        "line": "t41-s03-02",
+        "word": "像素",
+        "local": 412
+      },
+      "matrix": {
+        "time": 59.997,
+        "frame": 3600,
+        "line": "t41-s03-02",
+        "word": "矩陣",
+        "local": 468
+      },
+      "not": {
+        "time": 66.25,
+        "frame": 3975,
+        "line": "t41-s03-03",
+        "word": "取代",
+        "local": 843
+      },
+      "think": {
+        "time": 68.097,
+        "frame": 4086,
+        "line": "t41-s03-04",
+        "word": "負責想",
+        "local": 954
+      },
+      "compute": {
+        "time": 69.651,
+        "frame": 4179,
+        "line": "t41-s03-04",
+        "word": "負責算",
+        "local": 1047
+      }
+    },
+    "scenes": [
+      {
+        "id": "s01",
+        "title": "兩千倍的差距",
+        "voiceStart": 0.5,
+        "anchors": {
+          "gpu": {
+            "time": 1.43,
+            "frame": 86,
+            "line": "t41-s01-01",
+            "word": "顯示卡",
+            "local": 86
+          },
+          "many": {
+            "time": 4.023,
+            "frame": 241,
+            "line": "t41-s01-01",
+            "word": "一萬六千",
+            "local": 241
+          },
+          "cpu": {
+            "time": 10.344,
+            "frame": 621,
+            "line": "t41-s01-02",
+            "word": "通常",
+            "local": 621
+          },
+          "eight": {
+            "time": 11.284,
+            "frame": 677,
+            "line": "t41-s01-02",
+            "word": "八個",
+            "local": 677
+          },
+          "gap": {
+            "time": 12.763,
+            "frame": 766,
+            "line": "t41-s01-03",
+            "word": "兩千倍",
+            "local": 766
+          },
+          "boot": {
+            "time": 15.487,
+            "frame": 929,
+            "line": "t41-s01-04",
+            "word": "開機",
+            "local": 929
+          },
+          "decide": {
+            "time": 18.707,
+            "frame": 1122,
+            "line": "t41-s01-04",
+            "word": "決定下一步",
+            "local": 1122
+          },
+          "why": {
+            "time": 22.5,
+            "frame": 1350,
+            "line": "t41-s01-05",
+            "word": "為什麼",
+            "local": 1350
+          }
+        },
+        "voiceEnd": 24.11,
+        "gapAfter": 0.6,
+        "start": 0.0,
+        "end": 24.5,
+        "startFrame": 0,
+        "endFrame": 1470,
+        "durationFrames": 1470
+      },
+      {
+        "id": "s02",
+        "title": "CPU 不是在堆核心",
+        "voiceStart": 24.8,
+        "anchors": {
+          "die": {
+            "time": 25.854,
+            "frame": 1551,
+            "line": "t41-s02-01",
+            "word": "晶粒",
+            "local": 81
+          },
+          "notcores": {
+            "time": 31.117,
+            "frame": 1867,
+            "line": "t41-s02-01",
+            "word": "堆核心",
+            "local": 397
+          },
+          "cache": {
+            "time": 34.573,
+            "frame": 2074,
+            "line": "t41-s02-02",
+            "word": "快取",
+            "local": 604
+          },
+          "predict": {
+            "time": 36.153,
+            "frame": 2169,
+            "line": "t41-s02-02",
+            "word": "預測",
+            "local": 699
+          },
+          "branch": {
+            "time": 40.81,
+            "frame": 2449,
+            "line": "t41-s02-03",
+            "word": "如果",
+            "local": 979
+          },
+          "depend": {
+            "time": 43.71,
+            "frame": 2623,
+            "line": "t41-s02-03",
+            "word": "上一步",
+            "local": 1153
+          },
+          "quip": {
+            "time": 49.425,
+            "frame": 2965,
+            "line": "t41-s02-04",
+            "word": "排隊",
+            "local": 1495
+          }
+        },
+        "voiceEnd": 51.895,
+        "gapAfter": 0.6,
+        "start": 24.5,
+        "end": 52.2,
+        "startFrame": 1470,
+        "endFrame": 3132,
+        "durationFrames": 1662
+      },
+      {
+        "id": "s03",
+        "title": "一個想，一個算",
+        "voiceStart": 52.5,
+        "anchors": {
+          "same": {
+            "time": 55.11,
+            "frame": 3307,
+            "line": "t41-s03-01",
+            "word": "同一道指令",
+            "local": 175
+          },
+          "data": {
+            "time": 57.41,
+            "frame": 3445,
+            "line": "t41-s03-01",
+            "word": "上萬份",
+            "local": 313
+          },
+          "pixels": {
+            "time": 59.067,
+            "frame": 3544,
+            "line": "t41-s03-02",
+            "word": "像素",
+            "local": 412
+          },
+          "matrix": {
+            "time": 59.997,
+            "frame": 3600,
+            "line": "t41-s03-02",
+            "word": "矩陣",
+            "local": 468
+          },
+          "not": {
+            "time": 66.25,
+            "frame": 3975,
+            "line": "t41-s03-03",
+            "word": "取代",
+            "local": 843
+          },
+          "think": {
+            "time": 68.097,
+            "frame": 4086,
+            "line": "t41-s03-04",
+            "word": "負責想",
+            "local": 954
+          },
+          "compute": {
+            "time": 69.651,
+            "frame": 4179,
+            "line": "t41-s03-04",
+            "word": "負責算",
+            "local": 1047
+          }
+        },
+        "voiceEnd": 70.741,
+        "gapAfter": 0.8,
+        "start": 52.2,
+        "end": 72.4,
+        "startFrame": 3132,
+        "endFrame": 4344,
+        "durationFrames": 1212
+      }
+    ],
+    "warnings": [],
+    "mix": "assets/audio/mix/test041.wav"
   }
 }

@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "generatedFrom": "src/data/director/test041.json",
+  "bgm": {
+    "scenes": {
+      "s01": {
+        "mood": "suspense",
+        "intensity": 0.5
+      },
+      "s02": {
+        "mood": "tech_electronic",
+        "intensity": 0.5
+      },
+      "s03": {
+        "mood": "build_up",
+        "intensity": 0.6
+      }
+    },
+    "hits": [
+      {
+        "scene": "s01",
+        "kind": "impact",
+        "offset": 0.0,
+        "at": "gap"
+      },
+      {
+        "scene": "s03",
+        "kind": "impact",
+        "offset": 0.0,
+        "at": "think"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "scene": "s01",
+      "id": "signal_blip_01",
+      "offset": 0.0,
+      "at": "many",
+      "gain": -22,
+      "note": "計數"
+    },
+    {
+      "scene": "s01",
+      "id": "signal_blip_02",
+      "offset": 0.0,
+      "at": "eight",
+      "gain": -22,
+      "note": "計數"
+    },
+    {
+      "scene": "s01",
+      "id": "hit_soft_boom_01",
+      "offset": -0.1,
+      "at": "gap",
+      "gain": -21,
+      "note": "反差"
+    },
+    {
+      "scene": "s01",
+      "id": "data_tick_01",
+      "offset": 0.0,
+      "at": "decide",
+      "gain": -23,
+      "note": "指揮訊號"
+    },
+    {
+      "scene": "s02",
+      "id": "mech_click_01",
+      "offset": -0.4,
+      "at": "die",
+      "gain": -19,
+      "note": "頂蓋升起"
+    },
+    {
+      "scene": "s02",
+      "id": "ui_click_01",
+      "offset": 0.0,
+      "at": "cache",
+      "gain": -23,
+      "note": "標註"
+    },
+    {
+      "scene": "s02",
+      "id": "data_burst_01",
+      "offset": 0.0,
+      "at": "branch",
+      "gain": -23,
+      "note": "程式片段"
+    },
+    {
+      "scene": "s03",
+      "id": "signal_double_01",
+      "offset": 0.0,
+      "at": "same",
+      "gain": -21,
+      "note": "指令廣播"
+    },
+    {
+      "scene": "s03",
+      "id": "compute_accent_01",
+      "offset": 0.0,
+      "at": "pixels",
+      "gain": -23,
+      "note": "像素"
+    },
+    {
+      "scene": "s03",
+      "id": "transition_riser_impact_01",
+      "offset": -0.3,
+      "at": "not",
+      "gain": -20,
+      "note": "切到主機板"
+    },
+    {
+      "scene": "s03",
+      "id": "hit_braam_lite_01",
+      "offset": 0.0,
+      "at": "compute",
+      "gain": -21,
+      "note": "收尾"
+    }
+  ],
+  "ambience": []
+}
