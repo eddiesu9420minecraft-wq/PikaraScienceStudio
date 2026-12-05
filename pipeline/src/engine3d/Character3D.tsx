@@ -1,6 +1,14 @@
 import React, {useMemo} from 'react';
 import {clamp, ease, lerp} from '../lib/anim';
 import {Model, type ClipPlay, type PartState} from './Model';
+import {useStyle} from './style';
+
+/** 紀錄片／電影感風格：角色以對應的真實硬體模型呈現（不畫眼睛、嘴巴與四肢）。 */
+const PERSONA: Record<string, {model: string; color: string; scale: number; tilt: number}> = {
+  char_cpu: {model: 'cpu', color: '#FFB547', scale: 0.62, tilt: 1.05},
+  char_gpu: {model: 'gpu_card', color: '#39D6B8', scale: 1.05, tilt: 1.15},
+  char_ram: {model: 'ram_dimm', color: '#8E8BFF', scale: 0.9, tilt: 0.0},
+};
 
 /**
  * 擬人化 3D 角色（char_cpu／char_gpu／char_ram…）：骨架動畫片段＋表情 Morph Target＋視線＋自動眨眼＋說話嘴型。
@@ -65,6 +73,7 @@ export const Character3D: React.FC<{
   nodes?: {mouth?: string; eyes?: string[]; pupils?: string[]};
   pupilRange?: number;
 }> = ({id, frame, fps = 60, position = [0, 0, 0], yaw = 0, scale = 1, acts = [{at: 0, clip: 'idle'}], moods = [], speaking = [], look = [0, 0], enterAt, exitAt, parts, seed = 0, lod = 0, nodes, pupilRange = 0.012}) => {
+  const style = useStyle();
   const mouthNode = nodes?.mouth ?? 'mouth';
   const eyeNodes = nodes?.eyes ?? ['eye_L', 'eye_R'];
   const pupilNodes = nodes?.pupils ?? ['pupil_L', 'pupil_R'];
@@ -137,5 +146,56 @@ export const Character3D: React.FC<{
     return m;
   }, [mouthNode, eyeNodes.join(','), open, blink, mood.smile, mood.frown, mood.o]);
 
+  const persona = style.characters === 'persona' ? PERSONA[id] : undefined;
+  if (persona) {
+    return <PersonaHardware frame={frame} fps={fps} persona={persona} position={position} yaw={yaw} scale={Math.max(0.0001, s)} visible={visible} talk={open} acts={acts} />;
+  }
   return <Model id={id} lod={lod} position={position} rotation={[0, yaw, 0]} scale={Math.max(0.0001, s)} visible={visible} clips={clips} morphs={morphs} parts={partState} />;
+};
+
+/**
+ * 「會說話的硬體」：真實的硬體模型懸浮在原本角色的位置，緩慢轉動；說話時底下的細光環隨音節擴散（像聲紋），
+ * 情緒動作（cheer、wave）只表現成一點點傾斜與高度變化——幽默留在台詞裡，畫面維持成熟的質感。
+ */
+const PersonaHardware: React.FC<{frame: number; fps: number; persona: {model: string; color: string; scale: number; tilt: number}; position: [number, number, number]; yaw: number; scale: number; visible: boolean; talk: number; acts: CharAct[]}> = ({
+  frame,
+  fps,
+  persona,
+  position,
+  yaw,
+  scale,
+  visible,
+  talk,
+  acts,
+}) => {
+  const t = frame / fps;
+  const cur = [...acts].sort((a, b) => a.at - b.at).filter((a) => frame >= a.at).pop()?.clip ?? 'idle';
+  const lively = cur === 'cheer' || cur === 'wave' ? 1 : cur === 'think' ? -0.5 : 0;
+  const bob = 0.02 * Math.sin(t * 1.7) + 0.03 * lively * Math.max(0, Math.sin(t * 6));
+  const lean = 0.06 * Math.sin(t * 0.9) + 0.08 * lively * Math.sin(t * 3);
+  const ring = 0.55 + 0.45 * talk;
+  return (
+    <group position={position} rotation={[0, yaw, 0]} scale={scale} visible={visible}>
+      <group position={[0, 0.55 + bob, 0]} rotation={[persona.tilt, t * 0.25, lean]}>
+        <group position={[0, 0, 0]} scale={persona.scale}>
+          <Model id={persona.model} position={[0, -0.05, 0]} lod={1} />
+        </group>
+      </group>
+      {/* 聲紋光環：只有說話時亮 */}
+      {[0, 1, 2].map((k) => {
+        const ph = (t * 1.6 + k / 3) % 1;
+        const a = talk > 0.02 ? (1 - ph) * 0.9 * Math.min(1, talk * 3) : 0;
+        return (
+          <mesh key={k} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012 + k * 0.001, 0]} scale={(0.42 + ph * 0.35) * ring} userData={{noDepth: true}} visible={a > 0.01}>
+            <ringGeometry args={[0.96, 1, 96]} />
+            <meshBasicMaterial color={persona.color} transparent opacity={a} toneMapped={false} depthWrite={false} />
+          </mesh>
+        );
+      })}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]} userData={{noDepth: true}}>
+        <ringGeometry args={[0.4, 0.405, 96]} />
+        <meshBasicMaterial color={persona.color} transparent opacity={0.35} toneMapped={false} depthWrite={false} />
+      </mesh>
+    </group>
+  );
 };

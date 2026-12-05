@@ -187,7 +187,9 @@ def split_cues(text: str) -> list[str]:
 
 # 語音結束到下一句語音開始的目標靜音（秒），依這一句結尾的標點。複本本身在頭尾各留了一小段緩衝
 # （voice_flow.LEAD 0.04 s、TRAIL 0.12 s），這裡扣掉，讓「聽到的」間隔等於目標值。
-GAP_TARGET = {"comma": 0.30, "stop": 0.55, "ask": 0.60, "trail": 0.75, "none": 0.40}
+# 逗號：一句話還沒說完，只是換到下一個音檔——聽到的間隔要和句子裡面的逗號一樣短（120–180 ms），不能因為剛好
+# 切成兩個音檔就多停一拍。音檔自己的緩衝（0.16 s）已經在這個範圍內，所以逗號結尾的句子後面不再另外加靜音。
+GAP_TARGET = {"comma": 0.15, "stop": 0.55, "ask": 0.60, "trail": 0.75, "none": 0.32}
 CLIP_PADDING = 0.04 + 0.12
 SPEAKER_CHANGE = 0.12
 
@@ -207,7 +209,7 @@ def punct_pause(subtitle: str, speaker_changes: bool = False) -> float:
     else:
         kind = "none"
     gap = GAP_TARGET[kind] + (SPEAKER_CHANGE if speaker_changes else 0.0)
-    return round(max(0.05, gap - CLIP_PADDING), 3)
+    return round(max(0.0, gap - CLIP_PADDING), 3)
 
 
 def build(seq_id: str, seq: dict, data: dict) -> dict:
@@ -347,7 +349,9 @@ def build(seq_id: str, seq: dict, data: dict) -> dict:
                 pause = d["pauseAfter"]
             if last_line:
                 span["gapAfter"] = pause
-            t = snap(t + dur + pause)
+            # 幕與幕的交界對齊 0.1 秒格點（場景級增量渲染需要）；幕內的句子只對齊到影格，
+            # 否則每一句後面都會被格點多加 0–0.1 秒，短停頓（逗號 0.15 秒）就不準了。
+            t = snap(t + dur + pause) if (last_line or not used_flow) else round((t + dur + pause) * fps) / fps
         scene_spans.append(span)
     total = snap(t - (pause if lines_out else 0) + d["tail"])
     # 每一幕的畫面範圍：在兩幕之間的停頓正中間切開（第一幕從 0、最後一幕到結尾）。

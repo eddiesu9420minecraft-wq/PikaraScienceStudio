@@ -16,3 +16,4 @@ export * from './Character3D';
 export * from './rigs';
 export * from './fx';
 export * from './labels';
+export * from './style';

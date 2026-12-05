@@ -4,7 +4,7 @@ import {AbsoluteFill} from 'remotion';
 import {clamp, ease, lerp, progress} from '../../lib/anim';
 import {palette as P} from '../../theme/palette';
 import {fontStack} from '../../theme/fonts';
-import {Model, manifest, type LoadedModel, type PartState} from '../../engine3d';
+import {Model, manifest, useStyle, MONO, type LoadedModel, type PartState} from '../../engine3d';
 import type {ActLine} from '../types';
 
 /**
@@ -54,7 +54,7 @@ export const FadeEdges: React.FC<{frame: number; duration: number; fadeIn?: numb
 
 export const Schematic: React.FC<{show: number; x?: number; y?: number; text?: string}> = ({show, x = 1690, y = 84, text = '示意圖'}) =>
   show > 0.01 ? (
-    <div style={{position: 'absolute', left: x, top: y, opacity: show * 0.85, fontFamily: fontStack, fontSize: 24, letterSpacing: '0.2em', color: P.mist, border: `1.5px solid ${P.line}`, padding: '6px 16px 6px 20px', borderRadius: 4, background: 'rgba(9,13,24,0.55)'}}>{text}</div>
+    <div style={{position: 'absolute', left: x, top: y, opacity: show * 0.85, fontFamily: fontStack, fontSize: 20, letterSpacing: '0.16em', color: P.mist, border: `1px solid ${P.line}`, padding: '5px 14px 5px 16px', borderRadius: 2, background: 'rgba(9,13,24,0.4)'}}>{text}</div>
   ) : null;
 
 /** 大數字計數（跳動到目標值）。 */
@@ -74,23 +74,24 @@ export const Counter: React.FC<{frame: number; from: number; value: number; x: n
   text,
   until,
 }) => {
+  const tech = useStyle().ui === 'tech';
   const k = ease.out(progress(frame, start, start + dur));
   const show = clamp((frame - start + 10) / 14) * (until === undefined ? 1 : 1 - clamp((frame - until) / 16));
   if (show <= 0) return null;
   const n = Math.round(lerp(from, value, k));
   return (
     <div style={{position: 'absolute', left: align === 'left' ? x : undefined, right: align === 'right' ? 1920 - x : undefined, top: y, width: align === 'center' ? 0 : undefined, opacity: show, transform: `translateY(${(1 - show) * 24}px)`, textAlign: align, fontFamily: fontStack, whiteSpace: 'nowrap', display: align === 'center' ? 'flex' : 'block', flexDirection: 'column', alignItems: 'center'}}>
-      <div style={{fontSize: size, fontWeight: 800, color, lineHeight: 1, fontVariantNumeric: 'tabular-nums', textShadow: `0 0 40px ${color}55`}}>
+      <div style={{fontSize: tech ? size * 0.82 : size, fontWeight: tech ? 300 : 800, fontFamily: tech ? MONO : undefined, color, lineHeight: 1, fontVariantNumeric: 'tabular-nums', letterSpacing: tech ? '-0.02em' : undefined, textShadow: tech ? 'none' : `0 0 40px ${color}55`}}>
         {text ?? n.toLocaleString('en-US')}
         <span style={{fontSize: size * 0.36, marginLeft: 10, fontWeight: 700}}>{suffix}</span>
       </div>
-      <div style={{fontSize: 34, color: P.paper, marginTop: 14, fontWeight: 500, letterSpacing: '0.06em'}}>{label}</div>
+      <div style={{fontSize: tech ? 26 : 34, color: tech ? P.mist : P.paper, marginTop: 14, fontWeight: tech ? 400 : 500, letterSpacing: '0.06em', borderTop: tech ? `1px solid ${color}88` : undefined, paddingTop: tech ? 10 : 0}}>{label}</div>
     </div>
   );
 };
 
 /** 畫面上的關鍵詞（旁白念到時出現）：大字＋細底線，不加卡片。 */
-export const Term: React.FC<{frame: number; at: number; until?: number; text: string; sub?: string; x?: number; y?: number; color?: string; size?: number; align?: 'left' | 'center' | 'right'}> = ({frame, at, until, text, sub, x = 960, y = 150, color = AMBER, size = 76, align = 'center'}) => {
+const SoftTerm: React.FC<{frame: number; at: number; until?: number; text: string; sub?: string; x?: number; y?: number; color?: string; size?: number; align?: 'left' | 'center' | 'right'}> = ({frame, at, until, text, sub, x = 960, y = 150, color = AMBER, size = 76, align = 'center'}) => {
   const k = on(frame, at, 26, 6);
   const out = until === undefined ? 0 : ease.in(clamp((frame - until) / 14));
   const o = k * (1 - out);
@@ -104,6 +105,29 @@ export const Term: React.FC<{frame: number; at: number; until?: number; text: st
     </div>
   );
 };
+
+/** 科技設計語言的字卡：等寬字型的小標（章節代號）＋細線＋中等字重的標題，不加光暈。 */
+const TechTerm: typeof SoftTerm = ({frame, at, until, text, sub, x = 960, y = 150, color = AMBER, size = 76, align = 'center'}) => {
+  const k = on(frame, at, 22, 6);
+  const out = until === undefined ? 0 : ease.in(clamp((frame - until) / 14));
+  const o = k * (1 - out);
+  if (o <= 0.001) return null;
+  const s = size * 0.72;
+  const tx = align === 'center' ? '-50%' : align === 'right' ? '-100%' : '0';
+  return (
+    <div style={{position: 'absolute', left: x, top: y, transform: `translate(${tx}, ${(1 - k) * 12}px)`, opacity: o, fontFamily: fontStack, textAlign: align, whiteSpace: 'nowrap'}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 14, justifyContent: align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start', marginBottom: 10}}>
+        <div style={{width: 8, height: 8, background: color}} />
+        <div style={{height: 1.5, width: 120 * k, background: color, opacity: 0.85}} />
+      </div>
+      <div style={{fontSize: s, fontWeight: 600, color: P.paper, letterSpacing: '0.02em', textShadow: '0 2px 18px rgba(0,0,0,0.6)'}}>{text}</div>
+      {sub ? <div style={{fontSize: s * 0.4, color: P.mist, marginTop: 10, letterSpacing: '0.04em', fontWeight: 400}}>{sub}</div> : null}
+    </div>
+  );
+};
+
+/** 畫面上的關鍵詞（旁白念到時出現）。紀錄片風格用 TechTerm，卡通風格用原本的大字卡。 */
+export const Term: typeof SoftTerm = (p) => (useStyle().ui === 'tech' ? <TechTerm {...p} /> : <SoftTerm {...p} />);
 
 // ------------------------------------------------------------------ 3D 佈景
 /**
@@ -181,11 +205,14 @@ export const Block: React.FC<{position: [number, number, number] | THREE.Vector3
     return g;
   }, [size[0], size[1], size[2]]);
   useLayoutEffect(() => () => geo.dispose(), [geo]);
+  const tech = useStyle().ui === 'tech';
   const pos = Array.isArray(position) ? position : ([position.x, position.y, position.z] as [number, number, number]);
+  const body = useMemo(() => (tech ? new THREE.Color(color).lerp(new THREE.Color('#1A2233'), 0.55) : new THREE.Color(color)), [color, tech]);
   if (opacity <= 0.002 || scale <= 0.002) return null;
+  // 紀錄片風格：深色金屬外殼、只有邊緣與內部微微發光（像晶片上的訊號），不是糖果色的發光方塊
   return (
     <mesh geometry={geo} position={pos} rotation={rotation} scale={scale} castShadow receiveShadow>
-      <meshStandardMaterial color={color} emissive={color} emissiveIntensity={glow} roughness={0.35} metalness={0.2} transparent={opacity < 1} opacity={opacity} />
+      <meshStandardMaterial color={body} emissive={color} emissiveIntensity={tech ? glow * 0.45 : glow} roughness={tech ? 0.38 : 0.35} metalness={tech ? 0.75 : 0.2} transparent={opacity < 1} opacity={opacity} />
     </mesh>
   );
 };

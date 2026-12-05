@@ -5774,8 +5774,8 @@
     "id": "test040",
     "fps": 60,
     "voiceEngine": "cosyvoice",
-    "duration": 450.0,
-    "totalFrames": 27000,
+    "duration": 441.5,
+    "totalFrames": 26490,
     "voiceTempo": {
       "tempo": 1.0,
       "rawCps": 3.1,
@@ -5817,11 +5817,11 @@
         "subtitle": "這台電腦，以後歸我管！",
         "speak": "這台電腦，以後歸我管！",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s01-02.wav",
-        "start": 4.8,
-        "duration": 3.65,
-        "end": 8.45,
-        "startFrame": 288,
-        "durationFrames": 219,
+        "start": 4.783,
+        "duration": 3.459,
+        "end": 8.242,
+        "startFrame": 287,
+        "durationFrames": 208,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -5843,10 +5843,10 @@
         "subtitle": "可以啊。那你先自己開機。",
         "speak": "可以啊。那你先自己開機。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s01-03.wav",
-        "start": 9.1,
+        "start": 8.85,
         "duration": 3.38,
-        "end": 12.48,
-        "startFrame": 546,
+        "end": 12.23,
+        "startFrame": 531,
         "durationFrames": 203,
         "voice": {
           "engine": "cosyvoice3",
@@ -5869,10 +5869,10 @@
         "subtitle": "顯示卡當場愣住。",
         "speak": "顯示卡當場愣住。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s01-04.wav",
-        "start": 13.5,
+        "start": 13.233,
         "duration": 3.16,
-        "end": 16.66,
-        "startFrame": 810,
+        "end": 16.393,
+        "startFrame": 794,
         "durationFrames": 190,
         "voice": {
           "engine": "cosyvoice3",
@@ -5895,10 +5895,10 @@
         "subtitle": "我最喜歡看這種場面了。",
         "speak": "我最喜歡看這種場面了。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s01-05.wav",
-        "start": 17.3,
+        "start": 17.0,
         "duration": 2.7,
-        "end": 20.0,
-        "startFrame": 1038,
+        "end": 19.7,
+        "startFrame": 1020,
         "durationFrames": 162,
         "voice": {
           "engine": "cosyvoice3",
@@ -5921,10 +5921,10 @@
         "subtitle": "這個問題，其實很多人都想過。",
         "speak": "這個問題，其實很多人都想過。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s01-06.wav",
-        "start": 20.8,
+        "start": 20.5,
         "duration": 2.44,
-        "end": 23.24,
-        "startFrame": 1248,
+        "end": 22.94,
+        "startFrame": 1230,
         "durationFrames": 146,
         "voice": {
           "engine": "cosyvoice3",
@@ -5947,11 +5947,11 @@
         "subtitle": "一張顯示卡上的 GPU，運算核心動輒上萬個；",
         "speak": "一張顯示卡上的 G P U，運算核心動輒上萬個；",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s01-07.wav",
-        "start": 23.7,
-        "duration": 7.821,
-        "end": 31.521,
-        "startFrame": 1422,
-        "durationFrames": 469,
+        "start": 23.333,
+        "duration": 7.683,
+        "end": 31.016,
+        "startFrame": 1400,
+        "durationFrames": 461,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -5973,10 +5973,10 @@
         "subtitle": "桌上型電腦的 CPU，通常只有六到二十幾個核心。",
         "speak": "桌上型電腦的 C P U，通常只有六到二十幾個核心。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s01-08.wav",
-        "start": 31.7,
+        "start": 31.017,
         "duration": 5.791,
-        "end": 37.491,
-        "startFrame": 1902,
+        "end": 36.808,
+        "startFrame": 1861,
         "durationFrames": 347,
         "voice": {
           "engine": "cosyvoice3",
@@ -5999,10 +5999,10 @@
         "subtitle": "光看數字，GPU 明明強得多。",
         "speak": "光看數字，G P U 明明強得多。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s01-09.wav",
-        "start": 37.9,
+        "start": 37.2,
         "duration": 4.728,
-        "end": 42.628,
-        "startFrame": 2274,
+        "end": 41.928,
+        "startFrame": 2232,
         "durationFrames": 284,
         "voice": {
           "engine": "cosyvoice3",
@@ -6025,10 +6025,10 @@
         "subtitle": "那為什麼，GPU 沒辦法完全取代 CPU？",
         "speak": "那為什麼，G P U 沒辦法完全取代 C P U？",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s01-10.wav",
-        "start": 43.1,
+        "start": 42.317,
         "duration": 4.43,
-        "end": 47.53,
-        "startFrame": 2586,
+        "end": 46.747,
+        "startFrame": 2539,
         "durationFrames": 266,
         "voice": {
           "engine": "cosyvoice3",
@@ -6051,10 +6051,10 @@
         "subtitle": "答案，藏在兩顆晶片的內部。",
         "speak": "答案，藏在兩顆晶片的內部。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s01-11.wav",
-        "start": 48.5,
+        "start": 47.65,
         "duration": 7.69,
-        "end": 56.19,
-        "startFrame": 2910,
+        "end": 55.34,
+        "startFrame": 2859,
         "durationFrames": 461,
         "voice": {
           "engine": "cosyvoice3",
@@ -6077,10 +6077,10 @@
         "subtitle": "先把 CPU 拆開。",
         "speak": "先把 C P U 拆開。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-01.wav",
-        "start": 57.0,
+        "start": 56.2,
         "duration": 2.1,
-        "end": 59.1,
-        "startFrame": 3420,
+        "end": 58.3,
+        "startFrame": 3372,
         "durationFrames": 126,
         "voice": {
           "engine": "cosyvoice3",
@@ -6103,10 +6103,10 @@
         "subtitle": "最上面這塊金屬，是幫忙散熱的頂蓋。",
         "speak": "最上面這塊金屬，是幫忙散熱的頂蓋。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-02.wav",
-        "start": 59.5,
+        "start": 58.683,
         "duration": 3.53,
-        "end": 63.03,
-        "startFrame": 3570,
+        "end": 62.213,
+        "startFrame": 3521,
         "durationFrames": 212,
         "voice": {
           "engine": "cosyvoice3",
@@ -6129,10 +6129,10 @@
         "subtitle": "底下這一小片矽晶粒，才是真正在運算的地方。",
         "speak": "底下這一小片矽晶粒，才是真正在運算的地方。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-03.wav",
-        "start": 63.5,
+        "start": 62.6,
         "duration": 4.362,
-        "end": 67.862,
-        "startFrame": 3810,
+        "end": 66.962,
+        "startFrame": 3756,
         "durationFrames": 262,
         "voice": {
           "engine": "cosyvoice3",
@@ -6155,11 +6155,11 @@
         "subtitle": "晶粒坐在基板上，背面有上千個接點，連到主機板。",
         "speak": "晶粒坐在基板上，背面有上千個接點，連到主機板。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-04.wav",
-        "start": 68.3,
-        "duration": 7.462,
-        "end": 75.762,
-        "startFrame": 4098,
-        "durationFrames": 448,
+        "start": 67.35,
+        "duration": 7.35,
+        "end": 74.7,
+        "startFrame": 4041,
+        "durationFrames": 441,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -6181,10 +6181,10 @@
         "subtitle": "把晶粒放大來看，",
         "speak": "把晶粒放大來看，",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-05.wav",
-        "start": 76.2,
+        "start": 75.083,
         "duration": 1.94,
-        "end": 78.14,
-        "startFrame": 4572,
+        "end": 77.023,
+        "startFrame": 4505,
         "durationFrames": 116,
         "voice": {
           "engine": "cosyvoice3",
@@ -6207,11 +6207,11 @@
         "subtitle": "裡面只有少數幾個核心，但每一個都又大又複雜。",
         "speak": "裡面只有少數幾個核心，但每一個都又大又複雜。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-06.wav",
-        "start": 78.3,
-        "duration": 7.61,
-        "end": 85.91,
-        "startFrame": 4698,
-        "durationFrames": 457,
+        "start": 77.017,
+        "duration": 7.502,
+        "end": 84.519,
+        "startFrame": 4621,
+        "durationFrames": 450,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -6233,11 +6233,11 @@
         "subtitle": "旁邊還有一大片面積，留給快取記憶體。",
         "speak": "旁邊還有一大片面積，留給快取記憶體。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-07.wav",
-        "start": 86.3,
-        "duration": 5.319,
-        "end": 91.619,
-        "startFrame": 5178,
-        "durationFrames": 319,
+        "start": 84.917,
+        "duration": 5.198,
+        "end": 90.114,
+        "startFrame": 5095,
+        "durationFrames": 312,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -6259,10 +6259,10 @@
         "subtitle": "再來拆顯示卡。",
         "speak": "再來拆顯示卡。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-08.wav",
-        "start": 92.4,
+        "start": 90.817,
         "duration": 1.88,
-        "end": 94.28,
-        "startFrame": 5544,
+        "end": 92.697,
+        "startFrame": 5449,
         "durationFrames": 113,
         "voice": {
           "engine": "cosyvoice3",
@@ -6285,11 +6285,11 @@
         "subtitle": "風扇和散熱器底下，是一片電路板，",
         "speak": "風扇和散熱器底下，是一片電路板，",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-09.wav",
-        "start": 94.7,
-        "duration": 5.962,
-        "end": 100.662,
-        "startFrame": 5682,
-        "durationFrames": 358,
+        "start": 93.083,
+        "duration": 5.374,
+        "end": 98.457,
+        "startFrame": 5585,
+        "durationFrames": 322,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -6311,10 +6311,10 @@
         "subtitle": "中間是 GPU 晶片，周圍圍著一圈顯示記憶體，還有一整排供電元件。",
         "speak": "中間是 G P U 晶片，周圍圍著一圈顯示記憶體，還有一整排供電元件。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-10.wav",
-        "start": 100.9,
+        "start": 98.45,
         "duration": 9.129,
-        "end": 110.029,
-        "startFrame": 6054,
+        "end": 107.579,
+        "startFrame": 5907,
         "durationFrames": 548,
         "voice": {
           "engine": "cosyvoice3",
@@ -6337,10 +6337,10 @@
         "subtitle": "GPU 的晶粒，走的是完全不同的路線：",
         "speak": "G P U 的晶粒，走的是完全不同的路線：",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-11.wav",
-        "start": 110.5,
+        "start": 107.967,
         "duration": 4.471,
-        "end": 114.971,
-        "startFrame": 6630,
+        "end": 112.438,
+        "startFrame": 6478,
         "durationFrames": 268,
         "voice": {
           "engine": "cosyvoice3",
@@ -6363,10 +6363,10 @@
         "subtitle": "核心非常多，但每一個都很小、很簡單。",
         "speak": "核心非常多，但每一個都很小、很簡單。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-12.wav",
-        "start": 115.2,
+        "start": 112.433,
         "duration": 6.203,
-        "end": 121.403,
-        "startFrame": 6912,
+        "end": 118.636,
+        "startFrame": 6746,
         "durationFrames": 372,
         "voice": {
           "engine": "cosyvoice3",
@@ -6389,10 +6389,10 @@
         "subtitle": "一邊是少數的全能高手，一邊是上萬人的大隊。",
         "speak": "一邊是少數的全能高手，一邊是上萬人的大隊。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s02-13.wav",
-        "start": 121.8,
+        "start": 119.033,
         "duration": 4.103,
-        "end": 125.903,
-        "startFrame": 7308,
+        "end": 123.136,
+        "startFrame": 7142,
         "durationFrames": 246,
         "voice": {
           "engine": "cosyvoice3",
@@ -6415,10 +6415,10 @@
         "subtitle": "CPU 的核心，擅長的是隨機應變。",
         "speak": "C P U 的核心，擅長的是隨機應變。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s03-01.wav",
-        "start": 126.8,
+        "start": 124.0,
         "duration": 3.96,
-        "end": 130.76,
-        "startFrame": 7608,
+        "end": 127.96,
+        "startFrame": 7440,
         "durationFrames": 238,
         "voice": {
           "engine": "cosyvoice3",
@@ -6441,10 +6441,10 @@
         "subtitle": "一般的程式，充滿了「如果怎樣、就怎樣」的判斷。",
         "speak": "一般的程式，充滿了如果怎樣、就怎樣的判斷。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s03-02.wav",
-        "start": 131.2,
+        "start": 128.35,
         "duration": 5.29,
-        "end": 136.49,
-        "startFrame": 7872,
+        "end": 133.64,
+        "startFrame": 7701,
         "durationFrames": 317,
         "voice": {
           "engine": "cosyvoice3",
@@ -6467,11 +6467,11 @@
         "subtitle": "下一步要做什麼，常常要看上一步的結果。",
         "speak": "下一步要做什麼，常常要看上一步的結果。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s03-03.wav",
-        "start": 136.9,
-        "duration": 5.974,
-        "end": 142.874,
-        "startFrame": 8214,
-        "durationFrames": 358,
+        "start": 134.033,
+        "duration": 5.888,
+        "end": 139.921,
+        "startFrame": 8042,
+        "durationFrames": 353,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -6493,10 +6493,10 @@
         "subtitle": "所以 CPU 會先猜：這次大概會走哪一條路？",
         "speak": "所以 C P U 會先猜：這次大概會走哪一條路？",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s03-04.wav",
-        "start": 143.3,
+        "start": 140.317,
         "duration": 5.76,
-        "end": 149.06,
-        "startFrame": 8598,
+        "end": 146.076,
+        "startFrame": 8419,
         "durationFrames": 346,
         "voice": {
           "engine": "cosyvoice3",
@@ -6519,10 +6519,10 @@
         "subtitle": "這叫做分支預測。猜對了，就完全不用停下來等。",
         "speak": "這叫做分支預測。猜對了，就完全不用停下來等。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s03-05.wav",
-        "start": 149.5,
+        "start": 146.517,
         "duration": 4.662,
-        "end": 154.162,
-        "startFrame": 8970,
+        "end": 151.179,
+        "startFrame": 8791,
         "durationFrames": 280,
         "voice": {
           "engine": "cosyvoice3",
@@ -6545,10 +6545,10 @@
         "subtitle": "它還會把後面的指令提前拿來做，只要彼此不影響，順序可以先打亂。",
         "speak": "它還會把後面的指令提前拿來做，只要彼此不影響，順序可以先打亂。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s03-06.wav",
-        "start": 154.6,
+        "start": 151.567,
         "duration": 6.708,
-        "end": 161.308,
-        "startFrame": 9276,
+        "end": 158.275,
+        "startFrame": 9094,
         "durationFrames": 403,
         "voice": {
           "engine": "cosyvoice3",
@@ -6571,10 +6571,10 @@
         "subtitle": "這叫亂序執行。",
         "speak": "這叫亂序執行。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s03-07.wav",
-        "start": 161.7,
+        "start": 158.667,
         "duration": 2.39,
-        "end": 164.09,
-        "startFrame": 9702,
+        "end": 161.057,
+        "startFrame": 9520,
         "durationFrames": 143,
         "voice": {
           "engine": "cosyvoice3",
@@ -6597,10 +6597,10 @@
         "subtitle": "再加上緊貼在核心旁邊的快取，常用的資料幾乎隨手就能拿到。",
         "speak": "再加上緊貼在核心旁邊的快取，常用的資料幾乎隨手就能拿到。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s03-08.wav",
-        "start": 164.5,
+        "start": 161.45,
         "duration": 9.174,
-        "end": 173.674,
-        "startFrame": 9870,
+        "end": 170.624,
+        "startFrame": 9687,
         "durationFrames": 550,
         "voice": {
           "engine": "cosyvoice3",
@@ -6623,10 +6623,10 @@
         "subtitle": "這些設計，全都為了同一個目標：",
         "speak": "這些設計，全都為了同一個目標：",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s03-09.wav",
-        "start": 174.1,
+        "start": 171.017,
         "duration": 3.29,
-        "end": 177.39,
-        "startFrame": 10446,
+        "end": 174.307,
+        "startFrame": 10261,
         "durationFrames": 197,
         "voice": {
           "engine": "cosyvoice3",
@@ -6649,10 +6649,10 @@
         "subtitle": "讓「一件事」盡快做完。這就是低延遲。",
         "speak": "讓一件事盡快做完。這就是低延遲。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s03-10.wav",
-        "start": 177.6,
+        "start": 174.3,
         "duration": 4.582,
-        "end": 182.182,
-        "startFrame": 10656,
+        "end": 178.882,
+        "startFrame": 10458,
         "durationFrames": 275,
         "voice": {
           "engine": "cosyvoice3",
@@ -6675,10 +6675,10 @@
         "subtitle": "GPU 的想法剛好相反。",
         "speak": "G P U 的想法剛好相反。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s04-01.wav",
-        "start": 183.0,
+        "start": 179.7,
         "duration": 3.44,
-        "end": 186.44,
-        "startFrame": 10980,
+        "end": 183.14,
+        "startFrame": 10782,
         "durationFrames": 206,
         "voice": {
           "engine": "cosyvoice3",
@@ -6701,10 +6701,10 @@
         "subtitle": "它不去猜，也不講究順序。",
         "speak": "它不去猜，也不講究順序。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s04-02.wav",
-        "start": 186.9,
+        "start": 183.533,
         "duration": 2.39,
-        "end": 189.29,
-        "startFrame": 11214,
+        "end": 185.923,
+        "startFrame": 11012,
         "durationFrames": 143,
         "voice": {
           "engine": "cosyvoice3",
@@ -6727,10 +6727,10 @@
         "subtitle": "它把同一道指令，一次發給幾千個核心。",
         "speak": "它把同一道指令，一次發給幾千個核心。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s04-03.wav",
-        "start": 189.7,
+        "start": 186.317,
         "duration": 5.709,
-        "end": 195.409,
-        "startFrame": 11382,
+        "end": 192.026,
+        "startFrame": 11179,
         "durationFrames": 343,
         "voice": {
           "engine": "cosyvoice3",
@@ -6753,11 +6753,11 @@
         "subtitle": "每個核心拿到的資料不同，做的動作卻一模一樣。",
         "speak": "每個核心拿到的資料不同，做的動作卻一模一樣。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s04-04.wav",
-        "start": 195.8,
-        "duration": 4.78,
-        "end": 200.58,
-        "startFrame": 11748,
-        "durationFrames": 287,
+        "start": 192.417,
+        "duration": 4.642,
+        "end": 197.059,
+        "startFrame": 11545,
+        "durationFrames": 279,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -6779,10 +6779,10 @@
         "subtitle": "例如 4K 畫面上有八百多萬個像素，每一個都要算顏色。",
         "speak": "例如四 K 畫面上有八百多萬個像素，每一個都要算顏色。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s04-05.wav",
-        "start": 201.0,
+        "start": 197.45,
         "duration": 7.43,
-        "end": 208.43,
-        "startFrame": 12060,
+        "end": 204.88,
+        "startFrame": 11847,
         "durationFrames": 446,
         "voice": {
           "engine": "cosyvoice3",
@@ -6805,10 +6805,10 @@
         "subtitle": "算法都相同，只是數字不一樣。",
         "speak": "算法都相同，只是數字不一樣。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s04-06.wav",
-        "start": 208.9,
+        "start": 205.267,
         "duration": 3.122,
-        "end": 212.022,
-        "startFrame": 12534,
+        "end": 208.389,
+        "startFrame": 12316,
         "durationFrames": 187,
         "voice": {
           "engine": "cosyvoice3",
@@ -6831,11 +6831,11 @@
         "subtitle": "這種工作交給 GPU，幾千個核心同時開工，",
         "speak": "這種工作交給 G P U，幾千個核心同時開工，",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s04-07.wav",
-        "start": 212.5,
-        "duration": 5.73,
-        "end": 218.23,
-        "startFrame": 12750,
-        "durationFrames": 344,
+        "start": 208.783,
+        "duration": 5.533,
+        "end": 214.316,
+        "startFrame": 12527,
+        "durationFrames": 332,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -6857,11 +6857,11 @@
         "subtitle": "單一個核心不算快，但總產量非常驚人。",
         "speak": "單一個核心不算快，但總產量非常驚人。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s04-08.wav",
-        "start": 218.4,
-        "duration": 5.379,
-        "end": 223.779,
-        "startFrame": 13104,
-        "durationFrames": 323,
+        "start": 214.317,
+        "duration": 5.302,
+        "end": 219.619,
+        "startFrame": 12859,
+        "durationFrames": 318,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -6883,10 +6883,10 @@
         "subtitle": "這叫做高吞吐量。",
         "speak": "這叫做高吞吐量。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s04-09.wav",
-        "start": 224.2,
+        "start": 220.017,
         "duration": 1.88,
-        "end": 226.08,
-        "startFrame": 13452,
+        "end": 221.896,
+        "startFrame": 13201,
         "durationFrames": 113,
         "voice": {
           "engine": "cosyvoice3",
@@ -6909,10 +6909,10 @@
         "subtitle": "訓練 AI、計算光影、處理影片，都是這一類工作。",
         "speak": "訓練 A I、計算光影、處理影片，都是這一類工作。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s04-10.wav",
-        "start": 226.5,
+        "start": 222.283,
         "duration": 8.54,
-        "end": 235.04,
-        "startFrame": 13590,
+        "end": 230.823,
+        "startFrame": 13337,
         "durationFrames": 512,
         "voice": {
           "engine": "cosyvoice3",
@@ -6935,10 +6935,10 @@
         "subtitle": "那麼，真的讓 GPU 當家，會發生什麼事？",
         "speak": "那麼，真的讓 G P U 當家，會發生什麼事？",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-01.wav",
-        "start": 235.9,
+        "start": 231.7,
         "duration": 4.009,
-        "end": 239.909,
-        "startFrame": 14154,
+        "end": 235.709,
+        "startFrame": 13902,
         "durationFrames": 241,
         "voice": {
           "engine": "cosyvoice3",
@@ -6961,10 +6961,10 @@
         "subtitle": "第一關：開機。",
         "speak": "第一關：開機。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-02.wav",
-        "start": 240.7,
+        "start": 236.417,
         "duration": 3.706,
-        "end": 244.406,
-        "startFrame": 14442,
+        "end": 240.123,
+        "startFrame": 14185,
         "durationFrames": 222,
         "voice": {
           "engine": "cosyvoice3",
@@ -6987,10 +6987,10 @@
         "subtitle": "按下電源後，第一段程式是一步接一步的初始化，",
         "speak": "按下電源後，第一段程式是一步接一步的初始化，",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-03.wav",
-        "start": 244.8,
+        "start": 240.517,
         "duration": 4.98,
-        "end": 249.78,
-        "startFrame": 14688,
+        "end": 245.496,
+        "startFrame": 14431,
         "durationFrames": 299,
         "voice": {
           "engine": "cosyvoice3",
@@ -7013,10 +7013,10 @@
         "subtitle": "每一步都要看前一步的結果，根本無法平行。",
         "speak": "每一步都要看前一步的結果，根本無法平行。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-04.wav",
-        "start": 250.0,
+        "start": 245.5,
         "duration": 6.34,
-        "end": 256.34,
-        "startFrame": 15000,
+        "end": 251.84,
+        "startFrame": 14730,
         "durationFrames": 380,
         "voice": {
           "engine": "cosyvoice3",
@@ -7039,10 +7039,10 @@
         "subtitle": "一次只能做一件事？那我其他的核心要幹嘛？",
         "speak": "一次只能做一件事？那我其他的核心要幹嘛？",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-05.wav",
-        "start": 256.9,
+        "start": 252.35,
         "duration": 5.26,
-        "end": 262.16,
-        "startFrame": 15414,
+        "end": 257.61,
+        "startFrame": 15141,
         "durationFrames": 316,
         "voice": {
           "engine": "cosyvoice3",
@@ -7065,10 +7065,10 @@
         "subtitle": "那就乖乖排隊啊。",
         "speak": "那就乖乖排隊啊。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-06.wav",
-        "start": 262.8,
+        "start": 258.167,
         "duration": 1.51,
-        "end": 264.31,
-        "startFrame": 15768,
+        "end": 259.677,
+        "startFrame": 15490,
         "durationFrames": 91,
         "voice": {
           "engine": "cosyvoice3",
@@ -7091,10 +7091,10 @@
         "subtitle": "第二關：充滿判斷的程式。",
         "speak": "第二關：充滿判斷的程式。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-07.wav",
-        "start": 265.3,
+        "start": 260.583,
         "duration": 2.82,
-        "end": 268.12,
-        "startFrame": 15918,
+        "end": 263.403,
+        "startFrame": 15635,
         "durationFrames": 169,
         "voice": {
           "engine": "cosyvoice3",
@@ -7117,10 +7117,10 @@
         "subtitle": "GPU 的核心，是一整組一起行動的。",
         "speak": "G P U 的核心，是一整組一起行動的。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-08.wav",
-        "start": 268.6,
+        "start": 263.8,
         "duration": 5.189,
-        "end": 273.789,
-        "startFrame": 16116,
+        "end": 268.989,
+        "startFrame": 15828,
         "durationFrames": 311,
         "voice": {
           "engine": "cosyvoice3",
@@ -7143,10 +7143,10 @@
         "subtitle": "遇到「如果」，一半要走左邊、一半要走右邊，",
         "speak": "遇到如果，一半要走左邊、一半要走右邊，",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-09.wav",
-        "start": 274.2,
+        "start": 269.383,
         "duration": 5.75,
-        "end": 279.95,
-        "startFrame": 16452,
+        "end": 275.133,
+        "startFrame": 16163,
         "durationFrames": 345,
         "voice": {
           "engine": "cosyvoice3",
@@ -7169,10 +7169,10 @@
         "subtitle": "就只能先讓一半的核心做事，另一半原地等待，然後再換過來。",
         "speak": "就只能先讓一半的核心做事，另一半原地等待，然後再換過來。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-10.wav",
-        "start": 280.1,
+        "start": 275.133,
         "duration": 7.919,
-        "end": 288.019,
-        "startFrame": 16806,
+        "end": 283.052,
+        "startFrame": 16508,
         "durationFrames": 475,
         "voice": {
           "engine": "cosyvoice3",
@@ -7195,10 +7195,10 @@
         "subtitle": "判斷越多，浪費就越多。",
         "speak": "判斷越多，浪費就越多。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-11.wav",
-        "start": 288.5,
+        "start": 283.45,
         "duration": 3.583,
-        "end": 292.083,
-        "startFrame": 17310,
+        "end": 287.033,
+        "startFrame": 17007,
         "durationFrames": 215,
         "voice": {
           "engine": "cosyvoice3",
@@ -7221,10 +7221,10 @@
         "subtitle": "第三關：資料在哪裡？",
         "speak": "第三關：資料在哪裡？",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-12.wav",
-        "start": 292.8,
+        "start": 287.733,
         "duration": 4.069,
-        "end": 296.869,
-        "startFrame": 17568,
+        "end": 291.802,
+        "startFrame": 17264,
         "durationFrames": 244,
         "voice": {
           "engine": "cosyvoice3",
@@ -7247,10 +7247,10 @@
         "subtitle": "資料都在我這裡喔。",
         "speak": "資料都在我這裡喔。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-13.wav",
-        "start": 297.5,
+        "start": 292.367,
         "duration": 2.498,
-        "end": 299.998,
-        "startFrame": 17850,
+        "end": 294.865,
+        "startFrame": 17542,
         "durationFrames": 150,
         "voice": {
           "engine": "cosyvoice3",
@@ -7273,10 +7273,10 @@
         "subtitle": "要運算之前，得先把資料從記憶體搬進顯示記憶體，",
         "speak": "要運算之前，得先把資料從記憶體搬進顯示記憶體，",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-14.wav",
-        "start": 300.6,
+        "start": 295.367,
         "duration": 6.24,
-        "end": 306.84,
-        "startFrame": 18036,
+        "end": 301.607,
+        "startFrame": 17722,
         "durationFrames": 374,
         "voice": {
           "engine": "cosyvoice3",
@@ -7299,11 +7299,11 @@
         "subtitle": "而負責發號施令的驅動程式和作業系統，全都跑在 CPU 上。",
         "speak": "而負責發號施令的驅動程式和作業系統，全都跑在 C P U 上。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-15.wav",
-        "start": 307.0,
-        "duration": 9.8,
-        "end": 316.8,
-        "startFrame": 18420,
-        "durationFrames": 588,
+        "start": 301.6,
+        "duration": 9.691,
+        "end": 311.291,
+        "startFrame": 18096,
+        "durationFrames": 581,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -7325,11 +7325,11 @@
         "subtitle": "還有一條數學上的限制，叫阿姆達爾定律。",
         "speak": "還有一條數學上的限制，叫阿姆達爾定律。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-16.wav",
-        "start": 317.5,
-        "duration": 13.65,
-        "end": 331.15,
-        "startFrame": 19050,
-        "durationFrames": 819,
+        "start": 311.983,
+        "duration": 13.388,
+        "end": 325.371,
+        "startFrame": 18719,
+        "durationFrames": 803,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -7351,11 +7351,11 @@
         "subtitle": "假設一個程式，有百分之十的部分無法平行，",
         "speak": "假設一個程式，有百分之十的部分無法平行，",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-17.wav",
-        "start": 331.6,
-        "duration": 6.14,
-        "end": 337.74,
-        "startFrame": 19896,
-        "durationFrames": 368,
+        "start": 325.767,
+        "duration": 5.887,
+        "end": 331.653,
+        "startFrame": 19546,
+        "durationFrames": 353,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -7377,10 +7377,10 @@
         "subtitle": "那麼就算核心再多，整體最多也只能快十倍。",
         "speak": "那麼就算核心再多，整體最多也只能快十倍。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-18.wav",
-        "start": 337.9,
+        "start": 331.65,
         "duration": 5.728,
-        "end": 343.628,
-        "startFrame": 20274,
+        "end": 337.378,
+        "startFrame": 19899,
         "durationFrames": 344,
         "voice": {
           "engine": "cosyvoice3",
@@ -7403,10 +7403,10 @@
         "subtitle": "瓶頸，永遠卡在那段只能一步一步來的工作上。",
         "speak": "瓶頸，永遠卡在那段只能一步一步來的工作上。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s05-19.wav",
-        "start": 344.1,
+        "start": 337.767,
         "duration": 4.359,
-        "end": 348.459,
-        "startFrame": 20646,
+        "end": 342.125,
+        "startFrame": 20266,
         "durationFrames": 262,
         "voice": {
           "engine": "cosyvoice3",
@@ -7429,10 +7429,10 @@
         "subtitle": "其實 GPU 一開始，根本不是用來做運算的。",
         "speak": "其實 G P U 一開始，根本不是用來做運算的。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s06-01.wav",
-        "start": 349.3,
+        "start": 343.0,
         "duration": 4.052,
-        "end": 353.352,
-        "startFrame": 20958,
+        "end": 347.052,
+        "startFrame": 20580,
         "durationFrames": 243,
         "voice": {
           "engine": "cosyvoice3",
@@ -7455,10 +7455,10 @@
         "subtitle": "一九八○年代的個人電腦，畫面幾乎全靠 CPU 自己畫。",
         "speak": "一九八零年代的個人電腦，畫面幾乎全靠 C P U 自己畫。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s06-02.wav",
-        "start": 353.8,
+        "start": 347.433,
         "duration": 7.517,
-        "end": 361.317,
-        "startFrame": 21228,
+        "end": 354.951,
+        "startFrame": 20846,
         "durationFrames": 451,
         "voice": {
           "engine": "cosyvoice3",
@@ -7481,10 +7481,10 @@
         "subtitle": "一九九九年，NVIDIA 推出 GeForce 256，",
         "speak": "一九九九年，輝達推出 G Force 二五六，",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s06-03.wav",
-        "start": 361.8,
+        "start": 355.333,
         "duration": 6.92,
-        "end": 368.72,
-        "startFrame": 21708,
+        "end": 362.253,
+        "startFrame": 21320,
         "durationFrames": 415,
         "voice": {
           "engine": "cosyvoice3",
@@ -7507,10 +7507,10 @@
         "subtitle": "並且第一次用「GPU」這個名字來稱呼它。",
         "speak": "並且第一次用 G P U 這個名字來稱呼它。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s06-04.wav",
-        "start": 368.9,
+        "start": 362.25,
         "duration": 5.35,
-        "end": 374.25,
-        "startFrame": 22134,
+        "end": 367.6,
+        "startFrame": 21735,
         "durationFrames": 321,
         "voice": {
           "engine": "cosyvoice3",
@@ -7533,10 +7533,10 @@
         "subtitle": "當時它只有一個任務：幫遊戲畫 3D 畫面。",
         "speak": "當時它只有一個任務：幫遊戲畫三 D 畫面。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s06-05.wav",
-        "start": 374.7,
+        "start": 367.983,
         "duration": 4.98,
-        "end": 379.68,
-        "startFrame": 22482,
+        "end": 372.963,
+        "startFrame": 22079,
         "durationFrames": 299,
         "voice": {
           "engine": "cosyvoice3",
@@ -7559,10 +7559,10 @@
         "subtitle": "到了二○○六年，CUDA 問世，",
         "speak": "到了二零零六年，酷達問世，",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s06-06.wav",
-        "start": 380.1,
+        "start": 373.35,
         "duration": 3.799,
-        "end": 383.899,
-        "startFrame": 22806,
+        "end": 377.149,
+        "startFrame": 22401,
         "durationFrames": 228,
         "voice": {
           "engine": "cosyvoice3",
@@ -7585,10 +7585,10 @@
         "subtitle": "工程師開始用顯示卡來做科學運算、訓練 AI。",
         "speak": "工程師開始用顯示卡來做科學運算、訓練 A I。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s06-07.wav",
-        "start": 384.1,
+        "start": 377.15,
         "duration": 6.981,
-        "end": 391.081,
-        "startFrame": 23046,
+        "end": 384.131,
+        "startFrame": 22629,
         "durationFrames": 419,
         "voice": {
           "engine": "cosyvoice3",
@@ -7611,11 +7611,11 @@
         "subtitle": "但從頭到尾，負責指揮它的，一直都是 CPU。",
         "speak": "但從頭到尾，負責指揮它的，一直都是 C P U。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s06-08.wav",
-        "start": 391.5,
-        "duration": 7.209,
-        "end": 398.709,
-        "startFrame": 23490,
-        "durationFrames": 433,
+        "start": 384.517,
+        "duration": 7.071,
+        "end": 391.588,
+        "startFrame": 23071,
+        "durationFrames": 424,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -7637,10 +7637,10 @@
         "subtitle": "所以，GPU 無法完全取代 CPU，",
         "speak": "所以，G P U 無法完全取代 C P U，",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-01.wav",
-        "start": 399.6,
+        "start": 392.4,
         "duration": 3.188,
-        "end": 402.788,
-        "startFrame": 23976,
+        "end": 395.588,
+        "startFrame": 23544,
         "durationFrames": 191,
         "voice": {
           "engine": "cosyvoice3",
@@ -7663,11 +7663,11 @@
         "subtitle": "不是因為它不夠強，而是兩者的專長根本不同。",
         "speak": "不是因為它不夠強，而是兩者的專長根本不同。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-02.wav",
-        "start": 403.0,
-        "duration": 6.333,
-        "end": 409.333,
-        "startFrame": 24180,
-        "durationFrames": 380,
+        "start": 395.583,
+        "duration": 6.255,
+        "end": 401.838,
+        "startFrame": 23735,
+        "durationFrames": 375,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -7689,10 +7689,10 @@
         "subtitle": "CPU 負責判斷、調度，處理各式各樣的雜事；",
         "speak": "C P U 負責判斷、調度，處理各式各樣的雜事；",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-03.wav",
-        "start": 409.8,
+        "start": 402.233,
         "duration": 6.73,
-        "end": 416.53,
-        "startFrame": 24588,
+        "end": 408.963,
+        "startFrame": 24134,
         "durationFrames": 404,
         "voice": {
           "engine": "cosyvoice3",
@@ -7715,10 +7715,10 @@
         "subtitle": "GPU 負責大量、重複、可以同時進行的運算；",
         "speak": "G P U 負責大量、重複、可以同時進行的運算；",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-04.wav",
-        "start": 416.7,
+        "start": 408.967,
         "duration": 4.49,
-        "end": 421.19,
-        "startFrame": 25002,
+        "end": 413.457,
+        "startFrame": 24538,
         "durationFrames": 269,
         "voice": {
           "engine": "cosyvoice3",
@@ -7741,10 +7741,10 @@
         "subtitle": "記憶體，則負責把資料準備好。",
         "speak": "記憶體，則負責把資料準備好。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-05.wav",
-        "start": 421.4,
+        "start": 413.45,
         "duration": 5.69,
-        "end": 427.09,
-        "startFrame": 25284,
+        "end": 419.14,
+        "startFrame": 24807,
         "durationFrames": 341,
         "voice": {
           "engine": "cosyvoice3",
@@ -7767,10 +7767,10 @@
         "subtitle": "好啦……開機還是交給你。",
         "speak": "好啦……開機還是交給你。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-06.wav",
-        "start": 427.8,
+        "start": 419.833,
         "duration": 2.03,
-        "end": 429.83,
-        "startFrame": 25668,
+        "end": 421.864,
+        "startFrame": 25190,
         "durationFrames": 122,
         "voice": {
           "engine": "cosyvoice3",
@@ -7793,11 +7793,11 @@
         "subtitle": "運算量大的，還是得靠你。",
         "speak": "運算量大的，還是得靠你。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-07.wav",
-        "start": 430.4,
-        "duration": 2.642,
-        "end": 433.042,
-        "startFrame": 25824,
-        "durationFrames": 159,
+        "start": 422.367,
+        "duration": 2.407,
+        "end": 424.774,
+        "startFrame": 25342,
+        "durationFrames": 144,
         "voice": {
           "engine": "cosyvoice3",
           "model": "Fun-CosyVoice3-0.5B-2512",
@@ -7819,10 +7819,10 @@
         "subtitle": "那我呢？",
         "speak": "那我呢？",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-08.wav",
-        "start": 433.6,
+        "start": 425.283,
         "duration": 1.33,
-        "end": 434.93,
-        "startFrame": 26016,
+        "end": 426.613,
+        "startFrame": 25517,
         "durationFrames": 80,
         "voice": {
           "engine": "cosyvoice3",
@@ -7845,10 +7845,10 @@
         "subtitle": "你負責記住。",
         "speak": "你負責記住。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-09.wav",
-        "start": 435.5,
+        "start": 427.117,
         "duration": 1.89,
-        "end": 437.39,
-        "startFrame": 26130,
+        "end": 429.007,
+        "startFrame": 25627,
         "durationFrames": 113,
         "voice": {
           "engine": "cosyvoice3",
@@ -7871,10 +7871,10 @@
         "subtitle": "……我剛剛說了什麼？",
         "speak": "我剛剛說了什麼？",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-10.wav",
-        "start": 437.9,
+        "start": 429.5,
         "duration": 2.06,
-        "end": 439.96,
-        "startFrame": 26274,
+        "end": 431.56,
+        "startFrame": 25770,
         "durationFrames": 124,
         "voice": {
           "engine": "cosyvoice3",
@@ -7897,10 +7897,10 @@
         "subtitle": "一台好用的電腦，靠的從來不是誰取代誰，而是分工。",
         "speak": "一台好用的電腦，靠的從來不是誰取代誰，而是分工。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-11.wav",
-        "start": 441.0,
+        "start": 432.567,
         "duration": 5.498,
-        "end": 446.498,
-        "startFrame": 26460,
+        "end": 438.065,
+        "startFrame": 25954,
         "durationFrames": 330,
         "voice": {
           "engine": "cosyvoice3",
@@ -7923,10 +7923,10 @@
         "subtitle": "我們下次見。",
         "speak": "我們下次見。",
         "audio": "assets/audio/voiceover_cosy/test040/_flow/t40-s07-12.wav",
-        "start": 446.9,
+        "start": 438.45,
         "duration": 1.44,
-        "end": 448.34,
-        "startFrame": 26814,
+        "end": 439.89,
+        "startFrame": 26307,
         "durationFrames": 86,
         "voice": {
           "engine": "cosyvoice3",
@@ -7954,745 +7954,745 @@
       },
       {
         "text": "這台電腦，以後歸我管！",
-        "start": 4.8,
-        "end": 8.09,
-        "from": 288,
-        "to": 485
+        "start": 4.783,
+        "end": 7.882,
+        "from": 287,
+        "to": 473
       },
       {
         "text": "可以啊。那你先自己開機。",
-        "start": 9.1,
-        "end": 12.23,
-        "from": 546,
-        "to": 734
+        "start": 8.85,
+        "end": 11.98,
+        "from": 531,
+        "to": 719
       },
       {
         "text": "顯示卡當場愣住。",
-        "start": 13.5,
-        "end": 16.26,
-        "from": 810,
-        "to": 976
+        "start": 13.233,
+        "end": 15.993,
+        "from": 794,
+        "to": 960
       },
       {
         "text": "我最喜歡看這種場面了。",
-        "start": 17.3,
-        "end": 19.43,
-        "from": 1038,
-        "to": 1166
+        "start": 17.0,
+        "end": 19.13,
+        "from": 1020,
+        "to": 1148
       },
       {
         "text": "這個問題，其實很多人都想過。",
-        "start": 20.8,
-        "end": 22.99,
-        "from": 1248,
-        "to": 1379
+        "start": 20.5,
+        "end": 22.69,
+        "from": 1230,
+        "to": 1361
       },
       {
         "text": "一張顯示卡上的 GPU",
-        "start": 23.7,
-        "end": 26.901,
-        "from": 1422,
-        "to": 1614
+        "start": 23.333,
+        "end": 26.396,
+        "from": 1400,
+        "to": 1584
       },
       {
         "text": "運算核心動輒上萬個",
-        "start": 26.901,
-        "end": 30.841,
-        "from": 1614,
-        "to": 1850
+        "start": 26.396,
+        "end": 30.336,
+        "from": 1584,
+        "to": 1820
       },
       {
         "text": "桌上型電腦的 CPU",
-        "start": 31.7,
-        "end": 33.541,
-        "from": 1902,
-        "to": 2012
+        "start": 31.017,
+        "end": 32.858,
+        "from": 1861,
+        "to": 1971
       },
       {
         "text": "通常只有六到二十幾個核心。",
-        "start": 33.541,
-        "end": 37.041,
-        "from": 2012,
-        "to": 2222
+        "start": 32.858,
+        "end": 36.358,
+        "from": 1971,
+        "to": 2181
       },
       {
         "text": "光看數字，GPU 明明強得多。",
-        "start": 37.9,
-        "end": 41.848,
-        "from": 2274,
-        "to": 2511
+        "start": 37.2,
+        "end": 41.148,
+        "from": 2232,
+        "to": 2469
       },
       {
         "text": "那為什麼，GPU 沒辦法完全取代 CPU？",
-        "start": 43.1,
-        "end": 46.55,
-        "from": 2586,
-        "to": 2793
+        "start": 42.317,
+        "end": 45.767,
+        "from": 2539,
+        "to": 2746
       },
       {
         "text": "答案，藏在兩顆晶片的內部。",
-        "start": 48.5,
-        "end": 55.47,
-        "from": 2910,
-        "to": 3328
+        "start": 47.65,
+        "end": 54.62,
+        "from": 2859,
+        "to": 3277
       },
       {
         "text": "先把 CPU 拆開。",
-        "start": 57.0,
-        "end": 58.71,
-        "from": 3420,
-        "to": 3523
+        "start": 56.2,
+        "end": 57.91,
+        "from": 3372,
+        "to": 3475
       },
       {
         "text": "最上面這塊金屬，是幫忙散熱的頂蓋。",
-        "start": 59.5,
-        "end": 62.81,
-        "from": 3570,
-        "to": 3769
+        "start": 58.683,
+        "end": 61.993,
+        "from": 3521,
+        "to": 3720
       },
       {
         "text": "底下這一小片矽晶粒",
-        "start": 63.5,
-        "end": 65.122,
-        "from": 3810,
-        "to": 3907
+        "start": 62.6,
+        "end": 64.222,
+        "from": 3756,
+        "to": 3853
       },
       {
         "text": "才是真正在運算的地方。",
-        "start": 65.122,
-        "end": 67.182,
-        "from": 3907,
-        "to": 4031
+        "start": 64.222,
+        "end": 66.282,
+        "from": 3853,
+        "to": 3977
       },
       {
         "text": "晶粒坐在基板上，背面有上千個接點",
-        "start": 68.3,
-        "end": 73.762,
-        "from": 4098,
-        "to": 4426
+        "start": 67.35,
+        "end": 72.7,
+        "from": 4041,
+        "to": 4362
       },
       {
         "text": "連到主機板。",
-        "start": 73.762,
-        "end": 75.002,
-        "from": 4426,
-        "to": 4500
+        "start": 72.7,
+        "end": 73.94,
+        "from": 4362,
+        "to": 4436
       },
       {
         "text": "把晶粒放大來看",
-        "start": 76.2,
-        "end": 77.78,
-        "from": 4572,
-        "to": 4667
+        "start": 75.083,
+        "end": 76.663,
+        "from": 4505,
+        "to": 4600
       },
       {
         "text": "裡面只有少數幾個核心",
-        "start": 78.3,
-        "end": 82.56,
-        "from": 4698,
-        "to": 4954
+        "start": 77.017,
+        "end": 81.169,
+        "from": 4621,
+        "to": 4870
       },
       {
         "text": "但每一個都又大又複雜。",
-        "start": 82.56,
-        "end": 85.48,
-        "from": 4954,
-        "to": 5129
+        "start": 81.169,
+        "end": 84.089,
+        "from": 4870,
+        "to": 5045
       },
       {
         "text": "旁邊還有一大片面積，留給快取記憶體。",
-        "start": 86.3,
-        "end": 91.019,
-        "from": 5178,
-        "to": 5461
+        "start": 84.917,
+        "end": 89.515,
+        "from": 5095,
+        "to": 5371
       },
       {
         "text": "再來拆顯示卡。",
-        "start": 92.4,
-        "end": 93.85,
-        "from": 5544,
-        "to": 5631
+        "start": 90.817,
+        "end": 92.267,
+        "from": 5449,
+        "to": 5536
       },
       {
         "text": "風扇和散熱器底下，是一片電路板",
-        "start": 94.7,
-        "end": 99.982,
-        "from": 5682,
-        "to": 5999
+        "start": 93.083,
+        "end": 97.777,
+        "from": 5585,
+        "to": 5867
       },
       {
         "text": "中間是 GPU 晶片",
-        "start": 100.9,
-        "end": 104.059,
-        "from": 6054,
-        "to": 6244
+        "start": 98.45,
+        "end": 101.609,
+        "from": 5907,
+        "to": 6097
       },
       {
         "text": "周圍圍著一圈顯示記憶體",
-        "start": 104.059,
-        "end": 107.379,
-        "from": 6244,
-        "to": 6443
+        "start": 101.609,
+        "end": 104.929,
+        "from": 6097,
+        "to": 6296
       },
       {
         "text": "還有一整排供電元件。",
-        "start": 107.379,
-        "end": 109.439,
-        "from": 6443,
-        "to": 6566
+        "start": 104.929,
+        "end": 106.989,
+        "from": 6296,
+        "to": 6419
       },
       {
         "text": "GPU 的晶粒，走的是完全不同的路線",
-        "start": 110.5,
-        "end": 114.791,
-        "from": 6630,
-        "to": 6887
+        "start": 107.967,
+        "end": 112.258,
+        "from": 6478,
+        "to": 6735
       },
       {
         "text": "核心非常多，但每一個都很小、很簡單。",
-        "start": 115.2,
-        "end": 120.813,
-        "from": 6912,
-        "to": 7249
+        "start": 112.433,
+        "end": 118.046,
+        "from": 6746,
+        "to": 7083
       },
       {
         "text": "一邊是少數的全能高手",
-        "start": 121.8,
-        "end": 123.582,
-        "from": 7308,
-        "to": 7415
+        "start": 119.033,
+        "end": 120.815,
+        "from": 7142,
+        "to": 7249
       },
       {
         "text": "一邊是上萬人的大隊。",
-        "start": 123.582,
-        "end": 125.662,
-        "from": 7415,
-        "to": 7540
+        "start": 120.815,
+        "end": 122.895,
+        "from": 7249,
+        "to": 7374
       },
       {
         "text": "CPU 的核心，擅長的是隨機應變。",
-        "start": 126.8,
-        "end": 130.52,
-        "from": 7608,
-        "to": 7831
+        "start": 124.0,
+        "end": 127.72,
+        "from": 7440,
+        "to": 7663
       },
       {
         "text": "一般的程式，充滿了「如果怎樣、就怎樣」的判斷。",
-        "start": 131.2,
-        "end": 136.11,
-        "from": 7872,
-        "to": 8167
+        "start": 128.35,
+        "end": 133.26,
+        "from": 7701,
+        "to": 7996
       },
       {
         "text": "下一步要做什麼，常常要看上一步的結果。",
-        "start": 136.9,
-        "end": 142.194,
-        "from": 8214,
-        "to": 8532
+        "start": 134.033,
+        "end": 139.241,
+        "from": 8042,
+        "to": 8354
       },
       {
         "text": "所以 CPU 會先猜：這次大概會走哪一條路？",
-        "start": 143.3,
-        "end": 148.8,
-        "from": 8598,
-        "to": 8928
+        "start": 140.317,
+        "end": 145.817,
+        "from": 8419,
+        "to": 8749
       },
       {
         "text": "這叫做分支預測。猜對了",
-        "start": 149.5,
-        "end": 152.03,
-        "from": 8970,
-        "to": 9122
+        "start": 146.517,
+        "end": 149.047,
+        "from": 8791,
+        "to": 8943
       },
       {
         "text": "就完全不用停下來等。",
-        "start": 152.03,
-        "end": 154.014,
-        "from": 9122,
-        "to": 9241
+        "start": 149.047,
+        "end": 151.031,
+        "from": 8943,
+        "to": 9062
       },
       {
         "text": "它還會把後面的指令提前拿來做",
-        "start": 154.6,
-        "end": 157.569,
-        "from": 9276,
-        "to": 9454
+        "start": 151.567,
+        "end": 154.536,
+        "from": 9094,
+        "to": 9272
       },
       {
         "text": "只要彼此不影響，順序可以先打亂。",
-        "start": 157.569,
-        "end": 161.109,
-        "from": 9454,
-        "to": 9667
+        "start": 154.536,
+        "end": 158.076,
+        "from": 9272,
+        "to": 9485
       },
       {
         "text": "這叫亂序執行。",
-        "start": 161.7,
-        "end": 163.38,
-        "from": 9702,
-        "to": 9803
+        "start": 158.667,
+        "end": 160.347,
+        "from": 9520,
+        "to": 9621
       },
       {
         "text": "再加上緊貼在核心旁邊的快取",
-        "start": 164.5,
-        "end": 168.794,
-        "from": 9870,
-        "to": 10128
+        "start": 161.45,
+        "end": 165.744,
+        "from": 9687,
+        "to": 9945
       },
       {
         "text": "常用的資料幾乎隨手就能拿到。",
-        "start": 168.794,
-        "end": 172.834,
-        "from": 10128,
-        "to": 10370
+        "start": 165.744,
+        "end": 169.784,
+        "from": 9945,
+        "to": 10187
       },
       {
         "text": "這些設計，全都為了同一個目標",
-        "start": 174.1,
-        "end": 177.11,
-        "from": 10446,
-        "to": 10627
+        "start": 171.017,
+        "end": 174.027,
+        "from": 10261,
+        "to": 10442
       },
       {
         "text": "讓「一件事」盡快做完。這就是低延遲。",
-        "start": 177.6,
-        "end": 181.462,
-        "from": 10656,
-        "to": 10888
+        "start": 174.3,
+        "end": 178.162,
+        "from": 10458,
+        "to": 10690
       },
       {
         "text": "GPU 的想法剛好相反。",
-        "start": 183.0,
-        "end": 185.95,
-        "from": 10980,
-        "to": 11157
+        "start": 179.7,
+        "end": 182.65,
+        "from": 10782,
+        "to": 10959
       },
       {
         "text": "它不去猜，也不講究順序。",
-        "start": 186.9,
-        "end": 189.07,
-        "from": 11214,
-        "to": 11344
+        "start": 183.533,
+        "end": 185.703,
+        "from": 11012,
+        "to": 11142
       },
       {
         "text": "它把同一道指令，一次發給幾千個核心。",
-        "start": 189.7,
-        "end": 195.089,
-        "from": 11382,
-        "to": 11705
+        "start": 186.317,
+        "end": 191.706,
+        "from": 11179,
+        "to": 11502
       },
       {
         "text": "每個核心拿到的資料不同",
-        "start": 195.8,
-        "end": 198.4,
-        "from": 11748,
-        "to": 11904
+        "start": 192.417,
+        "end": 194.879,
+        "from": 11545,
+        "to": 11693
       },
       {
         "text": "做的動作卻一模一樣。",
-        "start": 198.4,
-        "end": 200.3,
-        "from": 11904,
-        "to": 12018
+        "start": 194.879,
+        "end": 196.779,
+        "from": 11693,
+        "to": 11807
       },
       {
         "text": "例如 4K 畫面上有八百多萬個像素",
-        "start": 201.0,
-        "end": 206.01,
-        "from": 12060,
-        "to": 12361
+        "start": 197.45,
+        "end": 202.46,
+        "from": 11847,
+        "to": 12148
       },
       {
         "text": "每一個都要算顏色。",
-        "start": 206.01,
-        "end": 207.81,
-        "from": 12361,
-        "to": 12469
+        "start": 202.46,
+        "end": 204.26,
+        "from": 12148,
+        "to": 12256
       },
       {
         "text": "算法都相同，只是數字不一樣。",
-        "start": 208.9,
-        "end": 211.522,
-        "from": 12534,
-        "to": 12691
+        "start": 205.267,
+        "end": 207.889,
+        "from": 12316,
+        "to": 12473
       },
       {
         "text": "這種工作交給 GPU，幾千個核心同時開工",
-        "start": 212.5,
-        "end": 217.69,
-        "from": 12750,
-        "to": 13061
+        "start": 208.783,
+        "end": 213.776,
+        "from": 12527,
+        "to": 12827
       },
       {
         "text": "單一個核心不算快，但總產量非常驚人。",
-        "start": 218.4,
-        "end": 223.069,
-        "from": 13104,
-        "to": 13384
+        "start": 214.317,
+        "end": 218.909,
+        "from": 12859,
+        "to": 13135
       },
       {
         "text": "這叫做高吞吐量。",
-        "start": 224.2,
-        "end": 225.955,
-        "from": 13452,
-        "to": 13557
+        "start": 220.017,
+        "end": 221.771,
+        "from": 13201,
+        "to": 13306
       },
       {
         "text": "訓練 AI、計算光影、處理影片",
-        "start": 226.5,
-        "end": 233.33,
-        "from": 13590,
-        "to": 14000
+        "start": 222.283,
+        "end": 229.113,
+        "from": 13337,
+        "to": 13747
       },
       {
         "text": "都是這一類工作。",
-        "start": 233.33,
-        "end": 234.55,
-        "from": 14000,
-        "to": 14073
+        "start": 229.113,
+        "end": 230.333,
+        "from": 13747,
+        "to": 13820
       },
       {
         "text": "那麼，真的讓 GPU 當家，會發生什麼事？",
-        "start": 235.9,
-        "end": 239.669,
-        "from": 14154,
-        "to": 14380
+        "start": 231.7,
+        "end": 235.469,
+        "from": 13902,
+        "to": 14128
       },
       {
         "text": "第一關：開機。",
-        "start": 240.7,
-        "end": 244.0,
-        "from": 14442,
-        "to": 14640
+        "start": 236.417,
+        "end": 239.717,
+        "from": 14185,
+        "to": 14383
       },
       {
         "text": "按下電源後",
-        "start": 244.8,
-        "end": 246.16,
-        "from": 14688,
-        "to": 14770
+        "start": 240.517,
+        "end": 241.877,
+        "from": 14431,
+        "to": 14513
       },
       {
         "text": "第一段程式是一步接一步的初始化",
-        "start": 246.16,
-        "end": 249.3,
-        "from": 14770,
-        "to": 14958
+        "start": 241.877,
+        "end": 245.017,
+        "from": 14513,
+        "to": 14701
       },
       {
         "text": "每一步都要看前一步的結果，根本無法平行。",
-        "start": 250.0,
-        "end": 255.7,
-        "from": 15000,
-        "to": 15342
+        "start": 245.5,
+        "end": 251.2,
+        "from": 14730,
+        "to": 15072
       },
       {
         "text": "一次只能做一件事？那我其他的核心要幹嘛？",
-        "start": 256.9,
-        "end": 261.66,
-        "from": 15414,
-        "to": 15700
+        "start": 252.35,
+        "end": 257.11,
+        "from": 15141,
+        "to": 15427
       },
       {
         "text": "那就乖乖排隊啊。",
-        "start": 262.8,
-        "end": 264.235,
-        "from": 15768,
-        "to": 15854
+        "start": 258.167,
+        "end": 259.602,
+        "from": 15490,
+        "to": 15576
       },
       {
         "text": "第二關：充滿判斷的程式。",
-        "start": 265.3,
-        "end": 267.986,
-        "from": 15918,
-        "to": 16079
+        "start": 260.583,
+        "end": 263.27,
+        "from": 15635,
+        "to": 15796
       },
       {
         "text": "GPU 的核心，是一整組一起行動的。",
-        "start": 268.6,
-        "end": 273.23,
-        "from": 16116,
-        "to": 16394
+        "start": 263.8,
+        "end": 268.43,
+        "from": 15828,
+        "to": 16106
       },
       {
         "text": "遇到「如果」，一半要走左邊、一半要走右邊",
-        "start": 274.2,
-        "end": 279.39,
-        "from": 16452,
-        "to": 16763
+        "start": 269.383,
+        "end": 274.573,
+        "from": 16163,
+        "to": 16474
       },
       {
         "text": "就只能先讓一半的核心做事",
-        "start": 280.1,
-        "end": 282.919,
-        "from": 16806,
-        "to": 16975
+        "start": 275.133,
+        "end": 277.952,
+        "from": 16508,
+        "to": 16677
       },
       {
         "text": "另一半原地等待，然後再換過來。",
-        "start": 282.919,
-        "end": 287.319,
-        "from": 16975,
-        "to": 17239
+        "start": 277.952,
+        "end": 282.352,
+        "from": 16677,
+        "to": 16941
       },
       {
         "text": "判斷越多，浪費就越多。",
-        "start": 288.5,
-        "end": 291.36,
-        "from": 17310,
-        "to": 17482
+        "start": 283.45,
+        "end": 286.31,
+        "from": 17007,
+        "to": 17179
       },
       {
         "text": "第三關：資料在哪裡？",
-        "start": 292.8,
-        "end": 296.399,
-        "from": 17568,
-        "to": 17784
+        "start": 287.733,
+        "end": 291.332,
+        "from": 17264,
+        "to": 17480
       },
       {
         "text": "資料都在我這裡喔。",
-        "start": 297.5,
-        "end": 299.859,
-        "from": 17850,
-        "to": 17992
+        "start": 292.367,
+        "end": 294.725,
+        "from": 17542,
+        "to": 17684
       },
       {
         "text": "要運算之前",
-        "start": 300.6,
-        "end": 302.1,
-        "from": 18036,
-        "to": 18126
+        "start": 295.367,
+        "end": 296.867,
+        "from": 17722,
+        "to": 17812
       },
       {
         "text": "得先把資料從記憶體搬進顯示記憶體",
-        "start": 302.1,
-        "end": 306.18,
-        "from": 18126,
-        "to": 18371
+        "start": 296.867,
+        "end": 300.947,
+        "from": 17812,
+        "to": 18057
       },
       {
         "text": "而負責發號施令的驅動程式和作業系統",
-        "start": 307.0,
-        "end": 314.86,
-        "from": 18420,
-        "to": 18892
+        "start": 301.6,
+        "end": 309.352,
+        "from": 18096,
+        "to": 18561
       },
       {
         "text": "全都跑在 CPU 上。",
-        "start": 314.86,
-        "end": 316.48,
-        "from": 18892,
-        "to": 18989
+        "start": 309.352,
+        "end": 310.972,
+        "from": 18561,
+        "to": 18658
       },
       {
         "text": "還有一條數學上的限制，叫阿姆達爾定律。",
-        "start": 317.5,
-        "end": 330.67,
-        "from": 19050,
-        "to": 19840
+        "start": 311.983,
+        "end": 324.891,
+        "from": 18719,
+        "to": 19493
       },
       {
         "text": "假設一個程式，有百分之十的部分無法平行",
-        "start": 331.6,
-        "end": 337.1,
-        "from": 19896,
-        "to": 20226
+        "start": 325.767,
+        "end": 331.014,
+        "from": 19546,
+        "to": 19861
       },
       {
         "text": "那麼就算核心再多，整體最多也只能快十倍。",
-        "start": 337.9,
-        "end": 343.348,
-        "from": 20274,
-        "to": 20601
+        "start": 331.65,
+        "end": 337.098,
+        "from": 19899,
+        "to": 20226
       },
       {
         "text": "瓶頸",
-        "start": 344.1,
-        "end": 344.588,
-        "from": 20646,
-        "to": 20675
+        "start": 337.767,
+        "end": 338.255,
+        "from": 20266,
+        "to": 20295
       },
       {
         "text": "永遠卡在那段只能一步一步來的工作上。",
-        "start": 344.588,
-        "end": 348.148,
-        "from": 20675,
-        "to": 20889
+        "start": 338.255,
+        "end": 341.815,
+        "from": 20295,
+        "to": 20509
       },
       {
         "text": "其實 GPU 一開始，根本不是用來做運算的。",
-        "start": 349.3,
-        "end": 352.992,
-        "from": 20958,
-        "to": 21180
+        "start": 343.0,
+        "end": 346.692,
+        "from": 20580,
+        "to": 20802
       },
       {
         "text": "一九八○年代的個人電腦",
-        "start": 353.8,
-        "end": 357.606,
-        "from": 21228,
-        "to": 21456
+        "start": 347.433,
+        "end": 351.239,
+        "from": 20846,
+        "to": 21074
       },
       {
         "text": "畫面幾乎全靠 CPU 自己畫。",
-        "start": 357.606,
-        "end": 360.346,
-        "from": 21456,
-        "to": 21621
+        "start": 351.239,
+        "end": 353.979,
+        "from": 21074,
+        "to": 21239
       },
       {
         "text": "一九九九年",
-        "start": 361.8,
-        "end": 363.03,
-        "from": 21708,
-        "to": 21782
+        "start": 355.333,
+        "end": 356.563,
+        "from": 21320,
+        "to": 21394
       },
       {
         "text": "NVIDIA 推出 GeForce 256",
-        "start": 363.03,
-        "end": 368.551,
-        "from": 21782,
-        "to": 22113
+        "start": 356.563,
+        "end": 362.085,
+        "from": 21394,
+        "to": 21725
       },
       {
         "text": "並且第一次用「GPU」這個名字來稱呼它。",
-        "start": 368.9,
-        "end": 373.63,
-        "from": 22134,
-        "to": 22418
+        "start": 362.25,
+        "end": 366.98,
+        "from": 21735,
+        "to": 22019
       },
       {
         "text": "當時它只有一個任務：幫遊戲畫 3D 畫面。",
-        "start": 374.7,
-        "end": 379.31,
-        "from": 22482,
-        "to": 22759
+        "start": 367.983,
+        "end": 372.593,
+        "from": 22079,
+        "to": 22356
       },
       {
         "text": "到了二○○六年，CUDA 問世",
-        "start": 380.1,
-        "end": 383.47,
-        "from": 22806,
-        "to": 23008
+        "start": 373.35,
+        "end": 376.72,
+        "from": 22401,
+        "to": 22603
       },
       {
         "text": "工程師開始用顯示卡來做科學運算",
-        "start": 384.1,
-        "end": 389.191,
-        "from": 23046,
-        "to": 23351
+        "start": 377.15,
+        "end": 382.241,
+        "from": 22629,
+        "to": 22934
       },
       {
         "text": "訓練 AI。",
-        "start": 389.191,
-        "end": 390.271,
-        "from": 23351,
-        "to": 23416
+        "start": 382.241,
+        "end": 383.321,
+        "from": 22934,
+        "to": 22999
       },
       {
         "text": "但從頭到尾，負責指揮它的，一直都是 CPU。",
-        "start": 391.5,
-        "end": 398.25,
-        "from": 23490,
-        "to": 23895
+        "start": 384.517,
+        "end": 391.129,
+        "from": 23071,
+        "to": 23468
       },
       {
         "text": "所以，GPU 無法完全取代 CPU",
-        "start": 399.6,
-        "end": 402.418,
-        "from": 23976,
-        "to": 24145
+        "start": 392.4,
+        "end": 395.218,
+        "from": 23544,
+        "to": 23713
       },
       {
         "text": "不是因為它不夠強",
-        "start": 403.0,
-        "end": 405.893,
-        "from": 24180,
-        "to": 24354
+        "start": 395.583,
+        "end": 398.476,
+        "from": 23735,
+        "to": 23909
       },
       {
         "text": "而是兩者的專長根本不同。",
-        "start": 405.893,
-        "end": 408.493,
-        "from": 24354,
-        "to": 24510
+        "start": 398.476,
+        "end": 400.998,
+        "from": 23909,
+        "to": 24060
       },
       {
         "text": "CPU 負責判斷、調度，處理各式各樣的雜事",
-        "start": 409.8,
-        "end": 416.235,
-        "from": 24588,
-        "to": 24974
+        "start": 402.233,
+        "end": 408.668,
+        "from": 24134,
+        "to": 24520
       },
       {
         "text": "GPU 負責大量、重複、可以同時進行的運算",
-        "start": 416.7,
-        "end": 420.87,
-        "from": 25002,
-        "to": 25252
+        "start": 408.967,
+        "end": 413.137,
+        "from": 24538,
+        "to": 24788
       },
       {
         "text": "記憶體，則負責把資料準備好。",
-        "start": 421.4,
-        "end": 426.87,
-        "from": 25284,
-        "to": 25612
+        "start": 413.45,
+        "end": 418.92,
+        "from": 24807,
+        "to": 25135
       },
       {
         "text": "好啦……開機還是交給你。",
-        "start": 427.8,
-        "end": 429.64,
-        "from": 25668,
-        "to": 25778
+        "start": 419.833,
+        "end": 421.673,
+        "from": 25190,
+        "to": 25300
       },
       {
         "text": "運算量大的，還是得靠你。",
-        "start": 430.4,
-        "end": 432.9,
-        "from": 25824,
-        "to": 25974
+        "start": 422.367,
+        "end": 424.632,
+        "from": 25342,
+        "to": 25478
       },
       {
         "text": "那我呢？",
-        "start": 433.6,
-        "end": 434.58,
-        "from": 26016,
-        "to": 26075
+        "start": 425.283,
+        "end": 426.263,
+        "from": 25517,
+        "to": 25576
       },
       {
         "text": "你負責記住。",
-        "start": 435.5,
-        "end": 436.69,
-        "from": 26130,
-        "to": 26201
+        "start": 427.117,
+        "end": 428.307,
+        "from": 25627,
+        "to": 25698
       },
       {
         "text": "……我剛剛說了什麼？",
-        "start": 437.9,
-        "end": 439.14,
-        "from": 26274,
-        "to": 26348
+        "start": 429.5,
+        "end": 430.74,
+        "from": 25770,
+        "to": 25844
       },
       {
         "text": "一台好用的電腦，靠的從來不是誰取代誰",
-        "start": 441.0,
-        "end": 445.208,
-        "from": 26460,
-        "to": 26712
+        "start": 432.567,
+        "end": 436.775,
+        "from": 25954,
+        "to": 26206
       },
       {
         "text": "而是分工。",
-        "start": 445.208,
-        "end": 446.228,
-        "from": 26712,
-        "to": 26774
+        "start": 436.775,
+        "end": 437.795,
+        "from": 26206,
+        "to": 26268
       },
       {
         "text": "我們下次見。",
-        "start": 446.9,
-        "end": 447.8,
-        "from": 26814,
-        "to": 26868
+        "start": 438.45,
+        "end": 439.35,
+        "from": 26307,
+        "to": 26361
       }
     ],
     "anchors": {
@@ -8704,704 +8704,704 @@
         "local": 59
       },
       "takeover": {
-        "time": 7.45,
-        "frame": 447,
+        "time": 7.242,
+        "frame": 435,
         "line": "t40-s01-02",
         "word": "歸我管",
-        "local": 447
+        "local": 435
       },
       "boot": {
-        "time": 11.21,
-        "frame": 673,
+        "time": 10.96,
+        "frame": 658,
         "line": "t40-s01-03",
         "word": "自己開機",
-        "local": 673
+        "local": 658
       },
       "freeze": {
-        "time": 15.835,
-        "frame": 950,
+        "time": 15.568,
+        "frame": 934,
         "line": "t40-s01-04",
         "word": "愣住",
-        "local": 950
+        "local": 934
       },
       "ram": {
-        "time": 18.81,
-        "frame": 1129,
+        "time": 18.51,
+        "frame": 1111,
         "line": "t40-s01-05",
         "word": "場面",
-        "local": 1129
+        "local": 1111
       },
       "topic": {
-        "time": 21.15,
-        "frame": 1269,
+        "time": 20.85,
+        "frame": 1251,
         "line": "t40-s01-06",
         "word": "問題",
-        "local": 1269
+        "local": 1251
       },
       "many": {
-        "time": 29.881,
-        "frame": 1793,
+        "time": 29.376,
+        "frame": 1763,
         "line": "t40-s01-07",
         "word": "上萬個",
-        "local": 1793
+        "local": 1763
       },
       "few": {
-        "time": 35.561,
-        "frame": 2134,
+        "time": 34.878,
+        "frame": 2093,
         "line": "t40-s01-08",
         "word": "二十幾個",
-        "local": 2134
+        "local": 2093
       },
       "numbers": {
-        "time": 38.508,
-        "frame": 2310,
+        "time": 37.808,
+        "frame": 2268,
         "line": "t40-s01-09",
         "word": "數字",
-        "local": 2310
+        "local": 2268
       },
       "question": {
-        "time": 45.53,
-        "frame": 2732,
+        "time": 44.747,
+        "frame": 2685,
         "line": "t40-s01-10",
         "word": "取代",
-        "local": 2732
+        "local": 2685
       },
       "inside": {
-        "time": 54.27,
-        "frame": 3256,
+        "time": 53.42,
+        "frame": 3205,
         "line": "t40-s01-11",
         "word": "內部",
-        "local": 3256
+        "local": 3205
       },
       "open": {
-        "time": 58.17,
-        "frame": 3490,
+        "time": 57.37,
+        "frame": 3442,
         "line": "t40-s02-01",
         "word": "拆開",
         "local": 94
       },
       "ihs": {
-        "time": 62.37,
-        "frame": 3742,
+        "time": 61.553,
+        "frame": 3693,
         "line": "t40-s02-02",
         "word": "頂蓋",
-        "local": 346
+        "local": 345
       },
       "die": {
-        "time": 64.579,
-        "frame": 3875,
+        "time": 63.68,
+        "frame": 3821,
         "line": "t40-s02-03",
         "word": "矽晶粒",
-        "local": 479
+        "local": 473
       },
       "substrate": {
-        "time": 69.022,
-        "frame": 4141,
+        "time": 68.072,
+        "frame": 4084,
         "line": "t40-s02-04",
         "word": "基板",
-        "local": 745
+        "local": 736
       },
       "pads": {
-        "time": 72.342,
-        "frame": 4341,
+        "time": 71.392,
+        "frame": 4284,
         "line": "t40-s02-04",
         "word": "接點",
-        "local": 945
+        "local": 936
       },
       "zoom": {
-        "time": 77.0,
-        "frame": 4620,
+        "time": 75.883,
+        "frame": 4553,
         "line": "t40-s02-05",
         "word": "放大",
-        "local": 1224
+        "local": 1205
       },
       "bigcore": {
-        "time": 84.18,
-        "frame": 5051,
+        "time": 82.789,
+        "frame": 4967,
         "line": "t40-s02-06",
         "word": "又大又複雜",
-        "local": 1655
+        "local": 1619
       },
       "cache": {
-        "time": 89.819,
-        "frame": 5389,
+        "time": 88.315,
+        "frame": 5299,
         "line": "t40-s02-07",
         "word": "快取",
-        "local": 1993
+        "local": 1951
       },
       "gpuopen": {
-        "time": 93.17,
-        "frame": 5590,
+        "time": 91.587,
+        "frame": 5495,
         "line": "t40-s02-08",
         "word": "顯示卡",
-        "local": 2194
+        "local": 2147
       },
       "fan": {
-        "time": 94.7,
-        "frame": 5682,
+        "time": 93.083,
+        "frame": 5585,
         "line": "t40-s02-09",
         "word": "風扇",
-        "local": 2286
+        "local": 2237
       },
       "pcb": {
-        "time": 99.362,
-        "frame": 5962,
+        "time": 97.157,
+        "frame": 5829,
         "line": "t40-s02-09",
         "word": "電路板",
-        "local": 2566
+        "local": 2481
       },
       "gpudie": {
-        "time": 101.899,
-        "frame": 6114,
+        "time": 99.449,
+        "frame": 5967,
         "line": "t40-s02-10",
         "word": "晶片",
-        "local": 2718
+        "local": 2619
       },
       "vram": {
-        "time": 105.759,
-        "frame": 6346,
+        "time": 103.309,
+        "frame": 6199,
         "line": "t40-s02-10",
         "word": "顯示記憶體",
-        "local": 2950
+        "local": 2851
       },
       "vrm": {
-        "time": 108.539,
-        "frame": 6512,
+        "time": 106.089,
+        "frame": 6365,
         "line": "t40-s02-10",
         "word": "供電",
-        "local": 3116
+        "local": 3017
       },
       "gzoom": {
-        "time": 111.374,
-        "frame": 6682,
+        "time": 108.841,
+        "frame": 6530,
         "line": "t40-s02-11",
         "word": "晶粒",
-        "local": 3286
+        "local": 3182
       },
       "smallcore": {
-        "time": 119.753,
-        "frame": 7185,
+        "time": 116.986,
+        "frame": 7019,
         "line": "t40-s02-12",
         "word": "很簡單",
-        "local": 3789
+        "local": 3671
       },
       "expert": {
-        "time": 122.822,
-        "frame": 7369,
+        "time": 120.055,
+        "frame": 7203,
         "line": "t40-s02-13",
         "word": "全能高手",
-        "local": 3973
+        "local": 3855
       },
       "army": {
-        "time": 125.322,
-        "frame": 7519,
+        "time": 122.555,
+        "frame": 7353,
         "line": "t40-s02-13",
         "word": "大隊",
-        "local": 4123
+        "local": 4005
       },
       "adapt": {
-        "time": 129.66,
-        "frame": 7780,
+        "time": 126.86,
+        "frame": 7612,
         "line": "t40-s03-01",
         "word": "隨機應變",
         "local": 196
       },
       "branch": {
-        "time": 135.63,
-        "frame": 8138,
+        "time": 132.78,
+        "frame": 7967,
         "line": "t40-s03-02",
         "word": "判斷",
-        "local": 554
+        "local": 551
       },
       "depend": {
-        "time": 140.534,
-        "frame": 8432,
+        "time": 137.581,
+        "frame": 8255,
         "line": "t40-s03-03",
         "word": "上一步",
-        "local": 848
+        "local": 839
       },
       "predict": {
-        "time": 144.76,
-        "frame": 8686,
+        "time": 141.777,
+        "frame": 8507,
         "line": "t40-s03-04",
         "word": "先猜",
-        "local": 1102
+        "local": 1091
       },
       "bp": {
-        "time": 150.17,
-        "frame": 9010,
+        "time": 147.187,
+        "frame": 8831,
         "line": "t40-s03-05",
         "word": "分支預測",
-        "local": 1426
+        "local": 1415
       },
       "hit": {
-        "time": 151.29,
-        "frame": 9077,
+        "time": 148.307,
+        "frame": 8898,
         "line": "t40-s03-05",
         "word": "猜對了",
-        "local": 1493
+        "local": 1482
       },
       "ahead": {
-        "time": 156.069,
-        "frame": 9364,
+        "time": 153.036,
+        "frame": 9182,
         "line": "t40-s03-06",
         "word": "提前",
-        "local": 1780
+        "local": 1766
       },
       "shuffle": {
-        "time": 160.689,
-        "frame": 9641,
+        "time": 157.656,
+        "frame": 9459,
         "line": "t40-s03-06",
         "word": "打亂",
-        "local": 2057
+        "local": 2043
       },
       "ooo": {
-        "time": 162.42,
-        "frame": 9745,
+        "time": 159.387,
+        "frame": 9563,
         "line": "t40-s03-07",
         "word": "亂序執行",
-        "local": 2161
+        "local": 2147
       },
       "grab": {
-        "time": 171.174,
-        "frame": 10270,
+        "time": 168.124,
+        "frame": 10087,
         "line": "t40-s03-08",
         "word": "隨手",
-        "local": 2686
+        "local": 2671
       },
       "goal": {
-        "time": 176.65,
-        "frame": 10599,
+        "time": 173.567,
+        "frame": 10414,
         "line": "t40-s03-09",
         "word": "目標",
-        "local": 3015
+        "local": 2998
       },
       "one": {
-        "time": 177.782,
-        "frame": 10667,
+        "time": 174.482,
+        "frame": 10469,
         "line": "t40-s03-10",
         "word": "一件事",
-        "local": 3083
+        "local": 3053
       },
       "latency": {
-        "time": 180.682,
-        "frame": 10841,
+        "time": 177.382,
+        "frame": 10643,
         "line": "t40-s03-10",
         "word": "低延遲",
-        "local": 3257
+        "local": 3227
       },
       "opposite": {
-        "time": 185.53,
-        "frame": 11132,
+        "time": 182.23,
+        "frame": 10934,
         "line": "t40-s04-01",
         "word": "相反",
         "local": 176
       },
       "noguess": {
-        "time": 187.05,
-        "frame": 11223,
+        "time": 183.683,
+        "frame": 11021,
         "line": "t40-s04-02",
         "word": "不去猜",
-        "local": 267
+        "local": 263
       },
       "broadcast": {
-        "time": 190.549,
-        "frame": 11433,
+        "time": 187.166,
+        "frame": 11230,
         "line": "t40-s04-03",
         "word": "同一道指令",
-        "local": 477
+        "local": 472
       },
       "thousands": {
-        "time": 194.049,
-        "frame": 11643,
+        "time": 190.666,
+        "frame": 11440,
         "line": "t40-s04-03",
         "word": "幾千個",
-        "local": 687
+        "local": 682
       },
       "same": {
-        "time": 199.74,
-        "frame": 11984,
+        "time": 196.219,
+        "frame": 11773,
         "line": "t40-s04-04",
         "word": "一模一樣",
-        "local": 1028
+        "local": 1015
       },
       "pixels": {
-        "time": 204.09,
-        "frame": 12245,
+        "time": 200.54,
+        "frame": 12032,
         "line": "t40-s04-05",
         "word": "像素",
-        "local": 1289
+        "local": 1274
       },
       "color": {
-        "time": 207.29,
-        "frame": 12437,
+        "time": 203.74,
+        "frame": 12224,
         "line": "t40-s04-05",
         "word": "顏色",
-        "local": 1481
+        "local": 1466
       },
       "algo": {
-        "time": 208.9,
-        "frame": 12534,
+        "time": 205.267,
+        "frame": 12316,
         "line": "t40-s04-06",
         "word": "算法",
-        "local": 1578
+        "local": 1558
       },
       "go": {
-        "time": 216.87,
-        "frame": 13012,
+        "time": 212.956,
+        "frame": 12777,
         "line": "t40-s04-07",
         "word": "同時開工",
-        "local": 2056
+        "local": 2019
       },
       "volume": {
-        "time": 221.489,
-        "frame": 13289,
+        "time": 217.329,
+        "frame": 13040,
         "line": "t40-s04-08",
         "word": "總產量",
-        "local": 2333
+        "local": 2282
       },
       "throughput": {
-        "time": 224.9,
-        "frame": 13494,
+        "time": 220.717,
+        "frame": 13243,
         "line": "t40-s04-09",
         "word": "高吞吐量",
-        "local": 2538
+        "local": 2485
       },
       "ai": {
-        "time": 226.5,
-        "frame": 13590,
+        "time": 222.283,
+        "frame": 13337,
         "line": "t40-s04-10",
         "word": "訓練",
-        "local": 2634
+        "local": 2579
       },
       "light": {
-        "time": 229.25,
-        "frame": 13755,
+        "time": 225.033,
+        "frame": 13502,
         "line": "t40-s04-10",
         "word": "光影",
-        "local": 2799
+        "local": 2744
       },
       "video": {
-        "time": 232.73,
-        "frame": 13964,
+        "time": 228.513,
+        "frame": 13711,
         "line": "t40-s04-10",
         "word": "影片",
-        "local": 3008
+        "local": 2953
       },
       "what": {
-        "time": 237.669,
-        "frame": 14260,
+        "time": 233.469,
+        "frame": 14008,
         "line": "t40-s05-01",
         "word": "當家",
         "local": 130
       },
       "power": {
-        "time": 245.36,
-        "frame": 14722,
+        "time": 241.077,
+        "frame": 14465,
         "line": "t40-s05-03",
         "word": "電源",
-        "local": 592
+        "local": 587
       },
       "init": {
-        "time": 248.6,
-        "frame": 14916,
+        "time": 244.317,
+        "frame": 14659,
         "line": "t40-s05-03",
         "word": "初始化",
-        "local": 786
+        "local": 781
       },
       "serial": {
-        "time": 254.84,
-        "frame": 15290,
+        "time": 250.34,
+        "frame": 15020,
         "line": "t40-s05-04",
         "word": "無法平行",
-        "local": 1160
+        "local": 1142
       },
       "idle": {
-        "time": 260.12,
-        "frame": 15607,
+        "time": 255.57,
+        "frame": 15334,
         "line": "t40-s05-05",
         "word": "其他的核心",
-        "local": 1477
+        "local": 1456
       },
       "queue": {
-        "time": 263.53,
-        "frame": 15812,
+        "time": 258.897,
+        "frame": 15534,
         "line": "t40-s05-06",
         "word": "排隊",
-        "local": 1682
+        "local": 1656
       },
       "branchy": {
-        "time": 266.68,
-        "frame": 16001,
+        "time": 261.963,
+        "frame": 15718,
         "line": "t40-s05-07",
         "word": "判斷",
-        "local": 1871
+        "local": 1840
       },
       "group": {
-        "time": 271.53,
-        "frame": 16292,
+        "time": 266.73,
+        "frame": 16004,
         "line": "t40-s05-08",
         "word": "一整組",
-        "local": 2162
+        "local": 2126
       },
       "split": {
-        "time": 276.13,
-        "frame": 16568,
+        "time": 271.313,
+        "frame": 16279,
         "line": "t40-s05-09",
         "word": "一半",
-        "local": 2438
+        "local": 2401
       },
       "left": {
-        "time": 277.37,
-        "frame": 16642,
+        "time": 272.553,
+        "frame": 16353,
         "line": "t40-s05-09",
         "word": "左邊",
-        "local": 2512
+        "local": 2475
       },
       "right": {
-        "time": 278.97,
-        "frame": 16738,
+        "time": 274.153,
+        "frame": 16449,
         "line": "t40-s05-09",
         "word": "右邊",
-        "local": 2608
+        "local": 2571
       },
       "half": {
-        "time": 282.039,
-        "frame": 16922,
+        "time": 277.072,
+        "frame": 16624,
         "line": "t40-s05-10",
         "word": "做事",
-        "local": 2792
+        "local": 2746
       },
       "wait": {
-        "time": 283.639,
-        "frame": 17018,
+        "time": 278.672,
+        "frame": 16720,
         "line": "t40-s05-10",
         "word": "原地等待",
-        "local": 2888
+        "local": 2842
       },
       "swap": {
-        "time": 286.799,
-        "frame": 17208,
+        "time": 281.832,
+        "frame": 16910,
         "line": "t40-s05-10",
         "word": "換過來",
-        "local": 3078
+        "local": 3032
       },
       "waste": {
-        "time": 290.16,
-        "frame": 17410,
+        "time": 285.11,
+        "frame": 17107,
         "line": "t40-s05-11",
         "word": "浪費",
-        "local": 3280
+        "local": 3229
       },
       "data": {
-        "time": 295.079,
-        "frame": 17705,
+        "time": 290.012,
+        "frame": 17401,
         "line": "t40-s05-12",
         "word": "資料",
-        "local": 3575
+        "local": 3523
       },
       "copy": {
-        "time": 304.78,
-        "frame": 18287,
+        "time": 299.547,
+        "frame": 17973,
         "line": "t40-s05-14",
         "word": "搬進",
-        "local": 4157
+        "local": 4095
       },
       "driver": {
-        "time": 311.44,
-        "frame": 18686,
+        "time": 306.04,
+        "frame": 18362,
         "line": "t40-s05-15",
         "word": "驅動程式",
-        "local": 4556
+        "local": 4484
       },
       "os": {
-        "time": 313.16,
-        "frame": 18790,
+        "time": 307.76,
+        "frame": 18466,
         "line": "t40-s05-15",
         "word": "作業系統",
-        "local": 4660
+        "local": 4588
       },
       "amdahl": {
-        "time": 329.35,
-        "frame": 19761,
+        "time": 323.571,
+        "frame": 19414,
         "line": "t40-s05-16",
         "word": "阿姆達爾定律",
-        "local": 5631
+        "local": 5536
       },
       "ten": {
-        "time": 334.968,
-        "frame": 20098,
+        "time": 328.882,
+        "frame": 19733,
         "line": "t40-s05-17",
         "word": "百分之十",
-        "local": 5968
+        "local": 5855
       },
       "more": {
-        "time": 339.048,
-        "frame": 20343,
+        "time": 332.798,
+        "frame": 19968,
         "line": "t40-s05-18",
         "word": "再多",
-        "local": 6213
+        "local": 6090
       },
       "tenx": {
-        "time": 342.868,
-        "frame": 20572,
+        "time": 336.618,
+        "frame": 20197,
         "line": "t40-s05-18",
         "word": "十倍",
-        "local": 6442
+        "local": 6319
       },
       "bottleneck": {
-        "time": 344.181,
-        "frame": 20651,
+        "time": 337.848,
+        "frame": 20271,
         "line": "t40-s05-19",
         "word": "瓶頸",
-        "local": 6521
+        "local": 6393
       },
       "origin": {
-        "time": 350.472,
-        "frame": 21028,
+        "time": 344.172,
+        "frame": 20650,
         "line": "t40-s06-01",
         "word": "一開始",
         "local": 94
       },
       "eighties": {
-        "time": 354.526,
-        "frame": 21272,
+        "time": 348.159,
+        "frame": 20890,
         "line": "t40-s06-02",
         "word": "年代",
-        "local": 338
+        "local": 334
       },
       "draw": {
-        "time": 359.686,
-        "frame": 21581,
+        "time": 353.319,
+        "frame": 21199,
         "line": "t40-s06-02",
         "word": "自己畫",
-        "local": 647
+        "local": 643
       },
       "y1999": {
-        "time": 361.923,
-        "frame": 21715,
+        "time": 355.456,
+        "frame": 21327,
         "line": "t40-s06-03",
         "word": "一九九九年",
-        "local": 781
+        "local": 771
       },
       "geforce": {
-        "time": 364.05,
-        "frame": 21843,
+        "time": 357.583,
+        "frame": 21455,
         "line": "t40-s06-03",
         "word": "推出",
-        "local": 909
+        "local": 899
       },
       "name": {
-        "time": 372.35,
-        "frame": 22341,
+        "time": 365.7,
+        "frame": 21942,
         "line": "t40-s06-04",
         "word": "名字",
-        "local": 1407
+        "local": 1386
       },
       "game": {
-        "time": 377.85,
-        "frame": 22671,
+        "time": 371.133,
+        "frame": 22268,
         "line": "t40-s06-05",
         "word": "遊戲",
-        "local": 1737
+        "local": 1712
       },
       "cuda": {
-        "time": 383.01,
-        "frame": 22981,
+        "time": 376.26,
+        "frame": 22576,
         "line": "t40-s06-06",
         "word": "問世",
-        "local": 2047
+        "local": 2020
       },
       "sci": {
-        "time": 386.731,
-        "frame": 23204,
+        "time": 379.781,
+        "frame": 22787,
         "line": "t40-s06-07",
         "word": "科學運算",
-        "local": 2270
+        "local": 2231
       },
       "command": {
-        "time": 394.67,
-        "frame": 23680,
+        "time": 387.687,
+        "frame": 23261,
         "line": "t40-s06-08",
         "word": "指揮",
-        "local": 2746
+        "local": 2705
       },
       "so": {
-        "time": 401.518,
-        "frame": 24091,
+        "time": 394.318,
+        "frame": 23659,
         "line": "t40-s07-01",
         "word": "取代",
         "local": 139
       },
       "diff": {
-        "time": 406.993,
-        "frame": 24420,
+        "time": 399.498,
+        "frame": 23970,
         "line": "t40-s07-02",
         "word": "專長",
-        "local": 468
+        "local": 450
       },
       "cpu": {
-        "time": 412.75,
-        "frame": 24765,
+        "time": 405.183,
+        "frame": 24311,
         "line": "t40-s07-03",
         "word": "調度",
-        "local": 813
+        "local": 791
       },
       "gpu": {
-        "time": 418.11,
-        "frame": 25087,
+        "time": 410.377,
+        "frame": 24623,
         "line": "t40-s07-04",
         "word": "重複",
-        "local": 1135
+        "local": 1103
       },
       "giveup": {
-        "time": 429.0,
-        "frame": 25740,
+        "time": 421.033,
+        "frame": 25262,
         "line": "t40-s07-06",
         "word": "交給你",
-        "local": 1788
+        "local": 1742
       },
       "praise": {
-        "time": 432.4,
-        "frame": 25944,
+        "time": 424.132,
+        "frame": 25448,
         "line": "t40-s07-07",
         "word": "靠你",
-        "local": 1992
+        "local": 1928
       },
       "me": {
-        "time": 434.24,
-        "frame": 26054,
+        "time": 425.923,
+        "frame": 25555,
         "line": "t40-s07-08",
         "word": "我呢",
-        "local": 2102
+        "local": 2035
       },
       "remember": {
-        "time": 436.25,
-        "frame": 26175,
+        "time": 427.867,
+        "frame": 25672,
         "line": "t40-s07-09",
         "word": "記住",
-        "local": 2223
+        "local": 2152
       },
       "forgot": {
-        "time": 438.54,
-        "frame": 26312,
+        "time": 430.14,
+        "frame": 25808,
         "line": "t40-s07-10",
         "word": "說了什麼",
-        "local": 2360
+        "local": 2288
       },
       "teamwork": {
-        "time": 445.808,
-        "frame": 26748,
+        "time": 437.375,
+        "frame": 26242,
         "line": "t40-s07-11",
         "word": "分工",
-        "local": 2796
+        "local": 2722
       },
       "bye": {
-        "time": 447.09,
-        "frame": 26825,
+        "time": 438.64,
+        "frame": 26318,
         "line": "t40-s07-12",
         "word": "下次見",
-        "local": 2873
+        "local": 2798
       }
     },
     "scenes": [
@@ -9418,832 +9418,832 @@
             "local": 59
           },
           "takeover": {
-            "time": 7.45,
-            "frame": 447,
+            "time": 7.242,
+            "frame": 435,
             "line": "t40-s01-02",
             "word": "歸我管",
-            "local": 447
+            "local": 435
           },
           "boot": {
-            "time": 11.21,
-            "frame": 673,
+            "time": 10.96,
+            "frame": 658,
             "line": "t40-s01-03",
             "word": "自己開機",
-            "local": 673
+            "local": 658
           },
           "freeze": {
-            "time": 15.835,
-            "frame": 950,
+            "time": 15.568,
+            "frame": 934,
             "line": "t40-s01-04",
             "word": "愣住",
-            "local": 950
+            "local": 934
           },
           "ram": {
-            "time": 18.81,
-            "frame": 1129,
+            "time": 18.51,
+            "frame": 1111,
             "line": "t40-s01-05",
             "word": "場面",
-            "local": 1129
+            "local": 1111
           },
           "topic": {
-            "time": 21.15,
-            "frame": 1269,
+            "time": 20.85,
+            "frame": 1251,
             "line": "t40-s01-06",
             "word": "問題",
-            "local": 1269
+            "local": 1251
           },
           "many": {
-            "time": 29.881,
-            "frame": 1793,
+            "time": 29.376,
+            "frame": 1763,
             "line": "t40-s01-07",
             "word": "上萬個",
-            "local": 1793
+            "local": 1763
           },
           "few": {
-            "time": 35.561,
-            "frame": 2134,
+            "time": 34.878,
+            "frame": 2093,
             "line": "t40-s01-08",
             "word": "二十幾個",
-            "local": 2134
+            "local": 2093
           },
           "numbers": {
-            "time": 38.508,
-            "frame": 2310,
+            "time": 37.808,
+            "frame": 2268,
             "line": "t40-s01-09",
             "word": "數字",
-            "local": 2310
+            "local": 2268
           },
           "question": {
-            "time": 45.53,
-            "frame": 2732,
+            "time": 44.747,
+            "frame": 2685,
             "line": "t40-s01-10",
             "word": "取代",
-            "local": 2732
+            "local": 2685
           },
           "inside": {
-            "time": 54.27,
-            "frame": 3256,
+            "time": 53.42,
+            "frame": 3205,
             "line": "t40-s01-11",
             "word": "內部",
-            "local": 3256
+            "local": 3205
           }
         },
-        "voiceEnd": 56.19,
+        "voiceEnd": 55.34,
         "gapAfter": 0.8,
         "start": 0.0,
-        "end": 56.6,
+        "end": 55.8,
         "startFrame": 0,
-        "endFrame": 3396,
-        "durationFrames": 3396
+        "endFrame": 3348,
+        "durationFrames": 3348
       },
       {
         "id": "s02",
         "title": "把兩顆晶片拆開",
-        "voiceStart": 57.0,
+        "voiceStart": 56.2,
         "anchors": {
           "open": {
-            "time": 58.17,
-            "frame": 3490,
+            "time": 57.37,
+            "frame": 3442,
             "line": "t40-s02-01",
             "word": "拆開",
             "local": 94
           },
           "ihs": {
-            "time": 62.37,
-            "frame": 3742,
+            "time": 61.553,
+            "frame": 3693,
             "line": "t40-s02-02",
             "word": "頂蓋",
-            "local": 346
+            "local": 345
           },
           "die": {
-            "time": 64.579,
-            "frame": 3875,
+            "time": 63.68,
+            "frame": 3821,
             "line": "t40-s02-03",
             "word": "矽晶粒",
-            "local": 479
+            "local": 473
           },
           "substrate": {
-            "time": 69.022,
-            "frame": 4141,
+            "time": 68.072,
+            "frame": 4084,
             "line": "t40-s02-04",
             "word": "基板",
-            "local": 745
+            "local": 736
           },
           "pads": {
-            "time": 72.342,
-            "frame": 4341,
+            "time": 71.392,
+            "frame": 4284,
             "line": "t40-s02-04",
             "word": "接點",
-            "local": 945
+            "local": 936
           },
           "zoom": {
-            "time": 77.0,
-            "frame": 4620,
+            "time": 75.883,
+            "frame": 4553,
             "line": "t40-s02-05",
             "word": "放大",
-            "local": 1224
+            "local": 1205
           },
           "bigcore": {
-            "time": 84.18,
-            "frame": 5051,
+            "time": 82.789,
+            "frame": 4967,
             "line": "t40-s02-06",
             "word": "又大又複雜",
-            "local": 1655
+            "local": 1619
           },
           "cache": {
-            "time": 89.819,
-            "frame": 5389,
+            "time": 88.315,
+            "frame": 5299,
             "line": "t40-s02-07",
             "word": "快取",
-            "local": 1993
+            "local": 1951
           },
           "gpuopen": {
-            "time": 93.17,
-            "frame": 5590,
+            "time": 91.587,
+            "frame": 5495,
             "line": "t40-s02-08",
             "word": "顯示卡",
-            "local": 2194
+            "local": 2147
           },
           "fan": {
-            "time": 94.7,
-            "frame": 5682,
+            "time": 93.083,
+            "frame": 5585,
             "line": "t40-s02-09",
             "word": "風扇",
-            "local": 2286
+            "local": 2237
           },
           "pcb": {
-            "time": 99.362,
-            "frame": 5962,
+            "time": 97.157,
+            "frame": 5829,
             "line": "t40-s02-09",
             "word": "電路板",
-            "local": 2566
+            "local": 2481
           },
           "gpudie": {
-            "time": 101.899,
-            "frame": 6114,
+            "time": 99.449,
+            "frame": 5967,
             "line": "t40-s02-10",
             "word": "晶片",
-            "local": 2718
+            "local": 2619
           },
           "vram": {
-            "time": 105.759,
-            "frame": 6346,
+            "time": 103.309,
+            "frame": 6199,
             "line": "t40-s02-10",
             "word": "顯示記憶體",
-            "local": 2950
+            "local": 2851
           },
           "vrm": {
-            "time": 108.539,
-            "frame": 6512,
+            "time": 106.089,
+            "frame": 6365,
             "line": "t40-s02-10",
             "word": "供電",
-            "local": 3116
+            "local": 3017
           },
           "gzoom": {
-            "time": 111.374,
-            "frame": 6682,
+            "time": 108.841,
+            "frame": 6530,
             "line": "t40-s02-11",
             "word": "晶粒",
-            "local": 3286
+            "local": 3182
           },
           "smallcore": {
-            "time": 119.753,
-            "frame": 7185,
+            "time": 116.986,
+            "frame": 7019,
             "line": "t40-s02-12",
             "word": "很簡單",
-            "local": 3789
+            "local": 3671
           },
           "expert": {
-            "time": 122.822,
-            "frame": 7369,
+            "time": 120.055,
+            "frame": 7203,
             "line": "t40-s02-13",
             "word": "全能高手",
-            "local": 3973
+            "local": 3855
           },
           "army": {
-            "time": 125.322,
-            "frame": 7519,
+            "time": 122.555,
+            "frame": 7353,
             "line": "t40-s02-13",
             "word": "大隊",
-            "local": 4123
+            "local": 4005
           }
         },
-        "voiceEnd": 125.903,
+        "voiceEnd": 123.136,
         "gapAfter": 0.8,
-        "start": 56.6,
-        "end": 126.4,
-        "startFrame": 3396,
-        "endFrame": 7584,
-        "durationFrames": 4188
+        "start": 55.8,
+        "end": 123.6,
+        "startFrame": 3348,
+        "endFrame": 7416,
+        "durationFrames": 4068
       },
       {
         "id": "s03",
         "title": "CPU 的本事：隨機應變",
-        "voiceStart": 126.8,
+        "voiceStart": 124.0,
         "anchors": {
           "adapt": {
-            "time": 129.66,
-            "frame": 7780,
+            "time": 126.86,
+            "frame": 7612,
             "line": "t40-s03-01",
             "word": "隨機應變",
             "local": 196
           },
           "branch": {
-            "time": 135.63,
-            "frame": 8138,
+            "time": 132.78,
+            "frame": 7967,
             "line": "t40-s03-02",
             "word": "判斷",
-            "local": 554
+            "local": 551
           },
           "depend": {
-            "time": 140.534,
-            "frame": 8432,
+            "time": 137.581,
+            "frame": 8255,
             "line": "t40-s03-03",
             "word": "上一步",
-            "local": 848
+            "local": 839
           },
           "predict": {
-            "time": 144.76,
-            "frame": 8686,
+            "time": 141.777,
+            "frame": 8507,
             "line": "t40-s03-04",
             "word": "先猜",
-            "local": 1102
+            "local": 1091
           },
           "bp": {
-            "time": 150.17,
-            "frame": 9010,
+            "time": 147.187,
+            "frame": 8831,
             "line": "t40-s03-05",
             "word": "分支預測",
-            "local": 1426
+            "local": 1415
           },
           "hit": {
-            "time": 151.29,
-            "frame": 9077,
+            "time": 148.307,
+            "frame": 8898,
             "line": "t40-s03-05",
             "word": "猜對了",
-            "local": 1493
+            "local": 1482
           },
           "ahead": {
-            "time": 156.069,
-            "frame": 9364,
+            "time": 153.036,
+            "frame": 9182,
             "line": "t40-s03-06",
             "word": "提前",
-            "local": 1780
+            "local": 1766
           },
           "shuffle": {
-            "time": 160.689,
-            "frame": 9641,
+            "time": 157.656,
+            "frame": 9459,
             "line": "t40-s03-06",
             "word": "打亂",
-            "local": 2057
+            "local": 2043
           },
           "ooo": {
-            "time": 162.42,
-            "frame": 9745,
+            "time": 159.387,
+            "frame": 9563,
             "line": "t40-s03-07",
             "word": "亂序執行",
-            "local": 2161
+            "local": 2147
           },
           "cache": {
-            "time": 168.154,
-            "frame": 10089,
+            "time": 165.104,
+            "frame": 9906,
             "line": "t40-s03-08",
             "word": "快取",
-            "local": 2505
+            "local": 2490
           },
           "grab": {
-            "time": 171.174,
-            "frame": 10270,
+            "time": 168.124,
+            "frame": 10087,
             "line": "t40-s03-08",
             "word": "隨手",
-            "local": 2686
+            "local": 2671
           },
           "goal": {
-            "time": 176.65,
-            "frame": 10599,
+            "time": 173.567,
+            "frame": 10414,
             "line": "t40-s03-09",
             "word": "目標",
-            "local": 3015
+            "local": 2998
           },
           "one": {
-            "time": 177.782,
-            "frame": 10667,
+            "time": 174.482,
+            "frame": 10469,
             "line": "t40-s03-10",
             "word": "一件事",
-            "local": 3083
+            "local": 3053
           },
           "latency": {
-            "time": 180.682,
-            "frame": 10841,
+            "time": 177.382,
+            "frame": 10643,
             "line": "t40-s03-10",
             "word": "低延遲",
-            "local": 3257
+            "local": 3227
           }
         },
-        "voiceEnd": 182.182,
+        "voiceEnd": 178.882,
         "gapAfter": 0.8,
-        "start": 126.4,
-        "end": 182.6,
-        "startFrame": 7584,
-        "endFrame": 10956,
-        "durationFrames": 3372
+        "start": 123.6,
+        "end": 179.3,
+        "startFrame": 7416,
+        "endFrame": 10758,
+        "durationFrames": 3342
       },
       {
         "id": "s04",
         "title": "GPU 的本事：人多好辦事",
-        "voiceStart": 183.0,
+        "voiceStart": 179.7,
         "anchors": {
           "opposite": {
-            "time": 185.53,
-            "frame": 11132,
+            "time": 182.23,
+            "frame": 10934,
             "line": "t40-s04-01",
             "word": "相反",
             "local": 176
           },
           "noguess": {
-            "time": 187.05,
-            "frame": 11223,
+            "time": 183.683,
+            "frame": 11021,
             "line": "t40-s04-02",
             "word": "不去猜",
-            "local": 267
+            "local": 263
           },
           "broadcast": {
-            "time": 190.549,
-            "frame": 11433,
+            "time": 187.166,
+            "frame": 11230,
             "line": "t40-s04-03",
             "word": "同一道指令",
-            "local": 477
+            "local": 472
           },
           "thousands": {
-            "time": 194.049,
-            "frame": 11643,
+            "time": 190.666,
+            "frame": 11440,
             "line": "t40-s04-03",
             "word": "幾千個",
-            "local": 687
+            "local": 682
           },
           "same": {
-            "time": 199.74,
-            "frame": 11984,
+            "time": 196.219,
+            "frame": 11773,
             "line": "t40-s04-04",
             "word": "一模一樣",
-            "local": 1028
+            "local": 1015
           },
           "pixels": {
-            "time": 204.09,
-            "frame": 12245,
+            "time": 200.54,
+            "frame": 12032,
             "line": "t40-s04-05",
             "word": "像素",
-            "local": 1289
+            "local": 1274
           },
           "color": {
-            "time": 207.29,
-            "frame": 12437,
+            "time": 203.74,
+            "frame": 12224,
             "line": "t40-s04-05",
             "word": "顏色",
-            "local": 1481
+            "local": 1466
           },
           "algo": {
-            "time": 208.9,
-            "frame": 12534,
+            "time": 205.267,
+            "frame": 12316,
             "line": "t40-s04-06",
             "word": "算法",
-            "local": 1578
+            "local": 1558
           },
           "go": {
-            "time": 216.87,
-            "frame": 13012,
+            "time": 212.956,
+            "frame": 12777,
             "line": "t40-s04-07",
             "word": "同時開工",
-            "local": 2056
+            "local": 2019
           },
           "volume": {
-            "time": 221.489,
-            "frame": 13289,
+            "time": 217.329,
+            "frame": 13040,
             "line": "t40-s04-08",
             "word": "總產量",
-            "local": 2333
+            "local": 2282
           },
           "throughput": {
-            "time": 224.9,
-            "frame": 13494,
+            "time": 220.717,
+            "frame": 13243,
             "line": "t40-s04-09",
             "word": "高吞吐量",
-            "local": 2538
+            "local": 2485
           },
           "ai": {
-            "time": 226.5,
-            "frame": 13590,
+            "time": 222.283,
+            "frame": 13337,
             "line": "t40-s04-10",
             "word": "訓練",
-            "local": 2634
+            "local": 2579
           },
           "light": {
-            "time": 229.25,
-            "frame": 13755,
+            "time": 225.033,
+            "frame": 13502,
             "line": "t40-s04-10",
             "word": "光影",
-            "local": 2799
+            "local": 2744
           },
           "video": {
-            "time": 232.73,
-            "frame": 13964,
+            "time": 228.513,
+            "frame": 13711,
             "line": "t40-s04-10",
             "word": "影片",
-            "local": 3008
+            "local": 2953
           }
         },
-        "voiceEnd": 235.04,
+        "voiceEnd": 230.823,
         "gapAfter": 0.8,
-        "start": 182.6,
-        "end": 235.5,
-        "startFrame": 10956,
-        "endFrame": 14130,
-        "durationFrames": 3174
+        "start": 179.3,
+        "end": 231.3,
+        "startFrame": 10758,
+        "endFrame": 13878,
+        "durationFrames": 3120
       },
       {
         "id": "s05",
         "title": "如果真的讓 GPU 當家",
-        "voiceStart": 235.9,
+        "voiceStart": 231.7,
         "anchors": {
           "what": {
-            "time": 237.669,
-            "frame": 14260,
+            "time": 233.469,
+            "frame": 14008,
             "line": "t40-s05-01",
             "word": "當家",
             "local": 130
           },
           "boot": {
-            "time": 241.64,
-            "frame": 14498,
+            "time": 237.357,
+            "frame": 14241,
             "line": "t40-s05-02",
             "word": "開機",
-            "local": 368
+            "local": 363
           },
           "power": {
-            "time": 245.36,
-            "frame": 14722,
+            "time": 241.077,
+            "frame": 14465,
             "line": "t40-s05-03",
             "word": "電源",
-            "local": 592
+            "local": 587
           },
           "init": {
-            "time": 248.6,
-            "frame": 14916,
+            "time": 244.317,
+            "frame": 14659,
             "line": "t40-s05-03",
             "word": "初始化",
-            "local": 786
+            "local": 781
           },
           "serial": {
-            "time": 254.84,
-            "frame": 15290,
+            "time": 250.34,
+            "frame": 15020,
             "line": "t40-s05-04",
             "word": "無法平行",
-            "local": 1160
+            "local": 1142
           },
           "idle": {
-            "time": 260.12,
-            "frame": 15607,
+            "time": 255.57,
+            "frame": 15334,
             "line": "t40-s05-05",
             "word": "其他的核心",
-            "local": 1477
+            "local": 1456
           },
           "queue": {
-            "time": 263.53,
-            "frame": 15812,
+            "time": 258.897,
+            "frame": 15534,
             "line": "t40-s05-06",
             "word": "排隊",
-            "local": 1682
+            "local": 1656
           },
           "branchy": {
-            "time": 266.68,
-            "frame": 16001,
+            "time": 261.963,
+            "frame": 15718,
             "line": "t40-s05-07",
             "word": "判斷",
-            "local": 1871
+            "local": 1840
           },
           "group": {
-            "time": 271.53,
-            "frame": 16292,
+            "time": 266.73,
+            "frame": 16004,
             "line": "t40-s05-08",
             "word": "一整組",
-            "local": 2162
+            "local": 2126
           },
           "split": {
-            "time": 276.13,
-            "frame": 16568,
+            "time": 271.313,
+            "frame": 16279,
             "line": "t40-s05-09",
             "word": "一半",
-            "local": 2438
+            "local": 2401
           },
           "left": {
-            "time": 277.37,
-            "frame": 16642,
+            "time": 272.553,
+            "frame": 16353,
             "line": "t40-s05-09",
             "word": "左邊",
-            "local": 2512
+            "local": 2475
           },
           "right": {
-            "time": 278.97,
-            "frame": 16738,
+            "time": 274.153,
+            "frame": 16449,
             "line": "t40-s05-09",
             "word": "右邊",
-            "local": 2608
+            "local": 2571
           },
           "half": {
-            "time": 282.039,
-            "frame": 16922,
+            "time": 277.072,
+            "frame": 16624,
             "line": "t40-s05-10",
             "word": "做事",
-            "local": 2792
+            "local": 2746
           },
           "wait": {
-            "time": 283.639,
-            "frame": 17018,
+            "time": 278.672,
+            "frame": 16720,
             "line": "t40-s05-10",
             "word": "原地等待",
-            "local": 2888
+            "local": 2842
           },
           "swap": {
-            "time": 286.799,
-            "frame": 17208,
+            "time": 281.832,
+            "frame": 16910,
             "line": "t40-s05-10",
             "word": "換過來",
-            "local": 3078
+            "local": 3032
           },
           "waste": {
-            "time": 290.16,
-            "frame": 17410,
+            "time": 285.11,
+            "frame": 17107,
             "line": "t40-s05-11",
             "word": "浪費",
-            "local": 3280
+            "local": 3229
           },
           "data": {
-            "time": 295.079,
-            "frame": 17705,
+            "time": 290.012,
+            "frame": 17401,
             "line": "t40-s05-12",
             "word": "資料",
-            "local": 3575
+            "local": 3523
           },
           "ram": {
-            "time": 298.8,
-            "frame": 17928,
+            "time": 293.667,
+            "frame": 17620,
             "line": "t40-s05-13",
             "word": "在我這裡",
-            "local": 3798
+            "local": 3742
           },
           "copy": {
-            "time": 304.78,
-            "frame": 18287,
+            "time": 299.547,
+            "frame": 17973,
             "line": "t40-s05-14",
             "word": "搬進",
-            "local": 4157
+            "local": 4095
           },
           "driver": {
-            "time": 311.44,
-            "frame": 18686,
+            "time": 306.04,
+            "frame": 18362,
             "line": "t40-s05-15",
             "word": "驅動程式",
-            "local": 4556
+            "local": 4484
           },
           "os": {
-            "time": 313.16,
-            "frame": 18790,
+            "time": 307.76,
+            "frame": 18466,
             "line": "t40-s05-15",
             "word": "作業系統",
-            "local": 4660
+            "local": 4588
           },
           "amdahl": {
-            "time": 329.35,
-            "frame": 19761,
+            "time": 323.571,
+            "frame": 19414,
             "line": "t40-s05-16",
             "word": "阿姆達爾定律",
-            "local": 5631
+            "local": 5536
           },
           "ten": {
-            "time": 334.968,
-            "frame": 20098,
+            "time": 328.882,
+            "frame": 19733,
             "line": "t40-s05-17",
             "word": "百分之十",
-            "local": 5968
+            "local": 5855
           },
           "more": {
-            "time": 339.048,
-            "frame": 20343,
+            "time": 332.798,
+            "frame": 19968,
             "line": "t40-s05-18",
             "word": "再多",
-            "local": 6213
+            "local": 6090
           },
           "tenx": {
-            "time": 342.868,
-            "frame": 20572,
+            "time": 336.618,
+            "frame": 20197,
             "line": "t40-s05-18",
             "word": "十倍",
-            "local": 6442
+            "local": 6319
           },
           "bottleneck": {
-            "time": 344.181,
-            "frame": 20651,
+            "time": 337.848,
+            "frame": 20271,
             "line": "t40-s05-19",
             "word": "瓶頸",
-            "local": 6521
+            "local": 6393
           }
         },
-        "voiceEnd": 348.459,
+        "voiceEnd": 342.125,
         "gapAfter": 0.8,
-        "start": 235.5,
-        "end": 348.9,
-        "startFrame": 14130,
-        "endFrame": 20934,
-        "durationFrames": 6804
+        "start": 231.3,
+        "end": 342.6,
+        "startFrame": 13878,
+        "endFrame": 20556,
+        "durationFrames": 6678
       },
       {
         "id": "s06",
         "title": "GPU 原本不是用來運算的",
-        "voiceStart": 349.3,
+        "voiceStart": 343.0,
         "anchors": {
           "origin": {
-            "time": 350.472,
-            "frame": 21028,
+            "time": 344.172,
+            "frame": 20650,
             "line": "t40-s06-01",
             "word": "一開始",
             "local": 94
           },
           "eighties": {
-            "time": 354.526,
-            "frame": 21272,
+            "time": 348.159,
+            "frame": 20890,
             "line": "t40-s06-02",
             "word": "年代",
-            "local": 338
+            "local": 334
           },
           "draw": {
-            "time": 359.686,
-            "frame": 21581,
+            "time": 353.319,
+            "frame": 21199,
             "line": "t40-s06-02",
             "word": "自己畫",
-            "local": 647
+            "local": 643
           },
           "y1999": {
-            "time": 361.923,
-            "frame": 21715,
+            "time": 355.456,
+            "frame": 21327,
             "line": "t40-s06-03",
             "word": "一九九九年",
-            "local": 781
+            "local": 771
           },
           "geforce": {
-            "time": 364.05,
-            "frame": 21843,
+            "time": 357.583,
+            "frame": 21455,
             "line": "t40-s06-03",
             "word": "推出",
-            "local": 909
+            "local": 899
           },
           "name": {
-            "time": 372.35,
-            "frame": 22341,
+            "time": 365.7,
+            "frame": 21942,
             "line": "t40-s06-04",
             "word": "名字",
-            "local": 1407
+            "local": 1386
           },
           "game": {
-            "time": 377.85,
-            "frame": 22671,
+            "time": 371.133,
+            "frame": 22268,
             "line": "t40-s06-05",
             "word": "遊戲",
-            "local": 1737
+            "local": 1712
           },
           "cuda": {
-            "time": 383.01,
-            "frame": 22981,
+            "time": 376.26,
+            "frame": 22576,
             "line": "t40-s06-06",
             "word": "問世",
-            "local": 2047
+            "local": 2020
           },
           "sci": {
-            "time": 386.731,
-            "frame": 23204,
+            "time": 379.781,
+            "frame": 22787,
             "line": "t40-s06-07",
             "word": "科學運算",
-            "local": 2270
+            "local": 2231
           },
           "ai": {
-            "time": 389.191,
-            "frame": 23351,
+            "time": 382.241,
+            "frame": 22934,
             "line": "t40-s06-07",
             "word": "訓練",
-            "local": 2417
+            "local": 2378
           },
           "command": {
-            "time": 394.67,
-            "frame": 23680,
+            "time": 387.687,
+            "frame": 23261,
             "line": "t40-s06-08",
             "word": "指揮",
-            "local": 2746
+            "local": 2705
           }
         },
-        "voiceEnd": 398.709,
+        "voiceEnd": 391.588,
         "gapAfter": 0.8,
-        "start": 348.9,
-        "end": 399.2,
-        "startFrame": 20934,
-        "endFrame": 23952,
-        "durationFrames": 3018
+        "start": 342.6,
+        "end": 392.0,
+        "startFrame": 20556,
+        "endFrame": 23520,
+        "durationFrames": 2964
       },
       {
         "id": "s07",
         "title": "不是取代，是分工",
-        "voiceStart": 399.6,
+        "voiceStart": 392.4,
         "anchors": {
           "so": {
-            "time": 401.518,
-            "frame": 24091,
+            "time": 394.318,
+            "frame": 23659,
             "line": "t40-s07-01",
             "word": "取代",
             "local": 139
           },
           "diff": {
-            "time": 406.993,
-            "frame": 24420,
+            "time": 399.498,
+            "frame": 23970,
             "line": "t40-s07-02",
             "word": "專長",
-            "local": 468
+            "local": 450
           },
           "cpu": {
-            "time": 412.75,
-            "frame": 24765,
+            "time": 405.183,
+            "frame": 24311,
             "line": "t40-s07-03",
             "word": "調度",
-            "local": 813
+            "local": 791
           },
           "gpu": {
-            "time": 418.11,
-            "frame": 25087,
+            "time": 410.377,
+            "frame": 24623,
             "line": "t40-s07-04",
             "word": "重複",
-            "local": 1135
+            "local": 1103
           },
           "ram": {
-            "time": 421.75,
-            "frame": 25305,
+            "time": 413.8,
+            "frame": 24828,
             "line": "t40-s07-05",
             "word": "記憶體",
-            "local": 1353
+            "local": 1308
           },
           "giveup": {
-            "time": 429.0,
-            "frame": 25740,
+            "time": 421.033,
+            "frame": 25262,
             "line": "t40-s07-06",
             "word": "交給你",
-            "local": 1788
+            "local": 1742
           },
           "praise": {
-            "time": 432.4,
-            "frame": 25944,
+            "time": 424.132,
+            "frame": 25448,
             "line": "t40-s07-07",
             "word": "靠你",
-            "local": 1992
+            "local": 1928
           },
           "me": {
-            "time": 434.24,
-            "frame": 26054,
+            "time": 425.923,
+            "frame": 25555,
             "line": "t40-s07-08",
             "word": "我呢",
-            "local": 2102
+            "local": 2035
           },
           "remember": {
-            "time": 436.25,
-            "frame": 26175,
+            "time": 427.867,
+            "frame": 25672,
             "line": "t40-s07-09",
             "word": "記住",
-            "local": 2223
+            "local": 2152
           },
           "forgot": {
-            "time": 438.54,
-            "frame": 26312,
+            "time": 430.14,
+            "frame": 25808,
             "line": "t40-s07-10",
             "word": "說了什麼",
-            "local": 2360
+            "local": 2288
           },
           "teamwork": {
-            "time": 445.808,
-            "frame": 26748,
+            "time": 437.375,
+            "frame": 26242,
             "line": "t40-s07-11",
             "word": "分工",
-            "local": 2796
+            "local": 2722
           },
           "bye": {
-            "time": 447.09,
-            "frame": 26825,
+            "time": 438.64,
+            "frame": 26318,
             "line": "t40-s07-12",
             "word": "下次見",
-            "local": 2873
+            "local": 2798
           }
         },
-        "voiceEnd": 448.34,
+        "voiceEnd": 439.89,
         "gapAfter": 0.8,
-        "start": 399.2,
-        "end": 450.0,
-        "startFrame": 23952,
-        "endFrame": 27000,
-        "durationFrames": 3048
+        "start": 392.0,
+        "end": 441.5,
+        "startFrame": 23520,
+        "endFrame": 26490,
+        "durationFrames": 2970
       }
     ],
     "warnings": [],

@@ -7,6 +7,7 @@ import {ensureFonts} from '../theme/fonts';
 import {IrisFrame, irisRadius} from './IrisTransition';
 import {ChapterTag} from './ChapterTag';
 import {actsFor, episodeTitle, hasCustomActs} from './registry';
+import {PROFILES, StyleContext, styleOf} from '../engine3d/style';
 
 ensureFonts();
 
@@ -20,6 +21,7 @@ export const ActSlot: React.FC<{index: number; frame: number; epId?: string}> = 
   const Comp = a.component;
   const custom = hasCustomActs(epId);
   return (
+    <StyleContext.Provider value={PROFILES[styleOf(epId)]}>
     <IrisFrame radius={r}>
       <Comp
         frame={frame}
@@ -32,6 +34,7 @@ export const ActSlot: React.FC<{index: number; frame: number; epId?: string}> = 
       {/* 手工幕的章節標記；通用樣板自己畫常駐標題 */}
       {custom && index > 0 ? <ChapterTag frame={frame} index={index + 1} total={acts.length} title={span.title} /> : null}
     </IrisFrame>
+    </StyleContext.Provider>
   );
 };
 
@@ -50,7 +53,7 @@ export const Episode: React.FC<{epId?: string; withAudio?: boolean; showSubtitle
         if (local < 0 || local >= span.durationFrames) return null;
         return <ActSlot key={a.id} index={i} frame={local} epId={epId} />;
       })}
-      {showSubtitles && tl ? <Subtitles frame={frame} cues={tl.cues} /> : null}
+      {showSubtitles && tl ? <Subtitles frame={frame} cues={tl.cues} profile={PROFILES[styleOf(epId)]} /> : null}
       {withAudio && tl && raw ? (
         tl.mix ? (
           <Audio src={staticFile(tl.mix)} />
@@ -75,7 +78,7 @@ export const ActPreview: React.FC<{actId: string; epId?: string; withAudio?: boo
   return (
     <AbsoluteFill style={{background: '#090D18'}}>
       <ActSlot index={index} frame={frame} epId={epId} />
-      <Subtitles frame={frame} cues={span.cues} />
+      <Subtitles frame={frame} cues={span.cues} profile={PROFILES[styleOf(epId)]} />
       {withAudio && raw
         ? raw.lines
             .filter((l) => l.scene === actId && !(l as unknown as {estimated?: boolean}).estimated)

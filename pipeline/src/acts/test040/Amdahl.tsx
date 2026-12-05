@@ -4,6 +4,7 @@ import {clamp, ease, lerp, progress} from '../../lib/anim';
 import {palette as P} from '../../theme/palette';
 import {fontStack} from '../../theme/fonts';
 import {AMBER, ICE, TEAL, on} from './shared';
+import {MONO, useStyle} from '../../engine3d';
 
 /**
  * 阿姆達爾定律（2D 圖表）：程式有 10% 無法平行時，核心再多，整體最多只能快 10 倍。
@@ -22,6 +23,7 @@ const SERIAL = 0.1;
 const speedup = (n: number | null) => 1 / (SERIAL + (n === null ? 0 : (1 - SERIAL) / n));
 
 export const AmdahlChart: React.FC<{frame: number; at: {amdahl: number; ten: number; more: number; tenx: number; bottleneck: number}; end: number}> = ({frame, at, end}) => {
+  const tech = useStyle().ui === 'tech';
   const show = clamp((frame - (at.amdahl - 34)) / 22);
   if (show <= 0) return null;
   const X0 = 520;
@@ -35,8 +37,8 @@ export const AmdahlChart: React.FC<{frame: number; at: {amdahl: number; ten: num
   return (
     <AbsoluteFill style={{background: `radial-gradient(ellipse 90% 80% at 50% 45%, ${P.night} 0%, ${P.ink} 75%)`, opacity: show, fontFamily: fontStack}}>
       <div style={{position: 'absolute', left: 150, top: 96, opacity: on(frame, at.amdahl, 24, 10)}}>
-        <div style={{fontSize: 70, fontWeight: 800, color: P.paper, letterSpacing: '0.06em'}}>阿姆達爾定律</div>
-        <div style={{fontSize: 30, color: P.mist, marginTop: 8, letterSpacing: '0.1em'}}>Amdahl's Law</div>
+        <div style={{fontSize: tech ? 56 : 70, fontWeight: tech ? 600 : 800, color: P.paper, letterSpacing: '0.04em'}}>阿姆達爾定律</div>
+        <div style={{fontSize: tech ? 22 : 30, color: P.mist, marginTop: 8, letterSpacing: '0.18em', fontFamily: tech ? MONO : undefined}}>{tech ? "AMDAHL'S LAW · S = 1 / ((1 − p) + p / N)" : "Amdahl's Law"}</div>
         <div style={{height: 5, width: 420 * on(frame, at.amdahl, 30, 0), background: AMBER, marginTop: 16, borderRadius: 3}} />
       </div>
       {/* 圖例 */}
@@ -56,11 +58,11 @@ export const AmdahlChart: React.FC<{frame: number; at: {amdahl: number; ten: num
         const last = r.n === null;
         return (
           <div key={i} style={{position: 'absolute', left: 0, top: y, width: 1920, height: RH, opacity: k, transform: `translateX(${(1 - k) * -30}px)`}}>
-            <div style={{position: 'absolute', left: 150, width: X0 - 180, top: 10, textAlign: 'right', fontSize: 32, fontWeight: 600, color: last ? AMBER : P.paper, fontVariantNumeric: 'tabular-nums'}}>{r.label}</div>
-            <div style={{position: 'absolute', left: X0, top: 8, height: 44, width: W * SERIAL, background: AMBER, borderRadius: '6px 0 0 6px', boxShadow: bn > 0 ? `0 0 ${30 * bn}px ${AMBER}` : undefined}} />
-            <div style={{position: 'absolute', left: X0 + W * SERIAL, top: 8, height: 44, width: Math.max(0, par), background: ICE, borderRadius: '0 6px 6px 0', opacity: 0.92}} />
-            <div style={{position: 'absolute', left: X0 + W * SERIAL + Math.max(0, par) + 26, top: 6, fontSize: 38, fontWeight: 800, color: last ? AMBER : TEAL, fontVariantNumeric: 'tabular-nums', opacity: clamp((frame - t0 - 30) / 14)}}>
-              快 {sp >= 9.995 ? '10' : sp.toFixed(1)} 倍
+            <div style={{position: 'absolute', left: 150, width: X0 - 180, top: 10, textAlign: 'right', fontSize: tech ? 28 : 32, fontWeight: tech ? 400 : 600, color: last ? AMBER : P.paper, fontVariantNumeric: 'tabular-nums'}}>{r.label}</div>
+            <div style={{position: 'absolute', left: X0, top: 8, height: tech ? 30 : 44, width: W * SERIAL, background: AMBER, borderRadius: tech ? 0 : '6px 0 0 6px', boxShadow: bn > 0 ? `0 0 ${30 * bn}px ${AMBER}` : undefined}} />
+            <div style={{position: 'absolute', left: X0 + W * SERIAL, top: 8, height: tech ? 30 : 44, width: Math.max(0, par), background: tech ? '#3F8FC8' : ICE, borderRadius: tech ? 0 : '0 6px 6px 0', opacity: 0.92}} />
+            <div style={{position: 'absolute', left: X0 + W * SERIAL + Math.max(0, par) + 26, top: 6, fontSize: tech ? 30 : 38, fontWeight: tech ? 400 : 800, fontFamily: tech ? MONO : undefined, color: last ? AMBER : TEAL, fontVariantNumeric: 'tabular-nums', opacity: clamp((frame - t0 - 30) / 14)}}>
+              {tech ? `${sp >= 9.995 ? '10.0' : sp.toFixed(1)}×` : `快 ${sp >= 9.995 ? '10' : sp.toFixed(1)} 倍`}
             </div>
           </div>
         );
@@ -69,7 +71,7 @@ export const AmdahlChart: React.FC<{frame: number; at: {amdahl: number; ten: num
       {hi > 0 ? (
         <div style={{position: 'absolute', right: 130, top: 110, textAlign: 'right', opacity: hi, transform: `scale(${0.9 + 0.1 * hi})`, transformOrigin: '100% 0%'}}>
           <div style={{fontSize: 34, color: P.mist, letterSpacing: '0.1em'}}>核心再多，最多只能快</div>
-          <div style={{fontSize: 150, fontWeight: 800, color: AMBER, lineHeight: 1.05, textShadow: `0 0 50px ${AMBER}66`}}>10 倍</div>
+          <div style={{fontSize: tech ? 128 : 150, fontWeight: tech ? 300 : 800, fontFamily: tech ? MONO : undefined, color: AMBER, lineHeight: 1.05, textShadow: tech ? 'none' : `0 0 50px ${AMBER}66`}}>{tech ? '10×' : '10 倍'}</div>
         </div>
       ) : null}
       {/* 瓶頸：指向不會縮短的那一段 */}

@@ -76,10 +76,24 @@ export const sequence = (shots: {at: number; shot: Shot; blend?: number; cut?: b
   const cur = shots[i];
   const s = cur.shot(f);
   if (i === 0 || cur.cut) return s;
-  const b = cur.blend ?? 40;
+  const b = blendFrames(shots[i - 1].shot, cur.shot, cur.at, cur.blend ?? 40);
   if (f >= cur.at + b) return s;
   const t = ease.inOut(clamp((f - cur.at) / b));
   return mix(shots[i - 1].shot(f), s, t);
+};
+
+/**
+ * 兩個鏡頭之間的銜接要多長，才不會在 30 fps 成品裡看起來像「跳了一下」：
+ * ease.inOut 的最快速度約為平均速度的 2 倍，所以以「每一幀最多移動到注視距離的 1.2%、注視點最多移動 1%」來推算
+ * 最短的銜接長度（60 fps 時間軸），取它與指定值的較大者，上限 150 幀（2.5 秒）。
+ * 位置差異很大、又希望是硬切時，用 cut: true。
+ */
+const blendFrames = (a: Shot, b: Shot, at: number, wanted: number) => {
+  const x = a(at);
+  const y = b(at);
+  const dist = Math.max(0.05, (x.pos.distanceTo(x.target) + y.pos.distanceTo(y.target)) / 2);
+  const move = Math.max(x.pos.distanceTo(y.pos) / (dist * 0.012), x.target.distanceTo(y.target) / (dist * 0.01), Math.abs(x.fov - y.fov) / 0.25);
+  return Math.min(150, Math.max(wanted, Math.ceil(move * 2)));
 };
 
 /**

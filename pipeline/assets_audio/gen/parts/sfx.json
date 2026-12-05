@@ -1,0 +1,2470 @@
+{
+ "items": [
+  {
+   "id": "signal_blip_01",
+   "kind": "sfx",
+   "category": "signal",
+   "title": "訊號單嗶（亮）",
+   "file": "sfx/signal_blip_01.flac",
+   "seconds": 0.3798,
+   "samples": 18231,
+   "sampleRate": 48000,
+   "onsetMs": 0.1,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -13.64,
+   "peak": -1.0,
+   "lufs": -15.5,
+   "tags": [
+    "signal",
+    "blip",
+    "single"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1101,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only signal_blip_01 (seed 1101)"
+   }
+  },
+  {
+   "id": "signal_blip_02",
+   "kind": "sfx",
+   "category": "signal",
+   "title": "訊號單嗶（圓潤）",
+   "file": "sfx/signal_blip_02.flac",
+   "seconds": 0.4509,
+   "samples": 21645,
+   "sampleRate": 48000,
+   "onsetMs": 0.3,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.58,
+   "peak": -1.0,
+   "lufs": -15.8,
+   "tags": [
+    "signal",
+    "blip",
+    "single",
+    "soft"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1102,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only signal_blip_02 (seed 1102)"
+   }
+  },
+  {
+   "id": "signal_double_01",
+   "kind": "sfx",
+   "category": "signal",
+   "title": "訊號雙嗶",
+   "file": "sfx/signal_double_01.flac",
+   "seconds": 0.4136,
+   "samples": 19853,
+   "sampleRate": 48000,
+   "onsetMs": 0.2,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -14.23,
+   "peak": -1.0,
+   "lufs": -15.7,
+   "tags": [
+    "signal",
+    "blip",
+    "double"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1103,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only signal_double_01 (seed 1103)"
+   }
+  },
+  {
+   "id": "signal_chirp_up_01",
+   "kind": "sfx",
+   "category": "signal",
+   "title": "上升啁啾",
+   "file": "sfx/signal_chirp_up_01.flac",
+   "seconds": 0.576,
+   "samples": 27648,
+   "sampleRate": 48000,
+   "onsetMs": 0.7,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -2.25,
+   "lufs": -13.6,
+   "tags": [
+    "signal",
+    "chirp",
+    "rising"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1104,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only signal_chirp_up_01 (seed 1104)"
+   }
+  },
+  {
+   "id": "signal_chirp_down_01",
+   "kind": "sfx",
+   "category": "signal",
+   "title": "下降啁啾",
+   "file": "sfx/signal_chirp_down_01.flac",
+   "seconds": 0.4755,
+   "samples": 22823,
+   "sampleRate": 48000,
+   "onsetMs": 0.1,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -3.39,
+   "lufs": -14.1,
+   "tags": [
+    "signal",
+    "chirp",
+    "falling"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1105,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only signal_chirp_down_01 (seed 1105)"
+   }
+  },
+  {
+   "id": "signal_ping_01",
+   "kind": "sfx",
+   "category": "signal",
+   "title": "柔和聲納 ping",
+   "file": "sfx/signal_ping_01.flac",
+   "seconds": 1.3374,
+   "samples": 64196,
+   "sampleRate": 48000,
+   "onsetMs": 0.6,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -5.21,
+   "lufs": -11.5,
+   "tags": [
+    "signal",
+    "ping",
+    "soft",
+    "sonar"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1106,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only signal_ping_01 (seed 1106)"
+   }
+  },
+  {
+   "id": "signal_pulse_train_01",
+   "kind": "sfx",
+   "category": "signal",
+   "title": "脈衝串",
+   "file": "sfx/signal_pulse_train_01.flac",
+   "seconds": 0.5552,
+   "samples": 26648,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -14.81,
+   "peak": -1.0,
+   "lufs": -14.0,
+   "tags": [
+    "signal",
+    "pulse",
+    "train"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1107,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only signal_pulse_train_01 (seed 1107)"
+   }
+  },
+  {
+   "id": "data_tick_01",
+   "kind": "sfx",
+   "category": "data",
+   "title": "資料滴答",
+   "file": "sfx/data_tick_01.flac",
+   "seconds": 0.1719,
+   "samples": 8252,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -20.76,
+   "peak": -1.0,
+   "lufs": -22.5,
+   "tags": [
+    "data",
+    "tick",
+    "short"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1201,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only data_tick_01 (seed 1201)"
+   }
+  },
+  {
+   "id": "data_burst_01",
+   "kind": "sfx",
+   "category": "data",
+   "title": "資料爆發（滴答群）",
+   "file": "sfx/data_burst_01.flac",
+   "seconds": 0.4636,
+   "samples": 22253,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -18.87,
+   "peak": -1.0,
+   "lufs": -18.1,
+   "tags": [
+    "data",
+    "burst",
+    "ticks"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1202,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only data_burst_01 (seed 1202)"
+   }
+  },
+  {
+   "id": "data_burst_02",
+   "kind": "sfx",
+   "category": "data",
+   "title": "封包 zip",
+   "file": "sfx/data_burst_02.flac",
+   "seconds": 0.4652,
+   "samples": 22332,
+   "sampleRate": 48000,
+   "onsetMs": 0.3,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -3.74,
+   "lufs": -13.5,
+   "tags": [
+    "data",
+    "burst",
+    "zip",
+    "packet"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1203,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only data_burst_02 (seed 1203)"
+   }
+  },
+  {
+   "id": "data_packet_01",
+   "kind": "sfx",
+   "category": "data",
+   "title": "封包送達",
+   "file": "sfx/data_packet_01.flac",
+   "seconds": 0.4765,
+   "samples": 22871,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -14.23,
+   "peak": -1.0,
+   "lufs": -15.7,
+   "tags": [
+    "data",
+    "packet",
+    "ticks",
+    "confirm"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1204,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only data_packet_01 (seed 1204)"
+   }
+  },
+  {
+   "id": "data_stream_01",
+   "kind": "sfx",
+   "category": "data",
+   "title": "資料流（滴答，循環）",
+   "file": "sfx/data_stream_01.flac",
+   "seconds": 2.0,
+   "samples": 96000,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": true,
+   "rmsDb": -20.96,
+   "peak": -1.0,
+   "lufs": -18.9,
+   "tags": [
+    "data",
+    "stream",
+    "loop",
+    "ticks"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1211,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only data_stream_01 (seed 1211)"
+   }
+  },
+  {
+   "id": "data_stream_02",
+   "kind": "sfx",
+   "category": "data",
+   "title": "資料流（數據機顫音，循環）",
+   "file": "sfx/data_stream_02.flac",
+   "seconds": 1.5,
+   "samples": 72000,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": true,
+   "rmsDb": -12.0,
+   "peak": -4.62,
+   "lufs": -9.9,
+   "tags": [
+    "data",
+    "stream",
+    "loop",
+    "modem",
+    "warble"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1212,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only data_stream_02 (seed 1212)"
+   }
+  },
+  {
+   "id": "data_stream_03",
+   "kind": "sfx",
+   "category": "data",
+   "title": "資料流（光纖微粒，循環）",
+   "file": "sfx/data_stream_03.flac",
+   "seconds": 3.0,
+   "samples": 144000,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": true,
+   "rmsDb": -12.0,
+   "peak": -1.39,
+   "lufs": -11.4,
+   "tags": [
+    "data",
+    "stream",
+    "loop",
+    "shimmer",
+    "fibre"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1213,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only data_stream_03 (seed 1213)"
+   }
+  },
+  {
+   "id": "mech_click_01",
+   "kind": "sfx",
+   "category": "mech",
+   "title": "機械卡扣聲",
+   "file": "sfx/mech_click_01.flac",
+   "seconds": 0.1522,
+   "samples": 7307,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -17.5,
+   "peak": -1.0,
+   "lufs": -21.1,
+   "tags": [
+    "mech",
+    "click"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1301,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only mech_click_01 (seed 1301)"
+   }
+  },
+  {
+   "id": "mech_latch_01",
+   "kind": "sfx",
+   "category": "mech",
+   "title": "門閂扣上＋彈簧",
+   "file": "sfx/mech_latch_01.flac",
+   "seconds": 0.4004,
+   "samples": 19219,
+   "sampleRate": 48000,
+   "onsetMs": 0.2,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -13.79,
+   "peak": -1.0,
+   "lufs": -17.8,
+   "tags": [
+    "mech",
+    "latch",
+    "clunk",
+    "spring"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1302,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only mech_latch_01 (seed 1302)"
+   }
+  },
+  {
+   "id": "mech_servo_01",
+   "kind": "sfx",
+   "category": "mech",
+   "title": "伺服馬達（快）",
+   "file": "sfx/mech_servo_01.flac",
+   "seconds": 0.608,
+   "samples": 29184,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.13,
+   "peak": -1.0,
+   "lufs": -10.0,
+   "tags": [
+    "mech",
+    "servo",
+    "motor",
+    "move"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1303,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only mech_servo_01 (seed 1303)"
+   }
+  },
+  {
+   "id": "mech_servo_02",
+   "kind": "sfx",
+   "category": "mech",
+   "title": "機械臂移動（慢）",
+   "file": "sfx/mech_servo_02.flac",
+   "seconds": 1.0472,
+   "samples": 50266,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -13.4,
+   "peak": -1.0,
+   "lufs": -11.4,
+   "tags": [
+    "mech",
+    "servo",
+    "arm",
+    "move",
+    "slow"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1304,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only mech_servo_02 (seed 1304)"
+   }
+  },
+  {
+   "id": "mech_snap_in_01",
+   "kind": "sfx",
+   "category": "mech",
+   "title": "滑入卡榫",
+   "file": "sfx/mech_snap_in_01.flac",
+   "seconds": 0.3034,
+   "samples": 14565,
+   "sampleRate": 48000,
+   "onsetMs": 89.8,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -16.36,
+   "peak": -1.0,
+   "lufs": -20.1,
+   "tags": [
+    "mech",
+    "snap",
+    "slide",
+    "insert"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1305,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only mech_snap_in_01 (seed 1305)"
+   }
+  },
+  {
+   "id": "mech_assemble_01",
+   "kind": "sfx",
+   "category": "mech",
+   "title": "棘輪組裝＋鎖定",
+   "file": "sfx/mech_assemble_01.flac",
+   "seconds": 0.5918,
+   "samples": 28405,
+   "sampleRate": 48000,
+   "onsetMs": 210.1,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -13.65,
+   "peak": -1.0,
+   "lufs": -17.9,
+   "tags": [
+    "mech",
+    "assemble",
+    "ratchet",
+    "lock"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1306,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only mech_assemble_01 (seed 1306)"
+   }
+  },
+  {
+   "id": "mech_clunk_01",
+   "kind": "sfx",
+   "category": "mech",
+   "title": "重零件落定",
+   "file": "sfx/mech_clunk_01.flac",
+   "seconds": 0.6659,
+   "samples": 31962,
+   "sampleRate": 48000,
+   "onsetMs": 0.5,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -3.71,
+   "lufs": -16.7,
+   "tags": [
+    "mech",
+    "clunk",
+    "heavy",
+    "drop"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1307,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only mech_clunk_01 (seed 1307)"
+   }
+  },
+  {
+   "id": "boot_old_pc_01",
+   "kind": "sfx",
+   "category": "boot",
+   "title": "老電腦開機（繼電器＋風扇＋嗶）",
+   "file": "sfx/boot_old_pc_01.flac",
+   "seconds": 2.955,
+   "samples": 141840,
+   "sampleRate": 48000,
+   "onsetMs": 5.2,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -1.67,
+   "lufs": -11.3,
+   "tags": [
+    "boot",
+    "power-on",
+    "old-pc",
+    "fan",
+    "post-beep",
+    "hdd"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1401,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only boot_old_pc_01 (seed 1401)"
+   }
+  },
+  {
+   "id": "boot_modern_pc_01",
+   "kind": "sfx",
+   "category": "boot",
+   "title": "現代安靜電腦開機（輕觸＋氣流＋雙音）",
+   "file": "sfx/boot_modern_pc_01.flac",
+   "seconds": 2.9,
+   "samples": 139200,
+   "sampleRate": 48000,
+   "onsetMs": 3.6,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -2.26,
+   "lufs": -11.2,
+   "tags": [
+    "boot",
+    "power-on",
+    "modern",
+    "quiet",
+    "chime"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1402,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only boot_modern_pc_01 (seed 1402)"
+   }
+  },
+  {
+   "id": "boot_tiny_device_01",
+   "kind": "sfx",
+   "category": "boot",
+   "title": "小裝置開機（微馬達＋三音）",
+   "file": "sfx/boot_tiny_device_01.flac",
+   "seconds": 2.2999,
+   "samples": 110394,
+   "sampleRate": 48000,
+   "onsetMs": 2.6,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -1.86,
+   "lufs": -10.5,
+   "tags": [
+    "boot",
+    "power-on",
+    "tiny",
+    "device",
+    "cute",
+    "arpeggio"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1403,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only boot_tiny_device_01 (seed 1403)"
+   }
+  },
+  {
+   "id": "compute_accent_01",
+   "kind": "sfx",
+   "category": "compute",
+   "title": "運算顆粒爆發",
+   "file": "sfx/compute_accent_01.flac",
+   "seconds": 0.6142,
+   "samples": 29483,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.64,
+   "peak": -1.0,
+   "lufs": -13.5,
+   "tags": [
+    "compute",
+    "accent",
+    "granular",
+    "chatter"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1501,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only compute_accent_01 (seed 1501)"
+   }
+  },
+  {
+   "id": "compute_accent_02",
+   "kind": "sfx",
+   "category": "compute",
+   "title": "運算琶音（思考完成）",
+   "file": "sfx/compute_accent_02.flac",
+   "seconds": 0.6684,
+   "samples": 32084,
+   "sampleRate": 48000,
+   "onsetMs": 0.1,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -2.36,
+   "lufs": -11.9,
+   "tags": [
+    "compute",
+    "accent",
+    "arpeggio",
+    "think"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1502,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only compute_accent_02 (seed 1502)"
+   }
+  },
+  {
+   "id": "compute_accent_03",
+   "kind": "sfx",
+   "category": "compute",
+   "title": "故障顆粒（glitch）",
+   "file": "sfx/compute_accent_03.flac",
+   "seconds": 0.4637,
+   "samples": 22259,
+   "sampleRate": 48000,
+   "onsetMs": 0.2,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -2.26,
+   "lufs": -14.6,
+   "tags": [
+    "compute",
+    "accent",
+    "glitch",
+    "crunch"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1503,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only compute_accent_03 (seed 1503)"
+   }
+  },
+  {
+   "id": "compute_accent_04",
+   "kind": "sfx",
+   "category": "compute",
+   "title": "運算完成微光叮",
+   "file": "sfx/compute_accent_04.flac",
+   "seconds": 1.6129,
+   "samples": 77419,
+   "sampleRate": 48000,
+   "onsetMs": 0.5,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -1.06,
+   "lufs": -10.7,
+   "tags": [
+    "compute",
+    "accent",
+    "shimmer",
+    "ding",
+    "ready"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1504,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only compute_accent_04 (seed 1504)"
+   }
+  },
+  {
+   "id": "compute_bed_01",
+   "kind": "sfx",
+   "category": "compute",
+   "title": "運算顆粒底（循環）",
+   "file": "sfx/compute_bed_01.flac",
+   "seconds": 3.0,
+   "samples": 144000,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": true,
+   "rmsDb": -12.84,
+   "peak": -1.0,
+   "lufs": -14.6,
+   "tags": [
+    "compute",
+    "bed",
+    "loop",
+    "granular",
+    "chatter"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1511,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only compute_bed_01 (seed 1511)"
+   }
+  },
+  {
+   "id": "compute_bed_02",
+   "kind": "sfx",
+   "category": "compute",
+   "title": "晶片微光底（循環）",
+   "file": "sfx/compute_bed_02.flac",
+   "seconds": 4.0,
+   "samples": 192000,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": true,
+   "rmsDb": -12.0,
+   "peak": -3.75,
+   "lufs": -13.8,
+   "tags": [
+    "compute",
+    "bed",
+    "loop",
+    "shimmer",
+    "pulse"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1512,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only compute_bed_02 (seed 1512)"
+   }
+  },
+  {
+   "id": "ui_click_01",
+   "kind": "sfx",
+   "category": "ui",
+   "title": "介面點擊 A",
+   "file": "sfx/ui_click_01.flac",
+   "seconds": 0.0909,
+   "samples": 4363,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -22.39,
+   "peak": -1.0,
+   "lufs": -24.9,
+   "tags": [
+    "ui",
+    "click"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1601,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only ui_click_01 (seed 1601)"
+   }
+  },
+  {
+   "id": "ui_click_02",
+   "kind": "sfx",
+   "category": "ui",
+   "title": "介面點擊 B（低）",
+   "file": "sfx/ui_click_02.flac",
+   "seconds": 0.0969,
+   "samples": 4651,
+   "sampleRate": 48000,
+   "onsetMs": 0.1,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -22.5,
+   "peak": -1.0,
+   "lufs": -25.4,
+   "tags": [
+    "ui",
+    "click",
+    "alt"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1602,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only ui_click_02 (seed 1602)"
+   }
+  },
+  {
+   "id": "ui_click_03",
+   "kind": "sfx",
+   "category": "ui",
+   "title": "介面輕觸",
+   "file": "sfx/ui_click_03.flac",
+   "seconds": 0.1034,
+   "samples": 4961,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -17.17,
+   "peak": -1.0,
+   "lufs": -21.1,
+   "tags": [
+    "ui",
+    "click",
+    "tap",
+    "soft"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1603,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only ui_click_03 (seed 1603)"
+   }
+  },
+  {
+   "id": "ui_pop_01",
+   "kind": "sfx",
+   "category": "ui",
+   "title": "介面泡泡 pop",
+   "file": "sfx/ui_pop_01.flac",
+   "seconds": 0.1824,
+   "samples": 8755,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -14.51,
+   "peak": -1.0,
+   "lufs": -18.2,
+   "tags": [
+    "ui",
+    "pop",
+    "bubble"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1604,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only ui_pop_01 (seed 1604)"
+   }
+  },
+  {
+   "id": "ui_toggle_01",
+   "kind": "sfx",
+   "category": "ui",
+   "title": "介面開關切換",
+   "file": "sfx/ui_toggle_01.flac",
+   "seconds": 0.175,
+   "samples": 8400,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -20.07,
+   "peak": -1.0,
+   "lufs": -22.8,
+   "tags": [
+    "ui",
+    "toggle",
+    "switch"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1605,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only ui_toggle_01 (seed 1605)"
+   }
+  },
+  {
+   "id": "ui_confirm_01",
+   "kind": "sfx",
+   "category": "ui",
+   "title": "介面確認（上行雙音）",
+   "file": "sfx/ui_confirm_01.flac",
+   "seconds": 0.9769,
+   "samples": 46891,
+   "sampleRate": 48000,
+   "onsetMs": 0.5,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -4.28,
+   "lufs": -11.7,
+   "tags": [
+    "ui",
+    "confirm",
+    "ok",
+    "success"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1606,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only ui_confirm_01 (seed 1606)"
+   }
+  },
+  {
+   "id": "ui_error_01",
+   "kind": "sfx",
+   "category": "ui",
+   "title": "介面錯誤（下行雙音，柔和）",
+   "file": "sfx/ui_error_01.flac",
+   "seconds": 0.5341,
+   "samples": 25638,
+   "sampleRate": 48000,
+   "onsetMs": 0.9,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -5.94,
+   "lufs": -12.9,
+   "tags": [
+    "ui",
+    "error",
+    "deny",
+    "soft"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1607,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only ui_error_01 (seed 1607)"
+   }
+  },
+  {
+   "id": "ui_tick_01",
+   "kind": "sfx",
+   "category": "ui",
+   "title": "介面細滴答",
+   "file": "sfx/ui_tick_01.flac",
+   "seconds": 0.0695,
+   "samples": 3336,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -21.14,
+   "peak": -1.0,
+   "lufs": -22.2,
+   "tags": [
+    "ui",
+    "tick",
+    "tiny"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1608,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only ui_tick_01 (seed 1608)"
+   }
+  },
+  {
+   "id": "ui_select_01",
+   "kind": "sfx",
+   "category": "ui",
+   "title": "介面選取（撥弦）",
+   "file": "sfx/ui_select_01.flac",
+   "seconds": 0.4221,
+   "samples": 20260,
+   "sampleRate": 48000,
+   "onsetMs": 0.5,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -2.42,
+   "lufs": -15.0,
+   "tags": [
+    "ui",
+    "select",
+    "pluck"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1609,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only ui_select_01 (seed 1609)"
+   }
+  },
+  {
+   "id": "move_whoosh_fast_01",
+   "kind": "sfx",
+   "category": "move",
+   "title": "快速咻（左到右）",
+   "file": "sfx/move_whoosh_fast_01.flac",
+   "seconds": 0.5848,
+   "samples": 28071,
+   "sampleRate": 48000,
+   "onsetMs": 177.2,
+   "align": "peak",
+   "loop": false,
+   "rmsDb": -12.48,
+   "peak": -1.0,
+   "lufs": -12.7,
+   "tags": [
+    "move",
+    "whoosh",
+    "fast"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1701,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only move_whoosh_fast_01 (seed 1701)"
+   }
+  },
+  {
+   "id": "move_whoosh_fast_02",
+   "kind": "sfx",
+   "category": "move",
+   "title": "快速咻（都卜勒，右到左）",
+   "file": "sfx/move_whoosh_fast_02.flac",
+   "seconds": 0.6513,
+   "samples": 31262,
+   "sampleRate": 48000,
+   "onsetMs": 203.6,
+   "align": "peak",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -1.06,
+   "lufs": -12.1,
+   "tags": [
+    "move",
+    "whoosh",
+    "fast",
+    "doppler",
+    "tonal"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1702,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only move_whoosh_fast_02 (seed 1702)"
+   }
+  },
+  {
+   "id": "move_whoosh_slow_01",
+   "kind": "sfx",
+   "category": "move",
+   "title": "慢速氣流咻",
+   "file": "sfx/move_whoosh_slow_01.flac",
+   "seconds": 1.6398,
+   "samples": 78708,
+   "sampleRate": 48000,
+   "onsetMs": 597.7,
+   "align": "peak",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -1.36,
+   "lufs": -11.7,
+   "tags": [
+    "move",
+    "whoosh",
+    "slow",
+    "airy"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1703,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only move_whoosh_slow_01 (seed 1703)"
+   }
+  },
+  {
+   "id": "move_swish_01",
+   "kind": "sfx",
+   "category": "move",
+   "title": "短促揮動 swish",
+   "file": "sfx/move_swish_01.flac",
+   "seconds": 0.2806,
+   "samples": 13467,
+   "sampleRate": 48000,
+   "onsetMs": 88.1,
+   "align": "peak",
+   "loop": false,
+   "rmsDb": -13.89,
+   "peak": -1.0,
+   "lufs": -13.5,
+   "tags": [
+    "move",
+    "swish",
+    "short",
+    "thin"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1704,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only move_swish_01 (seed 1704)"
+   }
+  },
+  {
+   "id": "move_slide_in_01",
+   "kind": "sfx",
+   "category": "move",
+   "title": "滑入到位",
+   "file": "sfx/move_slide_in_01.flac",
+   "seconds": 0.6651,
+   "samples": 31927,
+   "sampleRate": 48000,
+   "onsetMs": 420.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -16.1,
+   "peak": -1.0,
+   "lufs": -19.3,
+   "tags": [
+    "move",
+    "slide",
+    "in",
+    "arrive"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1705,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only move_slide_in_01 (seed 1705)"
+   }
+  },
+  {
+   "id": "move_slide_out_01",
+   "kind": "sfx",
+   "category": "move",
+   "title": "滑出離場",
+   "file": "sfx/move_slide_out_01.flac",
+   "seconds": 0.5887,
+   "samples": 28256,
+   "sampleRate": 48000,
+   "onsetMs": 0.3,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -1.36,
+   "lufs": -13.3,
+   "tags": [
+    "move",
+    "slide",
+    "out",
+    "leave"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1706,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only move_slide_out_01 (seed 1706)"
+   }
+  },
+  {
+   "id": "transition_riser_impact_01",
+   "kind": "sfx",
+   "category": "transition",
+   "title": "上升鋪陳＋重擊",
+   "file": "sfx/transition_riser_impact_01.flac",
+   "seconds": 3.1236,
+   "samples": 149931,
+   "sampleRate": 48000,
+   "onsetMs": 1600.3,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -4.4,
+   "lufs": -14.3,
+   "tags": [
+    "transition",
+    "riser",
+    "impact"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 4101,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only transition_riser_impact_01 (seed 4101)"
+   }
+  },
+  {
+   "id": "transition_sweep_up_01",
+   "kind": "sfx",
+   "category": "transition",
+   "title": "噪音上掃",
+   "file": "sfx/transition_sweep_up_01.flac",
+   "seconds": 1.6004,
+   "samples": 76818,
+   "sampleRate": 48000,
+   "onsetMs": 1193.5,
+   "align": "end",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -1.07,
+   "lufs": -7.8,
+   "tags": [
+    "transition",
+    "sweep",
+    "up",
+    "noise"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 4102,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only transition_sweep_up_01 (seed 4102)"
+   }
+  },
+  {
+   "id": "transition_sweep_down_01",
+   "kind": "sfx",
+   "category": "transition",
+   "title": "噪音下掃",
+   "file": "sfx/transition_sweep_down_01.flac",
+   "seconds": 1.4031,
+   "samples": 67350,
+   "sampleRate": 48000,
+   "onsetMs": 0.6,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.54,
+   "peak": -1.0,
+   "lufs": -10.6,
+   "tags": [
+    "transition",
+    "sweep",
+    "down",
+    "noise"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 4103,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only transition_sweep_down_01 (seed 4103)"
+   }
+  },
+  {
+   "id": "transition_reverse_suck_01",
+   "kind": "sfx",
+   "category": "transition",
+   "title": "反向吸入",
+   "file": "sfx/transition_reverse_suck_01.flac",
+   "seconds": 0.95,
+   "samples": 45600,
+   "sampleRate": 48000,
+   "onsetMs": 944.2,
+   "align": "end",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -2.92,
+   "lufs": -14.2,
+   "tags": [
+    "transition",
+    "reverse",
+    "suck"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 4104,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only transition_reverse_suck_01 (seed 4104)"
+   }
+  },
+  {
+   "id": "transition_sub_drop_01",
+   "kind": "sfx",
+   "category": "transition",
+   "title": "低頻下墜",
+   "file": "sfx/transition_sub_drop_01.flac",
+   "seconds": 1.7103,
+   "samples": 82094,
+   "sampleRate": 48000,
+   "onsetMs": 0.3,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -6.79,
+   "lufs": -12.5,
+   "tags": [
+    "transition",
+    "sub",
+    "drop",
+    "bass"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 4105,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only transition_sub_drop_01 (seed 4105)"
+   }
+  },
+  {
+   "id": "transition_riser_tonal_01",
+   "kind": "sfx",
+   "category": "transition",
+   "title": "音調上升鋪陳",
+   "file": "sfx/transition_riser_tonal_01.flac",
+   "seconds": 1.9461,
+   "samples": 93414,
+   "sampleRate": 48000,
+   "onsetMs": 1390.8,
+   "align": "end",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -2.11,
+   "lufs": -10.9,
+   "tags": [
+    "transition",
+    "riser",
+    "tonal",
+    "build"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 4106,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only transition_riser_tonal_01 (seed 4106)"
+   }
+  },
+  {
+   "id": "char_pop_in_01",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色蹦出",
+   "file": "sfx/char_pop_in_01.flac",
+   "seconds": 0.4655,
+   "samples": 22345,
+   "sampleRate": 48000,
+   "onsetMs": 0.0,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -13.35,
+   "peak": -1.0,
+   "lufs": -16.8,
+   "tags": [
+    "char",
+    "pop",
+    "appear",
+    "cute"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1801,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_pop_in_01 (seed 1801)"
+   }
+  },
+  {
+   "id": "char_talk_01",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色碎語音節 1（a／392 Hz）",
+   "file": "sfx/char_talk_01.flac",
+   "seconds": 0.11,
+   "samples": 5280,
+   "sampleRate": 48000,
+   "onsetMs": 0.4,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -2.66,
+   "lufs": -14.4,
+   "tags": [
+    "char",
+    "talk",
+    "syllable",
+    "blip",
+    "a"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1811,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_talk_01 (seed 1811)"
+   }
+  },
+  {
+   "id": "char_talk_02",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色碎語音節 2（o／466 Hz）",
+   "file": "sfx/char_talk_02.flac",
+   "seconds": 0.12,
+   "samples": 5760,
+   "sampleRate": 48000,
+   "onsetMs": 1.2,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -4.71,
+   "lufs": -14.9,
+   "tags": [
+    "char",
+    "talk",
+    "syllable",
+    "blip",
+    "o"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1812,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_talk_02 (seed 1812)"
+   }
+  },
+  {
+   "id": "char_talk_03",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色碎語音節 3（e／523 Hz）",
+   "file": "sfx/char_talk_03.flac",
+   "seconds": 0.1,
+   "samples": 4800,
+   "sampleRate": 48000,
+   "onsetMs": 0.5,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -5.16,
+   "lufs": -15.2,
+   "tags": [
+    "char",
+    "talk",
+    "syllable",
+    "blip",
+    "e"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1813,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_talk_03 (seed 1813)"
+   }
+  },
+  {
+   "id": "char_talk_04",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色碎語音節 4（i／622 Hz）",
+   "file": "sfx/char_talk_04.flac",
+   "seconds": 0.09,
+   "samples": 4320,
+   "sampleRate": 48000,
+   "onsetMs": 0.9,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -4.59,
+   "lufs": -15.0,
+   "tags": [
+    "char",
+    "talk",
+    "syllable",
+    "blip",
+    "i"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1814,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_talk_04 (seed 1814)"
+   }
+  },
+  {
+   "id": "char_talk_05",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色碎語音節 5（u／349 Hz）",
+   "file": "sfx/char_talk_05.flac",
+   "seconds": 0.14,
+   "samples": 6720,
+   "sampleRate": 48000,
+   "onsetMs": 1.5,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -5.12,
+   "lufs": -15.1,
+   "tags": [
+    "char",
+    "talk",
+    "syllable",
+    "blip",
+    "u"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1815,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_talk_05 (seed 1815)"
+   }
+  },
+  {
+   "id": "char_jump_01",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色跳躍 boing",
+   "file": "sfx/char_jump_01.flac",
+   "seconds": 0.5,
+   "samples": 24000,
+   "sampleRate": 48000,
+   "onsetMs": 0.2,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -3.17,
+   "lufs": -15.0,
+   "tags": [
+    "char",
+    "jump",
+    "boing",
+    "spring"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1821,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_jump_01 (seed 1821)"
+   }
+  },
+  {
+   "id": "char_surprise_01",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色驚訝",
+   "file": "sfx/char_surprise_01.flac",
+   "seconds": 0.5069,
+   "samples": 24331,
+   "sampleRate": 48000,
+   "onsetMs": 0.2,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -4.51,
+   "lufs": -13.7,
+   "tags": [
+    "char",
+    "surprise",
+    "emote"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1822,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_surprise_01 (seed 1822)"
+   }
+  },
+  {
+   "id": "char_happy_01",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色開心（三連音）",
+   "file": "sfx/char_happy_01.flac",
+   "seconds": 0.7191,
+   "samples": 34518,
+   "sampleRate": 48000,
+   "onsetMs": 1.1,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -4.19,
+   "lufs": -11.0,
+   "tags": [
+    "char",
+    "happy",
+    "emote",
+    "joy"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1823,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_happy_01 (seed 1823)"
+   }
+  },
+  {
+   "id": "char_sad_01",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色難過（下滑）",
+   "file": "sfx/char_sad_01.flac",
+   "seconds": 0.8655,
+   "samples": 41546,
+   "sampleRate": 48000,
+   "onsetMs": 1.3,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -4.07,
+   "lufs": -10.5,
+   "tags": [
+    "char",
+    "sad",
+    "emote",
+    "aww"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1824,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_sad_01 (seed 1824)"
+   }
+  },
+  {
+   "id": "char_land_01",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色落地",
+   "file": "sfx/char_land_01.flac",
+   "seconds": 0.2976,
+   "samples": 14286,
+   "sampleRate": 48000,
+   "onsetMs": 0.2,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.12,
+   "peak": -1.0,
+   "lufs": -16.4,
+   "tags": [
+    "char",
+    "land",
+    "thud",
+    "soft"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1825,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_land_01 (seed 1825)"
+   }
+  },
+  {
+   "id": "char_think_01",
+   "kind": "sfx",
+   "category": "char",
+   "title": "角色疑惑（嗯？）",
+   "file": "sfx/char_think_01.flac",
+   "seconds": 0.6519,
+   "samples": 31291,
+   "sampleRate": 48000,
+   "onsetMs": 1.9,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -5.42,
+   "lufs": -11.3,
+   "tags": [
+    "char",
+    "think",
+    "hmm",
+    "emote"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1826,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only char_think_01 (seed 1826)"
+   }
+  },
+  {
+   "id": "hit_soft_boom_01",
+   "kind": "sfx",
+   "category": "hit",
+   "title": "柔和低鳴 boom",
+   "file": "sfx/hit_soft_boom_01.flac",
+   "seconds": 1.6867,
+   "samples": 80960,
+   "sampleRate": 48000,
+   "onsetMs": 1.1,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -5.34,
+   "lufs": -14.2,
+   "tags": [
+    "hit",
+    "boom",
+    "soft",
+    "accent"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1901,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only hit_soft_boom_01 (seed 1901)"
+   }
+  },
+  {
+   "id": "hit_braam_lite_01",
+   "kind": "sfx",
+   "category": "hit",
+   "title": "輕量 braam",
+   "file": "sfx/hit_braam_lite_01.flac",
+   "seconds": 1.944,
+   "samples": 93312,
+   "sampleRate": 48000,
+   "onsetMs": 1.4,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -5.31,
+   "lufs": -13.9,
+   "tags": [
+    "hit",
+    "braam",
+    "brass",
+    "accent"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1902,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only hit_braam_lite_01 (seed 1902)"
+   }
+  },
+  {
+   "id": "hit_cymbal_swell_01",
+   "kind": "sfx",
+   "category": "hit",
+   "title": "鈸漸強（止於最高點）",
+   "file": "sfx/hit_cymbal_swell_01.flac",
+   "seconds": 2.1139,
+   "samples": 101467,
+   "sampleRate": 48000,
+   "onsetMs": 1689.5,
+   "align": "end",
+   "loop": false,
+   "rmsDb": -13.02,
+   "peak": -1.0,
+   "lufs": -9.4,
+   "tags": [
+    "hit",
+    "cymbal",
+    "swell",
+    "build"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1903,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only hit_cymbal_swell_01 (seed 1903)"
+   }
+  },
+  {
+   "id": "hit_deep_impact_01",
+   "kind": "sfx",
+   "category": "hit",
+   "title": "深沉重擊",
+   "file": "sfx/hit_deep_impact_01.flac",
+   "seconds": 2.743,
+   "samples": 131663,
+   "sampleRate": 48000,
+   "onsetMs": 0.5,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -6.55,
+   "lufs": -14.7,
+   "tags": [
+    "hit",
+    "impact",
+    "deep",
+    "accent"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1904,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only hit_deep_impact_01 (seed 1904)"
+   }
+  },
+  {
+   "id": "hit_sparkle_chime_01",
+   "kind": "sfx",
+   "category": "hit",
+   "title": "閃亮風鈴",
+   "file": "sfx/hit_sparkle_chime_01.flac",
+   "seconds": 1.8185,
+   "samples": 87288,
+   "sampleRate": 48000,
+   "onsetMs": 0.4,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -1.29,
+   "lufs": -9.5,
+   "tags": [
+    "hit",
+    "sparkle",
+    "chime",
+    "magic"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1905,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only hit_sparkle_chime_01 (seed 1905)"
+   }
+  },
+  {
+   "id": "hit_brand_chime_01",
+   "kind": "sfx",
+   "category": "hit",
+   "title": "品牌三音暖鐘（片尾）",
+   "file": "sfx/hit_brand_chime_01.flac",
+   "seconds": 4.1309,
+   "samples": 198284,
+   "sampleRate": 48000,
+   "onsetMs": 0.9,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -3.41,
+   "lufs": -10.5,
+   "tags": [
+    "hit",
+    "brand",
+    "chime",
+    "bell",
+    "outro",
+    "logo"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1906,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only hit_brand_chime_01 (seed 1906)"
+   }
+  },
+  {
+   "id": "hit_soft_thud_01",
+   "kind": "sfx",
+   "category": "hit",
+   "title": "軟墊輕擊",
+   "file": "sfx/hit_soft_thud_01.flac",
+   "seconds": 0.3739,
+   "samples": 17949,
+   "sampleRate": 48000,
+   "onsetMs": 0.3,
+   "align": "onset",
+   "loop": false,
+   "rmsDb": -12.0,
+   "peak": -1.36,
+   "lufs": -16.5,
+   "tags": [
+    "hit",
+    "thud",
+    "soft",
+    "accent",
+    "short"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 1907,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only hit_soft_thud_01 (seed 1907)"
+   }
+  },
+  {
+   "id": "amb_server_room",
+   "kind": "ambience",
+   "title": "機房（風扇氣流＋微弱硬碟聲）",
+   "file": "ambience/amb_server_room.m4a",
+   "seconds": 16.0,
+   "samples": 768000,
+   "padSamples": 24000,
+   "sampleRate": 48000,
+   "loop": true,
+   "lufs": -20.0,
+   "truePeak": -8.3,
+   "tags": [
+    "ambience",
+    "server",
+    "fan",
+    "hum",
+    "datacenter"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 5101,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only amb_server_room (seed 5101)"
+   }
+  },
+  {
+   "id": "amb_lab_hum",
+   "kind": "ambience",
+   "title": "實驗室（乾淨電流哼聲＋柔和空氣）",
+   "file": "ambience/amb_lab_hum.m4a",
+   "seconds": 14.0,
+   "samples": 672000,
+   "padSamples": 24000,
+   "sampleRate": 48000,
+   "loop": true,
+   "lufs": -20.0,
+   "truePeak": -9.3,
+   "tags": [
+    "ambience",
+    "lab",
+    "hum",
+    "electrical",
+    "clean"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 5102,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only amb_lab_hum (seed 5102)"
+   }
+  },
+  {
+   "id": "amb_inside_chip",
+   "kind": "ambience",
+   "title": "晶片內部（微電流、細碎火花、高頻微光、低頻脈動）",
+   "file": "ambience/amb_inside_chip.m4a",
+   "seconds": 12.0,
+   "samples": 576000,
+   "padSamples": 24000,
+   "sampleRate": 48000,
+   "loop": true,
+   "lufs": -20.0,
+   "truePeak": -7.9,
+   "tags": [
+    "ambience",
+    "chip",
+    "micro",
+    "electric",
+    "shimmer"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 5103,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only amb_inside_chip (seed 5103)"
+   }
+  },
+  {
+   "id": "amb_retro_room",
+   "kind": "ambience",
+   "title": "復古房間（極低 CRT 高頻＋磁帶嘶聲＋柔和室內）",
+   "file": "ambience/amb_retro_room.m4a",
+   "seconds": 15.0,
+   "samples": 720000,
+   "padSamples": 24000,
+   "sampleRate": 48000,
+   "loop": true,
+   "lufs": -20.0,
+   "truePeak": -7.1,
+   "tags": [
+    "ambience",
+    "retro",
+    "crt",
+    "tape",
+    "hiss",
+    "room"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 5104,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only amb_retro_room (seed 5104)"
+   }
+  },
+  {
+   "id": "amb_space_void",
+   "kind": "ambience",
+   "title": "太空虛空（深沉緩慢低鳴＋空靈氣流）",
+   "file": "ambience/amb_space_void.m4a",
+   "seconds": 20.0,
+   "samples": 960000,
+   "padSamples": 24000,
+   "sampleRate": 48000,
+   "loop": true,
+   "lufs": -20.0,
+   "truePeak": -8.2,
+   "tags": [
+    "ambience",
+    "space",
+    "void",
+    "drone",
+    "airy"
+   ],
+   "generator": {
+    "script": "assets_audio/gen/gen_sfx.py",
+    "seed": 5105,
+    "sha": "74cd713ff0ce22e5"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science Studio (procedurally synthesised by gen_sfx.py)",
+    "proof": "assets_audio/gen/gen_sfx.py --only amb_space_void (seed 5105)"
+   }
+  }
+ ]
+}

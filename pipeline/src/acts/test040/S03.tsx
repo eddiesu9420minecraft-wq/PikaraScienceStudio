@@ -6,7 +6,7 @@ import {clamp, ease, lerp, progress} from '../../lib/anim';
 import {palette as P} from '../../theme/palette';
 import {fontStack} from '../../theme/fonts';
 import {Vignette} from '../../components/Vignette';
-import {CellGrid, DataFlow, GlowDisc, Labels3D, Model, Particles, ShadowFloor, Stage3D, StudioLights, breathe, dolly, keys, manhattan, orbit, sequence, v3, type OverlayCtx} from '../../engine3d';
+import {CellGrid, DataFlow, GlowDisc, Labels3D, MONO, Model, Particles, ShadowFloor, Stage3D, StudioLights, breathe, dolly, keys, manhattan, orbit, sequence, v3, type OverlayCtx} from '../../engine3d';
 import {A, AMBER, Block, FadeEdges, ICE, Schematic, TEAL, Term, VIOLET, between, on} from './shared';
 
 /**
@@ -194,7 +194,7 @@ export const S03: ActComponent = ({frame, anchors: a, durationInFrames: D}) => {
         const s = o.project(w(FORK_X + 0.2, 0.7, -0.2));
         const k = on(frame, f.hit, 18, 2) * (1 - clamp((frame - f.hit - 70) / 16));
         return k > 0.01 ? (
-          <div style={{position: 'absolute', left: 1120, top: 430, opacity: k, transform: `scale(${0.8 + 0.2 * k})`, fontFamily: fontStack, fontSize: 44, fontWeight: 800, color: TEAL, textShadow: '0 2px 20px rgba(0,0,0,0.9)', whiteSpace: 'nowrap'}}>✓ 猜對了，不用停</div>
+          <div style={{position: 'absolute', left: 1120, top: 430, opacity: k, fontFamily: fontStack, fontSize: 30, fontWeight: 500, color: P.paper, whiteSpace: 'nowrap', borderLeft: `3px solid ${TEAL}`, padding: '4px 14px', background: 'rgba(5,9,16,0.55)'}}><span style={{fontFamily: MONO, color: TEAL, fontSize: 20, letterSpacing: '0.12em', marginRight: 12}}>HIT</span>猜對了，不用停</div>
         ) : null;
       })()}
     </>
@@ -207,7 +207,7 @@ export const S03: ActComponent = ({frame, anchors: a, durationInFrames: D}) => {
         cam={cam}
         envIntensity={inWorld ? 0.7 : 1.2}
         exposure={1.12}
-        post={{bloom: {strength: 0.5 + 0.5 * hitPulse, threshold: 1.0, radius: 0.6}, ao: {radius: 0.1}, dof: {aperture: inWorld ? 0.22 : 0.5}}}
+        post={{bloom: {strength: 0.5 + 0.15 * hitPulse, threshold: 1.0, radius: 0.6}, ao: {radius: 0.1}, dof: {aperture: inWorld ? 0.22 : 0.5}}}
         overlay={overlay}
       >
         {/* A：真實的 CPU（頂蓋已移開），鏡頭推進晶粒 */}
@@ -238,7 +238,7 @@ export const S03: ActComponent = ({frame, anchors: a, durationInFrames: D}) => {
               {/* 岔路口的判斷節點 */}
               <mesh position={[FORK_X, 0.34, 0]} rotation={[0, t * 0.8, 0]} scale={0.6 + 0.4 * forkGlow} castShadow>
                 <octahedronGeometry args={[0.12, 0]} />
-                <meshStandardMaterial color={ICE} emissive={ICE} emissiveIntensity={0.6 + 1.6 * forkGlow + 3 * hitPulse} roughness={0.2} metalness={0.4} />
+                <meshStandardMaterial color={ICE} emissive={ICE} emissiveIntensity={0.6 + 1.6 * forkGlow + 1.0 * hitPulse} roughness={0.2} metalness={0.4} />
               </mesh>
               {/* 預測箭頭：指向上方岔路 */}
               <group position={[FORK_X + 0.55, 0.34, -0.16]} rotation={[0, lerp(-0.9, 0.42, predicted), 0]} scale={predicted}>
@@ -258,7 +258,7 @@ export const S03: ActComponent = ({frame, anchors: a, durationInFrames: D}) => {
               </mesh>
             </group>
             {blocks}
-            <GlowDisc position={w(FORK_X, 0.02, 0)} rotation={[-Math.PI / 2, 0, 0]} radius={0.5 + 1.4 * (1 - hitPulse)} color={TEAL} intensity={1.4 * hitPulse} />
+            <GlowDisc position={w(FORK_X, 0.02, 0)} rotation={[-Math.PI / 2, 0, 0]} radius={0.5 + 1.4 * (1 - hitPulse)} color={TEAL} intensity={0.45 * hitPulse} />
             {/* 亂序執行區 */}
             {frame > t0 - 10 ? (
               <>

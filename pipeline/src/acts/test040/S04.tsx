@@ -6,7 +6,7 @@ import {clamp, ease, lerp, progress, rng} from '../../lib/anim';
 import {palette as P} from '../../theme/palette';
 import {fontStack} from '../../theme/fonts';
 import {Vignette} from '../../components/Vignette';
-import {CellGrid, DataFlow, Particles, ShadowFloor, Stage3D, StudioLights, breathe, dolly, keys, orbit, sequence, v3} from '../../engine3d';
+import {CellGrid, DataFlow, Particles, ShadowFloor, Stage3D, StudioLights, breathe, dolly, keys, orbit, sequence, useStyle, v3} from '../../engine3d';
 import {A, AMBER, Counter, FadeEdges, ICE, Schematic, TEAL, Term, VIOLET, on} from './shared';
 
 /**
@@ -109,7 +109,9 @@ const DataDrops: React.FC<{frame: number; start: number; hideAt: number}> = ({fr
   const ref = useRef<THREE.InstancedMesh>(null);
   const geo = useMemo(() => new THREE.BoxGeometry(CELL * 0.62, CELL * 0.36, CELL * 0.62), []);
   const mat = useMemo(() => new THREE.MeshStandardMaterial({roughness: 0.4, metalness: 0.1, toneMapped: true}), []);
-  const palette = useMemo(() => [new THREE.Color(ICE), new THREE.Color(AMBER), new THREE.Color(TEAL), new THREE.Color(VIOLET), new THREE.Color('#F0F4FF')], []);
+  const tech = useStyle().ui === 'tech';
+  // 紀錄片風格：資料只用兩個資訊色（琥珀＝權重、冰藍＝資料）的深淺，不用糖果色
+  const palette = useMemo(() => (tech ? [new THREE.Color(ICE), new THREE.Color(AMBER), new THREE.Color('#3F7FB0'), new THREE.Color('#B07A2E')] : [new THREE.Color(ICE), new THREE.Color(AMBER), new THREE.Color(TEAL), new THREE.Color(VIOLET), new THREE.Color('#F0F4FF')]), [tech]);
   useLayoutEffect(() => {
     const im = ref.current;
     if (!im) return;
@@ -126,7 +128,7 @@ const DataDrops: React.FC<{frame: number; start: number; hideAt: number}> = ({fr
         d.scale.setScalar(t <= 0 ? 0.0001 : (1 - gone) * (0.6 + 0.4 * fall) + 0.0001);
         d.updateMatrix();
         im.setMatrixAt(i, d.matrix);
-        im.setColorAt(i, c.copy(palette[Math.floor(hash(i * 7.77) * palette.length)]).multiplyScalar(1.5));
+        im.setColorAt(i, c.copy(palette[Math.floor(hash(i * 7.77) * palette.length)]).multiplyScalar(tech ? 0.9 : 1.5));
       }
     }
     im.instanceMatrix.needsUpdate = true;

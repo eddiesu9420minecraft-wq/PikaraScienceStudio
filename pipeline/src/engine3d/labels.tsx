@@ -3,6 +3,9 @@ import {clamp, ease} from '../lib/anim';
 import {palette as P} from '../theme/palette';
 import {fontStack} from '../theme/fonts';
 import type {OverlayCtx} from './Stage3D';
+import {useStyle} from './style';
+
+export const MONO = '"JetBrains Mono", "Cascadia Mono", Consolas, monospace';
 
 /**
  * 3D 上的 2D 標註（與 3D 共用攝影機投影）：細引線＋小字，不加卡片底框（見 docs/STYLE.md）。
@@ -23,7 +26,10 @@ export type Label3D = {
   size?: number;
 };
 
-export const Labels3D: React.FC<{ctx: OverlayCtx; frame: number; labels: Label3D[]}> = ({ctx, frame, labels}) => (
+export const Labels3D: React.FC<{ctx: OverlayCtx; frame: number; labels: Label3D[]}> = (props) =>
+  useStyle().ui === 'tech' ? <TechLabels {...props} /> : <SoftLabels {...props} />;
+
+const SoftLabels: React.FC<{ctx: OverlayCtx; frame: number; labels: Label3D[]}> = ({ctx, frame, labels}) => (
   <svg width={ctx.width} height={ctx.height} viewBox={`0 0 ${ctx.width} ${ctx.height}`} style={{position: 'absolute', inset: 0}}>
     {labels.map((l, i) => {
       const p = ctx.project(l.at);
@@ -84,3 +90,55 @@ export const SpeechBubble: React.FC<{ctx: OverlayCtx; frame: number; at: [number
     </div>
   );
 };
+
+/**
+ * 科技設計語言的標註（documentary／cinematic）：準星式標記點、1.5 px 細引線、編號＋等寬字型的英文代號、
+ * 中文標題不加光暈與粗描邊；出現時引線由標記點「畫」出去，文字隨後淡入。
+ */
+const TechLabels: React.FC<{ctx: OverlayCtx; frame: number; labels: Label3D[]}> = ({ctx, frame, labels}) => (
+  <svg width={ctx.width} height={ctx.height} viewBox={`0 0 ${ctx.width} ${ctx.height}`} style={{position: 'absolute', inset: 0}}>
+    {labels.map((l, i) => {
+      const p = ctx.project(l.at);
+      const inT = ease.out(clamp((frame - l.from) / 20));
+      const outT = l.to === undefined ? 0 : ease.in(clamp((frame - l.to) / 12));
+      const a = inT * (1 - outT);
+      if (a <= 0.001 || !p.visible) return null;
+      const dx = (l.dx ?? 150) * 1.05;
+      const dy = l.dy ?? -90;
+      const col = l.color ?? P.amber;
+      const size = Math.round((l.size ?? 30) * 0.86);
+      const right = dx >= 0;
+      const k = ease.inOut(clamp((frame - l.from) / 14));
+      const ex = p.x + dx * k;
+      const ey = p.y + dy * k;
+      const tw = Math.max(l.text.length * size * 1.02, (l.sub?.length ?? 0) * size * 0.62) + 24;
+      const tx = right ? ex + 14 : ex - 14;
+      const textA = clamp((frame - l.from - 10) / 12) * (1 - outT);
+      const code = String(i + 1).padStart(2, '0');
+      return (
+        <g key={i} opacity={a}>
+          {/* 準星 */}
+          <circle cx={p.x} cy={p.y} r={3.2} fill={col} />
+          <circle cx={p.x} cy={p.y} r={9} fill="none" stroke={col} strokeWidth={1.2} opacity={0.7} />
+          {[0, 90, 180, 270].map((r) => (
+            <line key={r} x1={p.x} y1={p.y - 12} x2={p.x} y2={p.y - 16} stroke={col} strokeWidth={1.2} transform={`rotate(${r} ${p.x} ${p.y})`} opacity={0.7} />
+          ))}
+          <polyline points={`${p.x},${p.y} ${ex},${ey} ${ex + (right ? tw : -tw) * k},${ey}`} fill="none" stroke={col} strokeWidth={1.5} opacity={0.9} />
+          <g opacity={textA}>
+            <text x={tx} y={ey - 12} fontFamily={MONO} fontSize={size * 0.5} fill={col} textAnchor={right ? 'start' : 'end'} letterSpacing="0.12em">
+              {code}
+            </text>
+            <text x={right ? tx + size * 0.9 : tx - size * 0.9} y={ey - 12} fontFamily={fontStack} fontSize={size} fontWeight={500} fill={P.paper} textAnchor={right ? 'start' : 'end'} style={{paintOrder: 'stroke', stroke: 'rgba(5,8,14,0.85)', strokeWidth: 4}}>
+              {l.text}
+            </text>
+            {l.sub ? (
+              <text x={tx} y={ey + size * 0.62 + 8} fontFamily={fontStack} fontSize={size * 0.6} fill={P.mist} textAnchor={right ? 'start' : 'end'} letterSpacing="0.04em" style={{paintOrder: 'stroke', stroke: 'rgba(5,8,14,0.85)', strokeWidth: 3}}>
+                {l.sub}
+              </text>
+            ) : null}
+          </g>
+        </g>
+      );
+    })}
+  </svg>
+);

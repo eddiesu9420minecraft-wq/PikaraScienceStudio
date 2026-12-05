@@ -194,9 +194,17 @@ def main() -> int:
             elif b.get("leadPeakRel") is not None and b["leadPeakRel"] > -32 and head_cut > 0.2:
                 listen.append(f"{r['id']}：切掉的 {head_cut}s 開頭裡有 {b['leadPeakRel']} dB（相對響亮音量）的聲音，可能是換氣或雜音——建議試聽「{r['text'][:16]}」")
             # 句內自然停頓：標點後的停頓不得被改動
-            kinds = {e["kind"] for e in (r["flow"].get("edits") or [])}
-            if kinds - {"plain"}:
-                problems.append(f"{r['id']}：標點後的停頓被修改（{kinds}）")
+            # 只有逗號、頓號的停頓可以被縮短（而且只縮到 120–180／60–100 ms 的範圍）；其他標點後的停頓不得被改動
+            for e in r["flow"].get("edits") or []:
+                k = str(e["kind"]).rstrip("~")
+                if k not in ("comma", "enum", "plain"):
+                    problems.append(f"{r['id']}：{k} 後的停頓被修改（{e['was']}s → {e['now']}s）")
+                elif k == "comma" and not (0.12 - 0.011 <= e["now"] <= 0.18 + 0.011 or e["now"] > 0.18 and e["was"] - e["now"] > 0):
+                    problems.append(f"{r['id']}：逗號停頓 {e['was']}s → {e['now']}s，不在 120–180 ms")
+                elif k == "enum" and not (0.06 - 0.011 <= e["now"] <= 0.10 + 0.011 or e["now"] > 0.10 and e["was"] - e["now"] > 0):
+                    problems.append(f"{r['id']}：頓號停頓 {e['was']}s → {e['now']}s，不在 60–100 ms")
+                if e["now"] > e["was"] + 1e-6:
+                    problems.append(f"{r['id']}：停頓被加長（{e['was']}s → {e['now']}s）")
         rep["problems"] = problems
         rep["listen"] = listen
         # ---- A/B
@@ -223,7 +231,7 @@ def main() -> int:
     if a.cmd == "run":
         md += [row("裁切＋依標點（全部）", rep["gapAfter"]["all"]), row("裁切＋依標點（未指定停頓的句子）", rep["gapAfter"]["defaultPauseOnly"]), "",
                f"## 移除的靜音", "", f"- 開頭共 {rep['removed']['leadSeconds']} 秒、結尾共 {rep['removed']['trailSeconds']} 秒",
-               f"- 句內：{rep['removed']['innerEdits']} 處沒有標點的卡頓共縮短 {rep['removed']['innerSeconds']} 秒；標點後的停頓沒有更動", "",
+               f"- 句內：{rep['removed']['innerEdits']} 處過長的逗號／頓號停頓共縮短 {rep['removed']['innerSeconds']} 秒（只拿掉安靜的部分）；其他標點與詞語中間的停頓沒有更動", "",
                "## 檢查", "", *( [f"- ✗ {p}" for p in problems] or ["- ✓ 每一句切掉的都只有低於語音音量的頭尾靜音；複本長度與預期相符（沒有其他聲音被移除）；標點後的停頓沒有被修改"]),
                *([f"- ? {p}" for p in listen]), "",
                "## A/B 試聽", "", f"- A（原始＋固定間隔）：`{rep['ab']['A_before']['file']}`（{rep['ab']['A_before']['seconds']} 秒）",

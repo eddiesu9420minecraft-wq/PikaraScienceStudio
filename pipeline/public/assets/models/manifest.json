@@ -1,0 +1,3712 @@
+{
+ "version": 1,
+ "models": {
+  "cpu": {
+   "file": "cpu.glb",
+   "lods": [
+    {
+     "level": 1,
+     "file": "cpu.lod1.glb",
+     "tris": 58040,
+     "sizeBytes": 2505400
+    }
+   ],
+   "title_zh": "桌上型處理器",
+   "category": "hardware",
+   "tris": 193592,
+   "sizeBytes": 7751588,
+   "bounds": {
+    "min": [
+     -0.5,
+     -0.0,
+     -0.41667
+    ],
+    "max": [
+     0.5,
+     0.10089,
+     0.41667
+    ]
+   },
+   "realSizeMm": [
+    45.0,
+    4.54,
+    37.5
+   ],
+   "unitScale": 0.02222222,
+   "parts": [
+    {
+     "name": "ihs",
+     "label_zh": "金屬頂蓋 (IHS)",
+     "label_en": "Integrated heat spreader",
+     "explode": [
+      0.0,
+      0.55556,
+      -0.0
+     ],
+     "order": 1,
+     "micro": false
+    },
+    {
+     "name": "tim",
+     "label_zh": "導熱介面材料 (TIM)",
+     "label_en": "Thermal interface material",
+     "explode": [
+      0.0,
+      0.37778,
+      -0.0
+     ],
+     "order": 2,
+     "micro": false
+    },
+    {
+     "name": "die",
+     "label_zh": "矽晶粒 (Die)",
+     "label_en": "Silicon die",
+     "explode": [
+      0.0,
+      0.24444,
+      -0.0
+     ],
+     "order": 3,
+     "micro": false
+    },
+    {
+     "name": "substrate",
+     "label_zh": "基板 (PCB Substrate)",
+     "label_en": "Package substrate",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 4,
+     "micro": false
+    },
+    {
+     "name": "caps",
+     "label_zh": "去耦電容 (MLCC)",
+     "label_en": "Decoupling capacitors",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 5,
+     "micro": false
+    },
+    {
+     "name": "die_layers",
+     "label_zh": "晶粒內部結構（電晶體層與金屬導線層）",
+     "label_en": "Die micro-structure (transistors + interconnect)",
+     "explode": [
+      0.0,
+      0.24444,
+      -0.0
+     ],
+     "order": 6,
+     "micro": true
+    },
+    {
+     "name": "pads",
+     "label_zh": "LGA 金屬接點",
+     "label_en": "LGA contact lands",
+     "explode": [
+      0.0,
+      -0.2,
+      -0.0
+     ],
+     "order": 7,
+     "micro": false
+    }
+   ],
+   "animations": [],
+   "morphs": {},
+   "mounts": {},
+   "allowOverlap": [
+    [
+     "ihs",
+     "die"
+    ],
+    [
+     "ihs",
+     "tim"
+    ],
+    [
+     "ihs",
+     "caps"
+    ],
+    [
+     "die",
+     "die_layers"
+    ],
+    [
+     "substrate",
+     "caps"
+    ],
+    [
+     "substrate",
+     "pads"
+    ]
+   ],
+   "materials": [
+    "cpu_cap_ceramic",
+    "cpu_cap_terminal",
+    "cpu_die_floorplan",
+    "cpu_die_side",
+    "cpu_underfill",
+    "cpu_micro_silicon",
+    "cpu_micro_fin",
+    "cpu_micro_gate",
+    "cpu_micro_m1",
+    "cpu_micro_via",
+    "cpu_micro_m2",
+    "cpu_micro_m3",
+    "cpu_micro_m4",
+    "cpu_micro_m5",
+    "cpu_micro_m6",
+    "cpu_ihs_nickel.ihs",
+    "cpu_gold_pad",
+    "cpu_substrate_top",
+    "cpu_substrate_bottom",
+    "cpu_substrate_edge",
+    "cpu_tim_solder"
+   ],
+   "textures": [
+    {
+     "name": "cpu_die_floorplan",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "cpu_ihs_nickel.ihs",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      2048,
+      2048
+     ]
+    },
+    {
+     "name": "cpu_substrate_bottom",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "cpu_substrate_top",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      2048,
+      2048
+     ]
+    },
+    {
+     "name": "cpu_tim_solder",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    }
+   ],
+   "thumbnails": {
+    "beauty": "thumbs/cpu_beauty.png",
+    "exploded": "thumbs/cpu_exploded.png",
+    "material": "thumbs/cpu_material.png",
+    "underside": "thumbs/cpu_underside.png",
+    "micro": "thumbs/cpu_micro.png"
+   },
+   "generator": {
+    "tool": "Blender 5.2.2",
+    "script": "assets3d/blender/build_cpu.py",
+    "scriptSha256": "5457f099e454ad7e594e393722f00f336bb95d8dfbfa4374ea9616a243d43f59",
+    "commonSha256": "7dbd0c6b14c4c34532ca29433366e967496be54ebe474518ddfdd44809f7416d",
+    "seed": 11,
+    "buildSeconds": 25.0
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science contributors (procedurally generated)",
+    "source": "assets3d/blender/build_cpu.py",
+    "acquired": "2026-11-30",
+    "proof": "generated locally by the script above; no third-party assets"
+   },
+   "notes": {
+    "axes": "Y up; IHS faces +Y; orientation triangle at -X/+Z corner",
+    "micro": "die_layers is scaled by microScale inside the die; scale the node by 1/microScale for a microscopic shot. Its children layer_fet, layer_m1..m6 carry their own explode extras (parent-local units)."
+   },
+   "microScale": 0.05
+  },
+  "gpu_card": {
+   "file": "gpu_card.glb",
+   "lods": [
+    {
+     "level": 1,
+     "file": "gpu_card.lod1.glb",
+     "tris": 22052,
+     "sizeBytes": 2342992
+    }
+   ],
+   "title_zh": "雙風扇顯示卡",
+   "category": "hardware",
+   "tris": 71984,
+   "sizeBytes": 6951228,
+   "bounds": {
+    "min": [
+     -0.5,
+     0.0,
+     -0.27336
+    ],
+    "max": [
+     0.5,
+     0.17299,
+     0.27336
+    ]
+   },
+   "realSizeMm": [
+    245.1,
+    42.4,
+    134.0
+   ],
+   "unitScale": 0.00407997,
+   "parts": [
+    {
+     "name": "fan_L",
+     "label_zh": "左風扇",
+     "label_en": "Left fan",
+     "explode": [
+      0.0,
+      0.39984,
+      -0.0
+     ],
+     "order": 1,
+     "micro": false
+    },
+    {
+     "name": "fan_R",
+     "label_zh": "右風扇",
+     "label_en": "Right fan",
+     "explode": [
+      0.0,
+      0.39984,
+      -0.0
+     ],
+     "order": 1,
+     "micro": false
+    },
+    {
+     "name": "shroud",
+     "label_zh": "風扇外罩",
+     "label_en": "Shroud",
+     "explode": [
+      0.0,
+      0.26928,
+      -0.0
+     ],
+     "order": 2,
+     "micro": false
+    },
+    {
+     "name": "bracket",
+     "label_zh": "I/O 擋板與顯示輸出埠 (HDMI / DisplayPort)",
+     "label_en": "IO bracket with HDMI / DP ports",
+     "explode": [
+      -0.1632,
+      0.0,
+      -0.0
+     ],
+     "order": 3,
+     "micro": false
+    },
+    {
+     "name": "power_conn",
+     "label_zh": "8-pin 外接電源插座",
+     "label_en": "8-pin power connector",
+     "explode": [
+      0.0,
+      0.0,
+      -0.13872
+     ],
+     "order": 4,
+     "micro": false
+    },
+    {
+     "name": "heatsink",
+     "label_zh": "散熱鰭片與熱導管",
+     "label_en": "Fin stack, heatpipes and baseplate",
+     "explode": [
+      0.0,
+      0.1632,
+      -0.0
+     ],
+     "order": 5,
+     "micro": false
+    },
+    {
+     "name": "gpu_die",
+     "label_zh": "GPU 晶片 (BGA 封裝與晶粒)",
+     "label_en": "GPU package and die",
+     "explode": [
+      0.0,
+      0.10608,
+      -0.0
+     ],
+     "order": 6,
+     "micro": false
+    },
+    {
+     "name": "vram",
+     "label_zh": "顯示記憶體 (VRAM) ×8",
+     "label_en": "Video memory x8",
+     "explode": [
+      0.0,
+      0.06936,
+      -0.0
+     ],
+     "order": 7,
+     "micro": false
+    },
+    {
+     "name": "vrm",
+     "label_zh": "供電模組 (VRM：電感、MOSFET、固態電容)",
+     "label_en": "Power delivery (chokes, MOSFETs, capacitors)",
+     "explode": [
+      0.0,
+      0.03264,
+      -0.0
+     ],
+     "order": 8,
+     "micro": false
+    },
+    {
+     "name": "pcb",
+     "label_zh": "顯示卡電路板 (PCB)",
+     "label_en": "Printed circuit board",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 9,
+     "micro": false
+    },
+    {
+     "name": "backplate",
+     "label_zh": "金屬背板",
+     "label_en": "Backplate",
+     "explode": [
+      0.0,
+      -0.10608,
+      -0.0
+     ],
+     "order": 10,
+     "micro": false
+    }
+   ],
+   "animations": [
+    "fan_spin"
+   ],
+   "morphs": {},
+   "mounts": {
+    "pcie_edge": [
+     -0.20787,
+     0.0155,
+     0.20604
+    ],
+    "fan_L": [
+     -0.20991,
+     0.1428,
+     -0.0408
+    ],
+    "fan_R": [
+     0.23072,
+     0.1428,
+     -0.0408
+    ]
+   },
+   "allowOverlap": [
+    [
+     "pcb",
+     "gpu_die"
+    ],
+    [
+     "pcb",
+     "vram"
+    ],
+    [
+     "pcb",
+     "vrm"
+    ],
+    [
+     "heatsink",
+     "gpu_die"
+    ],
+    [
+     "heatsink",
+     "vram"
+    ],
+    [
+     "heatsink",
+     "vrm"
+    ],
+    [
+     "heatsink",
+     "shroud"
+    ],
+    [
+     "shroud",
+     "fan_L"
+    ],
+    [
+     "shroud",
+     "fan_R"
+    ],
+    [
+     "heatsink",
+     "fan_L"
+    ],
+    [
+     "heatsink",
+     "fan_R"
+    ],
+    [
+     "pcb",
+     "bracket"
+    ],
+    [
+     "pcb",
+     "power_conn"
+    ],
+    [
+     "pcb",
+     "backplate"
+    ],
+    [
+     "bracket",
+     "shroud"
+    ],
+    [
+     "bracket",
+     "backplate"
+    ],
+    [
+     "bracket",
+     "heatsink"
+    ],
+    [
+     "shroud",
+     "power_conn"
+    ],
+    [
+     "heatsink",
+     "power_conn"
+    ],
+    [
+     "pcb",
+     "heatsink"
+    ],
+    [
+     "pcb",
+     "shroud"
+    ],
+    [
+     "shroud",
+     "vrm"
+    ],
+    [
+     "shroud",
+     "vram"
+    ],
+    [
+     "shroud",
+     "gpu_die"
+    ]
+   ],
+   "materials": [
+    "gpu_backplate_brushed.backplate",
+    "gpu_bracket_steel.bracket",
+    "gpu_port_cavity.bracket",
+    "gpu_port_gold.bracket",
+    "gpu_fan_blade.fan_L",
+    "gpu_fan_hub.fan_L",
+    "gpu_fan_sticker.fan_L",
+    "gpu_pkg_substrate",
+    "solder_ball",
+    "gpu_die_silicon",
+    "gpu_die_side",
+    "gpu_pkg_stiffener",
+    "mlcc_ceramic_B58B5E",
+    "tin_lead",
+    "gpu_fin_alu.heatsink",
+    "gpu_baseplate_nickel.heatsink",
+    "gpu_heatpipe_copper.heatsink",
+    "gpu_pcb_top",
+    "gpu_pcb_bottom",
+    "gpu_pcb_edge",
+    "gpu_conn_black",
+    "gpu_port_gold",
+    "gpu_shroud_black.shroud",
+    "gpu_shroud_gloss.shroud",
+    "gpu_shroud_yellow.shroud",
+    "gpu_screw_steel.shroud",
+    "gpu_vram_marking",
+    "ic_epoxy_black",
+    "cap_can_alu",
+    "cap_mark_FFC400",
+    "cap_base_black",
+    "choke_top_R22",
+    "choke_ferrite",
+    "gpu_pwm_marking"
+   ],
+   "textures": [
+    {
+     "name": "choke_top_R22",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "name": "gpu_backplate_brushed.backplate",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      2048,
+      1024
+     ]
+    },
+    {
+     "name": "gpu_baseplate_nickel.heatsink",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "gpu_bracket_steel.bracket",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "gpu_die_silicon",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "gpu_fan_blade.fan_L",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "gpu_fan_hub.fan_L",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "gpu_fan_sticker",
+     "maps": [
+      "baseColor",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "gpu_fan_sticker.fan_L",
+     "maps": [
+      "baseColor",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "gpu_fin_alu.heatsink",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "gpu_heatpipe_copper.heatsink",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "gpu_pcb_bottom",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      512
+     ]
+    },
+    {
+     "name": "gpu_pcb_top",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      2048,
+      1024
+     ]
+    },
+    {
+     "name": "gpu_port_cavity.bracket",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "gpu_port_gold.bracket",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "gpu_pwm_marking",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "name": "gpu_screw_steel.shroud",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      2048,
+      2048
+     ]
+    },
+    {
+     "name": "gpu_shroud_black",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "gpu_shroud_black.shroud",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "gpu_shroud_gloss.shroud",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      2048,
+      2048
+     ]
+    },
+    {
+     "name": "gpu_shroud_yellow",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "gpu_shroud_yellow.shroud",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "gpu_vram_marking",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    }
+   ],
+   "thumbnails": {
+    "beauty": "thumbs/gpu_card_beauty.png",
+    "exploded": "thumbs/gpu_card_exploded.png",
+    "material": "thumbs/gpu_card_material.png",
+    "underside": "thumbs/gpu_card_underside.png",
+    "pcb": "thumbs/gpu_card_pcb.png"
+   },
+   "generator": {
+    "tool": "Blender 5.2.2",
+    "script": "assets3d/blender/build_gpu_card.py",
+    "scriptSha256": "cb62fc5337ceb4cc302e2b2ff1dce7603d69f1ba4d196a17b5e12b0ad95979b4",
+    "commonSha256": "7dbd0c6b14c4c34532ca29433366e967496be54ebe474518ddfdd44809f7416d",
+    "seed": 31,
+    "buildSeconds": 36.5
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science contributors (procedurally generated)",
+    "source": "assets3d/blender/build_gpu_card.py",
+    "acquired": "2026-11-30",
+    "proof": "generated locally by the script above; no third-party assets"
+   },
+   "notes": {
+    "axes": "card lies flat: fans face +Y, length along X, IO bracket at -X, PCIe edge connector towards +Z",
+    "mounts": "pcie_edge = centre of the bottom edge of the gold-finger tab (model space); seat it on motherboard mounts.pcie after rotating the card +90 deg about X",
+    "fans": "fan_L / fan_R origins are at the hub centres; spin about the node's local Y axis (clip fan_spin = one turn in 1 s)"
+   }
+  },
+  "motherboard": {
+   "file": "motherboard.glb",
+   "lods": [
+    {
+     "level": 1,
+     "file": "motherboard.lod1.glb",
+     "tris": 26343,
+     "sizeBytes": 2981108
+    }
+   ],
+   "title_zh": "ATX 主機板",
+   "category": "hardware",
+   "tris": 87704,
+   "sizeBytes": 9479664,
+   "bounds": {
+    "min": [
+     -0.41197,
+     0.0,
+     -0.5
+    ],
+    "max": [
+     0.41197,
+     0.11672,
+     0.5
+    ]
+   },
+   "realSizeMm": [
+    251.3,
+    35.6,
+    305.0
+   ],
+   "unitScale": 0.00327869,
+   "parts": [
+    {
+     "name": "vrm_heatsinks",
+     "label_zh": "VRM 供電散熱片",
+     "label_en": "VRM heatsinks",
+     "explode": [
+      0.0,
+      0.25574,
+      -0.0
+     ],
+     "order": 1,
+     "micro": false
+    },
+    {
+     "name": "chipset_heatsink",
+     "label_zh": "晶片組散熱片",
+     "label_en": "Chipset heatsink",
+     "explode": [
+      0.0,
+      0.15082,
+      -0.0
+     ],
+     "order": 2,
+     "micro": false
+    },
+    {
+     "name": "cpu_socket",
+     "label_zh": "CPU 插槽 (LGA)",
+     "label_en": "LGA CPU socket",
+     "explode": [
+      0.0,
+      0.17049,
+      -0.0
+     ],
+     "order": 3,
+     "micro": false
+    },
+    {
+     "name": "dimm_slots",
+     "label_zh": "記憶體插槽 (DIMM) ×4",
+     "label_en": "DIMM slots x4",
+     "explode": [
+      0.0,
+      0.13115,
+      -0.0
+     ],
+     "order": 4,
+     "micro": false
+    },
+    {
+     "name": "pcie_slots",
+     "label_zh": "PCIe 擴充插槽（強化 x16、x16、x1）",
+     "label_en": "PCIe slots (reinforced x16, x16, x1)",
+     "explode": [
+      0.0,
+      0.10492,
+      -0.0
+     ],
+     "order": 5,
+     "micro": false
+    },
+    {
+     "name": "m2_slot",
+     "label_zh": "M.2 插槽與固態硬碟",
+     "label_en": "M.2 slot with NVMe SSD",
+     "explode": [
+      0.0,
+      0.19016,
+      -0.0
+     ],
+     "order": 6,
+     "micro": false
+    },
+    {
+     "name": "io_shield_ports",
+     "label_zh": "後置 I/O 連接埠（USB、HDMI、RJ45、音效）",
+     "label_en": "Rear IO ports (USB, HDMI, RJ45, audio)",
+     "explode": [
+      -0.15082,
+      0.0459,
+      -0.0
+     ],
+     "order": 7,
+     "micro": false
+    },
+    {
+     "name": "chokes_caps",
+     "label_zh": "電感與固態電容",
+     "label_en": "Chokes and solid capacitors",
+     "explode": [
+      0.0,
+      0.07869,
+      -0.0
+     ],
+     "order": 8,
+     "micro": false
+    },
+    {
+     "name": "atx24",
+     "label_zh": "24-pin ATX 主電源插座",
+     "label_en": "24-pin ATX power connector",
+     "explode": [
+      0.09836,
+      0.09836,
+      -0.0
+     ],
+     "order": 9,
+     "micro": false
+    },
+    {
+     "name": "eps8",
+     "label_zh": "8-pin EPS CPU 電源插座",
+     "label_en": "8-pin EPS CPU power connector",
+     "explode": [
+      0.0,
+      0.09836,
+      -0.08525
+     ],
+     "order": 10,
+     "micro": false
+    },
+    {
+     "name": "sata_ports",
+     "label_zh": "SATA 6Gb/s 連接埠 ×6",
+     "label_en": "SATA 6Gb/s ports x6",
+     "explode": [
+      0.11148,
+      0.03934,
+      -0.0
+     ],
+     "order": 11,
+     "micro": false
+    },
+    {
+     "name": "battery",
+     "label_zh": "CMOS 電池 (CR2032)",
+     "label_en": "CMOS battery (CR2032)",
+     "explode": [
+      0.0,
+      0.11803,
+      -0.0
+     ],
+     "order": 12,
+     "micro": false
+    },
+    {
+     "name": "fan_headers",
+     "label_zh": "風扇與前面板排針",
+     "label_en": "Fan and front-panel headers",
+     "explode": [
+      0.0,
+      0.05246,
+      -0.0
+     ],
+     "order": 13,
+     "micro": false
+    },
+    {
+     "name": "misc_components",
+     "label_zh": "控制晶片與被動元件",
+     "label_en": "Controller ICs and passives",
+     "explode": [
+      0.0,
+      0.02951,
+      -0.0
+     ],
+     "order": 14,
+     "micro": false
+    },
+    {
+     "name": "pcb",
+     "label_zh": "主機板電路板（多層 PCB）",
+     "label_en": "Multi-layer PCB",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 15,
+     "micro": false
+    }
+   ],
+   "animations": [],
+   "morphs": {},
+   "mounts": {
+    "cpu": [
+     -0.05689,
+     0.00951,
+     -0.22951
+    ],
+    "dimm": [
+     [
+      0.10049,
+      0.01344,
+      -0.20328
+     ],
+     [
+      0.13164,
+      0.01344,
+      -0.20328
+     ],
+     [
+      0.16279,
+      0.01344,
+      -0.20328
+     ],
+     [
+      0.19393,
+      0.01344,
+      -0.20328
+     ]
+    ],
+    "pcie": [
+     -0.10115,
+     0.01574,
+     0.07213
+    ],
+    "m2": [
+     -0.08967,
+     0.0118,
+     -0.01967
+    ]
+   },
+   "allowOverlap": [
+    [
+     "pcb",
+     "cpu_socket"
+    ],
+    [
+     "pcb",
+     "dimm_slots"
+    ],
+    [
+     "pcb",
+     "pcie_slots"
+    ],
+    [
+     "pcb",
+     "vrm_heatsinks"
+    ],
+    [
+     "pcb",
+     "chokes_caps"
+    ],
+    [
+     "pcb",
+     "chipset_heatsink"
+    ],
+    [
+     "pcb",
+     "m2_slot"
+    ],
+    [
+     "pcb",
+     "io_shield_ports"
+    ],
+    [
+     "pcb",
+     "atx24"
+    ],
+    [
+     "pcb",
+     "eps8"
+    ],
+    [
+     "pcb",
+     "sata_ports"
+    ],
+    [
+     "pcb",
+     "battery"
+    ],
+    [
+     "pcb",
+     "fan_headers"
+    ],
+    [
+     "pcb",
+     "misc_components"
+    ],
+    [
+     "vrm_heatsinks",
+     "misc_components"
+    ],
+    [
+     "vrm_heatsinks",
+     "chokes_caps"
+    ]
+   ],
+   "materials": [
+    "mb_plastic_black",
+    "mb_contact_gold",
+    "mb_coin_cell",
+    "mb_steel",
+    "mb_chipset_logo.chipset_heatsink",
+    "mb_sink_dark.chipset_heatsink",
+    "mb_sink_silver.chipset_heatsink",
+    "mb_plastic_black.chipset_heatsink",
+    "mb_steel.chipset_heatsink",
+    "cap_can_alu",
+    "cap_mark_FFC400",
+    "cap_base_black",
+    "choke_top_R15",
+    "choke_ferrite",
+    "tin_lead",
+    "mb_plastic_black.cpu_socket",
+    "mb_plastic_grey.cpu_socket",
+    "mlcc_ceramic_B58B5E.cpu_socket",
+    "tin_lead.cpu_socket",
+    "mb_plastic_yellow",
+    "mb_usb_blue",
+    "mb_plastic_black.io_shield_ports",
+    "mb_steel.io_shield_ports",
+    "mb_cavity_dark.io_shield_ports",
+    "mb_usb_blue.io_shield_ports",
+    "mb_contact_gold.io_shield_ports",
+    "mb_plastic_yellow.io_shield_ports",
+    "mb_led_FFC400.io_shield_ports",
+    "mb_led_7FE0C2.io_shield_ports",
+    "mb_ssd_pcb",
+    "mb_ssd_label",
+    "mb_ssd_nand_marking",
+    "ic_epoxy_black",
+    "mb_audio_marking",
+    "mb_bios_marking",
+    "mb_lan_marking",
+    "cap_mark_D9A441",
+    "mlcc_ceramic_B58B5E",
+    "mb_sio_marking",
+    "mb_pcb_top",
+    "mb_pcb_bottom",
+    "mb_pcb_edge",
+    "mb_plastic_grey",
+    "mb_sink_dark.vrm_heatsinks",
+    "mb_accent_yellow.vrm_heatsinks",
+    "mb_thermal_pad.vrm_heatsinks"
+   ],
+   "textures": [
+    {
+     "name": "choke_top_R15",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "name": "mb_accent_yellow",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_accent_yellow.vrm_heatsinks",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_audio_marking",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "name": "mb_bios_marking",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "name": "mb_cavity_dark.io_shield_ports",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_chipset_logo.chipset_heatsink",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_coin_cell",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "mb_contact_gold.io_shield_ports",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_lan_marking",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "name": "mb_led_7FE0C2.io_shield_ports",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_led_FFC400.io_shield_ports",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_pcb_bottom",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_pcb_top",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      2048,
+      2048
+     ]
+    },
+    {
+     "name": "mb_plastic_black.chipset_heatsink",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "mb_plastic_black.cpu_socket",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "mb_plastic_black.io_shield_ports",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_plastic_grey.cpu_socket",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "mb_plastic_yellow.io_shield_ports",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_sink_dark",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_sink_dark.chipset_heatsink",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_sink_dark.vrm_heatsinks",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_sink_silver",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_sink_silver.chipset_heatsink",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_sio_marking",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "name": "mb_ssd_label",
+     "maps": [
+      "baseColor",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      256
+     ]
+    },
+    {
+     "name": "mb_ssd_nand_marking",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "name": "mb_steel.chipset_heatsink",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "mb_steel.io_shield_ports",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_thermal_pad.vrm_heatsinks",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mb_usb_blue.io_shield_ports",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mlcc_ceramic_B58B5E.cpu_socket",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "tin_lead.cpu_socket",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    }
+   ],
+   "thumbnails": {
+    "beauty": "thumbs/motherboard_beauty.png",
+    "exploded": "thumbs/motherboard_exploded.png",
+    "material": "thumbs/motherboard_material.png",
+    "io": "thumbs/motherboard_io.png",
+    "slots": "thumbs/motherboard_slots.png"
+   },
+   "generator": {
+    "tool": "Blender 5.2.2",
+    "script": "assets3d/blender/build_motherboard.py",
+    "scriptSha256": "2394acafbcb387c665b47e426e06189f88814a5555bb55644892ced83927f2b9",
+    "commonSha256": "7dbd0c6b14c4c34532ca29433366e967496be54ebe474518ddfdd44809f7416d",
+    "seed": 41,
+    "buildSeconds": 38.4
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science contributors (procedurally generated)",
+    "source": "assets3d/blender/build_motherboard.py",
+    "acquired": "2026-11-30",
+    "proof": "generated locally by the script above; no third-party assets"
+   },
+   "notes": {
+    "axes": "board lies flat in the XZ plane, components face +Y; rear IO at the -X edge, towards -Z; 24-pin on the +X edge",
+    "mounts": "model-space (glTF) seat points. cpu: centre of the socket contact field (CPU base y=0 sits here). dimm: centre of each slot groove floor (ram_dimm base, yaw +90 deg about Y so its length runs along Z). pcie: centre of the reinforced x16 slot at contact depth (align gpu_card mounts.pcie_edge, rotate +90 deg about X). Scale other models by mountScale (ratio of real sizes).",
+    "children": "cpu_socket/ilm and m2_slot/ssd are child nodes with their own explode extras (parent-local)"
+   },
+   "mountScale": {
+    "cpu": 0.147541,
+    "ram_dimm": 0.437213,
+    "gpu_card": 0.803607
+   },
+   "mountRotation": {
+    "cpu": [
+     0,
+     0,
+     0
+    ],
+    "ram_dimm": [
+     0,
+     1.570796,
+     0
+    ],
+    "gpu_card": [
+     1.570796,
+     0,
+     0
+    ]
+   }
+  },
+  "ram_dimm": {
+   "file": "ram_dimm.glb",
+   "lods": [
+    {
+     "level": 1,
+     "file": "ram_dimm.lod1.glb",
+     "tris": 4254,
+     "sizeBytes": 1708548
+    }
+   ],
+   "title_zh": "DDR5 記憶體模組",
+   "category": "hardware",
+   "tris": 14092,
+   "sizeBytes": 5685436,
+   "bounds": {
+    "min": [
+     -0.5,
+     0.0,
+     -0.03067
+    ],
+    "max": [
+     0.5,
+     0.29961,
+     0.03067
+    ]
+   },
+   "realSizeMm": [
+    133.35,
+    39.95,
+    8.18
+   ],
+   "unitScale": 0.00749906,
+   "parts": [
+    {
+     "name": "heatspreader_L",
+     "label_zh": "散熱片（正面）",
+     "label_en": "Heat spreader (front)",
+     "explode": [
+      0.0,
+      0.0,
+      0.49494
+     ],
+     "order": 1,
+     "micro": false
+    },
+    {
+     "name": "heatspreader_R",
+     "label_zh": "散熱片（背面）",
+     "label_en": "Heat spreader (back)",
+     "explode": [
+      0.0,
+      0.0,
+      -0.22497
+     ],
+     "order": 2,
+     "micro": false
+    },
+    {
+     "name": "chips",
+     "label_zh": "DRAM 記憶體顆粒 ×8",
+     "label_en": "DRAM packages x8",
+     "explode": [
+      0.0,
+      0.0,
+      0.14998
+     ],
+     "order": 3,
+     "micro": false
+    },
+    {
+     "name": "pmic",
+     "label_zh": "電源管理晶片 (PMIC) 與 SPD Hub",
+     "label_en": "PMIC, inductors and SPD hub",
+     "explode": [
+      0.0,
+      0.0,
+      0.29996
+     ],
+     "order": 4,
+     "micro": false
+    },
+    {
+     "name": "pcb",
+     "label_zh": "印刷電路板與金手指",
+     "label_en": "PCB with gold contact fingers",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 5,
+     "micro": false
+    },
+    {
+     "name": "label",
+     "label_zh": "規格標籤",
+     "label_en": "Specification label",
+     "explode": [
+      0.0,
+      0.0,
+      -0.34496
+     ],
+     "order": 6,
+     "micro": false
+    }
+   ],
+   "animations": [],
+   "morphs": {},
+   "mounts": {},
+   "allowOverlap": [
+    [
+     "pcb",
+     "heatspreader_L"
+    ],
+    [
+     "pcb",
+     "heatspreader_R"
+    ],
+    [
+     "chips",
+     "heatspreader_L"
+    ],
+    [
+     "pmic",
+     "heatspreader_L"
+    ],
+    [
+     "heatspreader_L",
+     "heatspreader_R"
+    ],
+    [
+     "label",
+     "heatspreader_R"
+    ],
+    [
+     "pcb",
+     "chips"
+    ],
+    [
+     "pcb",
+     "pmic"
+    ]
+   ],
+   "materials": [
+    "ram_dram_marking",
+    "ic_epoxy_black",
+    "solder_ball",
+    "ram_alu_black.heatspreader_L",
+    "ram_logo_panel.heatspreader_L",
+    "ram_alu_yellow.heatspreader_L",
+    "ram_alu_silver.heatspreader_L",
+    "ram_thermal_pad.heatspreader_L",
+    "ram_alu_black.heatspreader_R",
+    "ram_alu_yellow.heatspreader_R",
+    "ram_alu_silver.heatspreader_R",
+    "ram_thermal_pad.heatspreader_R",
+    "ram_label",
+    "ram_pcb_front",
+    "ram_pcb_back",
+    "ram_pcb_edge",
+    "ram_pmic_marking",
+    "tin_lead",
+    "ram_spd_marking",
+    "choke_top_1R0",
+    "choke_ferrite",
+    "mlcc_ceramic_B58B5E"
+   ],
+   "textures": [
+    {
+     "name": "choke_top_1R0",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "name": "ram_alu_black",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "ram_alu_black.heatspreader_L",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "ram_alu_black.heatspreader_R",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "ram_alu_silver",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "ram_alu_silver.heatspreader_L",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "ram_alu_silver.heatspreader_R",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "ram_alu_yellow",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "ram_alu_yellow.heatspreader_L",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "ram_alu_yellow.heatspreader_R",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "ram_dram_marking",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "ram_label",
+     "maps": [
+      "baseColor",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      256
+     ]
+    },
+    {
+     "name": "ram_logo_panel",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      256
+     ]
+    },
+    {
+     "name": "ram_logo_panel.heatspreader_L",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      256
+     ]
+    },
+    {
+     "name": "ram_pcb_back",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      2048,
+      512
+     ]
+    },
+    {
+     "name": "ram_pcb_front",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      2048,
+      512
+     ]
+    },
+    {
+     "name": "ram_pmic_marking",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "name": "ram_spd_marking",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "name": "ram_thermal_pad.heatspreader_L",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "ram_thermal_pad.heatspreader_R",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    }
+   ],
+   "thumbnails": {
+    "beauty": "thumbs/ram_dimm_beauty.png",
+    "exploded": "thumbs/ram_dimm_exploded.png",
+    "material": "thumbs/ram_dimm_material.png",
+    "back": "thumbs/ram_dimm_back.png"
+   },
+   "generator": {
+    "tool": "Blender 5.2.2",
+    "script": "assets3d/blender/build_ram_dimm.py",
+    "scriptSha256": "3f3f560dd10732ab12f4e65cbd591cfae19c0fe38beee643abdad9dfd056123d",
+    "commonSha256": "7dbd0c6b14c4c34532ca29433366e967496be54ebe474518ddfdd44809f7416d",
+    "seed": 21,
+    "buildSeconds": 24.7
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science contributors (procedurally generated)",
+    "source": "assets3d/blender/build_ram_dimm.py",
+    "acquired": "2026-11-30",
+    "proof": "generated locally by the script above; no third-party assets"
+   },
+   "notes": {
+    "axes": "stands on its contact edge: X = length, Y = height, Z = thickness; heatspreader_L faces +Z (front), label on -Z"
+   }
+  },
+  "retro_pc": {
+   "file": "retro_pc.glb",
+   "lods": [
+    {
+     "level": 1,
+     "file": "retro_pc.lod1.glb",
+     "tris": 7458,
+     "sizeBytes": 1651756
+    }
+   ],
+   "title_zh": "1980 年代米色桌上型電腦",
+   "category": "retro",
+   "tris": 24874,
+   "sizeBytes": 5417456,
+   "bounds": {
+    "min": [
+     -0.38138,
+     0.0,
+     -0.5
+    ],
+    "max": [
+     0.38138,
+     0.7543,
+     0.5
+    ]
+   },
+   "realSizeMm": [
+    500.6,
+    495.05,
+    656.3
+   ],
+   "unitScale": 0.00152369,
+   "parts": [
+    {
+     "name": "monitor",
+     "label_zh": "CRT 映像管螢幕",
+     "label_en": "CRT monitor",
+     "explode": [
+      0.0,
+      0.22855,
+      -0.0
+     ],
+     "order": 1,
+     "micro": false
+    },
+    {
+     "name": "screen",
+     "label_zh": "螢幕玻璃（映像管面）",
+     "label_en": "CRT screen glass",
+     "explode": [
+      0.0,
+      0.22855,
+      0.22855
+     ],
+     "order": 2,
+     "micro": false
+    },
+    {
+     "name": "case",
+     "label_zh": "主機外殼",
+     "label_en": "System unit case",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 3,
+     "micro": false
+    },
+    {
+     "name": "drives",
+     "label_zh": "5.25 吋軟碟機 ×2",
+     "label_en": "5.25-inch floppy drives x2",
+     "explode": [
+      0.0,
+      0.0,
+      0.16761
+     ],
+     "order": 4,
+     "micro": false
+    },
+    {
+     "name": "keyboard",
+     "label_zh": "鍵盤",
+     "label_en": "Keyboard",
+     "explode": [
+      0.0,
+      0.0,
+      0.25903
+     ],
+     "order": 5,
+     "micro": false
+    }
+   ],
+   "animations": [],
+   "morphs": {},
+   "mounts": {},
+   "allowOverlap": [
+    [
+     "monitor",
+     "screen"
+    ],
+    [
+     "monitor",
+     "case"
+    ],
+    [
+     "case",
+     "drives"
+    ]
+   ],
+   "materials": [
+    "retro_beige.case",
+    "retro_drive_black.case",
+    "retro_beige_dark.case",
+    "retro_badge.case",
+    "retro_switch_red.case",
+    "retro_led_59E06A.case",
+    "retro_led_FFC400.case",
+    "retro_drive_black",
+    "retro_drive_metal",
+    "retro_cavity",
+    "retro_grey",
+    "retro_led_red",
+    "retro_beige.keyboard",
+    "retro_drive_black.keyboard",
+    "retro_keycaps.keyboard",
+    "retro_grey.keyboard",
+    "retro_beige.monitor",
+    "retro_drive_black.monitor",
+    "retro_beige_dark.monitor",
+    "retro_badge.monitor",
+    "retro_beige_light.monitor",
+    "retro_led_green.monitor",
+    "screen_glass"
+   ],
+   "textures": [
+    {
+     "name": "retro_badge",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      128
+     ]
+    },
+    {
+     "name": "retro_badge.case",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      128
+     ]
+    },
+    {
+     "name": "retro_badge.monitor",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      128
+     ]
+    },
+    {
+     "name": "retro_beige",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_beige.case",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_beige.keyboard",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_beige.monitor",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_beige_dark",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_beige_dark.case",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_beige_dark.monitor",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_beige_light",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_beige_light.monitor",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_drive_black",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_drive_black.case",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_drive_black.keyboard",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_drive_black.monitor",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_grey",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_grey.keyboard",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "retro_keycaps",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      2048,
+      1024
+     ]
+    },
+    {
+     "name": "retro_keycaps.keyboard",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      2048,
+      1024
+     ]
+    },
+    {
+     "name": "retro_led_59E06A.case",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "retro_led_FFC400.case",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "retro_led_green.monitor",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "retro_switch_red.case",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    }
+   ],
+   "thumbnails": {
+    "beauty": "thumbs/retro_pc_beauty.png",
+    "exploded": "thumbs/retro_pc_exploded.png",
+    "material": "thumbs/retro_pc_material.png",
+    "back": "thumbs/retro_pc_back.png"
+   },
+   "generator": {
+    "tool": "Blender 5.2.2",
+    "script": "assets3d/blender/build_retro_pc.py",
+    "scriptSha256": "758de63f580e7ef39c947ae5435aab3c93f5377b3806b49472d963b8617479bb",
+    "commonSha256": "7dbd0c6b14c4c34532ca29433366e967496be54ebe474518ddfdd44809f7416d",
+    "seed": 51,
+    "buildSeconds": 71.5
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science contributors (procedurally generated)",
+    "source": "assets3d/blender/build_retro_pc.py",
+    "acquired": "2026-11-30",
+    "proof": "generated locally by the script above; no third-party assets"
+   },
+   "notes": {
+    "axes": "front faces +Z, Y up",
+    "screen": "node `screen` uses material `screen_glass` (emission black by default; set emissive / emissiveMap to light it). Its UV0 spans 0..1 across the picture area."
+   }
+  },
+  "char_cpu": {
+   "file": "char_cpu.glb",
+   "lods": [
+    {
+     "level": 1,
+     "file": "char_cpu.lod1.glb",
+     "tris": 7506,
+     "sizeBytes": 1385596
+    }
+   ],
+   "title_zh": "CPU 擬人角色「小芯」",
+   "category": "character",
+   "tris": 16388,
+   "sizeBytes": 3115196,
+   "bounds": {
+    "min": [
+     -0.529,
+     0.0,
+     -0.104
+    ],
+    "max": [
+     0.529,
+     1.0,
+     0.16558
+    ]
+   },
+   "realSizeMm": null,
+   "unitScale": 1.0,
+   "parts": [
+    {
+     "name": "body",
+     "label_zh": "身體",
+     "label_en": "Body",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 1,
+     "micro": false
+    },
+    {
+     "name": "face",
+     "label_zh": "臉部",
+     "label_en": "Face",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 2,
+     "micro": false
+    },
+    {
+     "name": "eye_L",
+     "label_zh": "左眼",
+     "label_en": "Left eye",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 3,
+     "micro": false
+    },
+    {
+     "name": "eye_R",
+     "label_zh": "右眼",
+     "label_en": "Right eye",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 4,
+     "micro": false
+    },
+    {
+     "name": "pupil_L",
+     "label_zh": "左瞳孔",
+     "label_en": "Left pupil",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 5,
+     "micro": false
+    },
+    {
+     "name": "pupil_R",
+     "label_zh": "右瞳孔",
+     "label_en": "Right pupil",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 6,
+     "micro": false
+    },
+    {
+     "name": "brow_L",
+     "label_zh": "左眉",
+     "label_en": "Left brow",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 7,
+     "micro": false
+    },
+    {
+     "name": "brow_R",
+     "label_zh": "右眉",
+     "label_en": "Right brow",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 8,
+     "micro": false
+    },
+    {
+     "name": "mouth",
+     "label_zh": "嘴巴",
+     "label_en": "Mouth",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 9,
+     "micro": false
+    },
+    {
+     "name": "arm_L",
+     "label_zh": "左手臂",
+     "label_en": "Left arm",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 10,
+     "micro": false
+    },
+    {
+     "name": "arm_R",
+     "label_zh": "右手臂",
+     "label_en": "Right arm",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 11,
+     "micro": false
+    },
+    {
+     "name": "leg_L",
+     "label_zh": "左腿",
+     "label_en": "Left leg",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 12,
+     "micro": false
+    },
+    {
+     "name": "leg_R",
+     "label_zh": "右腿",
+     "label_en": "Right leg",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 13,
+     "micro": false
+    }
+   ],
+   "animations": [
+    "idle",
+    "wave",
+    "talk",
+    "walk",
+    "think",
+    "cheer"
+   ],
+   "morphs": {
+    "eye_L": [
+     "blink"
+    ],
+    "eye_R": [
+     "blink"
+    ],
+    "mouth": [
+     "open",
+     "smile",
+     "frown",
+     "o"
+    ]
+   },
+   "mounts": {},
+   "allowOverlap": [],
+   "materials": [
+    "char_cpu_limb",
+    "char_cpu_glove",
+    "char_cpu_brow",
+    "char_cpu_pupil",
+    "char_cpu_eye_white",
+    "char_cpu_eyelid",
+    "char_cpu_mouth",
+    "char_cpu_substrate.body",
+    "char_cpu_edge.body",
+    "char_cpu_gold.body",
+    "mlcc_ceramic_B58B5E.body",
+    "tin_lead.body",
+    "char_cpu_faceplate.face",
+    "char_cpu_shoe",
+    "char_cpu_sole"
+   ],
+   "textures": [
+    {
+     "name": "char_cpu_edge.body",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "char_cpu_faceplate",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "char_cpu_faceplate.face",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "char_cpu_gold.body",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "char_cpu_mouth",
+     "maps": [
+      "baseColor"
+     ],
+     "size": [
+      16,
+      16
+     ]
+    },
+    {
+     "name": "char_cpu_pupil",
+     "maps": [
+      "baseColor"
+     ],
+     "size": [
+      128,
+      128
+     ]
+    },
+    {
+     "name": "char_cpu_substrate.body",
+     "maps": [
+      "baseColor",
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "mlcc_ceramic_B58B5E.body",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "tin_lead.body",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    }
+   ],
+   "thumbnails": {
+    "beauty": "thumbs/char_cpu_beauty.png",
+    "pose": "thumbs/char_cpu_pose.png"
+   },
+   "generator": {
+    "tool": "Blender 5.2.2",
+    "script": "assets3d/blender/build_char_cpu.py",
+    "scriptSha256": "136f9b700031314f8b6fa81a32d6909e06eb76a2268c0e9055990533f943506a",
+    "commonSha256": "7dbd0c6b14c4c34532ca29433366e967496be54ebe474518ddfdd44809f7416d",
+    "seed": 61,
+    "buildSeconds": 23.1
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science contributors (procedurally generated)",
+    "source": "assets3d/blender/build_char_cpu.py",
+    "acquired": "2026-11-30",
+    "proof": "generated locally by the script above; no third-party assets"
+   },
+   "notes": {
+    "axes": "height 1.0, feet on y=0, faces +Z; character's left is +X",
+    "rig": "armature `rig`; bones b_root, b_spine, b_head, b_brow_L/R, b_pupil_L/R, b_arm_upper/lower_L/R, b_hand_L/R, b_leg_upper/lower_L/R, b_foot_L/R",
+    "morphs": "mouth: open/smile/frown/o; eye_L, eye_R: blink. pupil_L / pupil_R are separate rigid nodes (local +X right, +Y up)"
+   }
+  },
+  "char_gpu": {
+   "file": "char_gpu.glb",
+   "lods": [
+    {
+     "level": 1,
+     "file": "char_gpu.lod1.glb",
+     "tris": 6096,
+     "sizeBytes": 655264
+    }
+   ],
+   "title_zh": "顯示卡擬人角色「小顯」",
+   "category": "character",
+   "tris": 14080,
+   "sizeBytes": 1291456,
+   "bounds": {
+    "min": [
+     -0.549,
+     0.0,
+     -0.125
+    ],
+    "max": [
+     0.549,
+     1.0035,
+     0.16234
+    ]
+   },
+   "realSizeMm": null,
+   "unitScale": 1.0,
+   "parts": [
+    {
+     "name": "body",
+     "label_zh": "身體",
+     "label_en": "Body",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 1,
+     "micro": false
+    },
+    {
+     "name": "face",
+     "label_zh": "臉部",
+     "label_en": "Face",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 2,
+     "micro": false
+    },
+    {
+     "name": "eye_L",
+     "label_zh": "左眼",
+     "label_en": "Left eye",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 3,
+     "micro": false
+    },
+    {
+     "name": "eye_R",
+     "label_zh": "右眼",
+     "label_en": "Right eye",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 4,
+     "micro": false
+    },
+    {
+     "name": "pupil_L",
+     "label_zh": "左瞳孔",
+     "label_en": "Left pupil",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 5,
+     "micro": false
+    },
+    {
+     "name": "pupil_R",
+     "label_zh": "右瞳孔",
+     "label_en": "Right pupil",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 6,
+     "micro": false
+    },
+    {
+     "name": "brow_L",
+     "label_zh": "左眉",
+     "label_en": "Left brow",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 7,
+     "micro": false
+    },
+    {
+     "name": "brow_R",
+     "label_zh": "右眉",
+     "label_en": "Right brow",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 8,
+     "micro": false
+    },
+    {
+     "name": "mouth",
+     "label_zh": "嘴巴",
+     "label_en": "Mouth",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 9,
+     "micro": false
+    },
+    {
+     "name": "arm_L",
+     "label_zh": "左手臂",
+     "label_en": "Left arm",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 10,
+     "micro": false
+    },
+    {
+     "name": "arm_R",
+     "label_zh": "右手臂",
+     "label_en": "Right arm",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 11,
+     "micro": false
+    },
+    {
+     "name": "leg_L",
+     "label_zh": "左腿",
+     "label_en": "Left leg",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 12,
+     "micro": false
+    },
+    {
+     "name": "leg_R",
+     "label_zh": "右腿",
+     "label_en": "Right leg",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 13,
+     "micro": false
+    },
+    {
+     "name": "fan",
+     "label_zh": "肚子上的風扇",
+     "label_en": "Belly fan",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 14,
+     "micro": false
+    }
+   ],
+   "animations": [
+    "idle",
+    "wave",
+    "talk",
+    "walk",
+    "think",
+    "cheer"
+   ],
+   "morphs": {
+    "eye_L": [
+     "blink"
+    ],
+    "eye_R": [
+     "blink"
+    ],
+    "mouth": [
+     "open",
+     "smile",
+     "frown",
+     "o"
+    ]
+   },
+   "mounts": {},
+   "allowOverlap": [],
+   "materials": [
+    "char_gpu_limb",
+    "char_gpu_glove",
+    "char_gpu_brow",
+    "char_gpu_pupil",
+    "char_gpu_eye_white",
+    "char_gpu_eyelid",
+    "char_gpu_mouth",
+    "char_gpu_shroud.body",
+    "char_gpu_teal.body",
+    "char_gpu_cavity.body",
+    "char_gpu_gold.body",
+    "char_gpu_pcb.body",
+    "char_gpu_steel.body",
+    "char_gpu_conn.body",
+    "char_gpu_facepanel",
+    "char_gpu_fan_blade",
+    "char_gpu_fan_hub",
+    "char_gpu_fan_cap",
+    "char_gpu_shoe",
+    "char_gpu_sole"
+   ],
+   "textures": [
+    {
+     "name": "char_gpu_cavity.body",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "char_gpu_conn.body",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "char_gpu_gold.body",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "char_gpu_mouth",
+     "maps": [
+      "baseColor"
+     ],
+     "size": [
+      16,
+      16
+     ]
+    },
+    {
+     "name": "char_gpu_pcb.body",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "char_gpu_pupil",
+     "maps": [
+      "baseColor"
+     ],
+     "size": [
+      128,
+      128
+     ]
+    },
+    {
+     "name": "char_gpu_shroud",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "char_gpu_shroud.body",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "char_gpu_steel.body",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "char_gpu_teal",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "char_gpu_teal.body",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    }
+   ],
+   "thumbnails": {
+    "beauty": "thumbs/char_gpu_beauty.png",
+    "pose": "thumbs/char_gpu_pose.png"
+   },
+   "generator": {
+    "tool": "Blender 5.2.2",
+    "script": "assets3d/blender/build_char_gpu.py",
+    "scriptSha256": "18a0aa273a5132f628d8f95d18587e382c82eafb9a97cdb1ca5b65bad8ae5bdd",
+    "commonSha256": "7dbd0c6b14c4c34532ca29433366e967496be54ebe474518ddfdd44809f7416d",
+    "seed": 62,
+    "buildSeconds": 16.1
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science contributors (procedurally generated)",
+    "source": "assets3d/blender/build_char_gpu.py",
+    "acquired": "2026-11-30",
+    "proof": "generated locally by the script above; no third-party assets"
+   },
+   "notes": {
+    "axes": "height 1.0, feet on y=0, faces +Z; character's left is +X",
+    "rig": "armature `rig`; bones as char_cpu plus b_fan (belly fan, spins during every clip)",
+    "morphs": "mouth: open/smile/frown/o; eye_L, eye_R: blink. pupil_L / pupil_R are separate rigid nodes (local +X right, +Y up)"
+   }
+  },
+  "char_ram": {
+   "file": "char_ram.glb",
+   "lods": [
+    {
+     "level": 1,
+     "file": "char_ram.lod1.glb",
+     "tris": 4728,
+     "sizeBytes": 565480
+    }
+   ],
+   "title_zh": "記憶體擬人角色「小憶」",
+   "category": "character",
+   "tris": 10948,
+   "sizeBytes": 1089532,
+   "bounds": {
+    "min": [
+     -0.352,
+     0.0,
+     -0.078
+    ],
+    "max": [
+     0.352,
+     1.0,
+     0.144
+    ]
+   },
+   "realSizeMm": null,
+   "unitScale": 1.0,
+   "parts": [
+    {
+     "name": "body",
+     "label_zh": "身體",
+     "label_en": "Body",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 1,
+     "micro": false
+    },
+    {
+     "name": "face",
+     "label_zh": "臉部",
+     "label_en": "Face",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 2,
+     "micro": false
+    },
+    {
+     "name": "eye_L",
+     "label_zh": "左眼",
+     "label_en": "Left eye",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 3,
+     "micro": false
+    },
+    {
+     "name": "eye_R",
+     "label_zh": "右眼",
+     "label_en": "Right eye",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 4,
+     "micro": false
+    },
+    {
+     "name": "pupil_L",
+     "label_zh": "左瞳孔",
+     "label_en": "Left pupil",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 5,
+     "micro": false
+    },
+    {
+     "name": "pupil_R",
+     "label_zh": "右瞳孔",
+     "label_en": "Right pupil",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 6,
+     "micro": false
+    },
+    {
+     "name": "brow_L",
+     "label_zh": "左眉",
+     "label_en": "Left brow",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 7,
+     "micro": false
+    },
+    {
+     "name": "brow_R",
+     "label_zh": "右眉",
+     "label_en": "Right brow",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 8,
+     "micro": false
+    },
+    {
+     "name": "mouth",
+     "label_zh": "嘴巴",
+     "label_en": "Mouth",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 9,
+     "micro": false
+    },
+    {
+     "name": "arm_L",
+     "label_zh": "左手臂",
+     "label_en": "Left arm",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 10,
+     "micro": false
+    },
+    {
+     "name": "arm_R",
+     "label_zh": "右手臂",
+     "label_en": "Right arm",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 11,
+     "micro": false
+    },
+    {
+     "name": "leg_L",
+     "label_zh": "左腿",
+     "label_en": "Left leg",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 12,
+     "micro": false
+    },
+    {
+     "name": "leg_R",
+     "label_zh": "右腿",
+     "label_en": "Right leg",
+     "explode": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "order": 13,
+     "micro": false
+    }
+   ],
+   "animations": [
+    "idle",
+    "wave",
+    "talk",
+    "walk",
+    "think",
+    "cheer"
+   ],
+   "morphs": {
+    "eye_L": [
+     "blink"
+    ],
+    "eye_R": [
+     "blink"
+    ],
+    "mouth": [
+     "open",
+     "smile",
+     "frown",
+     "o"
+    ]
+   },
+   "mounts": {},
+   "allowOverlap": [],
+   "materials": [
+    "char_ram_limb",
+    "char_ram_glove",
+    "char_ram_brow",
+    "char_ram_pupil",
+    "char_ram_eye_white",
+    "char_ram_eyelid",
+    "char_ram_mouth",
+    "char_ram_pcb.body",
+    "char_ram_gold.body",
+    "char_ram_alu_dark.body",
+    "char_ram_violet.body",
+    "char_ram_ice.body",
+    "char_ram_label.body",
+    "char_ram_facepanel",
+    "char_ram_shoe",
+    "char_ram_sole"
+   ],
+   "textures": [
+    {
+     "name": "char_ram_alu_dark",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "char_ram_alu_dark.body",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "char_ram_gold.body",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "char_ram_ice",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "char_ram_ice.body",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "char_ram_label",
+     "maps": [
+      "baseColor",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      256
+     ]
+    },
+    {
+     "name": "char_ram_label.body",
+     "maps": [
+      "baseColor",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      256
+     ]
+    },
+    {
+     "name": "char_ram_mouth",
+     "maps": [
+      "baseColor"
+     ],
+     "size": [
+      16,
+      16
+     ]
+    },
+    {
+     "name": "char_ram_pcb.body",
+     "maps": [
+      "occlusion"
+     ],
+     "size": [
+      1024,
+      1024
+     ]
+    },
+    {
+     "name": "char_ram_pupil",
+     "maps": [
+      "baseColor"
+     ],
+     "size": [
+      128,
+      128
+     ]
+    },
+    {
+     "name": "char_ram_violet",
+     "maps": [
+      "normal",
+      "metallicRoughness"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "char_ram_violet.body",
+     "maps": [
+      "normal",
+      "metallicRoughness",
+      "occlusion"
+     ],
+     "size": [
+      512,
+      512
+     ]
+    }
+   ],
+   "thumbnails": {
+    "beauty": "thumbs/char_ram_beauty.png",
+    "pose": "thumbs/char_ram_pose.png"
+   },
+   "generator": {
+    "tool": "Blender 5.2.2",
+    "script": "assets3d/blender/build_char_ram.py",
+    "scriptSha256": "69b78ac33332f82d2821b3411c37c4fa43153d8e79d369feb07396701dfbadb4",
+    "commonSha256": "7dbd0c6b14c4c34532ca29433366e967496be54ebe474518ddfdd44809f7416d",
+    "seed": 63,
+    "buildSeconds": 16.0
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science contributors (procedurally generated)",
+    "source": "assets3d/blender/build_char_ram.py",
+    "acquired": "2026-11-30",
+    "proof": "generated locally by the script above; no third-party assets"
+   },
+   "notes": {
+    "axes": "height 1.0, feet on y=0, faces +Z; character's left is +X",
+    "rig": "armature `rig`; bones as char_cpu",
+    "morphs": "mouth: open/smile/frown/o; eye_L, eye_R: blink. pupil_L / pupil_R are separate rigid nodes (local +X right, +Y up)"
+   }
+  }
+ },
+ "hdri": {
+  "studio_dark_gold": {
+   "file": "../hdri/studio_dark_gold.hdr",
+   "title_zh": "深色攝影棚：中性主光、金色輪廓光、冷色補光、地面反射",
+   "size": [
+    2048,
+    1024
+   ],
+   "format": "RGBE (Radiance .hdr)",
+   "sizeBytes": 2023988,
+   "generator": {
+    "tool": "numpy (Blender bundled Python)",
+    "script": "assets3d/blender/build_hdri.py",
+    "scriptSha256": "cea3d11f784190a744017d254db74def5247129493be584416b56ceeabfdbd84"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science contributors (procedurally generated)",
+    "source": "assets3d/blender/build_hdri.py",
+    "acquired": "2026-11-30",
+    "proof": "generated locally by the script above; no third-party assets"
+   }
+  },
+  "studio_neutral": {
+   "file": "../hdri/studio_neutral.hdr",
+   "title_zh": "明亮中性攝影棚（材質預覽用）",
+   "size": [
+    2048,
+    1024
+   ],
+   "format": "RGBE (Radiance .hdr)",
+   "sizeBytes": 1158341,
+   "generator": {
+    "tool": "numpy (Blender bundled Python)",
+    "script": "assets3d/blender/build_hdri.py",
+    "scriptSha256": "cea3d11f784190a744017d254db74def5247129493be584416b56ceeabfdbd84"
+   },
+   "license": {
+    "type": "original",
+    "spdx": "CC0-1.0",
+    "author": "Pikara Science contributors (procedurally generated)",
+    "source": "assets3d/blender/build_hdri.py",
+    "acquired": "2026-11-30",
+    "proof": "generated locally by the script above; no third-party assets"
+   }
+  }
+ }
+}

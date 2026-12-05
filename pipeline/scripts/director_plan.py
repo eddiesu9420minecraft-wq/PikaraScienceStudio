@@ -242,6 +242,36 @@ def validate(c: Ctx, check_acts: bool = False) -> tuple[list[str], list[str], di
                 errors.append(f"{w} 重點 {j + 1}：kind 必須是 {'／'.join(HIT_KINDS)}")
             resolve(h.get("at"), st, errors, f"{w} 重點 {j + 1}")
         prev_mood = mood
+    # ---- 影片風格的腳本與分鏡規則（scripts/style_profiles.py）：成熟的科技科普，不是電子教材
+    import style_profiles as SP
+    style = SP.resolve(c.nar, c.plan)
+    rules = SP.SCRIPT_RULES[style]
+    first_lines = [ln for sc in c.nar["scenes"][:1] for ln in sc["lines"][:2]]
+    for ln in first_lines:
+        txt = ln.get("subtitle", "")
+        hit = next((b for b in rules["bannedOpenings"] if b in txt), None)
+        if hit:
+            errors.append(f"開場「{txt[:24]}」使用了教材式開場（「{hit}」）。{SP.STYLE_ZH[style]}的開場要直接丟出問題、反差或懸念")
+    all_lines = [ln for sc in c.nar["scenes"] for ln in sc["lines"]]
+    if all_lines:
+        share = sum(1 for ln in all_lines if ln.get("speaker")) / len(all_lines)
+        if share > rules["maxCharacterShare"]:
+            errors.append(f"擬人化角色的台詞佔 {share:.0%}（{SP.STYLE_ZH[style]}上限 {rules['maxCharacterShare']:.0%}）：旁白應該是主體，角色只用在抽象概念與幽默橋段")
+    char_sec = 0.0
+    for sc in p.get("scenes", []):
+        st_ = times.get(sc.get("id"))
+        if not st_:
+            continue
+        for sh in sc.get("shots") or []:
+            ms = sh.get("models") or []
+            if ms and all(str(m).startswith("char_") or m == "motherboard" for m in ms) and any(str(m).startswith("char_") for m in ms):
+                a0 = resolve(sh.get("from", "start"), st_, [], "")
+                b0 = resolve(sh.get("to", "end"), st_, [], "")
+                if a0 is not None and b0 is not None and b0 > a0:
+                    char_sec += b0 - a0
+    total_sec = sum(t["dur"] for t in times.values()) or 1.0
+    if char_sec / total_sec > rules["maxCharacterShotShare"]:
+        warns.append(f"以角色為主體的鏡頭佔 {char_sec / total_sec:.0%}（{SP.STYLE_ZH[style]}建議 ≤ {rules['maxCharacterShotShare']:.0%}）：鏡頭應該服務於知識解說")
     total = sum(spans.values()) or 1.0
     moods = [x["mood"] for x in per_scene if x["mood"]]
     if len(per_scene) >= 4 and len(set(moods)) < 3:
@@ -251,7 +281,7 @@ def validate(c: Ctx, check_acts: bool = False) -> tuple[list[str], list[str], di
     target = p.get("target3d")
     if isinstance(target, (int, float)) and ratio3d < target - 0.2:
         warns.append(f"3D 畫面比例 {ratio3d:.0%} 明顯低於這部片設定的參考目標 {target:.0%}")
-    stats = {"seq": c.seq, "seconds": {k: round(v, 2) for k, v in spans.items()}, "ratio": ratio, "ratio3d": ratio3d, "target3d": target,
+    stats = {"style": style, "characterShotShare": round(char_sec / total_sec, 3), "seq": c.seq, "seconds": {k: round(v, 2) for k, v in spans.items()}, "ratio": ratio, "ratio3d": ratio3d, "target3d": target,
              "timing": "timeline" if c.tl and not any(t["estimated"] for t in times.values()) else "estimate", "scenes": per_scene, "moods": sorted(set(moods))}
     if check_acts:
         act_dir = ROOT / c.src / "acts" / c.seq

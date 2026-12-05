@@ -11,6 +11,8 @@ import {GTAOPass} from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import {BokehPass} from 'three/examples/jsm/postprocessing/BokehPass.js';
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
+import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import {useStyle, type Grade} from './style';
 import {SimplexNoise} from 'three/examples/jsm/math/SimplexNoise.js';
 import {rng} from '../lib/anim';
 import {buildCamera, project} from '../lib/camera3d';
@@ -107,6 +109,7 @@ export const Stage3D: React.FC<StageProps> = ({
   style,
   children,
 }) => {
+  const look = useStyle();
   const ctx = useMemo(() => ({frame, width, height}), [frame, width, height]);
   const overlayNode = useMemo(() => {
     if (!overlay) return null;
@@ -134,11 +137,11 @@ export const Stage3D: React.FC<StageProps> = ({
         style={{position: 'absolute', inset: 0}}
       >
         <Ctx.Provider value={ctx}>
-          <Renderer exposure={exposure} background={background} shadows={shadows} />
+          <Renderer exposure={exposure * look.exposure} background={background} shadows={shadows} />
           <Environment name={env} intensity={envIntensity} asBackground={envBackground} />
           <CameraDriver cam={cam} near={near} far={far} aspect={width / height} />
           {children}
-          <Post frame={frame} cam={cam} options={post} width={width} height={height} />
+          <Post frame={frame} cam={cam} options={post} width={width} height={height} grade={look.grade} bloomScale={look.bloomScale} dofScale={look.dofScale} />
         </Ctx.Provider>
       </ThreeCanvas>
       {overlayNode ? <div style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>{overlayNode}</div> : null}
@@ -264,9 +267,51 @@ const seededPdNoise = (size = 64) => {
   return t;
 };
 
-type Chain = {composer: EffectComposer; gtao: GTAOPass | null; bokeh: StableBokehPass | null; bloom: UnrealBloomPass | null; noise: THREE.Texture | null};
+type Chain = {composer: EffectComposer; gtao: GTAOPass | null; bokeh: StableBokehPass | null; bloom: UnrealBloomPass | null; noise: THREE.Texture | null; grade: ShaderPass | null};
 
-const Post: React.FC<{frame: number; cam: CamState; options?: PostOptions; width: number; height: number}> = ({frame, cam, options, width, height}) => {
+/**
+ * 電影調色（在色調映射與 sRGB 轉換之後，以顯示空間運算）：對比、飽和度、暗部／亮部分離色調、黑位抬升、暗角、
+ * 邊緣色散、底片顆粒。顆粒的雜訊只由像素座標與影格編號決定（逐幀確定性，不用 Math.random）。
+ */
+const GradeShader = {
+  uniforms: {
+    tDiffuse: {value: null},
+    uContrast: {value: 1},
+    uSaturation: {value: 1},
+    uShadow: {value: new THREE.Vector3()},
+    uHigh: {value: new THREE.Vector3()},
+    uLift: {value: 0},
+    uVignette: {value: 0},
+    uGrain: {value: 0},
+    uAberration: {value: 0},
+    uFrame: {value: 0},
+    uRes: {value: new THREE.Vector2(1920, 1080)},
+  },
+  vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D tDiffuse; uniform float uContrast, uSaturation, uLift, uVignette, uGrain, uAberration, uFrame;
+    uniform vec3 uShadow, uHigh; uniform vec2 uRes; varying vec2 vUv;
+    float hash(vec2 p){ p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
+    void main(){
+      vec2 d = vUv - 0.5;
+      float r2 = dot(d, d);
+      vec2 off = d * r2 * uAberration * 4.0 / uRes;
+      vec3 c = vec3(texture2D(tDiffuse, vUv + off).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - off).b);
+      float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+      c = mix(vec3(l), c, uSaturation);
+      c = (c - 0.5) * uContrast + 0.5;
+      float sw = 1.0 - smoothstep(0.0, 0.45, l);
+      float hw = smoothstep(0.45, 1.0, l);
+      c += uShadow * sw + uHigh * hw;
+      c = uLift + c * (1.0 - uLift);
+      c *= 1.0 - uVignette * smoothstep(0.18, 0.75, r2 * 2.2);
+      float g = hash(floor(vUv * uRes) + vec2(uFrame * 17.0, uFrame * 31.0)) - 0.5;
+      c += g * uGrain * (0.6 + 0.4 * (1.0 - l));
+      gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+    }`,
+};
+
+const Post: React.FC<{frame: number; cam: CamState; options?: PostOptions; width: number; height: number; grade: Grade | null; bloomScale: number; dofScale: number}> = ({frame, cam, options, width, height, grade, bloomScale, dofScale}) => {
   const {gl, scene, camera} = useThree();
   const o = options ?? {};
   const useAo = o.ao !== false;
@@ -303,7 +348,12 @@ const Post: React.FC<{frame: number; cam: CamState; options?: PostOptions; width
       composer.addPass(bloom);
     }
     composer.addPass(new OutputPass());
-    chain.current = {composer, gtao, bokeh, bloom, noise};
+    let gradePass: ShaderPass | null = null;
+    if (grade) {
+      gradePass = new ShaderPass(GradeShader);
+      composer.addPass(gradePass);
+    }
+    chain.current = {composer, gtao, bokeh, bloom, noise, grade: gradePass};
     return () => {
       chain.current = null;
       gtao?.dispose();
@@ -313,7 +363,7 @@ const Post: React.FC<{frame: number; cam: CamState; options?: PostOptions; width
       composer.dispose();
       target.dispose();
     };
-  }, [gl, scene, camera, width, height, useAo, useBloom, useDof]);
+  }, [gl, scene, camera, width, height, useAo, useBloom, useDof, !!grade]);
 
   // 參數（可逐幀動畫：例如推進特寫時加深景深）
   useLayoutEffect(() => {
@@ -329,15 +379,28 @@ const Post: React.FC<{frame: number; cam: CamState; options?: PostOptions; width
       const d = {...DEFAULT_POST.dof, ...(o.dof || {})};
       const u = (c.bokeh as unknown as {uniforms: Record<string, {value: number}>}).uniforms;
       u.focus.value = d.focus ?? cam.pos.distanceTo(cam.target);
-      u.aperture.value = d.aperture! * 0.0001 * 50; // 讓 0–1 的數值落在實用範圍
+      u.aperture.value = d.aperture! * dofScale * 0.0001 * 50; // 讓 0–1 的數值落在實用範圍
       u.maxblur.value = d.maxBlur!;
       u.aspect.value = width / height;
     }
     if (c.bloom) {
       const b = {...DEFAULT_POST.bloom, ...(o.bloom || {})};
-      c.bloom.strength = b.strength!;
+      c.bloom.strength = b.strength! * bloomScale;
       c.bloom.radius = b.radius!;
       c.bloom.threshold = b.threshold!;
+    }
+    if (c.grade && grade) {
+      const u = c.grade.uniforms as Record<string, {value: unknown}>;
+      u.uContrast.value = grade.contrast;
+      u.uSaturation.value = grade.saturation;
+      (u.uShadow.value as THREE.Vector3).set(...grade.shadowTint);
+      (u.uHigh.value as THREE.Vector3).set(...grade.highlightTint);
+      u.uLift.value = grade.lift;
+      u.uVignette.value = grade.vignette;
+      u.uGrain.value = grade.grain;
+      u.uAberration.value = grade.aberration;
+      u.uFrame.value = Math.round(frame);
+      (u.uRes.value as THREE.Vector2).set(width, height);
     }
   });
 

@@ -26,7 +26,7 @@ import numpy as np
 
 from voice_flow_check import HOP, PUNCT, frames_db, runs, speech_edges, speech_mask
 
-VERSION = 3
+VERSION = 4
 DIR = "_flow"
 # Safety buffer kept before the first and after the last speech frame. The lead is inside the 30–50 ms window that
 # protects soft onsets (the speech floor is 38 dB below the loud level, so the first consonant is already "speech");
@@ -40,6 +40,11 @@ LEAD, TRAIL = 0.04, 0.12
 import os as _os
 CAPS = _os.environ.get("PIKARA_VOICE_FLOW_CAPS", "0") == "1"
 STALLS = _os.environ.get("PIKARA_VOICE_FLOW_STALLS", "0") == "1"
+# v4: a pause that sits exactly on a comma「，」 or an enumeration comma「、」 and is longer than natural conversation
+# (> 180 ms / > 100 ms) is shortened into 120–180 ms / 60–100 ms (voice_pauses.py: position from the alignment, only
+# truly quiet frames are removed, breaths and consonants stay, nothing is ever lengthened). PIKARA_VOICE_FLOW_COMMAS=0
+# turns it off.
+COMMAS = _os.environ.get("PIKARA_VOICE_FLOW_COMMAS", "1") != "0"
 PLAIN_MIN, PLAIN_TO = 0.22, 0.10
 COMMA_CAP, STOP_CAP, UNKNOWN_CAP = 0.32, 0.50, 0.50
 TARGET_DB, MAX_GAIN, PEAK = -20.0, 8.0, 0.89
@@ -100,6 +105,9 @@ def process(x: np.ndarray, sr: int, bounds: list[dict], text: str) -> tuple[np.n
     edits = []
     s_lead = _zc(x, max(0, int((first * HOP - LEAD) * sr)), int(0.004 * sr))
     pos = s_lead
+    from voice_pauses import pauses as _pauses
+    found, _ = _pauses(x, sr, text, bounds) if bounds else ([], {})
+    by_start = {round(p["t0"], 3): p for p in found}
     for a, b in runs(mask[first:last], False):
         a, b = first + a, first + b
         dur = (b - a) * HOP
@@ -107,15 +115,29 @@ def process(x: np.ndarray, sr: int, bounds: list[dict], text: str) -> tuple[np.n
         target = {"plain": PLAIN_TO if (STALLS and dur >= PLAIN_MIN) else dur,
                   "comma": min(dur, COMMA_CAP) if CAPS else dur, "stop": min(dur, STOP_CAP) if CAPS else dur,
                   "unknown": min(dur, UNKNOWN_CAP) if CAPS else dur}[kind]
-        if dur - target < 0.03:
-            continue
-        c0 = _zc(x, int((a * HOP + target / 2) * sr), int(0.004 * sr))
-        c1 = _zc(x, int((b * HOP - target / 2) * sr), int(0.004 * sr))
+        c0 = c1 = None
+        pz = by_start.get(round(a * HOP, 3))
+        if COMMAS and pz and pz.get("target") is not None:
+            # comma / enumeration comma, located by the alignment: remove only from the truly quiet part of the pause
+            qa, qb = pz["quiet"]
+            removable = min(dur - pz["target"], (qb - qa) * HOP - 0.02)
+            if removable >= 0.03:
+                mid = (qa + qb) / 2 * HOP
+                c0 = _zc(x, int((mid - removable / 2) * sr), int(0.004 * sr))
+                c1 = _zc(x, int((mid + removable / 2) * sr), int(0.004 * sr))
+                target = dur - removable
+                kind = pz["kind"] + ("~" if pz.get("inferred") else "")
+        if c0 is None:
+            if dur - target < 0.03:
+                continue
+            c0 = _zc(x, int((a * HOP + target / 2) * sr), int(0.004 * sr))
+            c1 = _zc(x, int((b * HOP - target / 2) * sr), int(0.004 * sr))
         if c1 <= c0:
             continue
         keep.append((pos, c0))
         pos = c1
-        edits.append({"at": round(a * HOP, 3), "was": round(dur, 3), "now": round(target, 3), "kind": kind})
+        edits.append({"at": round(a * HOP, 3), "was": round(dur, 3), "now": round(target, 3), "kind": kind,
+                      **({"punct": pz["punct"], "before": pz.get("before"), "after": pz.get("after")} if pz and kind.rstrip("~") in ("comma", "enum") else {})})
     s_end = _zc(x, min(len(x), int((last * HOP + TRAIL) * sr)), int(0.004 * sr))
     keep.append((pos, max(pos, s_end)))
     # join with short crossfades (the removed parts are silence, so the crossfade only smooths the floor noise)
@@ -170,7 +192,7 @@ def ensure_flow(mp3: Path, meta: dict, sr_out: int = 24000) -> dict | None:
     src = sha16(mp3)
     old = meta.get("flow") or {}
     dst = flow_path(mp3)
-    mode = f"caps={int(CAPS)},stalls={int(STALLS)}"
+    mode = f"caps={int(CAPS)},stalls={int(STALLS)},commas={int(COMMAS)}"
     if old.get("sourceSha") == src and old.get("version") == VERSION and old.get("mode") == mode and dst.exists():
         return old
     raw = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(mp3), "-ac", "1", "-ar", str(sr_out), "-f", "f32le", "-"],
