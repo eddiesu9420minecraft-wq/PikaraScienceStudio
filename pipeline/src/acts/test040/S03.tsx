@@ -35,7 +35,8 @@ const lower = (() => {
 })();
 const N_BLOCKS = 15;
 const SPACING = ROUTE_LEN / N_BLOCKS;
-const KIND_COLORS = [AMBER, ICE, AMBER, TEAL, AMBER, ICE, VIOLET];
+// v0.4：資訊色只用琥珀與冰藍；等待中的指令用低飽和的灰紫
+const KIND_COLORS = [AMBER, ICE, AMBER, ICE, AMBER, ICE, VIOLET];
 
 const Rail: React.FC<{curve: THREE.Curve<THREE.Vector3>; glow: number; color?: string}> = ({curve, glow, color = AMBER}) => {
   const geo = useMemo(() => new THREE.TubeGeometry(curve, 120, 0.018, 8, false), [curve]);

@@ -27,7 +27,9 @@ export const S07: ActComponent = ({frame, anchors: a, lines, durationInFrames: D
       breathe(
         sequence([
           // 主機板全景：緩慢大環繞
-          {at: 0, shot: orbit({from: 0, to: CH, target: [0, 3.4, -2.2], r: [10.5, 8.6], az: [-0.4, 0.35], el: [0.02, 0.1], fov: 30})},
+          {at: 0, shot: orbit({from: 0, to: f.gpu, target: [0, 3.4, -2.2], r: [10.5, 9.0], az: [-0.4, -0.05], el: [0.02, 0.08], fov: 30})},
+          // 依標註順序靠近：顯示卡 → 記憶體
+          {at: f.gpu - 20, blend: 60, shot: orbit({from: f.gpu - 20, to: CH, target: [0.5, 3.0, -2.2], r: [8.0, 7.0], az: [0.0, 0.4], el: [0.08, 0.14], fov: 30})},
           // 三個角色：中景，輪流特寫
           {at: CH, blend: 70, shot: dolly({from: CH, to: cpuTalk[0][0] - 20, from3: [0.6, 0.9, 5.2], to3: [0.9, 0.75, 3.6], target: [0.9, 0.62, 1.0], fov: 28})},
           {at: cpuTalk[0][0] - 24, blend: 30, shot: closeUp({from: cpuTalk[0][0] - 24, to: ramTalk[0][0] - 20, target: [-0.9, 0.62, 1.0], r: 2.5, az: 0.25, el: 0.1, fov: 26})},

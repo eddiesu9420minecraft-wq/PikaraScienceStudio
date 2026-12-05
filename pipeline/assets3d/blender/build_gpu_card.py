@@ -142,8 +142,8 @@ def tex_backplate(rng):
     w, h = pk.texsize(2048), pk.texsize(1024)
     cv = pk.Canvas(w, h, EXT)
     t = cv.new(); y = cv.new()
-    cv.text(t, "PIKARA", 52, -22, 13, bold=True)
-    cv.text(t, "G9 SERIES", 61, -38, 4.2)
+    cv.text(t, "PIKARA", 52, -26, 5.5, bold=True)  # v0.4: was 13
+    cv.text(t, "G9 SERIES", 56, -34, 3.0)
     cv.text(t, "GRAPHICS", -80, 38, 3.2)
     cv.poly(y, [(-112, -46), (-60, -46), (-48, -34), (-112, -34)])
     cv.poly(y, [(-44, -46), (-34, -46), (-22, -34), (-32, -34)])
@@ -168,8 +168,8 @@ def tex_sticker(rng):
     ring = cv.new(); txt = cv.new(); core = cv.new()
     cv.disc(ring, 0, 0, 13.2, 1.0, inner=11.6)
     cv.disc(core, 0, 0, 10.9, 1.0)
-    cv.text(txt, "PIKARA", 0, 1.6, 3.4, bold=True)
-    cv.text(txt, "SCIENCE", 0, -3.2, 1.9)
+    cv.text(txt, "PIKARA", 0, 1.2, 2.4, bold=True)
+    cv.text(txt, "SCIENCE", 0, -2.4, 1.4)
     cv.poly(txt, [(-2.2, 6.2), (2.2, 6.2), (0, 9.2)])
     base = np.zeros((n, n, 3), np.float32) + np.array([0.03, 0.03, 0.035], np.float32)
     base = pk.comp(base, pk.hexrgb("#FFC400"), ring)
@@ -308,7 +308,8 @@ def build_shroud(black, yellow, gloss):
 
 
 def build_heatsink(rng):
-    alu = pk.material("gpu_fin_alu", (0.80, 0.81, 0.83, 1), metal=1.0, rough=0.34)
+    # v0.4: brushed, slightly darker aluminium; 0.80 / rough 0.34 blew out the fin tops under the key light + bloom
+    alu = pk.material("gpu_fin_alu", (0.62, 0.63, 0.66, 1), metal=1.0, rough=0.46)
     cu = pk.material("gpu_heatpipe_copper", (0.92, 0.52, 0.32, 1), metal=1.0, rough=0.24)
     ni = pk.material("gpu_baseplate_nickel", (0.78, 0.78, 0.76, 1), metal=1.0, rough=0.2)
     objs = []

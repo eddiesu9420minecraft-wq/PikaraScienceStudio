@@ -8,13 +8,13 @@
      "level": 1,
      "file": "cpu.lod1.glb",
      "tris": 58040,
-     "sizeBytes": 2505400
+     "sizeBytes": 2496064
     }
    ],
    "title_zh": "桌上型處理器",
    "category": "hardware",
    "tris": 193592,
-   "sizeBytes": 7751588,
+   "sizeBytes": 7723748,
    "bounds": {
     "min": [
      -0.5,
@@ -246,10 +246,10 @@
    "generator": {
     "tool": "Blender 5.2.2",
     "script": "assets3d/blender/build_cpu.py",
-    "scriptSha256": "5457f099e454ad7e594e393722f00f336bb95d8dfbfa4374ea9616a243d43f59",
+    "scriptSha256": "70aa11895db1b2ddcc7fd705f45cca7d3c29c79aac854f0a16259a67959fb4ef",
     "commonSha256": "7dbd0c6b14c4c34532ca29433366e967496be54ebe474518ddfdd44809f7416d",
     "seed": 11,
-    "buildSeconds": 25.0
+    "buildSeconds": 34.5
    },
    "license": {
     "type": "original",
@@ -272,13 +272,13 @@
      "level": 1,
      "file": "gpu_card.lod1.glb",
      "tris": 22052,
-     "sizeBytes": 2342992
+     "sizeBytes": 2330000
     }
    ],
    "title_zh": "雙風扇顯示卡",
    "category": "hardware",
    "tris": 71984,
-   "sizeBytes": 6951228,
+   "sizeBytes": 6927948,
    "bounds": {
     "min": [
      -0.5,
@@ -853,10 +853,10 @@
    "generator": {
     "tool": "Blender 5.2.2",
     "script": "assets3d/blender/build_gpu_card.py",
-    "scriptSha256": "cb62fc5337ceb4cc302e2b2ff1dce7603d69f1ba4d196a17b5e12b0ad95979b4",
+    "scriptSha256": "bbccc474577186cb7a4aae5a4f9f042d331489d0beb99827f71273305a451ebd",
     "commonSha256": "7dbd0c6b14c4c34532ca29433366e967496be54ebe474518ddfdd44809f7416d",
     "seed": 31,
-    "buildSeconds": 36.5
+    "buildSeconds": 32.9
    },
    "license": {
     "type": "original",
@@ -879,13 +879,13 @@
      "level": 1,
      "file": "motherboard.lod1.glb",
      "tris": 26343,
-     "sizeBytes": 2981108
+     "sizeBytes": 2964004
     }
    ],
    "title_zh": "ATX 主機板",
    "category": "hardware",
    "tris": 87704,
-   "sizeBytes": 9479664,
+   "sizeBytes": 9443356,
    "bounds": {
     "min": [
      -0.41197,
@@ -1617,10 +1617,10 @@
    "generator": {
     "tool": "Blender 5.2.2",
     "script": "assets3d/blender/build_motherboard.py",
-    "scriptSha256": "2394acafbcb387c665b47e426e06189f88814a5555bb55644892ced83927f2b9",
+    "scriptSha256": "188d5ed4868e696760c26b6b50834281c6a569fa88c2f467cad7ee99c9af3a62",
     "commonSha256": "7dbd0c6b14c4c34532ca29433366e967496be54ebe474518ddfdd44809f7416d",
     "seed": 41,
-    "buildSeconds": 38.4
+    "buildSeconds": 36.0
    },
    "license": {
     "type": "original",

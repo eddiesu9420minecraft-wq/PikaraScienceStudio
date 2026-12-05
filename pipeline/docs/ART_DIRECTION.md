@@ -35,8 +35,16 @@
   八位元等帶有兒童教材特徵的曲目（`style_profiles.CHILDISH_TAGS`），「輕鬆幽默」的段落改用科技電子。
   配樂仍依每一幕的內容與情緒變化，不會全片同一種情緒。素材庫全部是原創（CC0），可公開發布。
 - 配音：頭尾靜音裁切、逗號停頓 120–180 ms、頓號 60–100 ms（`voice_flow.py`），不加速掩蓋停頓。
+  v5 起，最後一個字之後（或第一個字之前）的氣音／含糊聲也會裁掉（需逐字對齊確認首尾字，且那段聲音比語音小 15 dB 以上）。
+- 硬體模型上的品牌字樣只用小型的型號標示（像真實硬體），不放大型標誌。
 
 ## 4. 檢查
 
 `director_plan.py validate --check-acts`（開場、角色比例、3D 比例）、`qa_cinematic.py`（畫面突跳、空白、同步、授權）、
 `qa_audio.py`（停頓、配樂音量）。
+
+## 5. Studio 自動製作
+
+Studio 的 AI 提示詞（`crates/studio-core/src/autopilot/prompts.rs`）依使用者填的「動畫風格」決定風格：
+留空或寫紀錄片 → documentary；寫電影感 → cinematic；寫卡通、兒童 → cartoon。劇本、動畫與畫面審查的提示詞都依同一份方向。
+（這部分的 Rust 修改在防毒稽核後尚未編譯驗證。）

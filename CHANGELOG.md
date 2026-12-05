@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.4.0 Cinematic Update — 開發中（分支 feat/v0.4.0-cinematic，尚未合併、尚未發布）
+
+> 製作管線（pipeline/）的部分已實測；Studio 介面與後端（crates/、studio/）的修改因防毒稽核暫停編譯與測試，**尚未驗證**。
+
+### 新增：Three.js 3D 引擎 2.0（pipeline/src/engine3d）
+- 逐幀決定性渲染（frameloop never＋每幀 advance；模型與 HDRI 載入完成才放行該幀）；後製鏈 GTAO → 景深 → Bloom → 調色（暗角、底片顆粒、色散），逐幀確定性檢查 `verify_engine3d.mjs`。
+- 真實比例的 GLB 模型庫（CPU、顯示卡、主機板、記憶體等 8 個＋LOD1，PBR 材質，Blender 無介面產生，授權紀錄齊全）、HDRI 環境光、爆炸拆解／剖面／零件動畫、資料流與核心格點特效、3D 標註。
+- 運鏡庫（環繞、推軌、特寫、跟拍、關鍵幀），鏡頭銜接依移動距離自動拉長，30 fps 成品不再「跳一下」；硬切需明確標示。
+
+### 新增：影片風格（documentary 預設、cinematic、cartoon）
+- `narration.json` 的 `sequences.<集>.style` 同時控制畫面調色、角色呈現、字幕與標註樣式、配樂選曲與腳本檢查（docs/ART_DIRECTION.md）。
+- documentary／cinematic：擬人化角色以「會說話的真實硬體」呈現（不畫五官與四肢）；資訊色只用琥珀與冰藍；科技 UI 風格的標註與數字。cartoon 只在明確要求時使用。
+- 腳本規則：禁止教材式開場（「大家好」「今天我們來認識」）、角色台詞上限（documentary 25%、cinematic 30%），`director_plan.py validate` 會擋下。
+- Studio 自動製作的 AI 提示詞依風格切換（劇本開場、角色比例、寫實硬體畫面、畫面審查會把兒童教材感列為 major）——**尚未編譯驗證**。
+
+### 新增：導演規劃與音訊
+- 導演規劃 `src/data/director/<集>.json`：每幕的鏡頭、模型、燈光、配樂情緒、音效時機與事實出處；`validate --check-acts` 對照動畫程式，`compile-audio` 產生混音規劃。
+- 4 軌混音（旁白、配樂、音效、環境音），-16 LUFS／真峰值 ≤ -1.5 dBTP，說話時配樂自動閃避；原創 CC0 音樂 24 首、音效 70 個、環境音 5 段；成熟科技風格不會選到帶兒童教材特徵的曲目。
+
+### 改善：配音（不重跑 TTS、不加速）
+- 每句頭尾靜音固定為 40 ms／120 ms；逗號停頓 120–180 ms、頓號 60–100 ms（依逐字對齊定位，只刪真正安靜的部分）；句間間隔依標點。
+- v5：CosyVoice 偶爾在最後一個字後（或第一個字前）多出 0.4–3 秒的氣音／含糊聲，造成字幕提早消失；現在只要對齊確認了首尾字、且那段聲音明顯比語音小，就會裁掉。test040 的 80 句以 Whisper 重新聽寫，沒有任何一句被切到字。
+- 語速以實際發聲時間計算（不再被靜音拉低）。
+
+### 改善：渲染與 QA
+- 渲染前檢查 VRAM、記憶體不足或 context 遺失時降低並行重試；報告含 VRAM 峰值與溫度。
+- `qa_cinematic.py`：規劃以外的畫面突跳、空白畫面、運動中的重複幀、音畫同步、模型結構、授權紀錄、VRAM、3D 比例；`qa_audio.py`：配音停頓、字幕同步、配樂音量與接點。
+
+### 安全（Studio，尚未驗證）
+- 資產同步改用安全的原子替換（先寫暫存檔再 rename，不先刪除目標）、路徑邊界與 symlink／junction 檢查、可中斷恢復的同步日誌與回滾；移除 `git commit --no-verify`。
+
 ## v0.4.0-alpha — 候選版（尚未發布）
 
 > 跨平台、開始介面、八種語言。**這是 alpha**：新的六種影片語言（英、日、韓、德、法、西）都是「部分測試」——機器量測通過，尚未經母語者聽測；Linux 只有命令列；macOS 未簽章、未公證。完整測試紀錄：docs/COMPATIBILITY.md、docs/I18N_VIDEO_REPORT.md。

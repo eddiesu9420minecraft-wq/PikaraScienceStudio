@@ -820,94 +820,67 @@
       "scenes": [
         {
           "id": "s01",
-          "title": "顯示卡造反",
-          "mood": "light",
+          "title": "一萬六千 vs 二十幾",
+          "mood": "suspense",
           "lines": [
             {
               "id": "t40-s01-01",
-              "subtitle": "我有上萬個運算核心，你才八個！",
-              "speaker": "gpu",
+              "subtitle": "一張高階顯示卡，塞了一萬六千多個運算核心。",
               "anchors": {
-                "challenge": "上萬個"
+                "many": "一萬六千"
               }
             },
             {
               "id": "t40-s01-02",
-              "subtitle": "這台電腦，以後歸我管！",
-              "speaker": "gpu",
-              "anchors": {
-                "takeover": "歸我管"
-              },
-              "pauseAfter": 0.6
-            },
-            {
-              "id": "t40-s01-03",
-              "subtitle": "可以啊。那你先自己開機。",
-              "speaker": "cpu",
-              "anchors": {
-                "boot": "自己開機"
-              },
-              "pauseAfter": 1.0
-            },
-            {
-              "id": "t40-s01-04",
-              "subtitle": "顯示卡當場愣住。",
-              "anchors": {
-                "freeze": "愣住"
-              },
-              "pauseAfter": 0.6
-            },
-            {
-              "id": "t40-s01-05",
-              "subtitle": "我最喜歡看這種場面了。",
-              "speaker": "ram",
-              "anchors": {
-                "ram": "場面"
-              },
-              "pauseAfter": 0.8
-            },
-            {
-              "id": "t40-s01-06",
-              "subtitle": "這個問題，其實很多人都想過。",
-              "anchors": {
-                "topic": "問題"
-              }
-            },
-            {
-              "id": "t40-s01-07",
-              "subtitle": "一張顯示卡上的 GPU，運算核心動輒上萬個；",
-              "speak": "一張顯示卡上的 G P U，運算核心動輒上萬個；",
-              "anchors": {
-                "many": "上萬個"
-              }
-            },
-            {
-              "id": "t40-s01-08",
-              "subtitle": "桌上型電腦的 CPU，通常只有六到二十幾個核心。",
-              "speak": "桌上型電腦的 C P U，通常只有六到二十幾個核心。",
+              "subtitle": "桌上型電腦的 CPU，通常只有六到二十幾個。",
               "anchors": {
                 "few": "二十幾個"
               }
             },
             {
-              "id": "t40-s01-09",
-              "subtitle": "光看數字，GPU 明明強得多。",
-              "speak": "光看數字，G P U 明明強得多。",
+              "id": "t40-s01-03",
+              "subtitle": "光看數字，差了好幾百倍。",
               "anchors": {
                 "numbers": "數字"
+              },
+              "pauseAfter": 0.3
+            },
+            {
+              "id": "t40-s01-04",
+              "subtitle": "可是按下電源以後，負責開機、跑系統的，從來不是顯示卡。",
+              "anchors": {
+                "boot": "開機"
+              },
+              "pauseAfter": 0.4
+            },
+            {
+              "id": "t40-s01-05",
+              "subtitle": "我的核心比你多上萬個，這台電腦憑什麼歸你管？",
+              "anchors": {
+                "challenge": "我的核心",
+                "takeover": "歸你管"
+              },
+              "speaker": "gpu"
+            },
+            {
+              "id": "t40-s01-06",
+              "subtitle": "那你先自己開機看看。",
+              "anchors": {
+                "freeze": "自己開機"
+              },
+              "speaker": "cpu",
+              "pauseAfter": 0.6
+            },
+            {
+              "id": "t40-s01-07",
+              "subtitle": "所以，GPU 為什麼沒辦法完全取代 CPU？",
+              "anchors": {
+                "so": "所以",
+                "question": "取代"
               }
             },
             {
-              "id": "t40-s01-10",
-              "subtitle": "那為什麼，GPU 沒辦法完全取代 CPU？",
-              "speak": "那為什麼，G P U 沒辦法完全取代 C P U？",
-              "anchors": {
-                "question": "取代"
-              },
-              "pauseAfter": 0.9
-            },
-            {
-              "id": "t40-s01-11",
+              "id": "t40-s01-08",
               "subtitle": "答案，藏在兩顆晶片的內部。",
               "anchors": {
                 "inside": "內部"

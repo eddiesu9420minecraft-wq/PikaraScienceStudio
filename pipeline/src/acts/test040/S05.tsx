@@ -46,9 +46,13 @@ export const S05: ActComponent = ({frame, anchors: a, lines, durationInFrames: D
           {at: gpuTalk[0][0] - 30, blend: 34, shot: closeUp({from: gpuTalk[0][0] - 30, to: cpuTalk[0][0] - 20, target: [0, 0.62, 0.3], r: 2.4, az: 0.2, el: 0.1, fov: 26})},
           {at: cpuTalk[0][0] - 24, blend: 30, shot: closeUp({from: cpuTalk[0][0] - 24, to: C1, target: [-1.7, 0.62, 0.1], r: 2.4, az: 0.35, el: 0.1, fov: 26})},
           // 一整組核心
-          {at: C1, cut: true, shot: orbit({from: C1, to: C2, target: [GXW, 0.1, 0], r: [4.2, 3.6], az: [-0.5, 0.45], el: [0.55, 0.62], fov: 30})},
-          // 主機板：資料從記憶體到顯示卡
-          {at: C2, cut: true, shot: orbit({from: C2, to: f.amdahl, target: [wRam.x * 0.3, 3.3, -2.2], r: [9.2, 7.4], az: [0.42, -0.3], el: [0.06, 0.12], fov: 30})},
+          {at: C1, cut: true, shot: orbit({from: C1, to: f.swap, target: [GXW, 0.1, 0], r: [4.2, 3.7], az: [-0.5, 0.05], el: [0.55, 0.6], fov: 30})},
+          // 交換等待：壓低、靠近變暗的那一半
+          {at: f.swap - 10, blend: 60, shot: orbit({from: f.swap - 10, to: C2, target: [GXW + 0.3, 0.1, -0.1], r: [3.3, 3.0], az: [0.15, 0.6], el: [0.42, 0.5], fov: 28})},
+          // 主機板全景 → 跟著資料從記憶體走到顯示卡 → 推向 CPU（驅動程式與作業系統）
+          {at: C2, cut: true, shot: orbit({from: C2, to: f.copy, target: [wRam.x * 0.3, 3.3, -2.2], r: [9.2, 8.2], az: [0.42, 0.12], el: [0.06, 0.1], fov: 30})},
+          {at: f.copy - 20, blend: 70, shot: dolly({from: f.copy - 20, to: f.driver - 10, from3: [wRam.x + 0.6, wRam.y + 0.4, wRam.z + 5.6], to3: [wGpu.x + 0.4, wGpu.y + 0.5, wGpu.z + 5.0], target: [wRam.x, wRam.y, wRam.z], targetTo: [wGpu.x, wGpu.y, wGpu.z], fov: 30})},
+          {at: f.driver - 10, blend: 70, shot: dolly({from: f.driver - 10, to: f.amdahl, from3: [wGpu.x + 0.4, wGpu.y + 0.9, wGpu.z + 5.4], to3: [wCpu.x + 0.5, wCpu.y + 0.3, wCpu.z + 4.4], target: [wGpu.x, wGpu.y, wGpu.z], targetTo: [wCpu.x, wCpu.y, wCpu.z], fov: [30, 28]})},
         ]),
         0.002,
         5,

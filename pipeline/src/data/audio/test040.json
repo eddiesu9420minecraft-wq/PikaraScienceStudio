@@ -4,8 +4,8 @@
   "bgm": {
     "scenes": {
       "s01": {
-        "mood": "light_humor",
-        "intensity": 0.6
+        "mood": "suspense",
+        "intensity": 0.55
       },
       "s02": {
         "mood": "tech_electronic",
@@ -80,46 +80,6 @@
   "sfx": [
     {
       "scene": "s01",
-      "id": "char_pop_in_01",
-      "offset": -0.9,
-      "at": "challenge",
-      "gain": -16,
-      "note": "小G 跳進畫面"
-    },
-    {
-      "scene": "s01",
-      "id": "hit_soft_boom_01",
-      "offset": 0.0,
-      "at": "takeover",
-      "gain": -20,
-      "note": "宣示接管"
-    },
-    {
-      "scene": "s01",
-      "id": "ui_click_01",
-      "offset": 0.1,
-      "at": "boot",
-      "gain": -18,
-      "note": "一句話問倒"
-    },
-    {
-      "scene": "s01",
-      "id": "char_talk_01",
-      "offset": 0.0,
-      "at": "freeze",
-      "gain": -18,
-      "note": "愣住"
-    },
-    {
-      "scene": "s01",
-      "id": "char_talk_02",
-      "offset": -1.2,
-      "at": "ram",
-      "gain": -18,
-      "note": "小R 探頭"
-    },
-    {
-      "scene": "s01",
       "id": "signal_blip_01",
       "offset": 0.0,
       "at": "many",
@@ -133,6 +93,22 @@
       "at": "few",
       "gain": -22,
       "note": "數字跳動"
+    },
+    {
+      "scene": "s01",
+      "id": "ui_click_01",
+      "offset": 0.0,
+      "at": "boot",
+      "gain": -21,
+      "note": "頂蓋亮起"
+    },
+    {
+      "scene": "s01",
+      "id": "hit_soft_boom_01",
+      "offset": 0.0,
+      "at": "takeover",
+      "gain": -21,
+      "note": "嗆聲"
     },
     {
       "scene": "s01",
@@ -352,7 +328,7 @@
     },
     {
       "scene": "s05",
-      "id": "char_talk_03",
+      "id": "char_pop_in_01",
       "offset": -0.5,
       "at": "what",
       "gain": -17,
@@ -384,7 +360,7 @@
     },
     {
       "scene": "s05",
-      "id": "char_talk_04",
+      "id": "char_talk_01",
       "offset": 0.5,
       "at": "queue",
       "gain": -19,
@@ -424,7 +400,7 @@
     },
     {
       "scene": "s05",
-      "id": "char_talk_05",
+      "id": "char_talk_02",
       "offset": -0.8,
       "at": "ram",
       "gain": -19,
@@ -552,7 +528,7 @@
     },
     {
       "scene": "s07",
-      "id": "char_jump_01",
+      "id": "char_talk_03",
       "offset": -1.0,
       "at": "giveup",
       "gain": -19,
@@ -560,7 +536,7 @@
     },
     {
       "scene": "s07",
-      "id": "char_surprise_01",
+      "id": "char_talk_04",
       "offset": -0.6,
       "at": "me",
       "gain": -19,
@@ -568,7 +544,7 @@
     },
     {
       "scene": "s07",
-      "id": "char_happy_01",
+      "id": "char_talk_05",
       "offset": 0.6,
       "at": "forgot",
       "gain": -19,

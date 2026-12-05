@@ -4,7 +4,7 @@ import {AbsoluteFill} from 'remotion';
 import {clamp, ease, lerp, progress} from '../../lib/anim';
 import {palette as P} from '../../theme/palette';
 import {fontStack} from '../../theme/fonts';
-import {Model, manifest, useStyle, MONO, type LoadedModel, type PartState} from '../../engine3d';
+import {Model, manifest, styleOf, useStyle, MONO, type LoadedModel, type PartState} from '../../engine3d';
 import type {ActLine} from '../types';
 
 /**
@@ -13,8 +13,11 @@ import type {ActLine} from '../types';
  */
 export const AMBER = P.amber;
 export const ICE = P.ice;
-export const TEAL = '#39D6B8'; // 小G（GPU）的識別色
-export const VIOLET = '#8E8BFF'; // 小R（RAM）的識別色
+// v0.4：紀錄片／電影感只用琥珀與冰藍當資訊色，其他顏色降低飽和（docs/ART_DIRECTION.md）；卡通版保留原本的糖果色。
+// 顏色在模組載入時依這一集的 style 決定（決定性；同一集所有幕一致）。
+const CARTOON = styleOf('test040') === 'cartoon';
+export const TEAL = CARTOON ? '#39D6B8' : '#5E9AA6'; // 小G（GPU）的識別色
+export const VIOLET = CARTOON ? '#8E8BFF' : '#7F84A6'; // 小R（RAM）的識別色
 
 /** 錨點；不存在時丟出錯誤（避免畫面默默失去同步）。 */
 export const A = (anchors: Record<string, number>, name: string) => {
@@ -182,11 +185,12 @@ export const boardToWorld = (p: number[], scale = 7, position: [number, number, 
   return new THREE.Vector3(p[0], p[1], p[2]).applyMatrix4(m);
 };
 
-/** 圓角發光方塊（指令、資料塊）。 */
+/** 指令／資料塊：卡通版是圓角發光方塊；紀錄片版是小倒角的深色金屬塊（像晶片封裝），不是玩具積木。 */
 export const Block: React.FC<{position: [number, number, number] | THREE.Vector3; size?: [number, number, number]; color?: string; glow?: number; opacity?: number; scale?: number; rotation?: [number, number, number]}> = ({position, size = [0.16, 0.1, 0.16], color = AMBER, glow = 1.2, opacity = 1, scale = 1, rotation}) => {
+  const tech = useStyle().ui === 'tech';
   const geo = useMemo(() => {
     const [w, h, d] = size;
-    const r = Math.min(w, h, d) * 0.22;
+    const r = Math.min(w, h, d) * (tech ? 0.06 : 0.22);
     const s = new THREE.Shape();
     const x = -w / 2;
     const y = -d / 2;
@@ -203,9 +207,8 @@ export const Block: React.FC<{position: [number, number, number] | THREE.Vector3
     g.rotateX(-Math.PI / 2);
     g.translate(0, -h / 2 + r * 0.4, 0);
     return g;
-  }, [size[0], size[1], size[2]]);
+  }, [size[0], size[1], size[2], tech]);
   useLayoutEffect(() => () => geo.dispose(), [geo]);
-  const tech = useStyle().ui === 'tech';
   const pos = Array.isArray(position) ? position : ([position.x, position.y, position.z] as [number, number, number]);
   const body = useMemo(() => (tech ? new THREE.Color(color).lerp(new THREE.Color('#1A2233'), 0.55) : new THREE.Color(color)), [color, tech]);
   if (opacity <= 0.002 || scale <= 0.002) return null;

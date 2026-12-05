@@ -31,7 +31,7 @@ def tex_ihs(rng):
     n = pk.texsize(2048)
     cv = pk.Canvas(n, n, (-17, -17, 17, 17))
     etch = cv.new()
-    cv.text(etch, "PIKARA", 0, 7.6, 3.3, bold=True)
+    cv.text(etch, "PIKARA", 0, 7.0, 2.3, bold=True)  # v0.4: was 3.3
     cv.text(etch, "P7  SERIES", 0, 3.3, 1.75)
     cv.text(etch, "PK7-8800X", 0, 0.2, 1.75)
     cv.text(etch, "8C / 16T    5.2GHZ", 0, -2.9, 1.5)
