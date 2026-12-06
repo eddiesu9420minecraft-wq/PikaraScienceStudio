@@ -76,8 +76,10 @@ impl Ep {
         if !crate::episodes::valid_id(id) {
             return Err(format!("集數 id 不正確：{id}"));
         }
-        if !["zh-TW", "zh-CN"].contains(&locale) {
-            return Err(format!("語言必須是 zh-TW 或 zh-CN：{locale}"));
+        // zh-TW, zh-CN, and the video languages of the registry (en-US, ja-JP, …: same src/ and voice folders, the
+        // language reaches the scripts through PIKARA_LANG)
+        if !["zh-TW", "zh-CN"].contains(&locale) && !crate::content::FOREIGN.contains(&locale) {
+            return Err(format!("不支援的影片語言：{locale}"));
         }
         Ok(Ep { root: root.to_path_buf(), id: id.to_string(), locale: locale.to_string() })
     }
@@ -113,7 +115,13 @@ impl Ep {
     }
     /// Deliverable file name of this language version.
     pub fn output_name(&self) -> String {
-        if self.cn() { format!("{}_Bilibili_zh-CN.mp4", self.upper()) } else { format!("{}_Final.mp4", self.upper()) }
+        match self.locale.as_str() {
+            "zh-CN" => format!("{}_Bilibili_zh-CN.mp4", self.upper()),
+            "zh-TW" => format!("{}_Final.mp4", self.upper()),
+            // same names as the production's final stage (autopilot/plan.rs)
+            "en-US" => format!("{}_Final_en.mp4", self.upper()),
+            l => format!("{}_Final_{l}.mp4", self.upper()),
+        }
     }
     pub fn srt_name(&self) -> String {
         if self.cn() { format!("{}_Bilibili_zh-CN.srt", self.upper()) } else { format!("{}.srt", self.upper()) }
@@ -610,6 +618,22 @@ fn version_insert(c: &Connection, ep: &Ep, kind: &str, item: &str, version: i64,
     Ok(c.last_insert_rowid())
 }
 
+/// Productions delivered from a worktree keep their voice only in `projects/<EP>/voice` (zh-CN: `…/voice/zh-CN`);
+/// the project's `public/` has just the lines voiced in the main checkout. Re-voice and re-render read `public/`,
+/// so missing lines (and their narration-flow copies) are linked back first — existing files are never replaced.
+pub fn restore_delivered_voice(ep: &Ep) -> usize {
+    let mut from = ep.root.join("projects").join(ep.upper()).join("voice");
+    if ep.cn() {
+        from = from.join("zh-CN");
+    }
+    if !from.is_dir() {
+        return 0;
+    }
+    let to = ep.voice_dir();
+    crate::autopilot::worktree::link_files(&from, &to, &|n| n.ends_with(".mp3") || n.ends_with(".json"))
+        + crate::autopilot::worktree::link_files(&from.join("_flow"), &to.join("_flow"), &|n| n.ends_with(".wav"))
+}
+
 fn copy_pair(src_mp3: &Path, dst_mp3: &Path) -> Result<(), String> {
     if let Some(d) = dst_mp3.parent() {
         std::fs::create_dir_all(d).map_err(|e| format!("無法建立 {}：{e}", clean_path(d)))?;
@@ -618,6 +642,18 @@ fn copy_pair(src_mp3: &Path, dst_mp3: &Path) -> Result<(), String> {
     let sj = src_mp3.with_extension("json");
     if sj.is_file() {
         std::fs::copy(&sj, dst_mp3.with_extension("json")).map_err(|e| format!("複製 {} 失敗：{e}", clean_path(&sj)))?;
+    }
+    // the narration flow copy travels with its audio (voice_flow.py: <dir>/_flow/<stem>.wav); a stale copy of the
+    // replaced audio is removed (the timeline would ignore it anyway: its source SHA no longer matches)
+    let flow = |p: &Path| p.parent().map(|d| d.join("_flow").join(format!("{}.wav", p.file_stem().unwrap_or_default().to_string_lossy()))).unwrap_or_default();
+    let (sf, df) = (flow(src_mp3), flow(dst_mp3));
+    if sf.is_file() {
+        if let Some(d) = df.parent() {
+            std::fs::create_dir_all(d).map_err(|e| format!("無法建立 {}：{e}", clean_path(d)))?;
+        }
+        std::fs::copy(&sf, &df).map_err(|e| format!("複製 {} 失敗：{e}", clean_path(&sf)))?;
+    } else if df.is_file() {
+        let _ = std::fs::remove_file(&df);
     }
     Ok(())
 }
@@ -889,6 +925,9 @@ mod tests {
         // good candidate for line 2, bad candidate (wrong text) for line 3
         std::fs::write(cand.join("ep09-02.mp3"), "NEW-2").unwrap();
         std::fs::write(cand.join("ep09-02.json"), json!({"speak": "新的第二句", "duration": 1.8, "alignment": {"cer": 0.05}}).to_string()).unwrap();
+        // its narration flow copy (voice_flow.py) must travel with it
+        std::fs::create_dir_all(cand.join("_flow")).unwrap();
+        std::fs::write(cand.join("_flow").join("ep09-02.wav"), "FLOW-2").unwrap();
         std::fs::write(cand.join("ep09-03.mp3"), "BAD-3").unwrap();
         std::fs::write(cand.join("ep09-03.json"), json!({"speak": "別的句子", "duration": 1.8, "alignment": {"cer": 0.05}}).to_string()).unwrap();
         let r = promote_batch(&c, &ep, "job1", None, false, Some("job1")).unwrap();
@@ -897,6 +936,8 @@ mod tests {
         let live2 = ep.voice_dir().join("ep09-02.mp3");
         let live3 = ep.voice_dir().join("ep09-03.mp3");
         assert_eq!(std::fs::read_to_string(&live2).unwrap(), "NEW-2");
+        let flow2 = ep.voice_dir().join("_flow").join("ep09-02.wav");
+        assert_eq!(std::fs::read_to_string(&flow2).unwrap(), "FLOW-2", "flow copy promoted with its audio");
         assert_eq!(std::fs::read_to_string(&live3).unwrap(), "audio-2", "failed candidate never replaces the current audio");
         // old audio of line 2 kept as v001 and restorable
         let vs = voice_versions(&c, &ep, Some("ep09-02"));
@@ -904,10 +945,31 @@ mod tests {
         assert_eq!(std::fs::read_to_string(old["path"].as_str().unwrap()).unwrap(), "audio-1");
         restore_voice(&c, &ep, "ep09-02", 1, None).unwrap();
         assert_eq!(std::fs::read_to_string(&live2).unwrap(), "audio-1");
+        assert!(!flow2.exists(), "the restored audio had no flow copy: the newer one is removed, not paired with old audio");
         // and the re-voiced audio is still there as a version
         assert!(voice_versions(&c, &ep, Some("ep09-02")).iter().any(|v| std::fs::read_to_string(v["path"].as_str().unwrap()).ok().as_deref() == Some("NEW-2")));
         // line 3 candidate kept for review
         assert!(voice_versions(&c, &ep, Some("ep09-03")).iter().any(|v| v["status"] == "candidate"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn delivered_voice_is_linked_back_for_revoice_and_rerender() {
+        let d = proj();
+        let ep = Ep::new(&d, "ep09", "zh-TW").unwrap();
+        // a worktree production: voice only in projects/EP09/voice; public/ has one line voiced in the main checkout
+        let pv = d.join("projects").join("EP09").join("voice");
+        std::fs::create_dir_all(pv.join("_flow")).unwrap();
+        std::fs::write(pv.join("ep09-07.mp3"), "DELIVERED-7").unwrap();
+        std::fs::write(pv.join("ep09-07.json"), "{}").unwrap();
+        std::fs::write(pv.join("_flow").join("ep09-07.wav"), "FLOW-7").unwrap();
+        std::fs::write(pv.join("ep09-01.mp3"), "OLD-DELIVERED-1").unwrap();
+        let n = restore_delivered_voice(&ep);
+        assert_eq!(n, 3, "mp3 + json + flow copy of line 7");
+        assert_eq!(std::fs::read_to_string(ep.voice_dir().join("ep09-07.mp3")).unwrap(), "DELIVERED-7");
+        assert_eq!(std::fs::read_to_string(ep.voice_dir().join("_flow").join("ep09-07.wav")).unwrap(), "FLOW-7");
+        // an existing line in public/ is never replaced
+        assert_ne!(std::fs::read_to_string(ep.voice_dir().join("ep09-01.mp3")).unwrap(), "OLD-DELIVERED-1");
         let _ = std::fs::remove_dir_all(&d);
     }
 

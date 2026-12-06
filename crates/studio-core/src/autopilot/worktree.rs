@@ -212,6 +212,8 @@ pub(crate) fn deliver(root: &Path, wt: &Path, p: &Production) -> Result<(Vec<Str
         for d in &voice_dirs {
             let to = if d.to_string_lossy().contains("voiceover_cosy_cn") { rv.join("voice").join("zh-CN") } else { rv.join("voice") };
             let _ = link_files(d, &to, &|n| n.ends_with(".mp3") || n.ends_with(".wav") || n.ends_with(".json"));
+            // narration flow copies (voice_flow.py) — what the timeline actually played
+            let _ = link_files(&d.join("_flow"), &to.join("_flow"), &|n| n.ends_with(".wav"));
         }
     };
     if sandbox {

@@ -356,10 +356,33 @@ async fn db_backup(st: State<'_, AppState>) -> R<Value> {
 
 /// Hardware & performance page / diagnostics: detected GPUs, assignment, options (only detected devices).
 #[tauri::command]
-async fn hw_info(st: State<'_, AppState>, project_id: Option<String>, redetect: Option<bool>) -> R<Value> {
+async fn hw_info(st: State<'_, AppState>, project_id: Option<String>, redetect: Option<bool>, lang: Option<String>) -> R<Value> {
     let s = db::settings_get(&st.db.lock().unwrap_or_else(|e| e.into_inner()));
     let root = project_id.and_then(|p| root_of(&st.db, &p).ok());
-    blocking(move || Ok(hardware::selector::info(&s, root.as_deref(), redetect.unwrap_or(false)))).await
+    let mut v = blocking(move || Ok(hardware::selector::info(&s, root.as_deref(), redetect.unwrap_or(false)))).await?;
+    // option labels and reasons are built in Rust (`{name}（尚未實測）` …): translate them with the runtime-message
+    // catalog, which the frontend's string tables cannot match
+    if let Some(l) = lang.as_deref().and_then(studio_core::lang::normalize).map(|l| l.code.clone()) {
+        fn walk(v: &mut Value, l: &str) {
+            match v {
+                Value::Object(m) => {
+                    for (k, x) in m.iter_mut() {
+                        if matches!(k.as_str(), "label" | "reason" | "fallback" | "status" | "kindSource") {
+                            if let Value::String(s) = x {
+                                *s = studio_core::msg::tr(l, s);
+                            }
+                        } else {
+                            walk(x, l);
+                        }
+                    }
+                }
+                Value::Array(a) => a.iter_mut().for_each(|x| walk(x, l)),
+                _ => {}
+            }
+        }
+        walk(&mut v, &l);
+    }
+    Ok(v)
 }
 
 /// Measured GPU usage per role (UI = this window's WebView2 processes).

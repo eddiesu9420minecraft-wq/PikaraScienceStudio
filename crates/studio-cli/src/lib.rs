@@ -618,16 +618,18 @@ fn cmd_jobs(ctx: &Ctx, env: &Env) -> R<i32> {
 
 /// `render <id>` / `revoice <id> [--lines "a b"]`: re-render or re-voice a finished video (same jobs as 單集編輯).
 fn cmd_redo(ctx: &Ctx, env: &Env, verb: &str) -> R<i32> {
-    let (pid, root, episode) = if let Some(project) = ctx.opt("--project") {
+    let (pid, root, episode, video_lang) = if let Some(project) = ctx.opt("--project") {
         let pr = studio_core::register_project(&env.db, &project)?;
         let ep = ctx.opt("--episode").ok_or_else(|| Fail::usage("用 --project 時也要 --episode <集數>"))?;
-        (pr.id, PathBuf::from(pr.root_path), ep)
+        (pr.id, PathBuf::from(pr.root_path), ep, None)
     } else {
         let p = env.production(&ctx.id()?)?;
         let root = env.project_root(&p)?;
-        (p.project_id.clone().unwrap_or_default(), root, p.episode.clone())
+        // a production in one of the new video languages is re-voiced / re-rendered in that language by default
+        let l = studio_core::content::lang(&p.config);
+        (p.project_id.clone().unwrap_or_default(), root, p.episode.clone(), (l != "zh-TW" && l != "both").then(|| l.to_string()))
     };
-    let locale = ctx.opt("--locale").unwrap_or_else(|| "zh-TW".into());
+    let locale = ctx.opt("--locale").or(video_lang).unwrap_or_else(|| "zh-TW".into());
     let mut params: Value = match ctx.opt("--params") {
         Some(s) => serde_json::from_str(&s).map_err(|e| Fail::usage(format!("--params 不是有效 JSON：{e}")))?,
         None => json!({}),

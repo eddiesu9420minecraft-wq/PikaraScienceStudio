@@ -871,12 +871,6 @@
   ],
   "scope": "cli"
  },
- "locale 必須是 zh-TW 或 zh-CN：{0}": {
-  "files": [
-   "studio-core/src/jobs/steps.rs"
-  ],
-  "scope": "cli"
- },
  "macOS {0}：需要 macOS 12 以上": {
   "files": [
    "studio-core/src/doctor.rs"
@@ -1412,17 +1406,53 @@
   ],
   "scope": "core"
  },
+ "{0}（內顯，{1} MiB）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}（外接，{1} MiB）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}（實測可用）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
+ "{0}（尚未實測）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
  "{0}（工作樹與分支已刪除）": {
   "files": [
    "studio-core/src/autopilot/mod.rs"
   ],
   "scope": "cli"
  },
+ "{0}（獨顯，{1} MiB）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
+ },
  "{0}（空檔案）": {
   "files": [
    "studio-core/src/autopilot/worktree.rs"
   ],
   "scope": "cli"
+ },
+ "{0}（軟體，{1} MiB）": {
+  "files": [
+   "studio-core/src/hardware/selector.rs"
+  ],
+  "scope": "core"
  },
  "{0}，驅動 {1}，VRAM {2} MiB（CUDA 配音可用）{3}": {
   "files": [
@@ -1610,6 +1640,13 @@
    "studio-core/src/doctor.rs"
   ],
   "scope": "core"
+ },
+ "不支援的影片語言：{0}": {
+  "files": [
+   "studio-core/src/jobs/steps.rs",
+   "studio-core/src/pipeline.rs"
+  ],
+  "scope": "cli"
  },
  "不支援的素材格式：{0}": {
   "files": [
@@ -4998,12 +5035,6 @@
   ],
   "scope": "core"
  },
- "語言必須是 zh-TW 或 zh-CN：{0}": {
-  "files": [
-   "studio-core/src/pipeline.rs"
-  ],
-  "scope": "core"
- },
  "語速必須在每秒 2.5–7 字之間": {
   "files": [
    "studio-core/src/autopilot/config.rs"
@@ -5747,18 +5778,6 @@
  "（只出現在字幕，朗讀文字 speak 裡沒有）": {
   "files": [
    "studio-core/src/narration.rs"
-  ],
-  "scope": "core"
- },
- "（實測可用）": {
-  "files": [
-   "studio-core/src/hardware/selector.rs"
-  ],
-  "scope": "core"
- },
- "（尚未實測）": {
-  "files": [
-   "studio-core/src/hardware/selector.rs"
   ],
   "scope": "core"
  },

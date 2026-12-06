@@ -44,7 +44,7 @@ mod store;
 mod monitor;
 mod inline;
 mod quality;
-mod worktree;
+pub(crate) mod worktree;
 mod watchdog;
 mod board;
 pub use board::*;
