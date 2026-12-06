@@ -545,11 +545,20 @@ fn narrative_and_characters_are_validated_and_reach_the_prompts() {
     let p = Production { episode: "ep20".into(), config: c.clone(), data: json!({"voiceRefs": ["ref_S1", "ref_S3"]}), ..Default::default() };
     let s = prompt_script(&p);
     assert!(s.contains("必須**使用擬人化角色") && s.contains("CPU 大廚") && s.contains("ref_S1、ref_S3") && s.contains("\"speaker\""), "{s}");
+    // v0.4 預設 documentary：腳本帶風格與開場規則，角色是會說話的真實硬體（不畫五官、四肢）
+    assert!(s.contains("\"style\": \"documentary\"") && s.contains("禁止教材式") && s.contains("≤ 25%"), "{s}");
     let a = prompt_animate(&Production { stage: "animate".into(), ..p.clone() });
-    assert!(a.contains("characters.tsx") && a.contains("表情"));
-    // 預設：AI 自行判斷；一般旁白：提示詞不要求角色
+    assert!(a.contains("Character3D") && a.contains("不要**畫大眼睛") && a.contains("寫實硬體為主體") && !a.contains("characters.tsx"), "{a}");
+    // 使用者明確要求卡通／兒童：沿用 Mascot 式角色
+    let kid = Production { config: AutoConfig { animation_style: "兒童卡通".into(), ..c.clone() }, ..p.clone() };
+    assert_eq!(video_style(&kid.config), "cartoon");
+    assert!(prompt_script(&kid).contains("\"style\": \"cartoon\""));
+    let ka = prompt_animate(&Production { stage: "animate".into(), ..kid.clone() });
+    assert!(ka.contains("characters.tsx") && ka.contains("表情") && !ka.contains("寫實硬體為主體"));
+    assert_eq!(video_style(&AutoConfig { animation_style: "電影感".into(), ..Default::default() }), "cinematic");
+    // 預設：旁白為主，AI 判斷是否需要角色；一般旁白：提示詞不要求角色
     let auto = Production { episode: "ep20".into(), config: AutoConfig { topic: "x 主題".into(), ..Default::default() }, data: json!({}), ..Default::default() };
-    assert!(prompt_script(&auto).contains("先判斷這個主題是否適合擬人化"));
+    assert!(prompt_script(&auto).contains("預設用一般旁白"));
     let plain = Production { config: AutoConfig { narrative: "plain".into(), ..auto.config.clone() }, ..auto.clone() };
     assert!(!prompt_script(&plain).contains("\"speaker\"") && !prompt_animate(&plain).contains("characters.tsx"));
     // 動畫風格留空 = EP01 經典黑黃科技風

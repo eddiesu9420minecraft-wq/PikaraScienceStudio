@@ -72,8 +72,37 @@ pub fn voice_refs(root: &Path) -> Vec<String> {
     v
 }
 
+/// v0.4 影片風格（pipeline/docs/ART_DIRECTION.md）：documentary（預設）、cinematic、cartoon（兒童向，只在使用者的
+/// 動畫風格明確要求卡通／兒童時使用）。寫進 sequences.<ep>.style，畫面調色、角色呈現、配樂與腳本檢查都依它切換。
+pub(crate) fn video_style(c: &AutoConfig) -> &'static str {
+    let s = c.animation_style.to_lowercase();
+    if ["卡通", "兒童", "儿童", "幼兒", "幼儿", "小朋友", "cartoon", "kids"].iter().any(|k| s.contains(k)) {
+        "cartoon"
+    } else if ["電影", "电影", "cinematic", "史詩", "史诗"].iter().any(|k| s.contains(k)) {
+        "cinematic"
+    } else {
+        "documentary"
+    }
+}
+
+/// 腳本的美術與敘事方向（documentary／cinematic）：成熟的科技科普創作者，不是教材、宣導片或沉悶的紀錄片。
+fn art_direction_script(style: &str) -> String {
+    if style == "cartoon" {
+        return "## 風格：cartoon（兒童向）\n- 使用者明確要求卡通／兒童風格：可以用較活潑的語氣與角色互動，但事實仍要正確、有出處。\n".into();
+    }
+    let share = if style == "cinematic" { 30 } else { 25 };
+    format!(
+        "## 風格：{style}（定位：B 站／YouTube 上成熟、有趣的科技科普創作者；細節見 docs/ART_DIRECTION.md）\n\
+- 開場直接丟出問題、反差、數字或懸念（例：「一張顯示卡有一萬六千個核心，你的 CPU 只有八個——為什麼還是 CPU 在指揮？」）。\n\
+- 禁止教材式或宣導式開場與說法：「大家好」「今天我們來認識……」「歡迎來到」「小朋友」「我們要記得」。\n\
+- 旁白是主體：好奇、具體、有數字與出處，用反差與「其實……」推進；技術名詞第一次出現就給一個具體的畫面或數字；每一段都回答「觀眾為什麼要在意」。\n\
+- 幽默與吐槽適量，像網路創作者的梗，不要兒童劇式的誇張表演。\n\
+- 角色台詞（speaker）合計 ≤ {share}% 的字數，只用在抽象概念或幽默橋段。\n"
+    )
+}
+
 /// 擬人化科普（敘事與角色）：劇本階段決定要不要用角色、寫角色設定與對白；動畫階段依同一份設定畫角色。
-/// 參考：EP10「GPU 為什麼不能取代 CPU？」用 CPU／GPU／RAM 三個晶片角色的對白與互動解釋分工。
+/// v0.4：documentary／cinematic 的角色是「會說話的真實硬體」，不畫五官與四肢；cartoon 才用 Mascot 式角色。
 pub(crate) fn narrative_block(p: &Production, voices: &[String], stage: &str) -> String {
     let c = &p.config;
     let ep = &p.episode;
@@ -103,6 +132,32 @@ pub(crate) fn narrative_block(p: &Production, voices: &[String], stage: &str) ->
         format!("使用者指定的角色（必須沿用名稱與設定，可補充細節）：\n{list}\n")
     };
     let voices_txt = if voices.is_empty() { "（專案沒有額外的參考人聲，voice 請留空，用 pitch 區分角色）".to_string() } else { voices.join("、") };
+    let style = video_style(c);
+    if style != "cartoon" {
+        return match stage {
+            "script" => {
+                let decide = if mode == "personified" {
+                    "這一集**必須**使用擬人化角色，但只用在抽象概念或幽默橋段。".to_string()
+                } else {
+                    "預設用一般旁白。只有當兩個以上的硬體或概念會「互動、分工、競爭」，而一兩句角色的吐槽能讓觀眾更快懂時，才加角色；在完成說明寫出判斷理由。".to_string()
+                };
+                format!(
+                    "## 敘事方式：旁白為主，角色為輔\n{decide}\n{given}\
+使用角色時：\n\
+- 在 sequences.{ep} 加上 \"characters\": [{{\"id\": \"<英文小寫>\", \"name\": \"<角色名>\", \"concept\": \"<代表的硬體或概念，畫面以真實硬體呈現>\", \"personality\": \"<說話方式>\", \"voice\": \"<參考人聲，可留空>\", \"pitch\": <半音 -6～6>}}]，1–3 個角色。可用的參考人聲：{voices_txt}。不同角色的 voice／pitch 組合必須不同。\n\
+- 角色台詞用獨立的一句，加上 \"speaker\": \"<角色 id>\"；字幕只寫台詞本身。台詞要短（一句吐槽或一個梗），旁白負責解釋與總結。\n\
+- 比喻不能扭曲事實，最後用旁白把比喻對回真實技術。\n"
+                )
+            }
+            "animate" => format!(
+                "## 角色（若 sequences.{ep}.characters 存在）：會說話的真實硬體\n\
+- 用 src/engine3d 的 Character3D（id 用 char_cpu／char_gpu／char_ram 等，speaking 傳入台詞的影格區間）：documentary／cinematic 風格會自動呈現為懸浮的真實硬體模型，說話時底下的細光環隨音節擴散。\n\
+- **不要**畫大眼睛、嘴巴、四肢、表情貼紙或對話氣泡；不要為了展示角色而運鏡。角色鏡頭 ≤ 20%，其餘畫面以硬體、原理、資料流為主體。\n\
+- 需要強調台詞時，用細線框的 HUD 小標（角色名＋一句台詞，等寬字型），不可壓到字幕區。\n"
+            ),
+            _ => String::new(),
+        };
+    }
     match stage {
         "script" => {
             let decide = if mode == "personified" {
@@ -148,6 +203,8 @@ pub(crate) fn prompt_script(p: &Production) -> String {
     let req = requirements(p, "script");
     let voices: Vec<String> = p.data["voiceRefs"].as_array().map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect()).unwrap_or_default();
     let nar = narrative_block(p, &voices, "script");
+    let vs = video_style(c);
+    let art = art_direction_script(vs);
     let min_src = c.min_sources();
     let sources = if min_src == 0 {
         format!("（本集不強制資料來源。若有核對事實，可建立 {E}_SOURCES.md 列出標題與網址；不得編造網址。）")
@@ -162,10 +219,12 @@ pub(crate) fn prompt_script(p: &Production) -> String {
 2. 只有在 TTS 可能念錯時才加 speak（例：GPU → G P U、4GB → 四 GB）；speak 必須與 subtitle 意思完全相同。\n\
 3. title 若是空的，依腳本內容填一個 12 字內的集名；加上 thumbnail：{{\"lines\": [\"≤8 字\", \"≤8 字\"], \"highlight\": \"≤12 字\", \"tags\": [\"2–5 個短關鍵詞\"]}}。\n\
 4. {sources}\n\
-5. 擬人化（依下方「敘事方式」）：可以在 sequences.{ep} 加上 characters，並為角色說的句子加上 speaker；不得為此修改 subtitle。\n\n{nar}\n\
+5. 擬人化（依下方「敘事方式」）：可以在 sequences.{ep} 加上 characters，並為角色說的句子加上 speaker；不得為此修改 subtitle。\n\
+6. 在 sequences.{ep} 加上 \"style\": \"{vs}\"（畫面調色、角色呈現與配樂依它切換）。\n\n{nar}\n\
 嚴格禁止：修改任何 subtitle 的文字、增刪或合併句子、增刪或重排場景、改寫腳本內容。腳本若有事實錯誤，不要改，在完成說明中指出。\n{lr}\n\n{COMMON_RULES}",
             topic = c.topic,
             lr = lang_rules(p),
+            vs = video_style(c),
         );
     }
     let chapters_rule = if c.chapters.iter().any(|x| !x.trim().is_empty()) {
@@ -175,11 +234,11 @@ pub(crate) fn prompt_script(p: &Production) -> String {
     };
     format!(
         "任務：為新的一集 {ep} 完成「資料研究＋劇本」。\n\n\
-主題：{topic}\n目標長度：約 {min} 分鐘（旁白約 {target} {unit}；允許 ±15%）\n語氣：{tone}\n觀眾：{aud}\n補充說明：{notes}\n{lr}\n\n{req}\n{nar}\n\
+主題：{topic}\n目標長度：約 {min} 分鐘（旁白約 {target} {unit}；允許 ±15%）\n語氣：{tone}\n觀眾：{aud}\n補充說明：{notes}\n{lr}\n\n{req}\n{art}{nar}\n\
 步驟：\n\
 1. 用網路搜尋與讀取網頁的工具研究主題，優先官方文件、論文、教科書、權威機構；若有使用者提供的文字／PDF／參考文件，先讀它們，內容以它們為準。{sources}\n\
 2. 在 src/data/narration.json 的 sequences 加入 \"{ep}\"（不要修改其他集數）：\n\
-   {{\"voiceEngine\": \"cosyvoice\", \"title\": \"<集名，12 字內>\", \"thumbnail\": {{\"lines\": [\"<封面主標第一行，≤8 字>\", \"<第二行，≤8 字>\"], \"highlight\": \"<黃色強調條，≤12 字>\", \"tags\": [\"<2–5 個短關鍵詞>\"]}},\n\
+   {{\"voiceEngine\": \"cosyvoice\", \"style\": \"{vs}\", \"title\": \"<集名，12 字內>\", \"thumbnail\": {{\"lines\": [\"<封面主標第一行，≤8 字>\", \"<第二行，≤8 字>\"], \"highlight\": \"<黃色強調條，≤12 字>\", \"tags\": [\"<2–5 個短關鍵詞>\"]}},\n\
     \"scenes\": [{{\"id\": \"s01\", \"title\": \"<章節標題>\", \"lines\": [{{\"id\": \"{ep}-s01-01\", \"subtitle\": \"<字幕>\", \"speak\": \"<朗讀文字，可省略>\", \"anchors\": {{\"<英文名稱>\": \"<旁白中的詞>\"}}}}]}}]}}\n\
 {chapters_rule}\
    - 第一句在 5 秒內提出引人好奇的問題（hook）（有「開場要求」時依要求），最後一個場景收尾並回扣開頭（有「片尾要求」時依要求）。\n\
@@ -200,8 +259,18 @@ pub(crate) fn prompt_animate(p: &Production) -> String {
     let ep = &p.episode;
     let req = requirements(p, "animate");
     let nar = narrative_block(p, &[], "animate");
+    let art = if video_style(&p.config) == "cartoon" {
+        String::new()
+    } else {
+        "## 畫面方向（docs/ART_DIRECTION.md；調色、字幕與標註樣式依 sequences 的 style 自動套用）\n\
+- 寫實硬體為主體：用 src/engine3d（Stage3D、Model、Labels3D、rigs）與 public/assets/models/manifest.json 的真實比例模型，做微距、剖面、爆炸拆解、資料流與運算原理動畫；硬體／原理鏡頭 ≥ 60%。參考 src/acts/test041/。\n\
+- 資訊色只用琥珀（重點、正值）與冰藍（資料、輸入），其他顏色降低飽和；不用整片高飽和的糖果色、圓角卡通方塊、星星／彈跳轉場、貼紙或表情符號。\n\
+- 標註用 Labels3D（細引線、等寬代號），不加光暈、粗描邊或卡片底框；示意性的微觀畫面標示「示意圖」。\n\
+- 鏡頭服務知識：推近正在解說的零件、跟著資料走、拉遠交代結構；同一個鏡位不要停超過 12 秒；鏡頭之間用 rigs.sequence 銜接，要硬切就寫 cut: true。\n"
+            .to_string()
+    };
     format!(
-        "任務：為 {ep} 撰寫每個場景的動畫元件（React + TypeScript，Remotion）。\n\n{req}\n{nar}\
+        "任務：為 {ep} 撰寫每個場景的動畫元件（React + TypeScript，Remotion）。\n\n{req}\n{art}{nar}\
 - 旁白在 src/data/narration.json 的 sequences.{ep}（先讀完）。每個 scene 對應一個元件，建立在 src/acts/{ep}/，檔名用場景 id 的大寫（s01 → S01.tsx；Studio 依檔名做場景級增量渲染），型別是 src/acts/types.ts 的 ActComponent（props：frame 本幕本地影格、anchors 錨點名稱→影格、lines、fps 等）。共用的小元件放 src/acts/{ep}/parts/。\n\
 - 在 src/episode/registry.ts 的 CUSTOM_ACTS 標記區塊內加入 {ep}: [{{id: '<scene id>', component: S01, transitionIn: 'self'}}, {{id: …, transitionIn: 'iris'}} …]（第一幕 'self'，其餘 'iris'），id 必須與 scene id 完全相同，順序一致。\n\
 - 品質標準＝EP01：2D 圖解＋3D 場景（@remotion/three、three）的高品質科普動畫，不是文字簡報。參考 src/acts/Act02.tsx、src/acts/act02/Datacenter3D.tsx、src/acts/act05/BoardWorld.tsx、src/acts/act06/EmbedWorld.tsx（3D）、src/episode/GenericAct.tsx（錨點驅動的最簡寫法）、src/theme/palette.ts、src/theme/fonts.ts、src/lib/anim.ts。沿用相同的配色、字型與質感；每個場景至少一個能「解釋」概念的視覺（示意動畫、流程、比例、結構、3D 模型），文字卡片只能當輔助。\n\
@@ -220,7 +289,7 @@ pub(crate) fn prompt_visual(p: &Production) -> String {
     let req = requirements(p, "visual");
     format!(
         "任務：審查 {ep} 的畫面，必要時修正。\n\n{req}\n用 Read 逐一查看這些關鍵幀（1920×1080 PNG，每個場景至少一張；檔名中的數字是 30fps 影格）：\n- {files}\n\n\
-檢查：文字是否超出畫面或被裁切、元素互相重疊、內容是否進入下方 300px 字幕區、文字可讀性與對比、空白或破圖、整體美感與風格一致（EP01 等級的 2D＋3D 動畫，不是文字簡報）、圖解是否與旁白內容相符（旁白在 {nar}）、是否違反使用者的製作要求（禁止內容、指定動畫風格）、有使用者素材時是否使用了真實素材而沒有虛構介面。{sl}\n\n\
+檢查：文字是否超出畫面或被裁切、元素互相重疊、內容是否進入下方 300px 字幕區、文字可讀性與對比、空白或破圖、整體美感與風格一致（EP01 等級的 2D＋3D 動畫，不是文字簡報）、圖解是否與旁白內容相符（旁白在 {nar}）、是否違反使用者的製作要求（禁止內容、指定動畫風格）、有使用者素材時是否使用了真實素材而沒有虛構介面、風格不是 cartoon 時有沒有兒童教材感（大眼睛與四肢的角色、糖果色、圓角卡通方塊、貼紙、星星轉場，這些算 major）。{sl}\n\n\
 把結果寫成 JSON 到 out/auto/review.json：{{\"pass\": <沒有 major 問題時 true>, \"issues\": [{{\"file\": \"…\", \"severity\": \"major|minor\", \"problem\": \"…\"}}], \"fixed\": <是否已修改程式或旁白>}}。\n\
 如果有 major 問題：修改 src/acts/{ep}/、src/episode/GenericAct.tsx 不可修改（會影響其他集），可以改 narration.json 中 {ep} 的錨點詞讓卡片變短；修改後執行 `node node_modules/typescript/bin/tsc --noEmit --pretty false`（在目前目錄直接執行這一行，不要加 cd 或 &&） 確認沒有錯誤，並把 fixed 設為 true。minor 問題可以順手修正，但不影響 pass。\n\n{COMMON_RULES}",
         sl = screen_lang(p),
