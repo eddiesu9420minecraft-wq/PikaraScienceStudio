@@ -92,6 +92,35 @@ pub fn run(args: &[String], info: &crate::BuildInfo) -> i32 {
                     "pipelineBundle": studio_core::pipeline_sync::bundle_sha(), "pipelineFiles": studio_core::pipeline_sync::FILES.len()}));
         return 0;
     }
+    // asset-pack build --pipeline <dir> --out <file> [--any] | verify [--pak <file>] | status: the 3D / audio asset
+    // pack (packaging step and installation check). No database; only `build` writes, and only --out.
+    if cmd == "asset-pack" {
+        let sub = args.iter().position(|a| a == "asset-pack").and_then(|i| args.get(i + 1)).cloned().unwrap_or_default();
+        let r = match sub.as_str() {
+            "build" => match (arg(args, "--pipeline"), arg(args, "--out")) {
+                (Some(p), Some(o)) => studio_core::assetpack::build(Path::new(&p), Path::new(&o)),
+                _ => Err("用法：asset-pack build --pipeline <管線資料夾> --out <檔案>".to_string()),
+            },
+            "verify" => {
+                let p = arg(args, "--pak").map(PathBuf::from).unwrap_or_else(|| studio_core::util::data_dir().join("assets").join(studio_core::assetpack::PACK_NAME));
+                studio_core::assetpack::verify(&p)
+            }
+            "status" => Ok(studio_core::assetpack::status()),
+            _ => Err("用法：asset-pack build|verify|status".to_string()),
+        };
+        return match r {
+            Ok(v) => {
+                // a pack that does not match this build's embedded index fails (unless --any): it would be useless to it
+                let ok = v["ok"].as_bool().unwrap_or(true) && (sub == "status" || v["matchesThisBuild"].as_bool().unwrap_or(false) || flag(args, "--any"));
+                out(&v);
+                i32::from(!ok)
+            }
+            Err(e) => {
+                out(&json!({"ok": false, "command": cmd, "error": e}));
+                1
+            }
+        };
+    }
     // pipeline-rollback --project <dir> [--stamp <backup>] [--force] [--list]: undo one pipeline sync from its backup
     // folder (.studio/pipeline-backup/<stamp>); --list shows what can be rolled back (no database)
     if cmd == "pipeline-rollback" {
@@ -832,7 +861,7 @@ fn run_queue(args: &[String], db: &Db, q: &Arc<Queue>) -> Result<i32, String> {
 
 /// Commands of this dispatcher (the new front end passes these through without `--cli`).
 const COMMANDS: &[&str] = &[
-    "agent-check", "agent-done", "agent-task", "auto-board", "auto-check", "auto-delete-files", "auto-delete-task", "auto-discard", "auto-get",
+    "agent-check", "agent-done", "agent-task", "asset-pack", "auto-board", "auto-check", "auto-delete-files", "auto-delete-task", "auto-discard", "auto-get",
     "auto-list", "auto-monitor", "auto-pause", "auto-preview", "auto-recover", "auto-resume", "auto-run", "auto-start", "auto-start-draft",
     "auto-status", "auto-stop", "auto-update-config", "build-info", "db-backup", "db-backups", "db-restore", "enqueue", "env-venv", "episode-list",
     "episode-new", "gpu-lease", "hardware", "hw-info", "hw-usage", "job-cancel", "job-log", "job-pause", "job-resume", "job-retry", "layout-migrate",

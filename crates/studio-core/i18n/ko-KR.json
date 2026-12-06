@@ -726,6 +726,8 @@
   "用 Read 讀取：public/user/{0}/{1}": "Read로 읽기: public/user/{0}/{1}",
   "用 run-queue 或開著的 Studio 執行；完成後 out/preview/ 有 640×360 關鍵幀": "run-queue 또는 열려 있는 Studio에서 실행되며, 완료 후 out/preview/에 640×360 키 프레임이 생성됩니다",
   "用法：agent task <製作ID> | agent done <製作ID> [--failed] [--note <文字>]": "사용법: agent task <제작ID> | agent done <제작ID> [--failed] [--note <텍스트>]",
+  "用法：asset-pack build --pipeline <管線資料夾> --out <檔案>": "사용법: asset-pack build --pipeline <파이프라인 폴더> --out <파일>",
+  "用法：asset-pack build|verify|status": "사용법: asset-pack build|verify|status",
   "用法：config set <項目> <值>（例：config set perfMode eco）或 config set --json '{0}'": "사용법: config set <항목> <값>(예: config set perfMode eco) 또는 config set --json '{0}'",
   "用法：project add <資料夾>": "사용법: project add <폴더>",
   "用法：project new --dest <新資料夾> --title <名稱> [--template <範本>]": "사용법: project new --dest <새 폴더> --title <이름> [--template <템플릿>]",

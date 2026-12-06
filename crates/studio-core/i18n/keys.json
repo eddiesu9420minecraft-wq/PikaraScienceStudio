@@ -4278,6 +4278,18 @@
   ],
   "scope": "cli"
  },
+ "用法：asset-pack build --pipeline <管線資料夾> --out <檔案>": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
+ "用法：asset-pack build|verify|status": {
+  "files": [
+   "studio-cli/src/legacy.rs"
+  ],
+  "scope": "cli"
+ },
  "用法：config set <項目> <值>（例：config set perfMode eco）或 config set --json '{0}'": {
   "files": [
    "studio-cli/src/lib.rs"

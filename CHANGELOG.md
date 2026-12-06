@@ -1,8 +1,10 @@
 # Changelog
 
-## v0.4.0 Cinematic Update — 開發中（分支 feat/v0.4.0-cinematic，尚未合併、尚未發布）
+## v0.4.0-alpha — 候選版（尚未發布）
 
-> 製作管線（pipeline/）的部分已實測；Studio 介面與後端（crates/、studio/）的修改因防毒稽核暫停編譯與測試，**尚未驗證**。
+> 跨平台、開始介面、八種語言，以及 Cinematic Update 的 3D 製作管線。**這是 alpha**：新的六種影片語言（英、日、韓、德、法、西）都是「部分測試」——機器量測通過，尚未經母語者聽測；Linux 只有命令列；macOS 未簽章、未公證。完整測試紀錄：docs/COMPATIBILITY.md、docs/I18N_VIDEO_REPORT.md、docs/RC_v0.4.0-alpha.md。
+>
+> **這個版本不包含**：Cinematic Update 的 Studio 介面（3D 預覽、導演規劃編輯畫面），以及自動製作流程中的「導演規劃」階段——仍在開發中。3D 製作管線會同步到每個專案，可由腳本與 AI 製作使用。
 
 ### 新增：Three.js 3D 引擎 2.0（pipeline/src/engine3d）
 - 逐幀決定性渲染（frameloop never＋每幀 advance；模型與 HDRI 載入完成才放行該幀）；後製鏈 GTAO → 景深 → Bloom → 調色（暗角、底片顆粒、色散），逐幀確定性檢查 `verify_engine3d.mjs`。
@@ -13,7 +15,7 @@
 - `narration.json` 的 `sequences.<集>.style` 同時控制畫面調色、角色呈現、字幕與標註樣式、配樂選曲與腳本檢查（docs/ART_DIRECTION.md）。
 - documentary／cinematic：擬人化角色以「會說話的真實硬體」呈現（不畫五官與四肢）；資訊色只用琥珀與冰藍；科技 UI 風格的標註與數字。cartoon 只在明確要求時使用。
 - 腳本規則：禁止教材式開場（「大家好」「今天我們來認識」）、角色台詞上限（documentary 25%、cinematic 30%），`director_plan.py validate` 會擋下。
-- Studio 自動製作的 AI 提示詞依風格切換（劇本開場、角色比例、寫實硬體畫面、畫面審查會把兒童教材感列為 major）——**尚未編譯驗證**。
+- Studio 自動製作的 AI 提示詞依風格切換（劇本開場、角色比例、寫實硬體畫面、畫面審查會把兒童教材感列為 major）。
 
 ### 新增：導演規劃與音訊
 - 導演規劃 `src/data/director/<集>.json`：每幕的鏡頭、模型、燈光、配樂情緒、音效時機與事實出處；`validate --check-acts` 對照動畫程式，`compile-audio` 產生混音規劃。
@@ -28,12 +30,14 @@
 - 渲染前檢查 VRAM、記憶體不足或 context 遺失時降低並行重試；報告含 VRAM 峰值與溫度。
 - `qa_cinematic.py`：規劃以外的畫面突跳、空白畫面、運動中的重複幀、音畫同步、模型結構、授權紀錄、VRAM、3D 比例；`qa_audio.py`：配音停頓、字幕同步、配樂音量與接點。
 
-### 安全（Studio，尚未驗證）
-- 資產同步改用安全的原子替換（先寫暫存檔再 rename，不先刪除目標）、路徑邊界與 symlink／junction 檢查、可中斷恢復的同步日誌與回滾；移除 `git commit --no-verify`。
+### 新增：3D／音訊資產包（`pikara-assets.pak`）
+- 模型、HDRI 與配樂音效庫（約 120 MB）不放進執行檔，而是一個所有平台共用的 release 檔；執行檔只內嵌每個資產的大小與 SHA-256，資產包內容不符的檔案一律不使用。
+- 透過 Create Your World 安裝時會一起下載、驗證並放在主程式旁邊（CYW 的「附屬資產」機制）；資產沒有變動的版本更新不會重新下載。手動安裝時，把它放在執行檔旁，或 `<資料夾>/assets/pikara-assets.pak`。
+- `PikaraScienceStudio asset-pack verify|status`：檢查已安裝的資產包。
 
-## v0.4.0-alpha — 候選版（尚未發布）
-
-> 跨平台、開始介面、八種語言。**這是 alpha**：新的六種影片語言（英、日、韓、德、法、西）都是「部分測試」——機器量測通過，尚未經母語者聽測；Linux 只有命令列；macOS 未簽章、未公證。完整測試紀錄：docs/COMPATIBILITY.md、docs/I18N_VIDEO_REPORT.md。
+### 安全
+- 製作管線與資產同步改用安全的原子替換（先寫暫存檔再 rename，不先刪除目標）、路徑邊界與 symlink／junction 檢查、可中斷恢復的同步日誌與回滾；移除 `git commit --no-verify`。
+- 交付影片時，複製不完整會停下來並保留原檔。
 
 ### 新增：跨平台（Windows、macOS、Linux）
 - 程式分成共用的 `crates/studio-core`（引擎：資料庫、佇列、自動製作、設定、驗證）、`studio-platform`（各平台差異）與 `studio-cli`；視窗版只剩視窗程式碼。
@@ -46,7 +50,7 @@
 ### 新增：開始介面（Home）與八種介面語言
 - 啟動後先到「開始介面」：最近的專案與影片、繼續上次的工作、環境狀態。
 - 介面支援 zh-TW、zh-CN、en-US、ja-JP、ko-KR、de-DE、fr-FR、es-ES，切換立即生效；zh-CN 由 OpenCC 產生，其他六種是**機器草稿**，尚未經母語者審閱。
-- 命令列說明與執行時的訊息（錯誤、進度、狀態）也使用介面語言（979 則訊息；`--json` 欄位維持 zh-TW 原文）。
+- 命令列說明與執行時的訊息（錯誤、進度、狀態）也使用介面語言（1036 則訊息；`--json` 欄位維持 zh-TW 原文）。
 
 ### 新增：六種影片語言（試驗）
 - 「新影片」可選英、日、韓、德、法、西文；每種語言有自己的旁白規則、語速、字幕斷句與 Whisper 語言，CosyVoice 3 使用跨語言模式。

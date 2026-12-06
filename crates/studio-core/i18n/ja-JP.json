@@ -726,6 +726,8 @@
   "用 Read 讀取：public/user/{0}/{1}": "Read で読み込み：public/user/{0}/{1}",
   "用 run-queue 或開著的 Studio 執行；完成後 out/preview/ 有 640×360 關鍵幀": "run-queue または起動中の Studio で実行します。完了すると out/preview/ に 640×360 のキーフレームが作成されます",
   "用法：agent task <製作ID> | agent done <製作ID> [--failed] [--note <文字>]": "使い方：agent task <制作ID> | agent done <制作ID> [--failed] [--note <テキスト>]",
+  "用法：asset-pack build --pipeline <管線資料夾> --out <檔案>": "使い方：asset-pack build --pipeline <パイプラインフォルダー> --out <ファイル>",
+  "用法：asset-pack build|verify|status": "使い方：asset-pack build|verify|status",
   "用法：config set <項目> <值>（例：config set perfMode eco）或 config set --json '{0}'": "使い方：config set <項目> <値>（例：config set perfMode eco）または config set --json '{0}'",
   "用法：project add <資料夾>": "使い方：project add <フォルダー>",
   "用法：project new --dest <新資料夾> --title <名稱> [--template <範本>]": "使い方：project new --dest <新しいフォルダー> --title <名前> [--template <テンプレート>]",

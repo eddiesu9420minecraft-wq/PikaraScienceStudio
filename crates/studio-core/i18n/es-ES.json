@@ -726,6 +726,8 @@
   "用 Read 讀取：public/user/{0}/{1}": "Leer con Read: public/user/{0}/{1}",
   "用 run-queue 或開著的 Studio 執行；完成後 out/preview/ 有 640×360 關鍵幀": "Lo ejecuta run-queue o Studio abierto; al terminar, out/preview/ contiene fotogramas clave de 640×360",
   "用法：agent task <製作ID> | agent done <製作ID> [--failed] [--note <文字>]": "Uso: agent task <ID de producción> | agent done <ID de producción> [--failed] [--note <texto>]",
+  "用法：asset-pack build --pipeline <管線資料夾> --out <檔案>": "Uso: asset-pack build --pipeline <carpeta del pipeline> --out <archivo>",
+  "用法：asset-pack build|verify|status": "Uso: asset-pack build|verify|status",
   "用法：config set <項目> <值>（例：config set perfMode eco）或 config set --json '{0}'": "Uso: config set <parámetro> <valor> (p. ej.: config set perfMode eco) o config set --json '{0}'",
   "用法：project add <資料夾>": "Uso: project add <carpeta>",
   "用法：project new --dest <新資料夾> --title <名稱> [--template <範本>]": "Uso: project new --dest <carpeta nueva> --title <nombre> [--template <plantilla>]",

@@ -91,7 +91,8 @@ pub fn build(pipeline: &Path, out: &Path) -> Result<Value, String> {
         offset += size;
     }
     let id = id_of(files.iter().map(|f| (f["path"].as_str().unwrap_or(""), f["size"].as_u64().unwrap_or(0), f["sha256"].as_str().unwrap_or(""))));
-    let index = json!({"version": 1, "id": id, "created": crate::util::now_iso(), "studioVersion": env!("CARGO_PKG_VERSION"), "files": files});
+    // deterministic: same assets -> byte-identical pack (same SHA-256), so an installer such as CYW does not download it again
+    let index = json!({"version": 1, "id": id, "files": files});
     let index_bytes = serde_json::to_vec(&index).map_err(|e| e.to_string())?;
     if let Some(d) = out.parent() {
         std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
@@ -365,6 +366,9 @@ mod tests {
         let r = build(&d, &pak).unwrap();
         // manifest.json / library.json are text (embedded), the user's library is never packed
         assert_eq!(r["files"], 4, "{r}");
+        // reproducible: the same assets give a byte-identical pack (an installer keeps it across app updates)
+        let again = build(&d, &d.join("out2").join(PACK_NAME)).unwrap();
+        assert_eq!(again["sha256"], r["sha256"]);
         let src = open(&pak).unwrap();
         let (size, sha) = file_sha(&d.join("public/assets/models/a.glb")).unwrap();
         assert!(src.has("public/assets/models/a.glb", size, &sha));

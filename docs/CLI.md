@@ -40,6 +40,7 @@ PikaraScienceStudio [--data <資料夾>] [--json] [--quiet] <指令> [選項]
 | `agent task <ID>` / `agent done <ID> [--failed] [--note 文字]` | 外部 AI Agent 介面（`--agent external`） |
 | `doctor [--project <資料夾>] [--gpu-tests]` | 環境檢查 |
 | `hardware` | 硬體、GPU、編碼器、裝置分配（唯讀，不開資料庫） |
+| `asset-pack status` / `asset-pack verify [--pak <檔案>]` | 3D／音訊資產包（`pikara-assets.pak`）：找到哪一個、是否和這個版本相符、逐檔重新計算 SHA-256（唯讀）。發布用：`asset-pack build --pipeline <管線資料夾> --out <檔案>` |
 | `config get [項目]` / `config set <項目> <值>` / `config set --json '<patch>'` / `config path` | 設定 |
 | `project list` / `project add <資料夾>` / `project new --dest <資料夾> --title <名稱>` | 專案 |
 | `version`（`--version`） | 版本、commit、平台 |
