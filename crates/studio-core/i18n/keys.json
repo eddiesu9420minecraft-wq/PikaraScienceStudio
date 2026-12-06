@@ -77,6 +77,12 @@
   ],
   "scope": "cli"
  },
+ " 等 {0} 個": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
  "# Pikara Studio v0.2.1：每部影片的素材、配音與成品、Sandbox、快取{0}": {
   "files": [
    "studio-core/src/layout.rs"
@@ -606,7 +612,13 @@
   ],
   "scope": "cli"
  },
- "Studio v{0}：更新管線腳本（{1} 個檔案）": {
+ "Studio v{0}：更新製作管線（{1} 個檔案）": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "Studio v{0}：更新製作管線（{1} 個檔案，其中 {2} 個資產）": {
   "files": [
    "studio-core/src/pipeline_sync.rs"
   ],
@@ -1033,6 +1045,24 @@
   ],
   "scope": "cli"
  },
+ "src/Root.tsx 沒有任何 import，無法自動註冊診斷用的 composition": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "src/Root.tsx 的 Diagnostics 資料夾沒有結尾標籤": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "src/Root.tsx 的結構與預期不同（找不到 Diagnostics 資料夾，也找不到最外層的 </>）": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
  "src/data/narration.json 裡沒有 {0} 這一集。請先在「劇本編輯」建立新集數。": {
   "files": [
    "studio-core/src/jobs/steps.rs"
@@ -1156,6 +1186,18 @@
  "{0} 不是 Pikara 影片專案（找不到 src/data/narration.json）": {
   "files": [
    "studio-core/src/layout.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 不是 Pikara 資產包（檔案太短）": {
+  "files": [
+   "studio-core/src/assetpack.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 不是 Pikara 資產包（檔頭不符）": {
+  "files": [
+   "studio-core/src/assetpack.rs"
   ],
   "scope": "core"
  },
@@ -1316,6 +1358,12 @@
   ],
   "scope": "core"
  },
+ "{0} 的內容與這個版本預期的不符（預期 {1}…，實際 {2}…）；資產包可能損毀或來自其他版本": {
+  "files": [
+   "studio-core/src/assetpack.rs"
+  ],
+  "scope": "core"
+ },
  "{0} 的旁白已經有 {1}，不會覆寫既有集數。請換一個 id。": {
   "files": [
    "studio-core/src/episodes.rs"
@@ -1328,9 +1376,21 @@
   ],
   "scope": "core"
  },
+ "{0} 的索引長度不正確（檔案可能不完整）": {
+  "files": [
+   "studio-core/src/assetpack.rs"
+  ],
+  "scope": "core"
+ },
  "{0} 缺少 sequences 物件": {
   "files": [
    "studio-core/src/episodes.rs"
+  ],
+  "scope": "core"
+ },
+ "{0} 這次同步已經回滾過了": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
   ],
   "scope": "core"
  },
@@ -1343,12 +1403,6 @@
  "{0} 項較長的禁止事項無法自動比對，已交給 AI 遵守、請人工確認": {
   "files": [
    "studio-core/src/content.rs"
-  ],
-  "scope": "cli"
- },
- "{0}/output 沒有影片": {
-  "files": [
-   "studio-core/src/autopilot/worktree.rs"
   ],
   "scope": "cli"
  },
@@ -1387,12 +1441,6 @@
    "studio-core/src/hardware/linux.rs"
   ],
   "scope": "core"
- },
- "{0}（ffprobe 讀不到有效的影像或長度）": {
-  "files": [
-   "studio-core/src/autopilot/worktree.rs"
-  ],
-  "scope": "cli"
  },
  "{0}（{1} 字元）": {
   "files": [
@@ -1442,11 +1490,11 @@
   ],
   "scope": "core"
  },
- "{0}（空檔案）": {
+ "{0}（資料夾）": {
   "files": [
-   "studio-core/src/autopilot/worktree.rs"
+   "studio-core/src/assetpack.rs"
   ],
-  "scope": "cli"
+  "scope": "core"
  },
  "{0}（軟體，{1} MiB）": {
   "files": [
@@ -1508,6 +1556,30 @@
   ],
   "scope": "cli"
  },
+ "⚠ 有 {0} 個 3D／音訊資產無法更新：找不到這個版本的資產包（{1}）。用到這些資產的工作可能失敗；請把 {2} 放到 {3}，或重新安裝 Studio。": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "⚠ 有 {0} 個檔案沒有更新：專案裡的路徑是連結（symlink／junction），Studio 不會透過連結寫入。第一個：{1}": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "⚠ 無法自動在 src/Root.tsx 註冊 3D 引擎的診斷畫面：{0}": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "⚠ 管線檔案已更新，但 git commit 沒有成功（專案的 hook 或設定拒絕）：{0}": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
  "✓ Agent 完成：{0}": {
   "files": [
    "studio-core/src/autopilot/mod.rs"
@@ -1543,6 +1615,12 @@
    "studio-core/src/autopilot/board.rs"
   ],
   "scope": "cli"
+ },
+ "「{0}」沒有上層資料夾": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
  },
  "「{0}」符合 {1} 個製作，請多打幾個字元": {
   "files": [
@@ -1610,16 +1688,16 @@
   ],
   "scope": "core"
  },
+ "上一次管線同步沒有完成（{0}）：已清除未寫完的暫存檔並接續完成，舊檔案備份在 {1}": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
  "上架資訊": {
   "files": [
    "studio-core/src/autopilot/config.rs",
    "studio-core/src/autopilot/plan.rs"
-  ],
-  "scope": "cli"
- },
- "上架資訊（*_PUBLISH_METADATA.md）": {
-  "files": [
-   "studio-core/src/autopilot/worktree.rs"
   ],
   "scope": "cli"
  },
@@ -1641,6 +1719,12 @@
   ],
   "scope": "core"
  },
+ "不安全的路徑「{0}」：{1}": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
  "不支援的影片語言：{0}": {
   "files": [
    "studio-core/src/jobs/steps.rs",
@@ -1659,6 +1743,12 @@
    "studio-core/src/jobs/steps.rs"
   ],
   "scope": "cli"
+ },
+ "不是相對的檔案路徑": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
  },
  "不沿用（完整重新渲染）": {
   "files": [
@@ -1720,7 +1810,7 @@
   ],
   "scope": "core"
  },
- "交付檢查失敗，不會標記為完成：{0}。檔案保留在 {1}/，修正後按「繼續」。": {
+ "交付 {0} 失敗：{1}": {
   "files": [
    "studio-core/src/autopilot/worktree.rs"
   ],
@@ -2251,6 +2341,24 @@
   ],
   "scope": "cli"
  },
+ "同步之後被修改過": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "含有反斜線、冒號或控制字元": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
+ "含有空白或「.」「..」的路徑段": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
  "品質檢查": {
   "files": [
    "studio-core/src/autopilot/board.rs",
@@ -2559,6 +2667,18 @@
   ],
   "scope": "core"
  },
+ "寫入 {0} 失敗（磁碟空間不足？）：{1}": {
+  "files": [
+   "studio-core/src/assetpack.rs"
+  ],
+  "scope": "core"
+ },
+ "寫入 {0} 失敗：{1}": {
+  "files": [
+   "studio-core/src/assetpack.rs"
+  ],
+  "scope": "core"
+ },
  "封面": {
   "files": [
    "studio-core/src/autopilot/config.rs"
@@ -2571,12 +2691,6 @@
   ],
   "scope": "core"
  },
- "封面（*_Thumbnail.png）": {
-  "files": [
-   "studio-core/src/autopilot/worktree.rs"
-  ],
-  "scope": "cli"
- },
  "專案 node_modules（Remotion）": {
   "files": [
    "studio-core/src/doctor.rs"
@@ -2588,12 +2702,6 @@
    "studio-core/src/doctor.rs"
   ],
   "scope": "core"
- },
- "專案已經有 {0}/output/{1}，內容不同，不會覆寫。請改名或移走後按「繼續」。": {
-  "files": [
-   "studio-core/src/autopilot/worktree.rs"
-  ],
-  "scope": "cli"
  },
  "專案已經有 {0}，內容不同，不會覆寫。請改名或移走後按「繼續」。": {
   "files": [
@@ -2823,7 +2931,13 @@
   ],
   "scope": "cli"
  },
- "已更新 {0} 個管線腳本（v{1}）": {
+ "已更新 {0} 個管線檔案、{1} 個 3D／音訊資產（v{2}）": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "已更新 {0} 個管線檔案（v{1}）": {
   "files": [
    "studio-core/src/pipeline_sync.rs"
   ],
@@ -3063,6 +3177,12 @@
   ],
   "scope": "core"
  },
+ "找不到 {0} 的同步紀錄": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
  "找不到 {0}（不是 Python 虛擬環境，或尚未安裝 CosyVoice）": {
   "files": [
    "studio-core/src/envfix.rs"
@@ -3129,6 +3249,12 @@
   ],
   "scope": "cli"
  },
+ "找不到要交付的影片 {0}（工作樹與專案都沒有）": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
+ },
  "找不到豆包 CLI（doubao）。安裝：npm install -g @bytedance/doubao-cli，再執行 doubao login": {
   "files": [
    "studio-core/src/jobs/steps.rs"
@@ -3146,6 +3272,54 @@
    "studio-cli/src/legacy.rs"
   ],
   "scope": "cli"
+ },
+ "拒絕取代 {0}：它是資料夾": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
+ "拒絕取代 {0}：它是連結": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
+ "拒絕寫入 {0}：它是連結": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "拒絕寫入「{0}」：「{1}」不是一般的資料夾": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
+ "拒絕寫入「{0}」：「{1}」不是資料夾": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
+ "拒絕寫入「{0}」：實際位置 {1} 不在專案資料夾 {2} 裡": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
+ "拒絕寫入「{0}」：專案裡的「{1}」是連結（symlink／junction），它可能指向專案以外的位置。請把它換成一般的資料夾或檔案。": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
+ "拒絕寫入「{0}」：這個位置是一個資料夾": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
  },
  "指定章節數": {
   "files": [
@@ -3238,12 +3412,6 @@
   ],
   "scope": "cli"
  },
- "整理 {0} 失敗：{1}": {
-  "files": [
-   "studio-core/src/autopilot/worktree.rs"
-  ],
-  "scope": "cli"
- },
  "文字": {
   "files": [
    "studio-core/src/assets.rs"
@@ -3315,6 +3483,12 @@
    "studio-core/src/content.rs"
   ],
   "scope": "cli"
+ },
+ "是空的": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
  },
  "時間軸": {
   "files": [
@@ -3479,6 +3653,12 @@
   ],
   "scope": "core"
  },
+ "檔案已不存在": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
  "檢查發生內部錯誤（已略過）": {
   "files": [
    "studio-core/src/doctor.rs"
@@ -3533,6 +3713,12 @@
   ],
   "scope": "core"
  },
+ "沒有備份": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
  "沒有內顯：介面使用渲染沒有用到的 GPU": {
   "files": [
    "studio-core/src/hardware/selector.rs"
@@ -3550,6 +3736,12 @@
    "studio-core/src/autopilot/worktree.rs"
   ],
   "scope": "cli"
+ },
+ "沒有可以回滾的同步紀錄": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
  },
  "沒有可用的 CUDA，使用 CPU（較慢）": {
   "files": [
@@ -3824,9 +4016,15 @@
   ],
   "scope": "cli"
  },
- "無法備份 {0}：{1}": {
+ "無法保存同步紀錄：{0}": {
   "files": [
    "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
+ "無法備份 {0}：{1}": {
+  "files": [
+   "studio-core/src/safefs.rs"
   ],
   "scope": "core"
  },
@@ -3845,6 +4043,13 @@
  },
  "無法寫入 {0}：{1}": {
   "files": [
+   "studio-core/src/assetpack.rs",
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
+ "無法寫入同步紀錄：{0}": {
+  "files": [
    "studio-core/src/pipeline_sync.rs"
   ],
   "scope": "core"
@@ -3857,11 +4062,20 @@
  },
  "無法建立 {0}：{1}": {
   "files": [
+   "studio-core/src/assetpack.rs",
+   "studio-core/src/autopilot/worktree.rs",
    "studio-core/src/layout.rs",
    "studio-core/src/pipeline.rs",
+   "studio-core/src/safefs.rs",
    "studio-core/src/scaffold.rs"
   ],
   "scope": "cli"
+ },
+ "無法建立同步紀錄 {0}：{1}": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
  },
  "無法建立暫存資料夾 {0}": {
   "files": [
@@ -3887,9 +4101,21 @@
   ],
   "scope": "cli"
  },
- "無法更新 {0}：{1}": {
+ "無法更新 {0}（原本的檔案沒有變動）：{1}": {
   "files": [
-   "studio-core/src/pipeline_sync.rs"
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
+ "無法檢查 {0}：{1}": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
+ "無法檢查「{0}」：{1}": {
+  "files": [
+   "studio-core/src/safefs.rs"
   ],
   "scope": "core"
  },
@@ -3898,6 +4124,13 @@
    "studio-core/src/autopilot/board.rs"
   ],
   "scope": "cli"
+ },
+ "無法移除 {0}：{1}": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs",
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
  },
  "無法移除目錄連結 {0}：{1}": {
   "files": [
@@ -3917,6 +4150,18 @@
   ],
   "scope": "core"
  },
+ "無法解析 {0}：{1}": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
+ "無法解析專案資料夾 {0}：{1}": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
+ },
  "無法試算畫面沿用：{0}": {
   "files": [
    "studio-core/src/rerender.rs"
@@ -3925,9 +4170,16 @@
  },
  "無法讀取 {0}：{1}": {
   "files": [
+   "studio-core/src/assetpack.rs",
    "studio-core/src/scaffold.rs"
   ],
   "scope": "cli"
+ },
+ "無法還原 {0}：{1}": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
  },
  "無法開啟 Studio 資料庫：{0}": {
   "files": [
@@ -3935,6 +4187,18 @@
    "studio-cli/src/lib.rs"
   ],
   "scope": "cli"
+ },
+ "無法開啟資產包 {0}：{1}": {
+  "files": [
+   "studio-core/src/assetpack.rs"
+  ],
+  "scope": "core"
+ },
+ "無法開啟資產包：{0}": {
+  "files": [
+   "studio-core/src/assetpack.rs"
+  ],
+  "scope": "core"
  },
  "無驅動": {
   "files": [
@@ -4272,12 +4536,6 @@
   ],
   "scope": "core"
  },
- "移動 {0} 失敗：{1}": {
-  "files": [
-   "studio-core/src/autopilot/worktree.rs"
-  ],
-  "scope": "cli"
- },
  "第 {0} 個場景標題有繁體字：{1}": {
   "files": [
    "studio-core/src/content.rs"
@@ -4313,12 +4571,6 @@
    "studio-core/src/autopilot/board.rs"
   ],
   "scope": "cli"
- },
- "管線腳本已是最新": {
-  "files": [
-   "studio-core/src/pipeline_sync.rs"
-  ],
-  "scope": "core"
  },
  "管線腳本沒有更新：{0}": {
   "files": [
@@ -4870,6 +5122,12 @@
   ],
   "scope": "cli"
  },
+ "製作管線已是最新": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
  "製作要求：{0} 項通過、{1} 項警告、{2} 項失敗": {
   "files": [
    "studio-core/src/content.rs"
@@ -4899,6 +5157,12 @@
    "studio-core/src/layout.rs"
   ],
   "scope": "core"
+ },
+ "複製 {0} 不完整（{1}／{2} 位元組），請確認磁碟空間後按「繼續」。": {
+  "files": [
+   "studio-core/src/autopilot/worktree.rs"
+  ],
+  "scope": "cli"
  },
  "複製 {0} 失敗：{1}": {
   "files": [
@@ -5170,7 +5434,14 @@
  },
  "讀取 {0} 失敗：{1}": {
   "files": [
+   "studio-core/src/assetpack.rs",
    "studio-core/src/narration.rs"
+  ],
+  "scope": "core"
+ },
+ "讀取資產包索引失敗：{0}": {
+  "files": [
+   "studio-core/src/assetpack.rs"
   ],
   "scope": "core"
  },
@@ -5228,11 +5499,41 @@
   ],
   "scope": "cli"
  },
+ "資產包不完整：{0} 超出檔案結尾（下載可能中斷）": {
+  "files": [
+   "studio-core/src/assetpack.rs"
+  ],
+  "scope": "core"
+ },
+ "資產包索引不是有效的 JSON：{0}": {
+  "files": [
+   "studio-core/src/assetpack.rs"
+  ],
+  "scope": "core"
+ },
+ "資產包索引缺少欄位": {
+  "files": [
+   "studio-core/src/assetpack.rs"
+  ],
+  "scope": "core"
+ },
+ "資產包裡沒有 {0}": {
+  "files": [
+   "studio-core/src/assetpack.rs"
+  ],
+  "scope": "core"
+ },
  "超過時間上限 {0} 分鐘，已停止。完成的部分保留在工作樹中，可調整上限後按「繼續」。": {
   "files": [
    "studio-core/src/autopilot/mod.rs"
   ],
   "scope": "cli"
+ },
+ "路徑段以句點或空白結尾": {
+  "files": [
+   "studio-core/src/safefs.rs"
+  ],
+  "scope": "core"
  },
  "軟體": {
   "files": [
@@ -5294,6 +5595,12 @@
   ],
   "scope": "core"
  },
+ "這個專案的製作管線比目前的 Studio（v{0}）舊，還有 {1} 個檔案要更新，但另一個工作正在這個資料夾執行，無法安全更新。請等該工作結束後按「重試」。": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
  "這個製作沒有對應的專案": {
   "files": [
    "studio-cli/src/lib.rs"
@@ -5329,6 +5636,12 @@
    "studio-core/src/content.rs"
   ],
   "scope": "cli"
+ },
+ "這次同步有一個 git commit；需要時用 git revert 還原它（Studio 不會改寫歷史）": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
  },
  "這次製作沒有工作樹（已完成或已捨棄），無法預覽": {
   "files": [
@@ -5805,6 +6118,12 @@
   ],
   "scope": "cli"
  },
+ "（測試）同步在寫入 {0} 個檔案後中斷": {
+  "files": [
+   "studio-core/src/pipeline_sync.rs"
+  ],
+  "scope": "core"
+ },
  "（無）": {
   "files": [
    "studio-core/src/scaffold.rs"
@@ -5889,7 +6208,7 @@
   ],
   "scope": "cli"
  },
- "；保留你修改過的：{0}": {
+ "；保留你修改過的：{0}{1}": {
   "files": [
    "studio-core/src/pipeline_sync.rs"
   ],
