@@ -177,22 +177,23 @@ pub(crate) fn deliver(root: &Path, wt: &Path, p: &Production) -> Result<(Vec<Str
     for s in crate::layout::SUBDIRS {
         let _ = std::fs::create_dir_all(wv.join(s));
     }
-    let mut videos = vec![];
     for e in std::fs::read_dir(wt).map_err(|e| e.to_string())?.flatten() {
         let name = e.file_name().to_string_lossy().to_string();
         if !e.path().is_file() || !re.is_match(&name) {
             continue;
         }
         let dst = wv.join(crate::layout::subdir_for(&name)).join(&name);
-        if name.ends_with(".mp4") {
-            videos.push(name.clone());
-        }
         if !dst.exists() {
             std::fs::rename(e.path(), &dst).or_else(|_| std::fs::copy(e.path(), &dst).map(|_| ())).map_err(|x| format!("整理 {name} 失敗：{x}"))?;
         } else {
             let _ = std::fs::remove_file(e.path());
         }
     }
+    // Every finished video of this episode in the worktree's video folder. This used to be "the videos this run moved
+    // out of the worktree root": when an earlier step, or an earlier delivery attempt that stopped later, had already
+    // sorted the video into <video folder>/output, the list was empty, nothing reached the project, and every retry
+    // failed the same way with「output 沒有影片」(EP20, 2026-12-03).
+    let videos = sorted_videos(&wv.join("output"), &re);
     write_script_files(wt, &wv.join("script"), &p.episode, cn_tree);
     let _ = std::fs::copy(wt.join("out/auto/BRIEF.md"), wv.join("BRIEF.md"));
     if wt.join("out/auto/ASSETS.md").exists() {
@@ -222,16 +223,7 @@ pub(crate) fn deliver(root: &Path, wt: &Path, p: &Production) -> Result<(Vec<Str
     }
     // 2. formal: videos to the project's video folder (ignored by git), then commit + merge the text outputs
     for name in &videos {
-        let (a, b) = (wv.join("output").join(name), rv.join("output").join(name));
-        std::fs::create_dir_all(b.parent().unwrap()).map_err(|e| e.to_string())?;
-        if b.exists() {
-            let same = std::fs::metadata(&a).ok().zip(std::fs::metadata(&b).ok()).map(|(x, y)| x.len() == y.len()).unwrap_or(false);
-            if !same {
-                return Err(format!("專案已經有 {vrel}/output/{name}，內容不同，不會覆寫。請改名或移走後按「繼續」。"));
-            }
-            continue;
-        }
-        std::fs::rename(&a, &b).or_else(|_| std::fs::copy(&a, &b).map(|_| ())).map_err(|x| format!("移動 {name} 失敗：{x}"))?;
+        deliver_video(&wv.join("output").join(name), &rv.join("output").join(name), &format!("{vrel}/output/{name}"))?;
     }
     link_binaries(&rv);
     checkpoint(wt, &format!("auto({E}): 交付 {}", p.config.topic.chars().take(40).collect::<String>()));
@@ -278,6 +270,107 @@ pub(crate) fn deliver(root: &Path, wt: &Path, p: &Production) -> Result<(Vec<Str
     }
     let all = verified_outputs(root, &vrel, p)?;
     Ok((all.clone(), true, format!("已合併 {br}，成品在 {vrel}/：{}", all.join("、"))))
+}
+
+/// The episode's finished videos in a video folder's `output` (sorted; only names matching the episode pattern).
+pub(crate) fn sorted_videos(output: &Path, re: &Regex) -> Vec<String> {
+    let mut v: Vec<String> = std::fs::read_dir(output)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|e| e.path().is_file())
+        .map(|e| e.file_name().to_string_lossy().to_string())
+        .filter(|n| n.to_ascii_lowercase().ends_with(".mp4") && re.is_match(n))
+        .collect();
+    v.sort();
+    v
+}
+
+/// Put one finished video (`a`, in the worktree) into the project (`b`). Safe to repeat:
+/// - already in the project and the worktree copy is gone (an earlier attempt delivered it) → nothing to do;
+/// - in both places with the same size → nothing to do; a different size is never overwritten;
+/// - only in the worktree → hard link (same volume: instant, no extra space) or copy to `<name>.part` and rename,
+///   so the project never shows a half-written video. The worktree's file stays where it is: a later step that fails
+///   cannot lose the video, and the next attempt finds the same state.
+pub(crate) fn deliver_video(a: &Path, b: &Path, label: &str) -> Result<&'static str, String> {
+    let size = |p: &Path| std::fs::metadata(p).ok().filter(|m| m.is_file()).map(|m| m.len());
+    match (size(a), size(b)) {
+        (None, None) => Err(format!("找不到要交付的影片 {label}（工作樹與專案都沒有）")),
+        (None, Some(_)) => Ok("already-delivered"),
+        (Some(x), Some(y)) if x == y => Ok("already-delivered"),
+        (Some(_), Some(_)) => Err(format!("專案已經有 {label}，內容不同，不會覆寫。請改名或移走後按「繼續」。")),
+        (Some(x), None) => {
+            if let Some(d) = b.parent() {
+                std::fs::create_dir_all(d).map_err(|e| format!("無法建立 {}：{e}", d.display()))?;
+            }
+            if std::fs::hard_link(a, b).is_ok() {
+                return Ok("linked");
+            }
+            let part = b.with_file_name(format!("{}.part", b.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
+            let copied = std::fs::copy(a, &part).map_err(|e| format!("複製 {label} 失敗：{e}"));
+            match copied {
+                Ok(n) if n == x => std::fs::rename(&part, b).map(|_| "copied").map_err(|e| format!("交付 {label} 失敗：{e}")),
+                Ok(n) => {
+                    let _ = std::fs::remove_file(&part);
+                    Err(format!("複製 {label} 不完整（{n}／{x} 位元組），請確認磁碟空間後按「繼續」。"))
+                }
+                Err(e) => {
+                    let _ = std::fs::remove_file(&part);
+                    Err(e)
+                }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod deliver_video_tests {
+    use super::*;
+
+    fn tmp(name: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("pikara-deliver-{name}-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    #[test]
+    fn videos_already_sorted_into_the_video_folder_are_found() {
+        let d = tmp("sorted");
+        let out = d.join("projects/EP20/output");
+        std::fs::create_dir_all(&out).unwrap();
+        for n in ["EP20_Bilibili_zh-CN.mp4", "EP20_Final.mp4", "EP21_Final.mp4", "EP20_notes.txt", "EP20_Final.mp4.part"] {
+            std::fs::write(out.join(n), b"x").unwrap();
+        }
+        let re = Regex::new(r"^EP20(_.*)?\.(mp4|srt|png|md)$").unwrap();
+        assert_eq!(sorted_videos(&out, &re), ["EP20_Bilibili_zh-CN.mp4", "EP20_Final.mp4"]);
+        assert!(sorted_videos(&d.join("missing"), &re).is_empty());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn delivering_a_video_is_idempotent_and_never_destroys_anything() {
+        let d = tmp("idem");
+        let (a, b) = (d.join("wt/output/EP20_Final.mp4"), d.join("project/output/EP20_Final.mp4"));
+        std::fs::create_dir_all(a.parent().unwrap()).unwrap();
+        std::fs::write(&a, b"video bytes").unwrap();
+        // first delivery: the project gets it, the worktree keeps its copy
+        assert!(["linked", "copied"].contains(&deliver_video(&a, &b, "x").unwrap()));
+        assert_eq!(std::fs::read(&b).unwrap(), b"video bytes");
+        assert!(a.is_file() && !b.with_file_name("EP20_Final.mp4.part").exists());
+        // retry with both present, and retry after the worktree copy is gone (old versions moved it): both fine
+        assert_eq!(deliver_video(&a, &b, "x").unwrap(), "already-delivered");
+        std::fs::remove_file(&a).unwrap();
+        assert_eq!(deliver_video(&a, &b, "x").unwrap(), "already-delivered");
+        assert_eq!(std::fs::read(&b).unwrap(), b"video bytes");
+        // a different video already in the project is never overwritten
+        std::fs::write(&a, b"another, longer render").unwrap();
+        assert!(deliver_video(&a, &b, "x").unwrap_err().contains("不會覆寫"));
+        assert_eq!(std::fs::read(&b).unwrap(), b"video bytes");
+        // nothing anywhere → a clear error instead of a silent success
+        let (c, e) = (d.join("wt/output/none.mp4"), d.join("project/output/none.mp4"));
+        assert!(deliver_video(&c, &e, "x").unwrap_err().contains("找不到"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
 }
 
 /// The delivered files, after checking they are really there and usable — a production is only marked done when
