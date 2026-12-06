@@ -26,7 +26,9 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: studio/app/src-tauri -> target
+          workspaces: |
+            studio/app/src-tauri -> target
+            crates -> target
 
       - name: Install frontend/CLI dependencies
         working-directory: studio/app
@@ -36,7 +38,25 @@ jobs:
         working-directory: studio/app
         run: node scripts/check-ui.mjs
 
-      - name: Rust unit tests
+      - name: UI translations (8 languages; registry, placeholders, Home / shell complete; coverage report)
+        working-directory: studio/app
+        run: node scripts/check-i18n.mjs --strict
+
+      - name: Runtime-message catalogs (Rust CLI/core; keys.json fresh, placeholders kept, coverage report)
+        run: python crates/studio-core/i18n/extract.py --check
+
+      - name: zh-CN table matches the source (OpenCC)
+        working-directory: studio/app
+        run: |
+          python -m pip install --quiet opencc==1.4.2
+          python src/i18n/gen_cn.py
+          git diff --exit-code -- src/i18n/zh-CN.js
+
+      - name: Engine + CLI tests (crates/studio-core, studio-platform, studio-cli)
+        working-directory: crates
+        run: cargo test --release --workspace
+
+      - name: GUI crate tests
         working-directory: studio/app/src-tauri
         run: cargo test --release
 

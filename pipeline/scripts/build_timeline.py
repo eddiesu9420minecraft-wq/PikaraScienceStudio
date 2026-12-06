@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -49,6 +50,8 @@ ESTIMATE = "--estimate" in sys.argv
 # 使用者的語速設定（0.9／1.0／1.1／1.2）乘在正常語速上：PIKARA_VOICE_TEMPO 或 --voice-tempo。
 NORMAL_CPS = {"src_cn": 4.4}
 VOICE_TEMPO = float(_arg("--voice-tempo", os.environ.get("PIKARA_VOICE_TEMPO", "1.0")) or 1.0)
+# narration flow copies (_flow/<line>.wav from the voice stage); PIKARA_VOICE_FLOW=0 plays the original files
+FLOW = os.environ.get("PIKARA_VOICE_FLOW", "1") != "0"
 _ncps = _arg("--normal-cps")
 NORMAL = float(_ncps) if _ncps else NORMAL_CPS.get(_arg("--src", "src"))
 
@@ -136,8 +139,10 @@ def char_times(speak: str, boundaries: list[dict], duration: float) -> list[tupl
     return times  # type: ignore[return-value]
 
 
-LANG_EN = os.environ.get("PIKARA_LANG", "zh").lower().startswith("en")
-MAX_CUE_EN = 46  # 英文：不含空白的字母數（約 8–9 個單字、一行）
+# 旁白語言（PIKARA_LANG，BCP-47）：以空白分詞的語言（英、德、法、西、韓）走「單字」斷句；中文、日文走標點斷句
+_VL = os.environ.get("PIKARA_LANG", "zh").lower()
+LANG_EN = bool(_VL) and not _VL.startswith("zh") and not _VL.startswith("ja")
+MAX_CUE_EN = 24 if _VL.startswith("ko") else 46  # 不含空白的字母數：拉丁字母約 8–9 個單字一行；韓文 24 個音節
 
 
 def split_cues(text: str) -> list[str]:
@@ -157,6 +162,13 @@ def split_cues(text: str) -> list[str]:
                 cur = ""
         if cur.strip():
             cues_en.append(cur.strip())
+        # no orphan word at the end of a sentence (measured: "différente." alone on screen): a short trailing cue is
+        # rebalanced with the one before it, splitting their words where both halves are closest in length
+        k = len(cues_en) - 1
+        if k >= 1 and len(norm(cues_en[k])) < MAX_CUE_EN // 3 and not re.search(r"[.?!;:]\s*$", cues_en[k - 1]):
+            words = (cues_en[k - 1] + " " + cues_en[k]).split()
+            cut = min(range(1, len(words)), key=lambda i: abs(len(norm(" ".join(words[:i]))) - len(norm(" ".join(words[i:])))))
+            cues_en[k - 1:] = [" ".join(words[:cut]), " ".join(words[cut:])]
         return [re.sub(r"[,;:]$", "", c).strip() for c in cues_en]
     parts = re.findall(r"[^，。？！；：、]+[，。？！；：、]?", text)
     cues: list[str] = []
@@ -173,6 +185,33 @@ def split_cues(text: str) -> list[str]:
     return [re.sub(r"[，、；：]$", "", c).strip() for c in cues]
 
 
+# 語音結束到下一句語音開始的目標靜音（秒），依這一句結尾的標點。複本本身在頭尾各留了一小段緩衝
+# （voice_flow.LEAD 0.04 s、TRAIL 0.12 s），這裡扣掉，讓「聽到的」間隔等於目標值。
+# 逗號：一句話還沒說完，只是換到下一個音檔——聽到的間隔要和句子裡面的逗號一樣短（120–180 ms），不能因為剛好
+# 切成兩個音檔就多停一拍。音檔自己的緩衝（0.16 s）已經在這個範圍內，所以逗號結尾的句子後面不再另外加靜音。
+GAP_TARGET = {"comma": 0.15, "stop": 0.55, "ask": 0.60, "trail": 0.75, "none": 0.32}
+CLIP_PADDING = 0.04 + 0.12
+SPEAKER_CHANGE = 0.12
+
+
+def punct_pause(subtitle: str, speaker_changes: bool = False) -> float:
+    """這一句之後要加的停頓（不含音檔自己的緩衝）。逗號類最短、句號較長、問句與驚嘆句再長一點、刪節號最長。"""
+    t = re.sub(r"[\s「」『』（）()\"“”’']+$", "", subtitle or "")
+    last = t[-1:] if t else ""
+    if t.endswith(("……", "…", "——", "—")):
+        kind = "trail"
+    elif last in "，、；：,;:":
+        kind = "comma"
+    elif last in "？！?!":
+        kind = "ask"
+    elif last in "。.":
+        kind = "stop"
+    else:
+        kind = "none"
+    gap = GAP_TARGET[kind] + (SPEAKER_CHANGE if speaker_changes else 0.0)
+    return round(max(0.0, gap - CLIP_PADDING), 3)
+
+
 def build(seq_id: str, seq: dict, data: dict) -> dict:
     fps = data["fps"]
     engine = seq.get("voiceEngine", "edge")
@@ -181,7 +220,19 @@ def build(seq_id: str, seq: dict, data: dict) -> dict:
     VO_DIR = ROOT / VOICE_DIR_OVERRIDE if VOICE_DIR_OVERRIDE else VO_DIRS[engine]
     print(f"[{seq_id}] 旁白來源：{engine}（{VO_DIR.relative_to(ROOT).as_posix()}）")
     d = {**data["defaults"], **{k: v for k, v in seq.items() if k in data["defaults"]}}
-    raw = [(ln["subtitle"], ffprobe_duration(VO_DIR / seq_id / f"{ln['id']}.mp3")) for sc in seq["scenes"] for ln in sc["lines"]
+    # 語速只量「真的在說話」的部分：每句音檔開頭有 0.02–1.3 秒、結尾約 0.13 秒的靜音（voice_flow 已量測並記在 .json），
+    # 把它們算進長度會讓語速被低估，於是整集被多加速一截來「補」這些靜音。沒有量測紀錄的句子照舊用整個檔案的長度。
+    def _speech_seconds(mp3: Path) -> float:
+        dur = ffprobe_duration(mp3)
+        try:
+            fl = json.loads(mp3.with_suffix(".json").read_text(encoding="utf-8")).get("flow") or {}
+            if FLOW and "lead" in fl and "trail" in fl:
+                return max(0.3, dur - float(fl["lead"]) - float(fl["trail"]))
+        except (OSError, ValueError):
+            pass
+        return dur
+
+    raw = [(ln["subtitle"], _speech_seconds(VO_DIR / seq_id / f"{ln['id']}.mp3")) for sc in seq["scenes"] for ln in sc["lines"]
            if (VO_DIR / seq_id / f"{ln['id']}.mp3").exists()]
     vt = episode_tempo(raw, NORMAL, VOICE_TEMPO)
     tempo = vt["tempo"]
@@ -211,6 +262,17 @@ def build(seq_id: str, seq: dict, data: dict) -> dict:
             else:
                 meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else {}
             src_mp3 = mp3
+            used_flow = False
+            # narration flow copy (voice stage, voice_flow.py): play it while it still belongs to this .mp3
+            fl = meta.get("flow") or {}
+            fpath = mp3.parent / "_flow" / f"{mp3.stem}.wav"
+            if FLOW and mp3.exists() and fl.get("sourceSha") and fpath.exists():
+                if hashlib.sha256(mp3.read_bytes()).hexdigest()[:16] == fl["sourceSha"]:
+                    mp3 = fpath
+                    used_flow = True
+                    meta = {**meta, "boundaries": fl.get("boundaries") or []}
+                else:
+                    warnings.append(f"{line['id']}：旁白順暢化的複本是舊音檔的，這次使用原始音檔（重新執行配音步驟會更新）")
             if mp3.exists() and abs(tempo - 1) >= 1e-3:
                 mp3 = ensure_tempo(mp3, tempo)  # 從原始檔產生（或取快取），不會對已調速的檔案再套一次
             if mp3.exists():
@@ -222,7 +284,14 @@ def build(seq_id: str, seq: dict, data: dict) -> dict:
                 bnd = [{**b, "start": b["start"] / tempo, "end": b["end"] / tempo} for b in bnd]
             if not bnd:
                 warnings.append(f"{line['id']}：沒有時間邊界，字幕與錨點以字數比例估算")
-            ct = char_times(speak, bnd, dur)
+            if meta.get("boundaryText") == "subtitle" and norm(speak) != norm(line["subtitle"]):
+                # word times were aligned to the subtitle (Japanese: katakana speak, kanji subtitle): map them to
+                # speak characters proportionally, so anchors in speak and the subtitle cues both get real times
+                ct_sub = char_times(line["subtitle"], bnd, dur)
+                ns = len(norm(speak))
+                ct = [ct_sub[min(len(ct_sub) - 1, i * len(ct_sub) // max(1, ns))] for i in range(ns)] if ct_sub else char_times(speak, [], dur)
+            else:
+                ct = char_times(speak, bnd, dur)
             n_speak = len(norm(speak))
             same = norm(speak) == norm(line["subtitle"])
 
@@ -267,10 +336,22 @@ def build(seq_id: str, seq: dict, data: dict) -> dict:
             last_line = li == len(scene["lines"]) - 1
             if last_line:
                 span["voiceEnd"] = round(t + dur, 3)
-            pause = line.get("pauseAfter", d["sceneGap"] if last_line else d["pauseAfter"])
+            # 句間間隔：腳本明確寫的 pauseAfter 優先；幕的最後一句用 sceneGap。其餘的句子，如果播放的是裁掉頭尾靜音的
+            # 複本（voice_flow），就依這一句結尾的標點安排自然的間隔，而不是每句固定同一個數字（見 punct_pause）。
+            if "pauseAfter" in line:
+                pause = line["pauseAfter"]
+            elif last_line:
+                pause = d["sceneGap"]
+            elif used_flow and d.get("pauseByPunctuation", True):
+                nxt = scene["lines"][li + 1]
+                pause = punct_pause(line["subtitle"], line.get("speaker") != nxt.get("speaker"))
+            else:
+                pause = d["pauseAfter"]
             if last_line:
                 span["gapAfter"] = pause
-            t = snap(t + dur + pause)
+            # 幕與幕的交界對齊 0.1 秒格點（場景級增量渲染需要）；幕內的句子只對齊到影格，
+            # 否則每一句後面都會被格點多加 0–0.1 秒，短停頓（逗號 0.15 秒）就不準了。
+            t = snap(t + dur + pause) if (last_line or not used_flow) else round((t + dur + pause) * fps) / fps
         scene_spans.append(span)
     total = snap(t - (pause if lines_out else 0) + d["tail"])
     # 每一幕的畫面範圍：在兩幕之間的停頓正中間切開（第一幕從 0、最後一幕到結尾）。

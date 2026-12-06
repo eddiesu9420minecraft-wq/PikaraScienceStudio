@@ -1,0 +1,169 @@
+{
+  "_comment": "Fixed A/B test set for comparing TTS backends (docs/MACOS.md §3). Same texts, same reference voice, every candidate. Never edit an id's text after results exist — add a new id instead.",
+  "zh-TW": [
+    {
+      "id": "tw-short",
+      "text": "什麼？"
+    },
+    {
+      "id": "tw-accent",
+      "text": "欸，你有沒有發現，手機用久了會越來越燙？這其實跟晶片裡面的電流有關係喔。"
+    },
+    {
+      "id": "tw-terms",
+      "text": "為什麼 GPU 不能取代 CPU？CUDA 是 NVIDIA 推出的平行運算平台，而 Transformer 模型最吃的就是矩陣乘法。"
+    },
+    {
+      "id": "tw-numbers",
+      "text": "這顆晶片有 160 億個電晶體，時脈 3.5 GHz，功耗大約 15 瓦，比十年前快了 20 倍以上。"
+    },
+    {
+      "id": "tw-math",
+      "text": "一秒鐘做 10 的 12 次方次運算，也就是 1 TFLOPS；如果 x 加 y 等於 7，而 x 減 y 等於 1，那 x 就是 4。"
+    },
+    {
+      "id": "tw-units",
+      "text": "光速大約是每秒 30 萬公里，聲音在空氣中每秒只走 343 公尺，溫度是攝氏 25 度。"
+    },
+    {
+      "id": "tw-mixed",
+      "text": "打開 Settings，選 Performance mode，再按下 Start，整個 pipeline 就會自動跑起來。"
+    },
+    {
+      "id": "tw-long",
+      "text": "1946 年，ENIAC 在美國賓州大學啟用。它重達 27 噸，占地超過 160 平方公尺，用了將近一萬八千支真空管。每當一支真空管燒壞，工程師就得在整排機櫃之間找出是哪一支出了問題。即使如此，它每秒仍然能做五千次加法，比當時最快的人工計算快上幾千倍。今天你口袋裡的手機，運算速度大約是它的一兆倍，卻只需要一顆小小的電池。"
+    }
+  ],
+  "zh-CN": [
+    {
+      "id": "cn-terms",
+      "text": "为什么 GPU 不能取代 CPU？CUDA 是 NVIDIA 推出的并行计算平台，而 Transformer 模型最依赖的就是矩阵乘法。"
+    },
+    {
+      "id": "cn-numbers",
+      "text": "这颗芯片有 160 亿个晶体管，主频 3.5 GHz，功耗大约 15 瓦。"
+    },
+    {
+      "id": "cn-mixed",
+      "text": "打开 Settings，选择 Performance mode，再点击 Start，整个 pipeline 就会自动运行。"
+    }
+  ],
+  "en-US": [
+    {
+      "id": "en-short",
+      "text": "Why is the sky blue?"
+    },
+    {
+      "id": "en-sci",
+      "text": "Sunlight looks white, but it is actually a mixture of every color of light, and each color has a different wavelength."
+    },
+    {
+      "id": "en-numbers",
+      "text": "This chip has 16 billion transistors, runs at 3.5 gigahertz, and uses about 15 watts of power."
+    }
+  ],
+  "ja-JP": [
+    {
+      "id": "ja-short",
+      "text": "空はなぜ青いのでしょうか？"
+    },
+    {
+      "id": "ja-sci",
+      "text": "太陽の光は白く見えますが、実はさまざまな色の光が混ざっていて、色ごとに波長が違います。"
+    },
+    {
+      "id": "ja-numbers",
+      "text": "このチップには160億個のトランジスタがあり、動作周波数は3.5ギガヘルツ、消費電力は約15ワットです。"
+    }
+  ],
+  "ko-KR": [
+    {
+      "id": "ko-short",
+      "text": "하늘은 왜 파란색일까요?"
+    },
+    {
+      "id": "ko-sci",
+      "text": "햇빛은 하얗게 보이지만, 사실 여러 가지 색의 빛이 섞여 있고 색마다 파장이 다릅니다."
+    },
+    {
+      "id": "ko-numbers",
+      "text": "이 칩에는 160억 개의 트랜지스터가 있고, 동작 주파수는 3.5기가헤르츠, 소비 전력은 약 15와트입니다."
+    }
+  ],
+  "de-DE": [
+    {
+      "id": "de-short",
+      "text": "Warum ist der Himmel blau?"
+    },
+    {
+      "id": "de-sci",
+      "text": "Sonnenlicht wirkt weiß, ist aber in Wirklichkeit eine Mischung aus allen Farben, und jede Farbe hat eine andere Wellenlänge."
+    },
+    {
+      "id": "de-numbers",
+      "text": "Dieser Chip hat 16 Milliarden Transistoren, läuft mit 3,5 Gigahertz und verbraucht etwa 15 Watt."
+    }
+  ],
+  "fr-FR": [
+    {
+      "id": "fr-short",
+      "text": "Pourquoi le ciel est-il bleu ?"
+    },
+    {
+      "id": "fr-sci",
+      "text": "La lumière du soleil paraît blanche, mais c'est en réalité un mélange de toutes les couleurs, et chaque couleur a une longueur d'onde différente."
+    },
+    {
+      "id": "fr-numbers",
+      "text": "Cette puce compte 16 milliards de transistors, fonctionne à 3,5 gigahertz et consomme environ 15 watts."
+    }
+  ],
+  "es-ES": [
+    {
+      "id": "es-short",
+      "text": "¿Por qué el cielo es azul?"
+    },
+    {
+      "id": "es-sci",
+      "text": "La luz del sol parece blanca, pero en realidad es una mezcla de todos los colores, y cada color tiene una longitud de onda diferente."
+    },
+    {
+      "id": "es-numbers",
+      "text": "Este chip tiene 16 000 millones de transistores, funciona a 3,5 gigahercios y consume unos 15 vatios."
+    }
+  ],
+  "ja-JP-kana": [
+    {
+      "id": "ja-short-kana",
+      "text": "空はなぜ青いのでしょうか？",
+      "speak": "そらはなぜあおいのでしょうか？"
+    },
+    {
+      "id": "ja-sci-kana",
+      "text": "太陽の光は白く見えますが、実はさまざまな色の光が混ざっていて、色ごとに波長が違います。",
+      "speak": "たいようのひかりはしろくみえますが、じつはさまざまないろのひかりがまざっていて、いろごとにはちょうがちがいます。"
+    },
+    {
+      "id": "ja-numbers-kana",
+      "text": "このチップには160億個のトランジスタがあり、動作周波数は3.5ギガヘルツ、消費電力は約15ワットです。",
+      "speak": "このチップにはひゃくろくじゅうおくこのトランジスタがあり、どうさしゅうはすうはさんてんごギガヘルツ、しょうひでんりょくはやくじゅうごワットです。"
+    }
+  ],
+  "ja-JP-katakana": [
+    {
+      "id": "ja-short-kata",
+      "text": "空はなぜ青いのでしょうか？",
+      "speak": "ソラ ワ ナゼ アオイ ノ デショウ カ？"
+    },
+    {
+      "id": "ja-sci-kata",
+      "text": "太陽の光は白く見えますが、実はさまざまな色の光が混ざっていて、色ごとに波長が違います。",
+      "speak": "タイヨウ ノ ヒカリ ワ シロク ミエ マス ガ、ジツ ワ サマザマ ナ イロ ノ ヒカリ ガ マザッ テ イ テ、イロ ゴト ニ ハチョウ ガ チガイ マス。"
+    },
+    {
+      "id": "ja-numbers-kata",
+      "text": "このチップには160億個のトランジスタがあり、動作周波数は3.5ギガヘルツ、消費電力は約15ワットです。",
+      "speak": "コノ チップ ニ ワ ヒャクロクジュウオク コ ノ トランジスタ ガ アリ、ドウサ シュウハスウ ワ サンテンゴ ギガヘルツ、ショウヒ デンリョク ワ ヤク ジュウゴ ワット デス。"
+    }
+  ]
+}

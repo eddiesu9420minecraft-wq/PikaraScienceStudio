@@ -1,0 +1,125 @@
+{
+  "_comment": "Per-language pronunciation dictionary for Korean. Changes only the text sent to the voice engine (subtitles, narration.json and speak stay as written). terms: longest match first, letter/digit boundaries; say = how the voice engine should read it. units: read after a number only (scripts/spoken_numbers.py); a [singular, plural] pair picks by the number. verified: false = written from the language's conventions, not yet synthesised and checked; 'whisper' = CosyVoice 3 + Whisper in this language agreed; native listening is still needed for every entry. Project overrides: pronunciation.user.ko-KR.json in the project root (same format, loaded last). Numbers are read as Sino-Korean numerals (일, 이, 삼 …); native counters (한 개, 두 개) are not generated — write them in the script.",
+  "language": "ko-KR",
+  "terms": [
+    {
+      "term": "GPU",
+      "kind": "acronym",
+      "say": "지피유",
+      "verified": false
+    },
+    {
+      "term": "CPU",
+      "kind": "acronym",
+      "say": "씨피유",
+      "verified": false
+    },
+    {
+      "term": "AI",
+      "kind": "acronym",
+      "say": "에이아이",
+      "verified": false
+    },
+    {
+      "term": "NVIDIA",
+      "kind": "brand",
+      "say": "엔비디아",
+      "verified": false
+    },
+    {
+      "term": "CUDA",
+      "kind": "product",
+      "say": "쿠다",
+      "verified": false
+    },
+    {
+      "term": "Python",
+      "kind": "word",
+      "say": "파이썬",
+      "verified": false
+    },
+    {
+      "term": "Linux",
+      "kind": "word",
+      "say": "리눅스",
+      "verified": false
+    },
+    {
+      "term": "Windows",
+      "kind": "word",
+      "say": "윈도우",
+      "verified": false
+    },
+    {
+      "term": "iPhone",
+      "kind": "product",
+      "say": "아이폰",
+      "verified": false
+    },
+    {
+      "term": "YouTube",
+      "kind": "product",
+      "say": "유튜브",
+      "verified": false
+    },
+    {
+      "term": "ChatGPT",
+      "kind": "product",
+      "say": "챗지피티",
+      "verified": false
+    },
+    {
+      "term": "USB",
+      "kind": "acronym",
+      "say": "유에스비",
+      "verified": false
+    },
+    {
+      "term": "RAM",
+      "kind": "tech",
+      "say": "램",
+      "verified": false
+    },
+    {
+      "term": "Wi-Fi",
+      "kind": "tech",
+      "say": "와이파이",
+      "verified": false
+    },
+    {
+      "term": "LED",
+      "kind": "acronym",
+      "say": "엘이디",
+      "verified": false
+    },
+    {
+      "term": "DNA",
+      "kind": "acronym",
+      "say": "디엔에이",
+      "verified": false
+    }
+  ],
+  "units": {
+    "GHz": "기가헤르츠",
+    "MHz": "메가헤르츠",
+    "kHz": "킬로헤르츠",
+    "Hz": "헤르츠",
+    "W": "와트",
+    "kW": "킬로와트",
+    "kWh": "킬로와트시",
+    "V": "볼트",
+    "mAh": "밀리암페어시",
+    "nm": "나노미터",
+    "mm": "밀리미터",
+    "cm": "센티미터",
+    "km": "킬로미터",
+    "kg": "킬로그램",
+    "GB": "기가바이트",
+    "MB": "메가바이트",
+    "TB": "테라바이트",
+    "°C": "도",
+    "%": "퍼센트",
+    "fps": "프레임",
+    "ms": "밀리초"
+  }
+}

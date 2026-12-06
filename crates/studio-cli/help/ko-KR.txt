@@ -1,0 +1,55 @@
+# Machine-drafted by Claude; needs native-speaker review
+@@ main
+Pikara Science Studio — 명령줄
+
+사용법: PikaraScienceStudio [--data <폴더>] [--json] [--quiet] [--lang <언어>] <명령> [옵션]
+
+제작
+  create   --project <폴더> --topic <주제> [...]   영상 만들기(create --help로 모든 옵션 보기)
+  start    <ID>          초안 시작
+  run      [--stay]      대기열과 자동 제작을 포그라운드에서 실행(서버 / SSH용)
+  status   [<ID>] [--follow]   11개 단계, 진행 상황, 현재 작업, 오류, 결과물
+  list     [--limit n]   모든 제작
+  logs     <ID> [--follow] [--tail n]
+  pause | resume | cancel | retry  <ID> [--wait]
+  revoice  <ID> [--lines "L01 L02"]    보이스오버만 다시 녹음
+  render   <ID>                       다시 렌더링만 실행
+  agent    task <ID> | done <ID>      외부 AI 에이전트 인터페이스
+
+환경
+  doctor   [--project <폴더>] [--gpu-tests]   환경 검사(오류가 있으면 종료 코드 4)
+  hardware               하드웨어, GPU 백엔드, 장치 할당(읽기 전용)
+  config   get|set|path  설정
+  project  list|add|new  프로젝트
+  languages              지원 언어와 언어별 실측 상태
+  version  --version     버전
+
+종료 코드: 0 성공・1 실패・2 사용법 오류・3 찾을 수 없음・4 환경 오류・5 다른 Studio가 대기열을 실행 중・6 시간 초과・7 제작 실패・10 데이터베이스・130 중단됨
+--json: 각 명령이 JSON 객체 하나를 출력합니다. status --follow, logs --follow, run, create --wait는 NDJSON(한 줄에 이벤트 하나)을 출력합니다.
+--lang: 명령줄 인터페이스 언어(zh-TW, zh-CN, en-US, ja-JP, ko-KR, de-DE, fr-FR, es-ES). 기본값은 Studio 설정을 따르고, 그다음은 PIKARA_LANG / LANG입니다.
+이전 자동화 명령도 계속 사용할 수 있습니다: PikaraScienceStudio --cli <명령>(auto-start, auto-run, auto-status, job-log …).
+Windows / macOS: 명령 없이 실행하면 창이 열리고, nogui나 명령을 붙이면 명령줄만 사용합니다. Linux: 명령줄만 지원합니다.
+@@ create
+create --project <폴더> --topic <주제> [옵션]
+  --minutes <n>          목표 길이(분)
+  --style ai|generic     ai = AI가 애니메이션 코드 작성, generic = 내레이션 템플릿(AI 코드 작성 불필요)
+  --language zh-TW|zh-CN|both|en-US|ja-JP|ko-KR|de-DE|fr-FR|es-ES
+  --agent claude|doubao|external   AI 작업 수행 주체, external = 외부 에이전트가 agent task/done으로 처리
+  --mode auto|guided|script        --script-file <스크립트.md>(사용자 지정 스크립트, 자동으로 script로 설정)
+  --narrative auto|personified|plain
+  --config <설정.json>   '새 영상' 페이지와 동일한 전체 설정(JSON, camelCase)
+  --no-youtube --no-thumbnail --no-publish-info --no-visual-review --sandbox
+  --draft                초안을 만들고 나중에 start로 시작
+  --wait [--timeout <초>] 이 프로세스에서 실행하며 완료될 때까지 진행 상황 표시(종료 코드 0 = 성공, 7 = 실패)
+@@ run
+run [--timeout <초>] [--stay]
+  대기열과 자동 제작을 포그라운드에서 실행합니다(Studio 창이 백그라운드에서 하는 일과 동일). 작업이 없을 때까지 실행하며, --stay를 사용하면 새 작업을 계속 기다립니다.
+  Ctrl-C를 누르면 실행 중인 프로세스를 중지하고 진행 상황을 유지합니다. run을 다시 실행하면 중단된 지점부터 이어서 진행합니다.
+  한 폴더에는 실행자가 하나만 있을 수 있습니다. 창이 열려 있으면 run이 5를 반환하므로 status --follow를 사용하세요.
+@@ config
+config get [항목]   config set <항목> <값>   config set --json '<patch>'   config path
+  항목은 점으로 구분합니다. 예: perfMode, hw.uiGpu, uiLang
+@@ render
+render <제작ID> [--locale zh-TW|zh-CN] [--params <json>] [--wait]
+revoice <제작ID> [--lines "L01 L02"] [--locale …] [--wait]
+  --project <폴더> --episode <에피소드>로 완료된 영상을 지정할 수도 있습니다

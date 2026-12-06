@@ -1,0 +1,55 @@
+# Machine-drafted by Claude; needs native-speaker review
+@@ main
+Pikara Science Studio — Befehlszeile
+
+Aufruf: PikaraScienceStudio [--data <Ordner>] [--json] [--quiet] [--lang <Sprache>] <Befehl> [Optionen]
+
+Produktion
+  create   --project <Ordner> --topic <Thema> [...]   Video anlegen (create --help zeigt alle Optionen)
+  start    <ID>          Entwurf starten
+  run      [--stay]      Warteschlange und automatische Produktion im Vordergrund ausführen (für Server / SSH)
+  status   [<ID>] [--follow]   11 Schritte, Fortschritt, aktueller Job, Fehler, Ausgaben
+  list     [--limit n]   Alle Produktionen
+  logs     <ID> [--follow] [--tail n]
+  pause | resume | cancel | retry  <ID> [--wait]
+  revoice  <ID> [--lines "L01 L02"]    Nur neu vertonen
+  render   <ID>                       Nur neu rendern
+  agent    task <ID> | done <ID>      Schnittstelle für externe KI-Agents
+
+Umgebung
+  doctor   [--project <Ordner>] [--gpu-tests]   Umgebungsprüfung (bei Fehlern Exit-Code 4)
+  hardware               Hardware, GPU-Backends, Gerätezuweisung (nur lesend)
+  config   get|set|path  Einstellungen
+  project  list|add|new  Projekte
+  languages              Unterstützte Sprachen und getesteter Status je Sprache
+  version  --version     Version
+
+Exit-Codes: 0 Erfolg · 1 Fehlgeschlagen · 2 Aufruffehler · 3 Nicht gefunden · 4 Umgebungsfehler · 5 Warteschlange wird von einem anderen Studio ausgeführt · 6 Zeitüberschreitung · 7 Produktion fehlgeschlagen · 10 Datenbank · 130 Unterbrochen
+--json: Jeder Befehl gibt ein JSON-Objekt aus; status --follow, logs --follow, run und create --wait geben NDJSON aus (ein Ereignis pro Zeile).
+--lang: Sprache der Befehlszeilen-Oberfläche (zh-TW, zh-CN, en-US, ja-JP, ko-KR, de-DE, fr-FR, es-ES); standardmäßig wie in den Studio-Einstellungen, danach PIKARA_LANG / LANG.
+Alte Automatisierungsbefehle funktionieren weiterhin: PikaraScienceStudio --cli <Befehl> (auto-start, auto-run, auto-status, job-log …).
+Windows / macOS: Ohne Befehl öffnet sich das Fenster; mit nogui oder einem beliebigen Befehl nur Befehlszeile. Linux: nur Befehlszeile.
+@@ create
+create --project <Ordner> --topic <Thema> [Optionen]
+  --minutes <n>          Ziellänge (Minuten)
+  --style ai|generic     ai = KI schreibt den Animationscode; generic = Narrationsvorlage (kein KI-Code nötig)
+  --language zh-TW|zh-CN|both|en-US|ja-JP|ko-KR|de-DE|fr-FR|es-ES
+  --agent claude|doubao|external   Wer die KI-Arbeit erledigt; external = externer Agent über agent task/done
+  --mode auto|guided|script        --script-file <skript.md> (eigenes Skript, setzt automatisch script)
+  --narrative auto|personified|plain
+  --config <datei.json>  Vollständige Einstellungen wie auf der Seite „Neues Video“ (JSON, camelCase)
+  --no-youtube --no-thumbnail --no-publish-info --no-visual-review --sandbox
+  --draft                Als Entwurf anlegen, später mit start starten
+  --wait [--timeout <s>] In diesem Prozess ausführen und Fortschritt anzeigen, bis fertig (Exit-Code 0 = Erfolg, 7 = fehlgeschlagen)
+@@ run
+run [--timeout <s>] [--stay]
+  Führt Warteschlange und automatische Produktion im Vordergrund aus (dasselbe, was das Studio-Fenster im Hintergrund tut), bis keine Jobs mehr anstehen; mit --stay wird weiter auf neue Jobs gewartet.
+  Ctrl-C stoppt laufende Prozesse und behält den Fortschritt; ein erneutes run setzt an der Unterbrechungsstelle fort.
+  Pro Ordner kann nur ein Ausführender laufen: Ist das Fenster geöffnet, gibt run 5 zurück – verwende stattdessen status --follow.
+@@ config
+config get [Schlüssel]   config set <Schlüssel> <Wert>   config set --json '<patch>'   config path
+  Schlüssel sind durch Punkte getrennt, z. B.: perfMode, hw.uiGpu, uiLang
+@@ render
+render <Produktions-ID> [--locale zh-TW|zh-CN] [--params <json>] [--wait]
+revoice <Produktions-ID> [--lines "L01 L02"] [--locale …] [--wait]
+  Alternativ mit --project <Ordner> --episode <Folge> ein fertiges Video angeben

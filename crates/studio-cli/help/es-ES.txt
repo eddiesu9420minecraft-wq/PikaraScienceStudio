@@ -1,0 +1,55 @@
+# Machine-drafted by Claude; needs native-speaker review
+@@ main
+Pikara Science Studio — línea de comandos
+
+Uso: PikaraScienceStudio [--data <carpeta>] [--json] [--quiet] [--lang <idioma>] <comando> [opciones]
+
+Producción
+  create   --project <carpeta> --topic <tema> [...]   Crear un vídeo (create --help muestra todas las opciones)
+  start    <ID>          Iniciar un borrador
+  run      [--stay]      Ejecutar la cola y la producción automática en primer plano (para servidor/SSH)
+  status   [<ID>] [--follow]   Los 11 pasos, progreso, trabajo actual, errores, resultados
+  list     [--limit n]   Todas las producciones
+  logs     <ID> [--follow] [--tail n]
+  pause | resume | cancel | retry  <ID> [--wait]
+  revoice  <ID> [--lines "L01 L02"]    Rehacer solo la locución
+  render   <ID>                       Volver a renderizar solo el vídeo
+  agent    task <ID> | done <ID>      Interfaz para agentes de IA externos
+
+Entorno
+  doctor   [--project <carpeta>] [--gpu-tests]   Comprobación del entorno (código de salida 4 si hay errores)
+  hardware               Hardware, backend de GPU, asignación de dispositivos (solo lectura)
+  config   get|set|path  Ajustes
+  project  list|add|new  Proyectos
+  languages              Idiomas compatibles y estado de prueba de cada idioma
+  version  --version     Versión
+
+Códigos de salida: 0 éxito · 1 fallo · 2 error de uso · 3 no encontrado · 4 error de entorno · 5 la cola la ejecuta otro Studio · 6 tiempo agotado · 7 producción fallida · 10 base de datos · 130 interrumpido
+--json: cada comando emite un objeto JSON; status --follow, logs --follow, run y create --wait emiten NDJSON (un evento por línea).
+--lang: idioma de la interfaz de la línea de comandos (zh-TW, zh-CN, en-US, ja-JP, ko-KR, de-DE, fr-FR, es-ES); por defecto sigue los ajustes de Studio y, después, PIKARA_LANG/LANG.
+Los comandos de automatización antiguos siguen funcionando: PikaraScienceStudio --cli <comando> (auto-start, auto-run, auto-status, job-log …).
+Windows/macOS: sin comando se abre la ventana; con nogui o cualquier comando solo se usa la línea de comandos. Linux: solo línea de comandos.
+@@ create
+create --project <carpeta> --topic <tema> [opciones]
+  --minutes <n>          Duración objetivo (minutos)
+  --style ai|generic     ai = la IA escribe el código de animación; generic = plantilla de narración (sin código escrito por IA)
+  --language zh-TW|zh-CN|both|en-US|ja-JP|ko-KR|de-DE|fr-FR|es-ES
+  --agent claude|doubao|external   Quién hace el trabajo de IA; external = un agente externo mediante agent task/done
+  --mode auto|guided|script        --script-file <guion.md> (guion propio; fija script automáticamente)
+  --narrative auto|personified|plain
+  --config <config.json> Configuración completa, igual que la página «Nuevo vídeo» (JSON, camelCase)
+  --no-youtube --no-thumbnail --no-publish-info --no-visual-review --sandbox
+  --draft                Crear un borrador para iniciarlo más tarde con start
+  --wait [--timeout <segundos>] Ejecutar en este proceso mostrando el progreso hasta terminar (código de salida 0 = éxito, 7 = fallo)
+@@ run
+run [--timeout <segundos>] [--stay]
+  Ejecuta la cola y la producción automática en primer plano (lo mismo que hace la ventana de Studio en segundo plano) hasta que no quedan trabajos; --stay sigue esperando trabajos nuevos.
+  Ctrl-C detiene el proceso en ejecución y conserva el progreso; al volver a ejecutar run se continúa desde la interrupción.
+  Solo puede haber un ejecutor por carpeta: si la ventana está abierta, run devuelve 5; usa status --follow en su lugar.
+@@ config
+config get [clave]   config set <clave> <valor>   config set --json '<patch>'   config path
+  Las claves se separan con puntos, p. ej.: perfMode, hw.uiGpu, uiLang
+@@ render
+render <ID de producción> [--locale zh-TW|zh-CN] [--params <json>] [--wait]
+revoice <ID de producción> [--lines "L01 L02"] [--locale …] [--wait]
+  También se puede indicar un vídeo ya completado con --project <carpeta> --episode <episodio>

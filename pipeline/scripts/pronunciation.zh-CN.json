@@ -1,0 +1,9 @@
+{
+  "_comment": "Per-language pronunciation dictionary for Simplified Chinese. Changes only the text sent to the voice engine (subtitles, narration.json and speak stay as written). terms: longest match first, letter/digit boundaries; say = how the voice engine should read it. units: read after a number only (scripts/spoken_numbers.py); a [singular, plural] pair picks by the number. verified: false = written from the language's conventions, not yet synthesised and checked; 'whisper' = CosyVoice 3 + Whisper in this language agreed; native listening is still needed for every entry. Project overrides: pronunciation.user.zh-CN.json in the project root (same format, loaded last). zh-CN keeps the shared pronunciation.json (zh-CN readings) as its base; no extra entries yet so existing productions are not re-voiced.",
+  "language": "zh-CN",
+  "inherits": [
+    "pronunciation.json"
+  ],
+  "terms": [],
+  "units": {}
+}

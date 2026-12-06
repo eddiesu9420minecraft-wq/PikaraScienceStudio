@@ -142,7 +142,7 @@ function layoutSection(p) {
 
 function stat(k, v) { return h('div.panel.stat', h('div.k', k), h('div.v', String(v))); }
 
-function registerSheet(ctx) {
+export function registerSheet(ctx) {
   const input = h('input.input.mono', { type: 'text', placeholder: 'D:\\MyVideoProject', 'aria-label': t('專案資料夾路徑'), spellcheck: 'false' });
   const err = h('div.fail-text.caption', { hidden: true, role: 'alert' });
   const s = sheet({

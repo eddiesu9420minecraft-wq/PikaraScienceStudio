@@ -40,8 +40,10 @@ def stretch_file(src: Path, dst: Path, tempo: float, variant: str = VARIANT) -> 
                                    capture_output=True, text=True, check=True, timeout=60).stdout)["streams"][0]["sample_rate"]
     dst.parent.mkdir(parents=True, exist_ok=True)
     tmp = dst.with_name(dst.stem + ".part" + dst.suffix)
+    # same container as the source: the narration flow copies (_flow/*.wav) stay lossless
+    codec = ["-c:a", "pcm_s16le"] if dst.suffix.lower() == ".wav" else ["-c:a", "libmp3lame", "-q:a", "2"]
     subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", str(src), "-af", filter_for(tempo, variant), "-ar", str(sr), "-ac", "1",
-                    "-c:a", "libmp3lame", "-q:a", "2", str(tmp)], check=True, timeout=300)
+                    *codec, str(tmp)], check=True, timeout=300)
     tmp.replace(dst)
 
 

@@ -1,3 +1,4 @@
+import type {StyleProfile} from '../engine3d/style';
 import React from 'react';
 import {palette as P} from '../theme/palette';
 import {fontStack} from '../theme/fonts';
@@ -10,7 +11,8 @@ export type Cue = {from: number; to: number; text: string};
  * 背後有一條很淡的底部漸層帶，讓字幕在明亮畫面（例如 PCB 特寫）上仍清楚；
  * 漸層帶只在附近有字幕時出現，句與句之間不會閃爍（以 18 幀窗口平滑）。
  */
-export const Subtitles: React.FC<{frame: number; cues: Cue[]}> = ({frame, cues}) => {
+export const Subtitles: React.FC<{frame: number; cues: Cue[]; profile?: StyleProfile}> = ({frame, cues, profile}) => {
+  const sub = profile?.subtitle ?? {size: 55, weight: 600, band: 1};
   const cue = cues.find((c) => frame >= c.from && frame < c.to);
   // 漸層帶：距離最近字幕的距離決定強度
   let near = 0;
@@ -30,7 +32,7 @@ export const Subtitles: React.FC<{frame: number; cues: Cue[]}> = ({frame, cues})
             right: 0,
             bottom: 0,
             height: 250,
-            opacity: near,
+            opacity: near * sub.band,
             background: 'linear-gradient(180deg, rgba(5,8,16,0) 0%, rgba(5,8,16,0.38) 55%, rgba(5,8,16,0.6) 100%)',
             pointerEvents: 'none',
           }}
@@ -41,8 +43,8 @@ export const Subtitles: React.FC<{frame: number; cues: Cue[]}> = ({frame, cues})
           <span
             style={{
               fontFamily: fontStack,
-              fontWeight: 600,
-              fontSize: 55,
+              fontWeight: sub.weight,
+              fontSize: sub.size,
               lineHeight: 1.45,
               color: P.paper,
               letterSpacing: '0.04em',

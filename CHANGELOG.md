@@ -1,5 +1,82 @@
 # Changelog
 
+## v0.4.0-alpha — 候選版（尚未發布）
+
+> 跨平台、開始介面、八種語言，以及 Cinematic Update 的 3D 製作管線。**這是 alpha**：新的六種影片語言（英、日、韓、德、法、西）都是「部分測試」——機器量測通過，尚未經母語者聽測；Linux 只有命令列；macOS 未簽章、未公證。完整測試紀錄：docs/COMPATIBILITY.md、docs/I18N_VIDEO_REPORT.md、docs/RC_v0.4.0-alpha.md。
+>
+> **這個版本不包含**：Cinematic Update 的 Studio 介面（3D 預覽、導演規劃編輯畫面），以及自動製作流程中的「導演規劃」階段——仍在開發中。3D 製作管線會同步到每個專案，可由腳本與 AI 製作使用。
+
+### 新增：Three.js 3D 引擎 2.0（pipeline/src/engine3d）
+- 逐幀決定性渲染（frameloop never＋每幀 advance；模型與 HDRI 載入完成才放行該幀）；後製鏈 GTAO → 景深 → Bloom → 調色（暗角、底片顆粒、色散），逐幀確定性檢查 `verify_engine3d.mjs`。
+- 真實比例的 GLB 模型庫（CPU、顯示卡、主機板、記憶體等 8 個＋LOD1，PBR 材質，Blender 無介面產生，授權紀錄齊全）、HDRI 環境光、爆炸拆解／剖面／零件動畫、資料流與核心格點特效、3D 標註。
+- 運鏡庫（環繞、推軌、特寫、跟拍、關鍵幀），鏡頭銜接依移動距離自動拉長，30 fps 成品不再「跳一下」；硬切需明確標示。
+
+### 新增：影片風格（documentary 預設、cinematic、cartoon）
+- `narration.json` 的 `sequences.<集>.style` 同時控制畫面調色、角色呈現、字幕與標註樣式、配樂選曲與腳本檢查（docs/ART_DIRECTION.md）。
+- documentary／cinematic：擬人化角色以「會說話的真實硬體」呈現（不畫五官與四肢）；資訊色只用琥珀與冰藍；科技 UI 風格的標註與數字。cartoon 只在明確要求時使用。
+- 腳本規則：禁止教材式開場（「大家好」「今天我們來認識」）、角色台詞上限（documentary 25%、cinematic 30%），`director_plan.py validate` 會擋下。
+- Studio 自動製作的 AI 提示詞依風格切換（劇本開場、角色比例、寫實硬體畫面、畫面審查會把兒童教材感列為 major）。
+
+### 新增：導演規劃與音訊
+- 導演規劃 `src/data/director/<集>.json`：每幕的鏡頭、模型、燈光、配樂情緒、音效時機與事實出處；`validate --check-acts` 對照動畫程式，`compile-audio` 產生混音規劃。
+- 4 軌混音（旁白、配樂、音效、環境音），-16 LUFS／真峰值 ≤ -1.5 dBTP，說話時配樂自動閃避；原創 CC0 音樂 24 首、音效 70 個、環境音 5 段；成熟科技風格不會選到帶兒童教材特徵的曲目。
+
+### 改善：配音（不重跑 TTS、不加速）
+- 每句頭尾靜音固定為 40 ms／120 ms；逗號停頓 120–180 ms、頓號 60–100 ms（依逐字對齊定位，只刪真正安靜的部分）；句間間隔依標點。
+- v5：CosyVoice 偶爾在最後一個字後（或第一個字前）多出 0.4–3 秒的氣音／含糊聲，造成字幕提早消失；現在只要對齊確認了首尾字、且那段聲音明顯比語音小，就會裁掉。test040 的 80 句以 Whisper 重新聽寫，沒有任何一句被切到字。
+- 語速以實際發聲時間計算（不再被靜音拉低）。
+
+### 改善：渲染與 QA
+- 渲染前檢查 VRAM、記憶體不足或 context 遺失時降低並行重試；報告含 VRAM 峰值與溫度。
+- `qa_cinematic.py`：規劃以外的畫面突跳、空白畫面、運動中的重複幀、音畫同步、模型結構、授權紀錄、VRAM、3D 比例；`qa_audio.py`：配音停頓、字幕同步、配樂音量與接點。
+
+### 新增：3D／音訊資產包（`pikara-assets.pak`）
+- 模型、HDRI 與配樂音效庫（約 120 MB）不放進執行檔，而是一個所有平台共用的 release 檔；執行檔只內嵌每個資產的大小與 SHA-256，資產包內容不符的檔案一律不使用。
+- 透過 Create Your World 安裝時會一起下載、驗證並放在主程式旁邊（CYW 的「附屬資產」機制）；資產沒有變動的版本更新不會重新下載。手動安裝時，把它放在執行檔旁，或 `<資料夾>/assets/pikara-assets.pak`。
+- `PikaraScienceStudio asset-pack verify|status`：檢查已安裝的資產包。
+
+### 安全
+- 製作管線與資產同步改用安全的原子替換（先寫暫存檔再 rename，不先刪除目標）、路徑邊界與 symlink／junction 檢查、可中斷恢復的同步日誌與回滾；移除 `git commit --no-verify`。
+- 交付影片時，複製不完整會停下來並保留原檔。
+
+### 新增：跨平台（Windows、macOS、Linux）
+- 程式分成共用的 `crates/studio-core`（引擎：資料庫、佇列、自動製作、設定、驗證）、`studio-platform`（各平台差異）與 `studio-cli`；視窗版只剩視窗程式碼。
+- **命令列**：`PikaraScienceStudio <指令>`（`create`、`run`、`status`、`logs`、`pause/resume/cancel/retry`、`render`、`revoice`、`config`、`agent`、`project`、`hardware`、`doctor`…），JSON／NDJSON 輸出與固定結束碼（docs/CLI.md）。Windows／macOS 的視窗版加上任何指令或 `nogui` 就只用命令列，不開視窗。
+- **macOS**（Apple Silicon、Intel）：.app／.dmg；硬體偵測（Metal、統一記憶體）、VideoToolbox 編碼、CPU 配音（MPS 實測較差，見 MACOS.md）。在 Mac mini M2 實機完成命令列整部製作，以及 8 種介面語言中 7 種的介面導覽；未簽章、未公證。
+- **Linux**（x86_64、arm64）：只有命令列（.tar.gz），不依賴任何圖形函式庫；GPU 偵測、VA-API、無頭 Chromium 渲染。圖形介面只有計畫（docs/LINUX_GUI_PLAN.md）。
+- 平台感知的環境醫生、GPU 租約（整台電腦共用）、工作暫停／繼續、資料庫遷移保護。
+- 安全：rusqlite 0.43（libsqlite3-sys 0.40，修正 RUSTSEC-2026-0459，Windows 版也受影響）。
+
+### 新增：開始介面（Home）與八種介面語言
+- 啟動後先到「開始介面」：最近的專案與影片、繼續上次的工作、環境狀態。
+- 介面支援 zh-TW、zh-CN、en-US、ja-JP、ko-KR、de-DE、fr-FR、es-ES，切換立即生效；zh-CN 由 OpenCC 產生，其他六種是**機器草稿**，尚未經母語者審閱。
+- 命令列說明與執行時的訊息（錯誤、進度、狀態）也使用介面語言（1036 則訊息；`--json` 欄位維持 zh-TW 原文）。
+
+### 新增：六種影片語言（試驗）
+- 「新影片」可選英、日、韓、德、法、西文；每種語言有自己的旁白規則、語速、字幕斷句與 Whisper 語言，CosyVoice 3 使用跨語言模式。
+- 每種語言各自的發音字典（`pronunciation.<代碼>.json`），數字與單位以該語言念出（修正韓文「약 15와트」被念錯）。
+- 日文：CosyVoice 需要片假名；安裝 SudachiPy（選用，Apache-2.0）後自動把漢字轉成片假名，專有名詞可手動指定念法。
+- 隨專案附 Noto Sans JP／KR（SIL OFL 1.1），日文用日本字形、韓文不再依賴系統字型。
+- 字幕不再留下單獨一個字的尾段。
+
+### 改善：AI 旁白更自然（docs/VOICE_FLOW_REPORT.md）
+- 找出卡頓的根本原因並修正，**音色與模型不變**：
+  - 句中突然停頓：CUDA 上改用 fp32 推論（同樣 40 句，詞中停頓 7 → 2），配音約慢 25%；已配好的句子不會重做。
+  - 每句音檔自帶 0.01–0.6 秒的隨機空白，讓句與句之間的間隔忽長忽短：配音後為每句產生「順暢化複本」，句首尾空白固定、詞中過長停頓縮短、音量一致（原始音檔不變；重新配音、還原、交付都會帶著複本）。
+  - 實際作品 EP16：詞中停頓 70 → 33 處（≥ 0.45 秒：5 → 0），總長 19.2 → 7.2 秒。
+- 從工作樹交付的作品現在可以重新配音、重新渲染（以前找不到音檔）。
+
+### 改善
+- 「硬體與效能」頁：依作業系統顯示偵測方式；選項與說明翻譯成介面語言；macOS 上不再有版面溢出（8 種語言實機確認）。
+- Studio 圖示改用 Pikara 產品家族的統一標誌（與 Create Your World、啟動畫面相同）。
+- 端對端測試腳本（`scripts/e2e-headless.sh`）支援各語言、Windows Git Bash（停止工作程序、UTF-8 報告）。
+
+### 已知限制
+- 六種新影片語言尚未經母語者聽測，維持「部分測試」。
+- 自動製作（AI 撰寫劇本與動畫）的六種新語言結果見 docs/I18N_VIDEO_REPORT.md §12；Linux 與 Linux arm64 沒有實機整部製作。
+- 候選版測試紀錄：docs/RC_v0.4.0-alpha.md。
+- docs/KNOWN_ISSUES.md 列出其餘問題。
+
 ## v0.3.4 — 2026-11-28（成品路徑修正、製作腳本自動同步、配音與渲染修正）
 
 ### 修正：成品與發布資訊打不開（EP16）

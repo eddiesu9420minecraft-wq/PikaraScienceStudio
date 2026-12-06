@@ -1,53 +1,18 @@
 //! Pikara Science Studio — Rust core. Tauri commands are listed in studio/app/API.md.
 
-pub mod activity;
-pub mod agents;
-pub mod assets;
-pub mod autopilot;
-pub mod content;
-pub mod envfix;
-pub mod layout;
 pub mod picker;
-pub mod claude;
-pub mod cli;
-pub mod db;
-pub mod doctor;
-pub mod episodes;
-pub mod gitops;
-pub mod gpulock;
-pub mod i18n;
-pub mod hardware;
-/// Compatibility path: NVIDIA telemetry used to live in `gpu.rs`.
-pub use hardware::telemetry as gpu;
-pub mod jobs;
-pub mod monitor;
-pub mod narration;
-pub mod pipeline;
-pub mod pipeline_sync;
-pub mod rerender;
-pub mod project;
-pub mod prompt;
-pub mod queue;
-pub mod scaffold;
-pub mod selftest;
-pub mod util;
-pub mod watchdog;
 
-use db::Db;
+// Backend engine (database, queue, autopilot, pipeline, hardware, platform) lives in crates/studio-core and is
+// shared with the command line (crates/studio-cli). This crate is only the Tauri window and its commands.
+pub use studio_core::*;
+
 use queue::Queue;
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 use tauri::{Emitter, Manager, State};
 
-pub struct AppState {
-    pub db: Db,
-    pub queue: Arc<Queue>,
-    pub monitor: Arc<monitor::Monitor>,
-    pub autopilot: Arc<autopilot::Autopilot>,
-}
 
-type R<T> = Result<T, String>;
 
 /// false when another process holds the scheduler lock for this data dir (queue / autopilot not running here).
 static SCHEDULER_ON: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -56,10 +21,6 @@ async fn blocking<T: Send + 'static>(f: impl FnOnce() -> R<T> + Send + 'static) 
     tauri::async_runtime::spawn_blocking(f).await.map_err(|e| e.to_string())?
 }
 
-fn root_of(db: &Db, project_id: &str) -> R<PathBuf> {
-    let p = db::project_get(&db.lock().unwrap_or_else(|e| e.into_inner()), project_id)?;
-    Ok(PathBuf::from(p.root_path))
-}
 
 // ------------------------------------------------------------------ app & settings
 
@@ -67,6 +28,7 @@ fn root_of(db: &Db, project_id: &str) -> R<PathBuf> {
 async fn app_info() -> R<Value> {
     Ok(json!({
         "version": env!("CARGO_PKG_VERSION"),
+        "os": studio_core::platform::OS,
         "gitCommit": env!("PIKARA_GIT_COMMIT"),
         "frontendSha256": env!("PIKARA_FRONTEND_SHA256"),
         "pipelineBundle": pipeline_sync::bundle_sha(),
@@ -106,15 +68,6 @@ async fn project_list(st: State<'_, AppState>) -> R<Vec<db::Project>> {
     db::project_list(&st.db.lock().unwrap_or_else(|e| e.into_inner()))
 }
 
-pub fn register_project(db: &Db, path: &str) -> R<db::Project> {
-    let p = Path::new(path.trim());
-    if !p.is_dir() {
-        return Err(format!("資料夾不存在：{path}"));
-    }
-    let canon = util::clean_path(&std::fs::canonicalize(p).map_err(|e| e.to_string())?);
-    let name = Path::new(&canon).file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or(canon.clone());
-    db::project_upsert(&db.lock().unwrap_or_else(|e| e.into_inner()), &canon, &name)
-}
 
 #[tauri::command]
 async fn project_register(app: tauri::AppHandle, st: State<'_, AppState>, path: String) -> R<db::Project> {
@@ -142,13 +95,6 @@ async fn episode_list(st: State<'_, AppState>, project_id: String) -> R<Value> {
     blocking(move || Ok(episodes::list(&root))).await
 }
 
-pub fn create_episode(root: &Path, title: &str, episode_id: Option<&str>, scene_title: Option<&str>, first_line: Option<&str>, locales: Option<Vec<String>>) -> R<Value> {
-    let locales = locales.unwrap_or_else(|| vec!["zh-TW".into()]);
-    for l in &locales {
-        narration::rel_path(l)?;
-    }
-    episodes::create(root, &episodes::NewEpisode { id: episode_id, title, scene_title, first_line, locales })
-}
 
 #[tauri::command]
 async fn episode_create(
@@ -164,16 +110,6 @@ async fn episode_create(
     blocking(move || create_episode(&root, &title, episode_id.as_deref(), scene_title.as_deref(), first_line.as_deref(), locales)).await
 }
 
-pub fn create_project(db: &Db, dest: &str, title: &str, template: Option<&Path>, link_tools: bool) -> R<Value> {
-    let dest = PathBuf::from(dest.trim());
-    if dest.as_os_str().is_empty() || !dest.is_absolute() {
-        return Err("請提供新專案資料夾的完整路徑（例如 D:\\影片\\我的 科普）".into());
-    }
-    let tpl = scaffold::find_template(template, None)?;
-    let r = scaffold::create(&scaffold::NewProject { dest: &dest, title, template: &tpl, link_tools })?;
-    let p = register_project(db, &dest.to_string_lossy())?;
-    Ok(json!({"project": p, "scaffold": r}))
-}
 
 #[tauri::command]
 async fn project_create(
@@ -224,21 +160,6 @@ async fn prompt_tasks() -> R<Value> {
     Ok(prompt::tasks())
 }
 
-fn job_extra(db: &Db, job_id: Option<&str>) -> R<prompt::Extra> {
-    let Some(id) = job_id else { return Ok(prompt::Extra { job_summary: None, job_log_tail: None }) };
-    let c = db.lock().unwrap_or_else(|e| e.into_inner());
-    let j = db::job_get(&c, id)?;
-    let ev = db::events_list(&c, id, 0, 1_000_000)?;
-    let tail: Vec<String> = ev.iter().rev().take(150).rev().map(|e| format!("[{}] {}", e.stream, e.line)).collect();
-    Ok(prompt::Extra {
-        job_summary: Some(format!(
-            "- 種類：{}（{}）\n- 參數：{}\n- 狀態：{}，結束碼 {:?}，第 {}/{} 步\n- 錯誤：{}\n- 完整 log：{}",
-            j.kind, j.label, j.params, j.status, j.exit_code, j.step + 1, j.steps.len().max(1),
-            j.error.clone().unwrap_or_default(), j.log_path.clone().unwrap_or_default()
-        )),
-        job_log_tail: Some(tail.join("\n")),
-    })
-}
 
 #[tauri::command]
 async fn prompt_build(st: State<'_, AppState>, project_id: String, task: String, options: Value) -> R<Value> {
@@ -262,16 +183,6 @@ async fn claude_install_skill(st: State<'_, AppState>, project_id: String, overw
     claude::install_skill(&root, overwrite.unwrap_or(false))
 }
 
-pub fn enqueue_claude(st: &AppState, project_id: &str, prompt_text: &str, allow_edits: bool, title: &str) -> R<db::Job> {
-    let root = root_of(&st.db, project_id)?;
-    if prompt_text.trim().is_empty() {
-        return Err("prompt is empty".into());
-    }
-    claude::ensure_excluded(&root)?;
-    let wid = uuid::Uuid::new_v4().to_string()[..8].to_string();
-    let params = json!({"prompt": prompt_text, "allowEdits": allow_edits, "worktreeId": wid, "title": title});
-    st.queue.enqueue(Some(project_id), "claude", &params, &root)
-}
 
 #[tauri::command]
 async fn claude_run(st: State<'_, AppState>, project_id: String, prompt: String, allow_edits: Option<bool>) -> R<db::Job> {
@@ -319,20 +230,6 @@ async fn job_analyse_with_claude(st: State<'_, AppState>, job_id: String) -> R<d
 
 // ------------------------------------------------------------------ doctor
 
-pub fn doctor_report(st_db: &Db, q: &Queue, project_id: Option<&str>, gpu_tests: bool) -> R<Value> {
-    let root = match project_id {
-        Some(p) => Some(root_of(st_db, p)?),
-        None => None,
-    };
-    let s = db::settings_get(&st_db.lock().unwrap_or_else(|e| e.into_inner()));
-    let gpu_free = gpu_tests && q.gpu_holder().is_none() && !q.check_external(None).busy;
-    let checks = doctor::run_all(root.as_deref(), &s, gpu_tests, gpu_free);
-    let c = st_db.lock().unwrap_or_else(|e| e.into_inner());
-    for ch in &checks {
-        let _ = db::env_check_add(&c, ch.id, ch.status, &ch.to_json());
-    }
-    Ok(json!({"ts": util::now_iso(), "checks": checks.iter().map(|c| c.to_json()).collect::<Vec<_>>()}))
-}
 
 #[tauri::command]
 async fn doctor_run(st: State<'_, AppState>, project_id: Option<String>, gpu_tests: Option<bool>) -> R<Value> {
@@ -374,9 +271,6 @@ async fn job_kinds() -> R<Value> {
 
 // ------------------------------------------------------------------ v0.3 workspace / re-voice / re-render
 
-fn ep_ref(db: &Db, project_id: &str, episode: &str, locale: &str) -> R<pipeline::Ep> {
-    pipeline::Ep::new(&root_of(db, project_id)?, episode, locale)
-}
 
 #[tauri::command]
 async fn workspace_get(st: State<'_, AppState>, project_id: String, episode: String, locale: String) -> R<Value> {
@@ -462,10 +356,33 @@ async fn db_backup(st: State<'_, AppState>) -> R<Value> {
 
 /// Hardware & performance page / diagnostics: detected GPUs, assignment, options (only detected devices).
 #[tauri::command]
-async fn hw_info(st: State<'_, AppState>, project_id: Option<String>, redetect: Option<bool>) -> R<Value> {
+async fn hw_info(st: State<'_, AppState>, project_id: Option<String>, redetect: Option<bool>, lang: Option<String>) -> R<Value> {
     let s = db::settings_get(&st.db.lock().unwrap_or_else(|e| e.into_inner()));
     let root = project_id.and_then(|p| root_of(&st.db, &p).ok());
-    blocking(move || Ok(hardware::selector::info(&s, root.as_deref(), redetect.unwrap_or(false)))).await
+    let mut v = blocking(move || Ok(hardware::selector::info(&s, root.as_deref(), redetect.unwrap_or(false)))).await?;
+    // option labels and reasons are built in Rust (`{name}（尚未實測）` …): translate them with the runtime-message
+    // catalog, which the frontend's string tables cannot match
+    if let Some(l) = lang.as_deref().and_then(studio_core::lang::normalize).map(|l| l.code.clone()) {
+        fn walk(v: &mut Value, l: &str) {
+            match v {
+                Value::Object(m) => {
+                    for (k, x) in m.iter_mut() {
+                        if matches!(k.as_str(), "label" | "reason" | "fallback" | "status" | "kindSource") {
+                            if let Value::String(s) = x {
+                                *s = studio_core::msg::tr(l, s);
+                            }
+                        } else {
+                            walk(x, l);
+                        }
+                    }
+                }
+                Value::Array(a) => a.iter_mut().for_each(|x| walk(x, l)),
+                _ => {}
+            }
+        }
+        walk(&mut v, &l);
+    }
+    Ok(v)
 }
 
 /// Measured GPU usage per role (UI = this window's WebView2 processes).
@@ -512,6 +429,18 @@ async fn job_events(st: State<'_, AppState>, job_id: String, after_id: Option<i6
 async fn job_cancel(st: State<'_, AppState>, job_id: String) -> R<db::Job> {
     let q = st.queue.clone();
     blocking(move || q.cancel(&job_id)).await
+}
+
+#[tauri::command]
+async fn job_pause(st: State<'_, AppState>, job_id: String) -> R<Value> {
+    let q = st.queue.clone();
+    blocking(move || q.pause(&job_id)).await
+}
+
+#[tauri::command]
+async fn job_resume(st: State<'_, AppState>, job_id: String) -> R<Value> {
+    let q = st.queue.clone();
+    blocking(move || q.resume(&job_id)).await
 }
 
 #[tauri::command]
@@ -751,6 +680,32 @@ async fn auto_preview(st: State<'_, AppState>, id: String) -> R<db::Job> {
     blocking(move || ap.preview(&id)).await
 }
 
+/// Home screen: recent projects, unfinished videos, jobs and the detected environment — read-only, cheap reads only
+/// (studio_core::home never probes, so it cannot disturb a running voice / render job).
+#[tauri::command]
+async fn home_status(app: tauri::AppHandle, st: State<'_, AppState>, project_id: Option<String>) -> R<Value> {
+    let (db, q, ap) = (st.db.clone(), st.queue.clone(), st.autopilot.clone());
+    let v = blocking(move || home::status(&db, &q, &ap, project_id.as_deref())).await?;
+    // cover images live in the projects: let the webview load them (asset protocol), like the 製作狀態 page
+    for p in v["projects"].as_array().into_iter().flatten() {
+        if let Some(r) = p["rootPath"].as_str() {
+            let _ = app.asset_protocol_scope().allow_directory(r, true);
+        }
+    }
+    Ok(v)
+}
+
+/// The language registry (pipeline/scripts/languages.json) with its measured status fields.
+#[tauri::command]
+async fn languages() -> R<Value> {
+    Ok(serde_json::to_value(lang::all()).unwrap_or(Value::Null))
+}
+
+#[tauri::command]
+async fn pick_folder(title: Option<String>) -> R<Option<String>> {
+    blocking(move || picker::pick_folder(title.as_deref().unwrap_or("選擇專案資料夾"))).await
+}
+
 #[tauri::command]
 async fn pick_files(title: Option<String>, multi: Option<bool>) -> R<Vec<String>> {
     blocking(move || picker::pick_files(title.as_deref().unwrap_or("選擇素材"), multi.unwrap_or(true))).await
@@ -804,10 +759,6 @@ async fn agent_done(st: State<'_, AppState>, id: String, failed: Option<bool>, n
 
 // ------------------------------------------------------------------ startup
 
-pub fn open_db() -> R<Db> {
-    let p = util::data_dir().join("studio.db");
-    Ok(Arc::new(Mutex::new(db::open(&p)?)))
-}
 
 /// Settings needed before any WebView exists (UI GPU choice). Read-only: no migration, no file is
 /// created; defaults when the database is missing or unreadable (the splash then shows why).
@@ -821,12 +772,7 @@ fn settings_before_ui() -> db::Settings {
 fn open_data_dir() {
     let d = util::data_dir();
     let _ = std::fs::create_dir_all(&d);
-    #[cfg(windows)]
-    let _ = std::process::Command::new("explorer.exe").arg(&d).spawn();
-    #[cfg(target_os = "macos")]
-    let _ = std::process::Command::new("open").arg(&d).spawn();
-    #[cfg(all(unix, not(target_os = "macos")))]
-    let _ = std::process::Command::new("xdg-open").arg(&d).spawn();
+    let _ = platform::open_in_file_manager(&d, false);
 }
 
 /// Startup steps shown on the shared Pikara splash (vendor/pikara-splash).
@@ -1023,6 +969,20 @@ fn initialize(app: tauri::AppHandle, monitor_init: std::thread::JoinHandle<monit
     s.backend_done();
 }
 
+/// What this executable is (shown by `--version` / `build-info`, checked by scripts/check-ui.mjs).
+pub fn build_info() -> studio_cli::BuildInfo {
+    studio_cli::BuildInfo {
+        version: env!("CARGO_PKG_VERSION"),
+        git_commit: env!("PIKARA_GIT_COMMIT"),
+        frontend_sha256: Some(env!("PIKARA_FRONTEND_SHA256")),
+        frontend_files: match env!("PIKARA_FRONTEND_FILES").parse::<u64>() {
+            Ok(n) => n,
+            Err(_) => 0,
+        },
+        gui: true,
+    }
+}
+
 pub fn run() {
     // v0.3: choose the UI GPU before WebView2 starts (this process only; nothing system-wide is changed)
     let _ = hardware::launch::prepare_ui(&settings_before_ui());
@@ -1068,13 +1028,13 @@ pub fn run() {
             prompt_tasks, prompt_build,
             claude_detect, claude_install_skill, claude_run, claude_worktrees, claude_worktree_diff, claude_worktree_merge, claude_worktree_discard,
             doctor_run, doctor_fix,
-            job_kinds, job_enqueue, job_list, job_get, job_events, job_cancel, job_retry, job_remove, queue_status, gpu_external_status,
+            job_kinds, job_enqueue, job_list, job_get, job_events, job_cancel, job_pause, job_resume, job_retry, job_remove, queue_status, gpu_external_status,
             monitor_sample, job_analyse_with_claude,
             git_log, git_status, git_revert, git_branch_from, git_reset_hard,
             outputs_list, publish_metadata, open_path, open_app_dir, pipeline_status, asset_url_allowed,
             auto_defaults, auto_start, auto_list, auto_get, auto_events, auto_control, auto_board, auto_update_config, agent_check, agent_done,
             workspace_get, line_set, revoice_start, voice_versions, voice_restore, voice_reject, rerender_plan, rerender_start, db_info, db_backup, ui_tour_report, hw_info, hw_usage,
-            auto_monitor, auto_preview, pick_files, asset_probe, layout_migrate, env_venv
+            auto_monitor, auto_preview, pick_files, pick_folder, home_status, languages, asset_probe, layout_migrate, env_venv
         ])
         .run(tauri::generate_context!())
         .expect("error while running Pikara Science Studio");

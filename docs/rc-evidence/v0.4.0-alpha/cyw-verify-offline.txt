@@ -1,0 +1,39 @@
+catalog: repo Some("eddiesu9420minecraft-wq/PikaraScienceStudio"), 5 platform rule sets, signature key: none (signature check NotConfigured)
+assets: Pikara.Science.Studio_0.4.0-alpha_aarch64.app.tar.gz, Pikara.Science.Studio_0.4.0-alpha_aarch64.dmg, Pikara.Science.Studio_0.4.0-alpha_x64-setup.exe, Pikara.Science.Studio_0.4.0-alpha_x64.app.tar.gz, Pikara.Science.Studio_0.4.0-alpha_x64.dmg, PikaraScienceStudio.exe, PikaraScienceStudio_0.4.0-alpha_linux-aarch64.tar.gz, PikaraScienceStudio_0.4.0-alpha_linux-x86_64.tar.gz, SHA256SUMS.txt, pikara-studio-skill.zip
+channel: Alpha
+PASS tag is classified as the Alpha channel (prerelease)
+PASS RC version is newer than v0.3.4 (update offered on the Alpha channel)
+PASS checksum file found by CYW's naming rule
+windows-x86_64: PikaraScienceStudio.exe (Portable, launch None)
+PASS windows-x86_64: SHA256SUMS (Passed)
+PASS windows-x86_64: GitHub digest check (simulated digest) (Passed)
+PASS windows-x86_64: signature status NotConfigured (no catalog key, no .sig)
+macos-aarch64: Pikara.Science.Studio_0.4.0-alpha_aarch64.app.tar.gz (AppTar, launch None)
+PASS macos-aarch64: SHA256SUMS (Passed)
+PASS macos-aarch64: GitHub digest check (simulated digest) (Passed)
+PASS macos-aarch64: signature status NotConfigured (no catalog key, no .sig)
+PASS macos-aarch64: archive contains Pikara Science Studio.app/Contents/MacOS/PikaraScienceStudio
+macos-x86_64: Pikara.Science.Studio_0.4.0-alpha_x64.app.tar.gz (AppTar, launch None)
+PASS macos-x86_64: SHA256SUMS (Passed)
+PASS macos-x86_64: GitHub digest check (simulated digest) (Passed)
+PASS macos-x86_64: signature status NotConfigured (no catalog key, no .sig)
+PASS macos-x86_64: archive contains Pikara Science Studio.app/Contents/MacOS/PikaraScienceStudio
+macos-aarch64 (Rosetta): Pikara.Science.Studio_0.4.0-alpha_aarch64.app.tar.gz (AppTar, launch None)
+PASS macos-aarch64 (Rosetta): SHA256SUMS (Passed)
+PASS macos-aarch64 (Rosetta): GitHub digest check (simulated digest) (Passed)
+PASS macos-aarch64 (Rosetta): signature status NotConfigured (no catalog key, no .sig)
+PASS macos-aarch64 (Rosetta): archive contains Pikara Science Studio.app/Contents/MacOS/PikaraScienceStudio
+linux-x86_64: PikaraScienceStudio_0.4.0-alpha_linux-x86_64.tar.gz (Archive, launch Some("PikaraScienceStudio/PikaraScienceStudio"))
+PASS linux-x86_64: SHA256SUMS (Passed)
+PASS linux-x86_64: GitHub digest check (simulated digest) (Passed)
+PASS linux-x86_64: signature status NotConfigured (no catalog key, no .sig)
+PASS linux-x86_64: archive contains PikaraScienceStudio/PikaraScienceStudio
+linux-aarch64: PikaraScienceStudio_0.4.0-alpha_linux-aarch64.tar.gz (Archive, launch Some("PikaraScienceStudio/PikaraScienceStudio"))
+PASS linux-aarch64: SHA256SUMS (Passed)
+PASS linux-aarch64: GitHub digest check (simulated digest) (Passed)
+PASS linux-aarch64: signature status NotConfigured (no catalog key, no .sig)
+PASS linux-aarch64: archive contains PikaraScienceStudio/PikaraScienceStudio
+PASS tampered file fails the SHA256SUMS check
+PASS tampered file fails the digest check
+
+0 failure(s)

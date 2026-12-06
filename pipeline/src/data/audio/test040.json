@@ -1,0 +1,594 @@
+{
+  "version": 1,
+  "generatedFrom": "src/data/director/test040.json",
+  "bgm": {
+    "scenes": {
+      "s01": {
+        "mood": "suspense",
+        "intensity": 0.55
+      },
+      "s02": {
+        "mood": "tech_electronic",
+        "intensity": 0.55
+      },
+      "s03": {
+        "mood": "calm_science",
+        "intensity": 0.45
+      },
+      "s04": {
+        "mood": "build_up",
+        "intensity": 0.75
+      },
+      "s05": {
+        "mood": "suspense",
+        "intensity": 0.6
+      },
+      "s06": {
+        "mood": "retro_history",
+        "intensity": 0.5
+      },
+      "s07": {
+        "mood": "outro_summary",
+        "intensity": 0.5
+      }
+    },
+    "hits": [
+      {
+        "scene": "s01",
+        "kind": "impact",
+        "offset": 0.0,
+        "at": "question"
+      },
+      {
+        "scene": "s02",
+        "kind": "impact",
+        "offset": 0.0,
+        "at": "gpuopen"
+      },
+      {
+        "scene": "s03",
+        "kind": "impact",
+        "offset": 0.0,
+        "at": "latency"
+      },
+      {
+        "scene": "s04",
+        "kind": "impact",
+        "offset": 0.0,
+        "at": "go"
+      },
+      {
+        "scene": "s05",
+        "kind": "impact",
+        "offset": 0.0,
+        "at": "tenx"
+      },
+      {
+        "scene": "s06",
+        "kind": "impact",
+        "offset": 0.0,
+        "at": "y1999"
+      },
+      {
+        "scene": "s07",
+        "kind": "impact",
+        "offset": 0.0,
+        "at": "teamwork"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "scene": "s01",
+      "id": "signal_blip_01",
+      "offset": 0.0,
+      "at": "many",
+      "gain": -22,
+      "note": "數字跳動"
+    },
+    {
+      "scene": "s01",
+      "id": "signal_blip_02",
+      "offset": 0.0,
+      "at": "few",
+      "gain": -22,
+      "note": "數字跳動"
+    },
+    {
+      "scene": "s01",
+      "id": "ui_click_01",
+      "offset": 0.0,
+      "at": "boot",
+      "gain": -21,
+      "note": "頂蓋亮起"
+    },
+    {
+      "scene": "s01",
+      "id": "hit_soft_boom_01",
+      "offset": 0.0,
+      "at": "takeover",
+      "gain": -21,
+      "note": "嗆聲"
+    },
+    {
+      "scene": "s01",
+      "id": "move_whoosh_fast_01",
+      "offset": -0.2,
+      "at": "inside",
+      "gain": -18,
+      "note": "推向頂蓋"
+    },
+    {
+      "scene": "s02",
+      "id": "mech_click_01",
+      "offset": -0.1,
+      "at": "open",
+      "gain": -17,
+      "note": "開始拆解"
+    },
+    {
+      "scene": "s02",
+      "id": "mech_latch_01",
+      "offset": -0.3,
+      "at": "ihs",
+      "gain": -19,
+      "note": "頂蓋升起"
+    },
+    {
+      "scene": "s02",
+      "id": "signal_double_01",
+      "offset": 0.0,
+      "at": "die",
+      "gain": -22,
+      "note": "晶粒標註"
+    },
+    {
+      "scene": "s02",
+      "id": "ui_click_02",
+      "offset": 0.0,
+      "at": "pads",
+      "gain": -22,
+      "note": "接點標註"
+    },
+    {
+      "scene": "s02",
+      "id": "move_whoosh_fast_02",
+      "offset": -0.3,
+      "at": "zoom",
+      "gain": -18,
+      "note": "推進晶粒"
+    },
+    {
+      "scene": "s02",
+      "id": "compute_accent_01",
+      "offset": 0.0,
+      "at": "bigcore",
+      "gain": -22,
+      "note": "大核心亮起"
+    },
+    {
+      "scene": "s02",
+      "id": "mech_servo_01",
+      "offset": -0.2,
+      "at": "gpuopen",
+      "gain": -17,
+      "note": "顯示卡拆解"
+    },
+    {
+      "scene": "s02",
+      "id": "mech_servo_02",
+      "offset": 0.0,
+      "at": "pcb",
+      "gain": -20,
+      "note": "散熱器離開"
+    },
+    {
+      "scene": "s02",
+      "id": "signal_chirp_up_01",
+      "offset": 0.0,
+      "at": "vram",
+      "gain": -22,
+      "note": "顯示記憶體標註"
+    },
+    {
+      "scene": "s02",
+      "id": "compute_accent_02",
+      "offset": -0.2,
+      "at": "smallcore",
+      "gain": -21,
+      "note": "小核心格點"
+    },
+    {
+      "scene": "s02",
+      "id": "hit_braam_lite_01",
+      "offset": 0.0,
+      "at": "army",
+      "gain": -21,
+      "note": "對比定格"
+    },
+    {
+      "scene": "s03",
+      "id": "move_whoosh_slow_01",
+      "offset": -0.6,
+      "at": "adapt",
+      "gain": -18,
+      "note": "穿入晶粒"
+    },
+    {
+      "scene": "s03",
+      "id": "ui_click_03",
+      "offset": 0.0,
+      "at": "branch",
+      "gain": -22,
+      "note": "岔路出現"
+    },
+    {
+      "scene": "s03",
+      "id": "signal_chirp_down_01",
+      "offset": 0.0,
+      "at": "predict",
+      "gain": -21,
+      "note": "預測箭頭"
+    },
+    {
+      "scene": "s03",
+      "id": "ui_pop_01",
+      "offset": 0.0,
+      "at": "hit",
+      "gain": -20,
+      "note": "猜對"
+    },
+    {
+      "scene": "s03",
+      "id": "data_tick_01",
+      "offset": 0.0,
+      "at": "ahead",
+      "gain": -22,
+      "note": "指令提前"
+    },
+    {
+      "scene": "s03",
+      "id": "move_swish_01",
+      "offset": 0.0,
+      "at": "shuffle",
+      "gain": -22,
+      "note": "重排"
+    },
+    {
+      "scene": "s03",
+      "id": "data_burst_01",
+      "offset": 0.0,
+      "at": "grab",
+      "gain": -22,
+      "note": "取資料"
+    },
+    {
+      "scene": "s03",
+      "id": "hit_cymbal_swell_01",
+      "offset": 0.0,
+      "at": "latency",
+      "gain": -21,
+      "note": "低延遲定格"
+    },
+    {
+      "scene": "s04",
+      "id": "move_slide_in_01",
+      "offset": -0.4,
+      "at": "opposite",
+      "gain": -18,
+      "note": "拉遠"
+    },
+    {
+      "scene": "s04",
+      "id": "signal_ping_01",
+      "offset": 0.0,
+      "at": "broadcast",
+      "gain": -20,
+      "note": "指令廣播"
+    },
+    {
+      "scene": "s04",
+      "id": "data_burst_02",
+      "offset": 0.0,
+      "at": "same",
+      "gain": -22,
+      "note": "資料分送"
+    },
+    {
+      "scene": "s04",
+      "id": "compute_accent_03",
+      "offset": 0.0,
+      "at": "pixels",
+      "gain": -21,
+      "note": "像素計算"
+    },
+    {
+      "scene": "s04",
+      "id": "hit_deep_impact_01",
+      "offset": 0.0,
+      "at": "go",
+      "gain": -19,
+      "note": "同時開工"
+    },
+    {
+      "scene": "s04",
+      "id": "compute_accent_04",
+      "offset": 0.0,
+      "at": "volume",
+      "gain": -22,
+      "note": "產量累積"
+    },
+    {
+      "scene": "s04",
+      "id": "ui_toggle_01",
+      "offset": 0.0,
+      "at": "throughput",
+      "gain": -21,
+      "note": "標示"
+    },
+    {
+      "scene": "s05",
+      "id": "char_pop_in_01",
+      "offset": -0.5,
+      "at": "what",
+      "gain": -17,
+      "note": "小G 登場"
+    },
+    {
+      "scene": "s05",
+      "id": "boot_old_pc_01",
+      "offset": -0.3,
+      "at": "power",
+      "gain": -18,
+      "note": "按下電源"
+    },
+    {
+      "scene": "s05",
+      "id": "ui_confirm_01",
+      "offset": 0.2,
+      "at": "init",
+      "gain": -22,
+      "note": "步驟點亮"
+    },
+    {
+      "scene": "s05",
+      "id": "ui_error_01",
+      "offset": 0.0,
+      "at": "serial",
+      "gain": -21,
+      "note": "無法平行"
+    },
+    {
+      "scene": "s05",
+      "id": "char_talk_01",
+      "offset": 0.5,
+      "at": "queue",
+      "gain": -19,
+      "note": "吃癟"
+    },
+    {
+      "scene": "s05",
+      "id": "signal_pulse_train_01",
+      "offset": 0.0,
+      "at": "group",
+      "gain": -22,
+      "note": "核心組"
+    },
+    {
+      "scene": "s05",
+      "id": "ui_tick_01",
+      "offset": 0.0,
+      "at": "split",
+      "gain": -21,
+      "note": "分歧"
+    },
+    {
+      "scene": "s05",
+      "id": "ui_select_01",
+      "offset": 0.0,
+      "at": "wait",
+      "gain": -22,
+      "note": "等待"
+    },
+    {
+      "scene": "s05",
+      "id": "move_slide_out_01",
+      "offset": 0.0,
+      "at": "swap",
+      "gain": -22,
+      "note": "交換"
+    },
+    {
+      "scene": "s05",
+      "id": "char_talk_02",
+      "offset": -0.8,
+      "at": "ram",
+      "gain": -19,
+      "note": "小R 舉手"
+    },
+    {
+      "scene": "s05",
+      "id": "data_packet_01",
+      "offset": -0.2,
+      "at": "copy",
+      "gain": -20,
+      "note": "資料搬移"
+    },
+    {
+      "scene": "s05",
+      "id": "signal_blip_01",
+      "offset": 0.0,
+      "at": "driver",
+      "gain": -22,
+      "note": "指揮訊號"
+    },
+    {
+      "scene": "s05",
+      "id": "transition_riser_impact_01",
+      "offset": -0.3,
+      "at": "amdahl",
+      "gain": -19,
+      "note": "進入圖表"
+    },
+    {
+      "scene": "s05",
+      "id": "hit_sparkle_chime_01",
+      "offset": 0.0,
+      "at": "tenx",
+      "gain": -20,
+      "note": "上限 10 倍"
+    },
+    {
+      "scene": "s06",
+      "id": "boot_modern_pc_01",
+      "offset": -0.4,
+      "at": "origin",
+      "gain": -19,
+      "note": "老電腦開機"
+    },
+    {
+      "scene": "s06",
+      "id": "data_stream_01",
+      "offset": 0.0,
+      "at": "draw",
+      "gain": -23,
+      "note": "一行一行畫"
+    },
+    {
+      "scene": "s06",
+      "id": "transition_sweep_up_01",
+      "offset": -0.3,
+      "at": "y1999",
+      "gain": -20,
+      "note": "時間軸前進"
+    },
+    {
+      "scene": "s06",
+      "id": "ui_click_01",
+      "offset": 0.0,
+      "at": "name",
+      "gain": -21,
+      "note": "GPU 一詞"
+    },
+    {
+      "scene": "s06",
+      "id": "transition_sweep_down_01",
+      "offset": -0.3,
+      "at": "cuda",
+      "gain": -20,
+      "note": "時間軸前進"
+    },
+    {
+      "scene": "s06",
+      "id": "compute_bed_01",
+      "offset": 0.0,
+      "at": "sci",
+      "gain": -22,
+      "note": "通用運算"
+    },
+    {
+      "scene": "s06",
+      "id": "signal_blip_02",
+      "offset": 0.0,
+      "at": "command",
+      "gain": -21,
+      "note": "CPU 指揮"
+    },
+    {
+      "scene": "s07",
+      "id": "move_whoosh_fast_01",
+      "offset": -0.5,
+      "at": "so",
+      "gain": -19,
+      "note": "進場"
+    },
+    {
+      "scene": "s07",
+      "id": "signal_double_01",
+      "offset": 0.0,
+      "at": "cpu",
+      "gain": -22,
+      "note": "CPU 標註"
+    },
+    {
+      "scene": "s07",
+      "id": "compute_bed_02",
+      "offset": 0.0,
+      "at": "gpu",
+      "gain": -22,
+      "note": "GPU 標註"
+    },
+    {
+      "scene": "s07",
+      "id": "data_stream_02",
+      "offset": 0.0,
+      "at": "ram",
+      "gain": -22,
+      "note": "記憶體標註"
+    },
+    {
+      "scene": "s07",
+      "id": "char_talk_03",
+      "offset": -1.0,
+      "at": "giveup",
+      "gain": -19,
+      "note": "小G"
+    },
+    {
+      "scene": "s07",
+      "id": "char_talk_04",
+      "offset": -0.6,
+      "at": "me",
+      "gain": -19,
+      "note": "小R"
+    },
+    {
+      "scene": "s07",
+      "id": "char_talk_05",
+      "offset": 0.6,
+      "at": "forgot",
+      "gain": -19,
+      "note": "忘詞"
+    },
+    {
+      "scene": "s07",
+      "id": "ui_click_02",
+      "offset": -0.2,
+      "at": "bye",
+      "gain": -20,
+      "note": "收尾"
+    }
+  ],
+  "ambience": [
+    {
+      "scene": "s01",
+      "id": "amb_server_room",
+      "gain": -30.0
+    },
+    {
+      "scene": "s02",
+      "id": "amb_lab_hum",
+      "gain": -30.0
+    },
+    {
+      "scene": "s03",
+      "id": "amb_inside_chip",
+      "gain": -30.0
+    },
+    {
+      "scene": "s04",
+      "id": "amb_inside_chip",
+      "gain": -30.0
+    },
+    {
+      "scene": "s05",
+      "id": "amb_server_room",
+      "gain": -30.0
+    },
+    {
+      "scene": "s06",
+      "id": "amb_retro_room",
+      "gain": -30.0
+    }
+  ]
+}
