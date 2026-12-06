@@ -31,6 +31,15 @@ pub fn data_dir() -> PathBuf {
     crate::platform::data_base().join("PikaraScienceStudio")
 }
 
+/// Where tests create their sandboxes: `PIKARA_TEST_TMP` (an isolated folder chosen by whoever runs the tests) or the
+/// system temp folder. Tests never write anywhere else.
+pub fn test_tmp() -> PathBuf {
+    match std::env::var("PIKARA_TEST_TMP") {
+        Ok(p) if !p.is_empty() => PathBuf::from(p),
+        _ => std::env::temp_dir(),
+    }
+}
+
 /// Machine-local cache (downloaded runtimes, browser copies): `%LOCALAPPDATA%` / `~/Library/Caches` / `$XDG_CACHE_HOME`.
 pub fn cache_dir() -> PathBuf {
     if let Ok(p) = std::env::var("PIKARA_STUDIO_DATA") {

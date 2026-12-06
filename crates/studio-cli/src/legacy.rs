@@ -92,6 +92,29 @@ pub fn run(args: &[String], info: &crate::BuildInfo) -> i32 {
                     "pipelineBundle": studio_core::pipeline_sync::bundle_sha(), "pipelineFiles": studio_core::pipeline_sync::FILES.len()}));
         return 0;
     }
+    // pipeline-rollback --project <dir> [--stamp <backup>] [--force] [--list]: undo one pipeline sync from its backup
+    // folder (.studio/pipeline-backup/<stamp>); --list shows what can be rolled back (no database)
+    if cmd == "pipeline-rollback" {
+        let Some(root) = arg(args, "--project").or_else(|| arg(args, "--root")) else {
+            out(&json!({"ok": false, "command": cmd, "error": "缺少 --project <專案資料夾>"}));
+            return 1;
+        };
+        if args.iter().any(|a| a == "--list") {
+            out(&json!({"ok": true, "backups": studio_core::pipeline_sync::backups(Path::new(&root))}));
+            return 0;
+        }
+        let stamp = arg(args, "--stamp");
+        return match studio_core::pipeline_sync::rollback(Path::new(&root), stamp.as_deref(), args.iter().any(|a| a == "--force")) {
+            Ok(v) => {
+                out(&v);
+                0
+            }
+            Err(e) => {
+                out(&json!({"ok": false, "command": cmd, "error": e}));
+                1
+            }
+        };
+    }
     // pipeline-sync --project <dir> [--check] [--force]: bring a project's scripts/ up to this build (no database)
     if cmd == "pipeline-sync" {
         let Some(root) = arg(args, "--project").or_else(|| arg(args, "--root")) else {

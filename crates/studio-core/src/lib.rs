@@ -5,6 +5,7 @@
 
 pub mod activity;
 pub mod agents;
+pub mod assetpack;
 pub mod assets;
 pub mod autopilot;
 pub mod content;
@@ -27,6 +28,7 @@ pub mod narration;
 pub mod pipeline;
 pub mod pipeline_sync;
 pub mod rerender;
+pub mod safefs;
 pub mod project;
 pub mod prompt;
 pub mod queue;
